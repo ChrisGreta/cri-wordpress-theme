@@ -276,6 +276,34 @@ function cri_link_checker_prepare_url( $raw, $post_id = 0 ) {
 }
 
 /**
+ * Indique si une redirection ne change que le protocole HTTP vers HTTPS.
+ *
+ * @param string $from URL d'origine.
+ * @param string $to   URL finale.
+ * @return bool
+ */
+function cri_link_checker_is_https_upgrade( $from, $to ) {
+	$a = wp_parse_url( $from );
+	$b = wp_parse_url( $to );
+	if ( ! is_array( $a ) || ! is_array( $b ) || empty( $a['host'] ) || empty( $b['host'] ) ) {
+		return false;
+	}
+	$sa = isset( $a['scheme'] ) ? strtolower( (string) $a['scheme'] ) : '';
+	$sb = isset( $b['scheme'] ) ? strtolower( (string) $b['scheme'] ) : '';
+	if ( 'http' !== $sa || 'https' !== $sb ) {
+		return false;
+	}
+	if ( strtolower( (string) $a['host'] ) !== strtolower( (string) $b['host'] ) ) {
+		return false;
+	}
+	$pa = untrailingslashit( isset( $a['path'] ) ? (string) $a['path'] : '' );
+	$pb = untrailingslashit( isset( $b['path'] ) ? (string) $b['path'] : '' );
+	$qa = isset( $a['query'] ) ? (string) $a['query'] : '';
+	$qb = isset( $b['query'] ) ? (string) $b['query'] : '';
+	return $pa === $pb && $qa === $qb;
+}
+
+/**
  * Vérifie une URL, suit les redirections et renvoie l'URL finale si elle répond.
  *
  * @param string $raw     URL d'origine.
@@ -344,6 +372,9 @@ function cri_link_checker_check_url( $raw, $post_id = 0 ) {
 		}
 		if ( $code >= 200 && $code < 300 ) {
 			if ( $hops > 0 || $first_code > 0 ) {
+				if ( cri_link_checker_is_https_upgrade( $target, $current ) ) {
+					return array( 'status' => 'ok', 'code' => $code, 'error' => '', 'final_url' => '' );
+				}
 				$final = $current;
 				if ( '' !== $fragment && '' === (string) wp_parse_url( $final, PHP_URL_FRAGMENT ) ) {
 					$final .= '#' . $fragment;

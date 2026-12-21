@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.35 — 21 décembre 2026
+
+- Vérificateur de liens : une redirection HTTP 301 vers la même adresse en HTTPS (même hôte, même chemin et même requête) est désormais considérée comme un lien valide et non comme une redirection à corriger.
+
 ## 1.7.34 — 21 décembre 2026
 
 - Guide & import CRI : ajout de la ligne « Prochaine exécution du cron » dans le tableau État, juste sous la version du thème, avec l’heure du prochain passage toutes les 5 minutes et le délai restant.
