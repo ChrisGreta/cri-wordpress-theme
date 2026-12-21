@@ -21,11 +21,6 @@ if ( 'projet' === $cri_type ) {
 		if ( $cri_periode ) {
 				$cri_meta['Période'] = function_exists( 'cri_project_period_label' ) ? cri_project_period_label( $cri_periode ) : $cri_periode;
 		}
-		$cri_logo_exp = get_post_meta( $cri_id, 'logo_explicite', true );
-		$cri_logo_map = array( 'logo_explicite' => 'Logo explicite', 'logo_nonexplicite' => 'Logo non explicite', 'logo_absent' => 'Sans logo' );
-		if ( $cri_logo_exp && isset( $cri_logo_map[ $cri_logo_exp ] ) ) {
-				$cri_meta['Logo'] = $cri_logo_map[ $cri_logo_exp ];
-		}
 }
 $cri_date_actu = get_post_meta( $cri_id, 'date_actu', true );
 $cri_date_fin  = get_post_meta( $cri_id, 'date_fin', true );

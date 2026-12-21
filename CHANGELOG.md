@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.25 — 21 décembre 2026
+
+- Partenaires / pages de contenu : retrait de la ligne « Logo » (« Logo explicite ») de la colonne d’informations des pages partenaires et projets.
+
 ## 1.7.24 — 21 décembre 2026
 
 - Administration : ajout du vérificateur de liens « Vérifier Liens 🖇️ » dans le sous-menu de chaque type de contenu (pages, articles, projets, outils et créations, partenaires, collaborateurs). Analyse des liens du contenu et des champs de site web, signalement des liens cassés, invalides et redirigés, filtres par statut, colonne de statut dans les listes et analyse individuelle ou complète des contenus.
