@@ -146,6 +146,7 @@ function cri_type_label( $type = null ) {
 		'creation'   => 'Création',
 		'article'    => 'Article',
 		'partenaire' => 'Partenaire',
+		'collaborateur' => 'Collaborateur',
 		'page'       => 'Page',
 	);
 	return isset( $labels[ $type ] ) ? $labels[ $type ] : 'Contenu';

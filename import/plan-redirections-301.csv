@@ -14,7 +14,7 @@ ancienne_url,nouvelle_url,code,type_contenu,statut_source,source_id,motif
 /projets/boosting-individual-competences/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,498,nœud absent du dump — redirection de repli vers l’archive
 /projets/open-badges-adult-education/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,499,nœud absent du dump — redirection de repli vers l’archive
 /articles/comprendre-les-badges-pour-en-beneficier/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,500,nœud absent du dump — redirection de repli vers l’archive
-/pages/mathieu-gauzins/,https://new.conseil-recherche-innovation.net/mathieu-gauzins/,301,Page,publiée,501,page Drupal importée — redirection vers la nouvelle URL
+/pages/mathieu-gauzins/,https://new.conseil-recherche-innovation.net/collaborateurs/mathieu-gauzins/,301,Collaborateur,publiée,501,page Drupal importée — redirection vers la nouvelle URL
 /projets/vivar/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,502,nœud absent du dump — redirection de repli vers l’archive
 /projets/fablab/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,503,nœud absent du dump — redirection de repli vers l’archive
 /projets/fablab-development-network/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,503,nœud absent du dump — redirection de repli vers l’archive
@@ -46,7 +46,7 @@ ancienne_url,nouvelle_url,code,type_contenu,statut_source,source_id,motif
 /projets/ctvr-creative-teaching-through-virtual-reality/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,525,nœud absent du dump — redirection de repli vers l’archive
 /actus/les-outils-europeens-au-service-de-la-mobilite/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,526,nœud absent du dump — redirection de repli vers l’archive Articles
 /articles/affiches-lutte-contre-les-discours-de-haine/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,527,nœud absent du dump — redirection de repli vers l’archive
-/pages/christophe-leydier/,https://new.conseil-recherche-innovation.net/christophe-leydier/,301,Page,publiée,529,page Drupal importée — redirection vers la nouvelle URL
+/pages/christophe-leydier/,https://new.conseil-recherche-innovation.net/collaborateurs/christophe-leydier/,301,Collaborateur,publiée,529,page Drupal importée — redirection vers la nouvelle URL
 /actus/prendre-en-compte-les-differences-lecole/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,530,nœud absent du dump — redirection de repli vers l’archive Articles
 /actus/badgez-toutes-vos-competences/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,531,nœud absent du dump — redirection de repli vers l’archive Articles
 /actus/ctvr-creative-teaching-through-virtual-reality/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,532,nœud absent du dump — redirection de repli vers l’archive Articles
@@ -65,7 +65,7 @@ ancienne_url,nouvelle_url,code,type_contenu,statut_source,source_id,motif
 /actus/lapplication-self-learn/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,546,nœud absent du dump — redirection de repli vers l’archive Articles
 /outils/le-temps-presse/,https://new.conseil-recherche-innovation.net/outils/,301,(absent du dump),absent,547,nœud absent du dump — redirection de repli vers l’archive
 /outils/virti-une-application-de-realite-virtuelle/,https://new.conseil-recherche-innovation.net/outils/,301,(absent du dump),absent,548,nœud absent du dump — redirection de repli vers l’archive
-/pages/johane-steiner/,https://new.conseil-recherche-innovation.net/johane-steiner/,301,Page,publiée,549,page Drupal importée — redirection vers la nouvelle URL
+/pages/johane-steiner/,https://new.conseil-recherche-innovation.net/collaborateurs/johane-steiner/,301,Collaborateur,publiée,549,page Drupal importée — redirection vers la nouvelle URL
 /outils/site-ressource-pour-lemploi-des-refugies/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,550,contenu non publié — redirection vers l’archive
 /outils/outils-et-ressources-pour-lemploi-des-refugies/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,550,contenu non publié — redirection vers l’archive
 /outils/mettre-en-place-un-projet-de-realite-virtuelle-pour-des-personnes-detenues/,https://new.conseil-recherche-innovation.net/outils/mettre-en-place-un-projet-de-realite-virtuelle-pour-des-personnes-detenues/,aucune,Création,importé publié,551,chemin conservé — aucune règle nécessaire
@@ -118,7 +118,7 @@ ancienne_url,nouvelle_url,code,type_contenu,statut_source,source_id,motif
 /node/498/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,498,URL Drupal directe d’un nœud absent
 /node/499/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,499,URL Drupal directe d’un nœud absent
 /node/500/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,500,URL Drupal directe d’un nœud absent
-/node/501/,https://new.conseil-recherche-innovation.net/mathieu-gauzins/,301,Page,publiée,501,page Drupal importée — redirection vers la nouvelle URL
+/node/501/,https://new.conseil-recherche-innovation.net/collaborateurs/mathieu-gauzins/,301,Collaborateur,publiée,501,page Drupal importée — redirection vers la nouvelle URL
 /node/502/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,502,URL Drupal directe d’un nœud absent
 /node/503/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,503,URL Drupal directe d’un nœud absent
 /node/504/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,504,URL Drupal directe d’un nœud absent
@@ -145,7 +145,7 @@ ancienne_url,nouvelle_url,code,type_contenu,statut_source,source_id,motif
 /node/525/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,525,URL Drupal directe d’un nœud absent
 /node/526/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,526,URL Drupal directe d’un nœud absent — repli archive Articles
 /node/527/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,527,URL Drupal directe d’un nœud absent
-/node/529/,https://new.conseil-recherche-innovation.net/christophe-leydier/,301,Page,publiée,529,page Drupal importée — redirection vers la nouvelle URL
+/node/529/,https://new.conseil-recherche-innovation.net/collaborateurs/christophe-leydier/,301,Collaborateur,publiée,529,page Drupal importée — redirection vers la nouvelle URL
 /node/530/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,530,URL Drupal directe d’un nœud absent — repli archive Articles
 /node/531/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,531,URL Drupal directe d’un nœud absent — repli archive Articles
 /node/532/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,532,URL Drupal directe d’un nœud absent — repli archive Articles
@@ -160,7 +160,7 @@ ancienne_url,nouvelle_url,code,type_contenu,statut_source,source_id,motif
 /node/546/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,546,URL Drupal directe d’un nœud absent — repli archive Articles
 /node/547/,https://new.conseil-recherche-innovation.net/outils/,301,(absent du dump),absent,547,URL Drupal directe d’un nœud absent
 /node/548/,https://new.conseil-recherche-innovation.net/outils/,301,(absent du dump),absent,548,URL Drupal directe d’un nœud absent
-/node/549/,https://new.conseil-recherche-innovation.net/johane-steiner/,301,Page,publiée,549,page Drupal importée — redirection vers la nouvelle URL
+/node/549/,https://new.conseil-recherche-innovation.net/collaborateurs/johane-steiner/,301,Collaborateur,publiée,549,page Drupal importée — redirection vers la nouvelle URL
 /node/550/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,550,URL Drupal directe
 /node/551/,https://new.conseil-recherche-innovation.net/outils/mettre-en-place-un-projet-de-realite-virtuelle-pour-des-personnes-detenues/,301,Création,importé publié,551,URL Drupal directe
 /node/552/,https://new.conseil-recherche-innovation.net/projets/ramap/,301,Projet,importé publié,552,URL Drupal directe
@@ -888,8 +888,8 @@ ancienne_url,nouvelle_url,code,type_contenu,statut_source,source_id,motif
 /sites/default/files/public/visages_ronds_-_tableau.pdf,https://new.conseil-recherche-innovation.net/wp-content/uploads/cri-import/public/visages-ronds-tableau.pdf,301,Média,référencé dans file_managed,824,Nom de fichier nettoyé — redirection vers la médiathèque WordPress
 /pages/programmes-pr%c3%a9c%c3%a9dents/,https://new.conseil-recherche-innovation.net/programmes-precedents/,301,Page,publiée,1,page Drupal importée — redirection vers la nouvelle URL
 /node/1/,https://new.conseil-recherche-innovation.net/programmes-precedents/,301,Page,publiée,1,page Drupal importée — redirection vers la nouvelle URL
-/pages/pierre-l-carrolaggi/,https://new.conseil-recherche-innovation.net/pierre-l-carrolaggi/,301,Page,publiée,9,page Drupal importée — redirection vers la nouvelle URL
-/node/9/,https://new.conseil-recherche-innovation.net/pierre-l-carrolaggi/,301,Page,publiée,9,page Drupal importée — redirection vers la nouvelle URL
+/pages/pierre-l-carrolaggi/,https://new.conseil-recherche-innovation.net/collaborateurs/pierre-l-carrolaggi/,301,Collaborateur,publiée,9,page Drupal importée — redirection vers la nouvelle URL
+/node/9/,https://new.conseil-recherche-innovation.net/collaborateurs/pierre-l-carrolaggi/,301,Collaborateur,publiée,9,page Drupal importée — redirection vers la nouvelle URL
 /pages/le-laboratoire-pedagogique-du-greta-du-velay-cri/,https://new.conseil-recherche-innovation.net/le-laboratoire-pedagogique-du-greta-du-velay-cri/,301,Page,publiée,74,page Drupal importée — redirection vers la nouvelle URL
 /node/74/,https://new.conseil-recherche-innovation.net/le-laboratoire-pedagogique-du-greta-du-velay-cri/,301,Page,publiée,74,page Drupal importée — redirection vers la nouvelle URL
 /pages/les-partenaires-du-cri/,https://new.conseil-recherche-innovation.net/les-partenaires-du-cri/,301,Page,publiée,75,page Drupal importée — redirection vers la nouvelle URL
@@ -900,10 +900,10 @@ ancienne_url,nouvelle_url,code,type_contenu,statut_source,source_id,motif
 /node/77/,https://new.conseil-recherche-innovation.net/venir-au-cri/,301,Page,publiée,77,page Drupal importée — redirection vers la nouvelle URL
 /pages/plan-du-site/,https://new.conseil-recherche-innovation.net/plan-du-site/,301,Page,publiée,80,page Drupal importée — redirection vers la nouvelle URL
 /node/80/,https://new.conseil-recherche-innovation.net/plan-du-site/,301,Page,publiée,80,page Drupal importée — redirection vers la nouvelle URL
-/pages/c%c3%a9line-gibert/,https://new.conseil-recherche-innovation.net/celine-gibert/,301,Page,publiée,87,page Drupal importée — redirection vers la nouvelle URL
-/node/87/,https://new.conseil-recherche-innovation.net/celine-gibert/,301,Page,publiée,87,page Drupal importée — redirection vers la nouvelle URL
-/pages/valerie-alibert/,https://new.conseil-recherche-innovation.net/valerie-alibert/,301,Page,publiée,482,page Drupal importée — redirection vers la nouvelle URL
-/node/482/,https://new.conseil-recherche-innovation.net/valerie-alibert/,301,Page,publiée,482,page Drupal importée — redirection vers la nouvelle URL
+/pages/c%c3%a9line-gibert/,https://new.conseil-recherche-innovation.net/collaborateurs/celine-gibert/,301,Collaborateur,publiée,87,page Drupal importée — redirection vers la nouvelle URL
+/node/87/,https://new.conseil-recherche-innovation.net/collaborateurs/celine-gibert/,301,Collaborateur,publiée,87,page Drupal importée — redirection vers la nouvelle URL
+/pages/valerie-alibert/,https://new.conseil-recherche-innovation.net/collaborateurs/valerie-alibert/,301,Collaborateur,publiée,482,page Drupal importée — redirection vers la nouvelle URL
+/node/482/,https://new.conseil-recherche-innovation.net/collaborateurs/valerie-alibert/,301,Collaborateur,publiée,482,page Drupal importée — redirection vers la nouvelle URL
 /pages/recevoir-les-nouvelles-par-courriel/,https://new.conseil-recherche-innovation.net/contact/,301,Page,publiée,78,page système — abonnement courriel obsolète
 /node/78/,https://new.conseil-recherche-innovation.net/contact/,301,Page,publiée,78,page système — abonnement courriel obsolète
 /pages/authake-user-management-authentication-and-acl-cakephp/,https://new.conseil-recherche-innovation.net/,301,Page,publiée,93,ancienne page technique hors périmètre

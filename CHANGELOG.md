@@ -1,5 +1,10 @@
 # Journal des versions — thème CRI
 
+## 1.6.3 — 21 décembre 2026
+
+- Nouveau type de contenu **Collaborateur** avec archive `/collaborateurs/`, fiche dédiée et libellé propre. Les six pages de collaborateurs (Pierre L. Carrolaggi, Céline Gibert, Valérie Alibert, Mathieu Gauzins, Christophe Leydier et Johane Steiner) sont désormais importées dans ce type ; une migration automatique déplace celles déjà présentes dans Pages.
+- Plan du site : section Collaborateurs ajoutée. Redirections 301 : les anciennes URL Drupal `/pages/...` et `/node/...` des six fiches pointent vers `/collaborateurs/.../`.
+
 ## 1.6.2 — 21 décembre 2026
 
 - Outil d’import : nouvelle action « Purger les contenus (hors médias) », avec équivalent WP-CLI `cri-import purge-content`. Elle supprime les posts, partenaires, termes et leurs correspondances pour le lot `drupal7`, réinitialise le dernier import et le suivi SEO, mais conserve les médias, leurs correspondances et les taxonomies médias. Elle permet de relancer l’import depuis zéro sans réimporter les 611 médias déjà présents.

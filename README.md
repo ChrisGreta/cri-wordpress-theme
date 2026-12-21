@@ -28,6 +28,8 @@ Apparence > Thèmes > « CRI — Conseil Recherche Innovation » > Activer. À l
 
 ## Modèle de contenu
 
+Le type **Collaborateur** regroupe les six portraits de l’équipe sous l’archive `/collaborateurs/`. Les pages Drupal correspondantes sont classées automatiquement à l’import et leurs anciennes URL sont redirigées en 301.
+
 | Type | Slug WordPress | Préfixe URL | Taxonomies |
 |---|---|---|---|
 | Article | article | /articles/ | thème |

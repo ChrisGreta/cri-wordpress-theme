@@ -16,6 +16,7 @@ function cri_register_content_model() {
 				'projet'     => array( 'Projet', 'Projets', 'projets', 'dashicons-portfolio' ),
 				'creation'   => array( 'Création', 'Outils et créations', 'outils', 'dashicons-lightbulb' ),
 				'partenaire' => array( 'Partenaire', 'Partenaires', 'partenaires', 'dashicons-groups' ),
+				'collaborateur' => array( 'Collaborateur', 'Collaborateurs', 'collaborateurs', 'dashicons-admin-users' ),
 		);
 		foreach ( $types as $slug => $cfg ) {
 				if ( post_type_exists( $slug ) ) {
@@ -86,6 +87,15 @@ add_action(
 );
 
 /**
+ * Identifiants Drupal des pages de collaborateurs à placer dans leur type dédié.
+ *
+ * @return int[]
+ */
+function cri_collaborator_source_nids() {
+		return array( 9, 87, 482, 501, 529, 549 );
+}
+
+/**
  * Fusionne les contenus de l'ancien type actualite dans article.
  *
  * Exécuté une seule fois lors de la mise à jour vers la version 1.4.0.
@@ -106,3 +116,36 @@ function cri_migrate_actualites_to_articles() {
 		update_option( 'cri_actualites_merged', $ids ? count( $ids ) : 1 );
 }
 add_action( 'init', 'cri_migrate_actualites_to_articles', 20 );
+
+/**
+ * Déplace les pages de collaborateurs déjà importées vers le type collaborateur.
+ */
+function cri_migrate_pages_to_collaborateurs() {
+		if ( get_option( 'cri_collaborators_migrated' ) ) {
+				return;
+		}
+		global $wpdb;
+		$table = function_exists( 'cri_import_table' ) ? cri_import_table() : $wpdb->prefix . 'cri_import_map';
+		$ids   = array();
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table ) {
+				foreach ( cri_collaborator_source_nids() as $nid ) {
+						$target = (int) $wpdb->get_var( $wpdb->prepare( "SELECT target_id FROM $table WHERE batch=%s AND object_type=%s AND source_id=%s ORDER BY id DESC LIMIT 1", 'drupal7', 'post', (string) $nid ) );
+						if ( $target ) {
+								$ids[] = $target;
+						}
+				}
+		}
+		$moved = 0;
+		foreach ( array_unique( $ids ) as $id ) {
+				if ( 'page' === get_post_type( (int) $id ) ) {
+						$wpdb->update( $wpdb->posts, array( 'post_type' => 'collaborateur' ), array( 'ID' => (int) $id ), array( '%s' ), array( '%d' ) );
+						clean_post_cache( (int) $id );
+						$moved++;
+				}
+		}
+		if ( $moved ) {
+				flush_rewrite_rules( false );
+		}
+		update_option( 'cri_collaborators_migrated', $moved ? $moved : 1 );
+}
+add_action( 'init', 'cri_migrate_pages_to_collaborateurs', 21 );

@@ -14,7 +14,7 @@ source,target,regex,code,type,hits,title,status
 /projets/boosting-individual-competences,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 498),enabled
 /projets/open-badges-adult-education,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 499),enabled
 /articles/comprendre-les-badges-pour-en-beneficier,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 500),enabled
-/pages/mathieu-gauzins,https://new.conseil-recherche-innovation.net/mathieu-gauzins/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 501),enabled
+/pages/mathieu-gauzins,https://new.conseil-recherche-innovation.net/collaborateurs/mathieu-gauzins/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 501),enabled
 /projets/vivar,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 502),enabled
 /projets/fablab,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 503),enabled
 /projets/fablab-development-network,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 503),enabled
@@ -46,7 +46,7 @@ source,target,regex,code,type,hits,title,status
 /projets/ctvr-creative-teaching-through-virtual-reality,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 525),enabled
 /actus/les-outils-europeens-au-service-de-la-mobilite,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 526),enabled
 /articles/affiches-lutte-contre-les-discours-de-haine,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 527),enabled
-/pages/christophe-leydier,https://new.conseil-recherche-innovation.net/christophe-leydier/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 529),enabled
+/pages/christophe-leydier,https://new.conseil-recherche-innovation.net/collaborateurs/christophe-leydier/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 529),enabled
 /actus/prendre-en-compte-les-differences-lecole,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 530),enabled
 /actus/badgez-toutes-vos-competences,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 531),enabled
 /actus/ctvr-creative-teaching-through-virtual-reality,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 532),enabled
@@ -65,7 +65,7 @@ source,target,regex,code,type,hits,title,status
 /actus/lapplication-self-learn,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 546),enabled
 /outils/le-temps-presse,https://new.conseil-recherche-innovation.net/outils/,0,301,url,0,Nœud absent du dump — repli archive (nid 547),enabled
 /outils/virti-une-application-de-realite-virtuelle,https://new.conseil-recherche-innovation.net/outils/,0,301,url,0,Nœud absent du dump — repli archive (nid 548),enabled
-/pages/johane-steiner,https://new.conseil-recherche-innovation.net/johane-steiner/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 549),enabled
+/pages/johane-steiner,https://new.conseil-recherche-innovation.net/collaborateurs/johane-steiner/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 549),enabled
 /outils/site-ressource-pour-lemploi-des-refugies,https://new.conseil-recherche-innovation.net/outils/,0,301,url,0,contenu non publié — redirection vers l’archive (nid 550),enabled
 /outils/outils-et-ressources-pour-lemploi-des-refugies,https://new.conseil-recherche-innovation.net/outils/,0,301,url,0,contenu non publié — redirection vers l’archive (nid 550),enabled
 /projets/ramap-renforcer-lattractivite-des-metiers-de-laide-la-personne,https://new.conseil-recherche-innovation.net/projets/ramap/,0,301,url,0,ancien alias ou préfixe différent — 301 vers la nouvelle URL (nid 552),enabled
@@ -89,7 +89,7 @@ source,target,regex,code,type,hits,title,status
 /node/498,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 498),enabled
 /node/499,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 499),enabled
 /node/500,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 500),enabled
-/node/501,https://new.conseil-recherche-innovation.net/mathieu-gauzins/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 501),enabled
+/node/501,https://new.conseil-recherche-innovation.net/collaborateurs/mathieu-gauzins/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 501),enabled
 /node/502,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 502),enabled
 /node/503,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 503),enabled
 /node/504,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 504),enabled
@@ -116,7 +116,7 @@ source,target,regex,code,type,hits,title,status
 /node/525,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 525),enabled
 /node/526,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 526),enabled
 /node/527,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 527),enabled
-/node/529,https://new.conseil-recherche-innovation.net/christophe-leydier/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 529),enabled
+/node/529,https://new.conseil-recherche-innovation.net/collaborateurs/christophe-leydier/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 529),enabled
 /node/530,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 530),enabled
 /node/531,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 531),enabled
 /node/532,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 532),enabled
@@ -131,7 +131,7 @@ source,target,regex,code,type,hits,title,status
 /node/546,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 546),enabled
 /node/547,https://new.conseil-recherche-innovation.net/outils/,0,301,url,0,Nœud absent du dump — repli archive (nid 547),enabled
 /node/548,https://new.conseil-recherche-innovation.net/outils/,0,301,url,0,Nœud absent du dump — repli archive (nid 548),enabled
-/node/549,https://new.conseil-recherche-innovation.net/johane-steiner/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 549),enabled
+/node/549,https://new.conseil-recherche-innovation.net/collaborateurs/johane-steiner/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 549),enabled
 /node/550,https://new.conseil-recherche-innovation.net/outils/,0,301,url,0,Ancienne URL Drupal node/550 → nouvelle URL,enabled
 /node/551,https://new.conseil-recherche-innovation.net/outils/mettre-en-place-un-projet-de-realite-virtuelle-pour-des-personnes-detenues/,0,301,url,0,Ancienne URL Drupal node/551 → nouvelle URL,enabled
 /node/552,https://new.conseil-recherche-innovation.net/projets/ramap/,0,301,url,0,Ancienne URL Drupal node/552 → nouvelle URL,enabled
@@ -869,8 +869,8 @@ source,target,regex,code,type,hits,title,status
 /sites/default/files/public/visages_ronds_-_tableau.pdf,https://new.conseil-recherche-innovation.net/wp-content/uploads/cri-import/public/visages-ronds-tableau.pdf,0,301,url,0,Média Drupal : visages_ronds_-_tableau.pdf → médiathèque WordPress,enabled
 /pages/programmes-pr%c3%a9c%c3%a9dents,https://new.conseil-recherche-innovation.net/programmes-precedents/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 1),enabled
 /node/1,https://new.conseil-recherche-innovation.net/programmes-precedents/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 1),enabled
-/pages/pierre-l-carrolaggi,https://new.conseil-recherche-innovation.net/pierre-l-carrolaggi/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 9),enabled
-/node/9,https://new.conseil-recherche-innovation.net/pierre-l-carrolaggi/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 9),enabled
+/pages/pierre-l-carrolaggi,https://new.conseil-recherche-innovation.net/collaborateurs/pierre-l-carrolaggi/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 9),enabled
+/node/9,https://new.conseil-recherche-innovation.net/collaborateurs/pierre-l-carrolaggi/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 9),enabled
 /pages/le-laboratoire-pedagogique-du-greta-du-velay-cri,https://new.conseil-recherche-innovation.net/le-laboratoire-pedagogique-du-greta-du-velay-cri/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 74),enabled
 /node/74,https://new.conseil-recherche-innovation.net/le-laboratoire-pedagogique-du-greta-du-velay-cri/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 74),enabled
 /pages/les-partenaires-du-cri,https://new.conseil-recherche-innovation.net/les-partenaires-du-cri/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 75),enabled
@@ -881,10 +881,10 @@ source,target,regex,code,type,hits,title,status
 /node/77,https://new.conseil-recherche-innovation.net/venir-au-cri/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 77),enabled
 /pages/plan-du-site,https://new.conseil-recherche-innovation.net/plan-du-site/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 80),enabled
 /node/80,https://new.conseil-recherche-innovation.net/plan-du-site/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 80),enabled
-/pages/c%c3%a9line-gibert,https://new.conseil-recherche-innovation.net/celine-gibert/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 87),enabled
-/node/87,https://new.conseil-recherche-innovation.net/celine-gibert/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 87),enabled
-/pages/valerie-alibert,https://new.conseil-recherche-innovation.net/valerie-alibert/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 482),enabled
-/node/482,https://new.conseil-recherche-innovation.net/valerie-alibert/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 482),enabled
+/pages/c%c3%a9line-gibert,https://new.conseil-recherche-innovation.net/collaborateurs/celine-gibert/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 87),enabled
+/node/87,https://new.conseil-recherche-innovation.net/collaborateurs/celine-gibert/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 87),enabled
+/pages/valerie-alibert,https://new.conseil-recherche-innovation.net/collaborateurs/valerie-alibert/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 482),enabled
+/node/482,https://new.conseil-recherche-innovation.net/collaborateurs/valerie-alibert/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 482),enabled
 /pages/recevoir-les-nouvelles-par-courriel,https://new.conseil-recherche-innovation.net/contact/,0,301,url,0,Page système — abonnement courriel obsolète (nid 78),enabled
 /node/78,https://new.conseil-recherche-innovation.net/contact/,0,301,url,0,Page système — abonnement courriel obsolète (nid 78),enabled
 /pages/authake-user-management-authentication-and-acl-cakephp,https://new.conseil-recherche-innovation.net/,0,301,url,0,Ancienne page technique hors périmètre (nid 93),enabled

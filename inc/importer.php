@@ -645,6 +645,9 @@ function cri_import_run( $args = array() ) {
 						$slug = sanitize_title( $node['title'] );
 				}
 				$node_type = ( 'actualite' === $node['type'] ) ? 'article' : $node['type'];
+				if ( 'page' === $node_type && function_exists( 'cri_collaborator_source_nids' ) && in_array( (int) $node['nid'], cri_collaborator_source_nids(), true ) ) {
+						$node_type = 'collaborateur';
+				}
 				$postarr = array(
 						'post_type'    => $node_type,
 						'post_title'   => $node['title'],
