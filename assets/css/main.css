@@ -442,6 +442,21 @@ html.cri-reduce-motion .hero__media{transform:none !important}
 .home-cta__title{margin:0 0 .45rem;font-size:var(--cri-step-2)}
 .home-cta__lead{margin:0;color:var(--cri-muted);max-width:56ch}
 .home-cta__button{flex:0 0 auto}
+/* Appel à l'action — le laboratoire pédagogique */
+.home-cta--lab .home-cta__panel{background:linear-gradient(120deg,var(--cri-navy) 0%,var(--cri-navy-deep) 58%,var(--cri-primary-dark) 100%);border-color:transparent}
+.home-cta--lab .eyebrow{color:var(--cri-sky)}
+.home-cta--lab .home-cta__title{color:#fff}
+.home-cta--lab .home-cta__lead{color:#fff;max-width:62ch}
+.home-cta__points{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem .65rem;margin:1rem 0 0;padding:0}
+.home-cta__points li{padding:.3rem .7rem;border:1px solid rgba(255,255,255,.38);border-radius:999px;color:#fff;font-size:.84rem;font-weight:700;line-height:1.35}
+html.cri-contrast .home-cta--lab .home-cta__panel{background:#fff;border:2px solid #000}
+html.cri-contrast .home-cta--lab .eyebrow,html.cri-contrast .home-cta--lab .home-cta__title,html.cri-contrast .home-cta--lab .home-cta__lead,html.cri-contrast .home-cta--lab .home-cta__points li{color:#000}
+html.cri-contrast .home-cta--lab .home-cta__points li{border-color:#000}
+/* Équipe mise en avant sur l'accueil */
+.home-team__lead{max-width:68ch;margin:-.6rem 0 var(--cri-space-l);color:var(--cri-muted)}
+.trombi--home{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.trombi--home{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.trombi--home{grid-template-columns:1fr}}
 
 /* Message productions pédagogiques / Greta Auvergne Agence 43 */
 .pedago-notice{margin:0 0 var(--cri-space-l);padding:1.1rem 1.35rem 1.1rem 1.5rem;background:linear-gradient(135deg,var(--cri-sky-soft) 0%,var(--cri-paper) 58%,var(--cri-orange-soft) 100%);border:1px solid var(--cri-border);border-left:5px solid var(--cri-orange);border-radius:var(--cri-radius-lg);box-shadow:var(--cri-shadow);color:var(--cri-navy);font-size:1rem;line-height:1.55}

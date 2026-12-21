@@ -11,6 +11,7 @@ define( 'CRI_THEME_VERSION', wp_get_theme()->get( 'Version' ) );
 
 require_once get_template_directory() . '/inc/flags.php';
 require_once get_template_directory() . '/inc/post-types.php';
+require_once get_template_directory() . '/inc/trombi.php';
 require_once get_template_directory() . '/inc/partners.php';
 require_once get_template_directory() . '/inc/acf-fields.php';
 require_once get_template_directory() . '/inc/theme-options.php';

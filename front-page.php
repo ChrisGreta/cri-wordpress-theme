@@ -70,6 +70,53 @@ foreach ( $cri_sections as $cri_type => $cri_section ) :
 			</div>
 		</section>
 <?php endforeach; ?>
+<?php
+$cri_lab_page    = get_page_by_path( 'le-laboratoire-pedagogique-du-greta-du-velay-cri' );
+$cri_lab_url     = $cri_lab_page instanceof WP_Post ? get_permalink( $cri_lab_page ) : home_url( '/le-laboratoire-pedagogique-du-greta-du-velay-cri/' );
+$cri_team_slugs  = apply_filters( 'cri_home_collaborator_slugs', array( 'christophe-leydier', 'pierre-l-carrolaggi', 'celine-gibert' ) );
+$cri_team_html   = function_exists( 'cri_trombi_html' ) ? cri_trombi_html(
+	array(
+		'number'  => 3,
+		'class'   => 'trombi--home',
+		'heading' => 'h3',
+		'slugs'   => $cri_team_slugs,
+	)
+) : '';
+$cri_team_html   = apply_filters( 'cri_home_collaborators_html', $cri_team_html );
+$cri_team_archive = get_post_type_archive_link( 'collaborateur' );
+?>
+<section class="home-cta home-cta--lab" aria-labelledby="cri-home-lab-title">
+	<div class="wrap">
+		<div class="home-cta__panel">
+			<div class="home-cta__text">
+				<p class="eyebrow">Conseil · Recherche · Innovation</p>
+				<h2 id="cri-home-lab-title" class="home-cta__title">Le laboratoire pédagogique du Greta du Velay</h2>
+				<p class="home-cta__lead">Spécialisé en ingénierie de formation, le CRI assure une veille pédagogique et technologique, facilite l’accès aux technologies et développe les coopérations internationales du Greta Auvergne – Agence 43.</p>
+				<ul class="home-cta__points" aria-label="Missions du CRI">
+					<li>Veille pédagogique et technologique</li>
+					<li>Ingénierie de formation et usages du numérique</li>
+					<li>Coopération internationale et réseaux de partenaires</li>
+				</ul>
+			</div>
+			<a class="btn btn--accent home-cta__button" href="<?php echo esc_url( $cri_lab_url ); ?>">Découvrir le laboratoire</a>
+		</div>
+	</div>
+</section>
+<?php if ( $cri_team_html ) : ?>
+<section id="equipe" class="section home-team" aria-labelledby="cri-home-team-title">
+	<div class="wrap">
+		<div class="section__head">
+			<div>
+				<p class="eyebrow">L’équipe</p>
+				<h2 id="cri-home-team-title" class="section__title">Les collaborateurs du CRI</h2>
+			</div>
+			<?php if ( $cri_team_archive ) : ?><a class="link-more" href="<?php echo esc_url( $cri_team_archive ); ?>">Voir le trombi</a><?php endif; ?>
+		</div>
+		<p class="home-team__lead">Les actions du CRI sont menées par une équipe de permanents et par les formateurs des différents secteurs du Greta, en fonction de leur spécialité.</p>
+		<?php echo $cri_team_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML échappé dans le helper. ?>
+	</div>
+</section>
+<?php endif; ?>
 <?php $cri_contact_url = function_exists( 'cri_contact_page_url' ) ? cri_contact_page_url() : home_url( '/contact/' ); ?>
 <section class="home-cta" aria-labelledby="cri-home-cta-title">
 	<div class="wrap">

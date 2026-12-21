@@ -1,5 +1,11 @@
 # Journal des versions — thème CRI
 
+## 1.7.50 — 21 décembre 2026
+
+- Page d’accueil : nouvel appel à l’action « Le laboratoire pédagogique du Greta du Velay », avec les missions du CRI et un lien vers la page de présentation du laboratoire.
+- Page d’accueil : nouvelle section « Les collaborateurs du CRI » présentant trois portraits mis en avant (Christophe Leydier, Pierre L. Carrolaggi et Céline Gibert), avec un lien vers le trombinoscope complet. Les trois slugs sont modifiables par le filtre `cri_home_collaborator_slugs`.
+- Trombinoscope : factorisation des cartes dans `inc/trombi.php` et ajout du shortcode `[cri_trombi]` pour insérer tout ou partie du trombi dans une page — attributs facultatifs `nombre`, `slugs` (liste séparée par des virgules), `niveau` (h2 par défaut) et `classe`.
+
 ## 1.7.49 — 21 décembre 2026
 
 - Vérificateur de liens : ajout des boutons « Valider » et « Invalider » sur chaque URL, dans le détail des liens et directement dans la ligne du contenu lorsqu’elle ne contient qu’une URL. « Valider » crée le statut « Validé manuellement », conservé pendant les revérifications et exclu des liens en erreur. « Invalider » demande confirmation, remplace immédiatement l’URL par un encart grisé « Lien obsolète » dans le contenu ou le champ concerné et l’enregistre comme correction.
