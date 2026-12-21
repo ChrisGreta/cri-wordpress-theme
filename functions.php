@@ -365,3 +365,65 @@ add_action(
 	},
 	999
 );
+
+/**
+ * Image à la une d'un projet lié, utilisée en repli pour un article sans visuel.
+ *
+ * @param int|null $post_id Identifiant de l'article.
+ * @return int Identifiant de l'image ou 0.
+ */
+function cri_linked_project_thumbnail_id( $post_id = null ) {
+	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+	if ( ! $post_id || 'article' !== get_post_type( $post_id ) ) {
+		return 0;
+	}
+	$linked = get_post_meta( $post_id, 'projet_lie', true );
+	if ( ! $linked && function_exists( 'get_field' ) ) {
+		$linked = get_field( 'projet_lie', $post_id, false );
+	}
+	if ( ! is_array( $linked ) ) {
+		$linked = array( $linked );
+	}
+	foreach ( $linked as $project_id ) {
+		$project_id = (int) $project_id;
+		if ( $project_id > 0 && 'projet' === get_post_type( $project_id ) ) {
+			$thumb_id = (int) get_post_thumbnail_id( $project_id );
+			if ( $thumb_id ) {
+				return $thumb_id;
+			}
+		}
+	}
+	return 0;
+}
+
+/**
+ * Identifiant de l'image à la une, avec repli sur le projet lié pour les articles.
+ *
+ * @param int|null $post_id Identifiant du contenu.
+ * @return int
+ */
+function cri_post_thumbnail_id_resolved( $post_id = null ) {
+	$post_id  = $post_id ? (int) $post_id : (int) get_the_ID();
+	$thumb_id = $post_id ? (int) get_post_thumbnail_id( $post_id ) : 0;
+	if ( $thumb_id ) {
+		return $thumb_id;
+	}
+	return cri_linked_project_thumbnail_id( $post_id );
+}
+
+/**
+ * HTML de l'image à la une résolue (article ou projet lié).
+ *
+ * @param int|null $post_id Identifiant du contenu.
+ * @param string   $size    Taille d'image.
+ * @param array    $attr    Attributs HTML.
+ * @return string
+ */
+function cri_post_thumbnail_html( $post_id = null, $size = 'cri-card', $attr = array() ) {
+	$post_id  = $post_id ? (int) $post_id : (int) get_the_ID();
+	$thumb_id = cri_post_thumbnail_id_resolved( $post_id );
+	if ( ! $thumb_id ) {
+		return '';
+	}
+	return wp_get_attachment_image( $thumb_id, $size, false, $attr );
+}

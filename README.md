@@ -2,9 +2,9 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI × Greta Auvergne.
 
-Version courante : **1.7.19** — voir CHANGELOG.md.
+Version courante : **1.7.20** — voir CHANGELOG.md.
 
-Le pied de page comporte une section « Navigation utile » en trois colonnes verticales : le menu ou les liens du site et « Accès rapide » à gauche, « Ailleurs sur le net... » au centre, et « Par thèmes » à droite (10 thèmes tirés aléatoirement à chaque affichage). Deux zones de widgets dans Apparence > Widgets — « Pied de page — Accès rapide » et « Pied de page — Par thèmes » — permettent de les personnaliser ; les liens suivent automatiquement les archives, les pages importées et le flux RSS. Le logo République française / Greta Auvergne, Agence 43 est affiché sur fond blanc dans le pied de page.
+Le pied de page comporte une section « Navigation utile » en trois colonnes verticales : le menu ou les liens du site et « Accès rapide » à gauche, « Ailleurs sur le net... » au centre, et « Par thèmes » à droite (10 thèmes tirés aléatoirement à chaque affichage). Deux zones de widgets dans Apparence > Widgets — « Pied de page — Accès rapide » et « Pied de page — Par thèmes » — permettent de les personnaliser ; les liens suivent automatiquement les archives, les pages importées et le flux RSS. Le logo République française / Greta Auvergne, Agence 43 est affiché sur fond blanc dans le pied de page. Les articles sans image à la une reprennent automatiquement l’image à la une de leur projet lié.
 
 ## Logo et icône
 

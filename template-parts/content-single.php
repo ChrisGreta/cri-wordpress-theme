@@ -61,7 +61,7 @@ if ( 'article' === $cri_type ) {
 		}
 }
 ?>
-<?php $cri_has_thumb = has_post_thumbnail(); ?>
+<?php $cri_has_thumb = function_exists( 'cri_post_thumbnail_id_resolved' ) ? (bool) cri_post_thumbnail_id_resolved( $cri_id ) : has_post_thumbnail(); ?>
 <?php $cri_split_head = ( in_array( $cri_type, array( 'projet', 'article' ), true ) && $cri_has_thumb ); ?>
 <article <?php post_class( 'wrap single-layout' ); ?>>
 	<header class="single-head<?php echo $cri_split_head ? ' single-head--split' : ''; ?>">
@@ -83,11 +83,11 @@ if ( 'article' === $cri_type ) {
 			<?php endif; ?>
 		</div>
 		<?php if ( $cri_split_head ) : ?>
-			<figure class="single-head__media"><?php the_post_thumbnail( 'cri-hero' ); ?></figure>
+			<figure class="single-head__media"><?php echo cri_post_thumbnail_html( $cri_id, 'cri-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Image mise en avant ou image du projet lié. ?></figure>
 		<?php endif; ?>
 	</header>
 	<?php if ( $cri_has_thumb && ! $cri_split_head ) : ?>
-		<figure class="single-media"><?php the_post_thumbnail( 'cri-hero' ); ?></figure>
+		<figure class="single-media"><?php echo cri_post_thumbnail_html( $cri_id, 'cri-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Image mise en avant ou image du projet lié. ?></figure>
 	<?php endif; ?>
 	<div class="single-grid">
 		<div class="single-content">

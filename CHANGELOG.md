@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.20 — 21 décembre 2026
+
+- Articles : lorsqu’un article n’a pas d’image à la une, les cartes, la page article et l’image de partage SEO reprennent automatiquement l’image à la une du projet lié (premier projet lié disposant d’un visuel).
+
 ## 1.7.19 — 21 décembre 2026
 
 - Accueil : ajout d’un appel à l’action en bas de page « Un projet, une question ? » renvoyant vers la page Contact.

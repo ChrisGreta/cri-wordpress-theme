@@ -47,8 +47,8 @@ $cri_card_classes = 'card card--' . $cri_type . ( $cri_flag_html ? ' card--has-f
 	<a class="card__link" href="<?php the_permalink(); ?>">
 		<?php if ( $cri_logo_html ) : ?>
 			<div class="card__media card__media--logo"><?php echo $cri_logo_html; // phpcs:ignore WordPress.Security.EscapeOutput -- Logo ACF ou image mise en avant. ?></div>
-		<?php elseif ( has_post_thumbnail() ) : ?>
-			<div class="card__media"><?php the_post_thumbnail( 'cri-card', array( 'loading' => 'lazy' ) ); ?></div>
+		<?php elseif ( function_exists( 'cri_post_thumbnail_id_resolved' ) && cri_post_thumbnail_id_resolved() ) : ?>
+			<div class="card__media"><?php echo cri_post_thumbnail_html( get_the_ID(), 'cri-card', array( 'loading' => 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- Image mise en avant ou image du projet lié. ?></div>
 		<?php endif; ?>
 		<?php if ( $cri_flag_html ) : ?>
 			<span class="card__flag" title="<?php echo esc_attr( $cri_flag_label ? $cri_flag_label : 'Drapeau du partenaire' ); ?>"><?php echo $cri_flag_html; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG local ou image du champ ACF. ?></span>

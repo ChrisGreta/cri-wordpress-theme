@@ -270,13 +270,13 @@ function cri_seo_default_image_url() {
 }
 
 /**
- * Image de partage d'un contenu : image mise en avant.
+ * Image de partage d'un contenu : image mise en avant ou image du projet lié.
  *
  * @param int $post_id Identifiant.
  * @return array
  */
 function cri_seo_post_image( $post_id ) {
-	$attachment_id = (int) get_post_thumbnail_id( $post_id );
+	$attachment_id = function_exists( 'cri_post_thumbnail_id_resolved' ) ? (int) cri_post_thumbnail_id_resolved( $post_id ) : (int) get_post_thumbnail_id( $post_id );
 	if ( ! $attachment_id ) {
 		return array();
 	}
