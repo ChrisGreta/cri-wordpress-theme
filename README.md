@@ -2,7 +2,7 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI × Greta Auvergne.
 
-Version courante : **1.5.0** — voir CHANGELOG.md.
+Version courante : **1.5.1** — voir CHANGELOG.md.
 
 ## Palette et design
 
@@ -33,7 +33,7 @@ Apparence > Thèmes > « CRI — Conseil Recherche Innovation » > Activer. À l
 | Article | article | /articles/ | thème |
 | Projet | projet | /projets/ | thème, co-financement |
 | Création | creation | /outils/ | thème, type de création |
-| Partenaire | partenaire | /partenaires/ | pays, nature |
+| Partenaire | partenaire | /partenaires/ | pays, nature, langue |
 | Page | page | racine | — |
 
 Le type Drupal « invention » devient « creation ». Le type Drupal « actualite » est fusionné dans « article » : les actualités importées deviennent automatiquement des articles, les anciennes URL `/actus/<slug>` redirigent en 301 vers `/articles/<slug>` et l’ancienne archive `/actus` vers `/articles`. Le type natif « Posts » de WordPress, inutilisé, est masqué dans l’administration pour laisser un seul menu « Articles ».
@@ -44,7 +44,7 @@ Le type Drupal « invention » devient « creation ». Le type Drupal « actuali
 - Projet : logo_explicite (logo_explicite / logo_nonexplicite / logo_absent), statut (en_cours / termine), periode, site_web, credit, partenaires (relation vers Partenaire), fichiers (répéteur : fichier + description).
 - Création : credit, site_web, projet_lie (relation vers Projet), fichiers.
 - Article : date_actu et date_fin (dates d’article ou d’événement), credit, site_web, projet_lie, fichiers.
-- Partenaire : site_web, description ; pays et nature en taxonomies.
+- Partenaire : description, account, contact-name, function, contact_mail, website, facebook_page, flag-svg ; pays, nature et langue en taxonomies.
 
 Les types de publication, taxonomies et groupes de champs sont versionnés en Local JSON dans `acf-json/` : `post_type_*.json`, `taxonomy_*.json` et `group_cri_*.json`. ACF charge ces fichiers automatiquement et les réenregistre à chaque synchronisation ou modification depuis son interface (filtres `acf/settings/load_json` et `acf/settings/save_json` dans `inc/acf-fields.php`). Le PHP reste un repli si les JSON ne sont pas chargés. Les clés de champs existantes sont conservées.
 
@@ -122,7 +122,7 @@ Le thème écrit les métadonnées directement dans les clés natives de SEOPres
 - `_seopress_social_twitter_title`, `_seopress_social_twitter_desc`, `_seopress_social_twitter_img` : carte X/Twitter ;
 - `_seopress_analysis_target_kw` : mots-clés de travail pour l’analyse de contenu.
 
-À chaque import, `cri_seo_sync_all()` traite les 47 contenus, les partenaires créés et les termes des taxonomies thème, cofinancement, type de création, pays et nature. Les titres suivent `Titre — Type | CRI` lorsque la longueur le permet (sinon `Titre | CRI`, puis le titre seul). Les descriptions reprennent la description courte importée, puis l’extrait ou le contenu nettoyé, avec une phrase de repli par type. L’image de partage est l’image mise en avant ; le logo personnalisé ou l’icône du site sert d’image par défaut.
+À chaque import, `cri_seo_sync_all()` traite les 47 contenus, les partenaires créés et les termes des taxonomies thème, cofinancement, type de création, pays, nature et langue. Les titres suivent `Titre — Type | CRI` lorsque la longueur le permet (sinon `Titre | CRI`, puis le titre seul). Les descriptions reprennent la description courte importée, puis l’extrait ou le contenu nettoyé, avec une phrase de repli par type. L’image de partage est l’image mise en avant ; le logo personnalisé ou l’icône du site sert d’image par défaut.
 
 Les valeurs générées sont mémorisées dans `_cri_seo_generated`. Si une valeur est modifiée à la main dans SEOPress, elle diffère de cet instantané : le thème la conserve et ne la réécrit plus. Le bouton « Régénérer les métadonnées SEO » (ou `wp cri-import seo`) complète uniquement les champs vides ou encore automatiques. L’ancien réglage Drupal est repris pour l’accueil : titre de marque et description historique « Le CRI (Conseil, Recherche, Innovation) est le laboratoire pédagogique du Greta du Velay spécialisé en ingénierie de formation. ».
 

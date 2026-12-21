@@ -41,6 +41,17 @@ function cri_get_partenaire_data( $post ) {
 						}
 				}
 		}
+		$langues = array();
+		$terms   = get_the_terms( $post->ID, 'langue' );
+		if ( $terms && ! is_wp_error( $terms ) ) {
+				foreach ( $terms as $term ) {
+						$langues[] = array( 'name' => $term->name, 'slug' => $term->slug );
+				}
+		}
+		$website = get_post_meta( $post->ID, 'website', true );
+		if ( ! $website ) {
+				$website = get_post_meta( $post->ID, 'site_web', true );
+		}
 		$logo = get_the_post_thumbnail_url( $post, 'cri-card' );
 		return array(
 				'id'          => $post->ID,
@@ -48,7 +59,14 @@ function cri_get_partenaire_data( $post ) {
 				'slug'        => $post->post_name,
 				'url'         => get_permalink( $post ),
 				'logo'        => $logo ? $logo : null,
-				'site_web'    => get_post_meta( $post->ID, 'site_web', true ) ? get_post_meta( $post->ID, 'site_web', true ) : null,
+				'site_web'    => $website ? $website : null,
+				'website'     => $website ? $website : null,
+				'contact_name' => get_post_meta( $post->ID, 'contact-name', true ) ?: null,
+				'function'     => get_post_meta( $post->ID, 'function', true ) ?: null,
+				'contact_mail' => get_post_meta( $post->ID, 'contact_mail', true ) ?: null,
+				'facebook_page' => get_post_meta( $post->ID, 'facebook_page', true ) ?: null,
+				'flag_svg'     => get_post_meta( $post->ID, 'flag-svg', true ) ?: null,
+				'langues'      => $langues,
 				'description' => get_post_meta( $post->ID, 'description', true ) ? get_post_meta( $post->ID, 'description', true ) : wp_strip_all_tags( get_the_excerpt( $post ) ),
 				'excerpt'     => wp_strip_all_tags( get_the_excerpt( $post ) ),
 				'pays'        => $pays,

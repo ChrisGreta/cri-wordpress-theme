@@ -54,6 +54,13 @@ add_action(
 						'creation' => array(),
 						'partenaire' => array(
 								array( 'key' => 'field_cri_partenaire_description', 'label' => 'Description', 'name' => 'description', 'type' => 'textarea', 'rows' => 4 ),
+								array( 'key' => 'field_cri_partenaire_account', 'label' => 'Compte utilisateur', 'name' => 'account', 'type' => 'user', 'return_format' => 'array' ),
+								array( 'key' => 'field_cri_partenaire_contact_name', 'label' => 'Nom du contact', 'name' => 'contact-name', 'type' => 'text' ),
+								array( 'key' => 'field_cri_partenaire_function', 'label' => 'Fonction', 'name' => 'function', 'type' => 'text' ),
+								array( 'key' => 'field_cri_partenaire_contact_mail', 'label' => 'E-mail du contact', 'name' => 'contact_mail', 'type' => 'text' ),
+								array( 'key' => 'field_cri_partenaire_website', 'label' => 'Site web', 'name' => 'website', 'type' => 'url' ),
+								array( 'key' => 'field_cri_partenaire_facebook_page', 'label' => 'Page Facebook', 'name' => 'facebook_page', 'type' => 'url' ),
+								array( 'key' => 'field_cri_partenaire_flag_svg', 'label' => 'Drapeau (SVG)', 'name' => 'flag-svg', 'type' => 'image', 'return_format' => 'url' ),
 						),
 				);
 				foreach ( $groups as $post_type => $extra ) {
@@ -64,7 +71,7 @@ add_action(
 								$fields = array_merge( $fields, array( $files[4], $files[0] ) );
 						}
 						if ( 'partenaire' === $post_type ) {
-								$fields = array_merge( $extra, array( $files[3] ) );
+								$fields = $extra;
 						}
 						$group_key = 'group_cri_' . $post_type;
 						if ( function_exists( 'acf_get_local_field_group' ) && acf_get_local_field_group( $group_key ) ) {

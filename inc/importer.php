@@ -691,9 +691,9 @@ function cri_import_run( $args = array() ) {
 				}
 				if ( $site ) {
 						$site = esc_url_raw( $site );
-						update_post_meta( $pid, 'site_web', $site );
+						update_post_meta( $pid, 'website', $site );
 						if ( function_exists( 'update_field' ) ) {
-								update_field( 'site_web', $site, $pid );
+								update_field( 'website', $site, $pid );
 						}
 				}
 				$tax_map = array( 'theme' => 'themes', 'cofinancement' => 'cofinancements', 'type_creation' => 'types_produit' );
@@ -796,9 +796,9 @@ function cri_import_run( $args = array() ) {
 								$report['partners_created']++;
 						}
 						if ( $url ) {
-								update_post_meta( $part, 'site_web', esc_url_raw( $url ) );
+								update_post_meta( $part, 'website', esc_url_raw( $url ) );
 								if ( function_exists( 'update_field' ) ) {
-										update_field( 'site_web', esc_url_raw( $url ), $part );
+										update_field( 'website', esc_url_raw( $url ), $part );
 								}
 						}
 						update_post_meta( $part, '_cri_import_batch', $batch );

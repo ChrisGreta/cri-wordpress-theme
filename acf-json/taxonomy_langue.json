@@ -1,0 +1,46 @@
+{
+    "key": "taxonomy_langue",
+    "title": "Langue",
+    "taxonomy": "langue",
+    "object_type": [
+        "partenaire"
+    ],
+    "active": true,
+    "menu_order": 0,
+    "advanced_configuration": true,
+    "labels": {
+        "name": "Langues",
+        "singular_name": "Langue",
+        "menu_name": "Langues",
+        "all_items": "Toutes les langues",
+        "edit_item": "Modifier la langue",
+        "view_item": "Voir la langue",
+        "update_item": "Mettre à jour la langue",
+        "add_new_item": "Ajouter une langue",
+        "new_item_name": "Nom de la langue",
+        "search_items": "Rechercher",
+        "popular_items": "Les plus utilisées",
+        "not_found": "Aucun terme trouvé"
+    },
+    "description": "Langues des partenaires.",
+    "public": true,
+    "publicly_queryable": true,
+    "hierarchical": false,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": true,
+    "show_in_rest": true,
+    "rest_base": "",
+    "rest_namespace": "wp/v2",
+    "rest_controller_class": "WP_REST_Terms_Controller",
+    "show_tagcloud": true,
+    "show_in_quick_edit": true,
+    "show_admin_column": false,
+    "rewrite": {
+        "permalink_rewrite": "taxonomy_key",
+        "slug": "langue",
+        "with_front": false,
+        "rewrite_hierarchical": false
+    },
+    "query_var": "taxonomy_key"
+}

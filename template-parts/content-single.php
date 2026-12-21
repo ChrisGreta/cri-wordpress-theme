@@ -7,7 +7,10 @@
 $cri_id    = get_the_ID();
 $cri_type  = get_post_type();
 $cri_desc  = get_post_meta( $cri_id, 'description_courte', true );
-$cri_site  = get_post_meta( $cri_id, 'site_web', true );
+$cri_site  = get_post_meta( $cri_id, 'website', true );
+if ( ! $cri_site ) {
+		$cri_site = get_post_meta( $cri_id, 'site_web', true );
+}
 $cri_meta  = array();
 if ( 'projet' === $cri_type ) {
 		$cri_statut = get_post_meta( $cri_id, 'statut', true );
@@ -29,6 +32,21 @@ $cri_date_fin  = get_post_meta( $cri_id, 'date_fin', true );
 if ( $cri_date_actu || $cri_date_fin ) {
 		$cri_meta['Date']        = $cri_date_actu;
 		$cri_meta['Date de fin'] = $cri_date_fin;
+}
+$cri_fb    = '';
+if ( 'partenaire' === $cri_type ) {
+		$cri_contact  = get_post_meta( $cri_id, 'contact-name', true );
+		$cri_fonction = get_post_meta( $cri_id, 'function', true );
+		$cri_mail     = get_post_meta( $cri_id, 'contact_mail', true );
+		$cri_fb       = get_post_meta( $cri_id, 'facebook_page', true );
+		if ( $cri_contact ) {
+				$cri_meta['Contact'] = $cri_contact . ( $cri_fonction ? ' — ' . $cri_fonction : '' );
+		} elseif ( $cri_fonction ) {
+				$cri_meta['Fonction'] = $cri_fonction;
+		}
+		if ( $cri_mail ) {
+				$cri_meta['E-mail'] = $cri_mail;
+		}
 }
 $cri_credit = get_post_meta( $cri_id, 'credit', true );
 if ( $cri_credit ) {
@@ -132,8 +150,11 @@ $cri_meta = array_filter( $cri_meta );
 			<?php if ( $cri_site ) : ?>
 				<p><a class="btn btn--accent" href="<?php echo esc_url( $cri_site ); ?>" target="_blank" rel="noopener">Site web</a></p>
 			<?php endif; ?>
+			<?php if ( $cri_fb ) : ?>
+				<p><a class="link-more" href="<?php echo esc_url( $cri_fb ); ?>" target="_blank" rel="noopener">Page Facebook</a></p>
+			<?php endif; ?>
 			<?php
-			foreach ( array( 'theme' => 'Thèmes', 'cofinancement' => 'Co-financement', 'type_creation' => 'Type', 'nature' => 'Nature', 'pays' => 'Pays' ) as $cri_tax => $cri_tax_label ) {
+			foreach ( array( 'theme' => 'Thèmes', 'cofinancement' => 'Co-financement', 'type_creation' => 'Type', 'nature' => 'Nature', 'pays' => 'Pays', 'langue' => 'Langues' ) as $cri_tax => $cri_tax_label ) {
 					$cri_terms = get_the_terms( $cri_id, $cri_tax );
 					if ( ! $cri_terms || is_wp_error( $cri_terms ) ) {
 							continue;

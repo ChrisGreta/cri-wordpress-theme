@@ -47,6 +47,7 @@ function cri_register_content_model() {
 				'type_creation' => array( 'Type de création', 'Types de création', 'type-de-creation', array( 'creation' ), true ),
 				'pays'          => array( 'Pays', 'Pays', 'pays', array( 'partenaire' ), false ),
 				'nature'        => array( 'Nature', 'Natures', 'nature', array( 'partenaire' ), false ),
+				'langue'        => array( 'Langue', 'Langues', 'langue', array( 'partenaire' ), false ),
 		);
 		foreach ( $taxonomies as $slug => $cfg ) {
 				if ( taxonomy_exists( $slug ) ) {

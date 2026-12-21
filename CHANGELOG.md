@@ -1,5 +1,11 @@
 # Journal des versions — thème CRI
 
+## 1.5.1 — 21 décembre 2026
+
+- Partenaire : ajout des champs de l’export ACF de référence — compte utilisateur (`account`), nom du contact (`contact-name`), fonction (`function`), e-mail du contact (`contact_mail`), site web (`website`), page Facebook (`facebook_page`) et drapeau SVG (`flag-svg`). Le champ `site_web` est remplacé par `website` dans le groupe, l’import, l’API REST et le gabarit ; `site_web` reste accepté en repli pour les anciennes valeurs.
+- Taxonomie « Langues » (`langue`) rattachée aux partenaires, avec son fichier Local JSON `taxonomy_langue.json`, sa déclaration PHP de repli, l’affichage sur la fiche et les données REST.
+- Liens de contact et page Facebook affichés sur la fiche partenaire ; l’annuaire reste filtrable par pays et nature.
+
 ## 1.5.0 — 21 décembre 2026
 
 - En-tête et pied de page éditables dans Apparence > Personnaliser : logo, titre, accroche, bouton facultatif, texte, adresse, courriel, téléphone, liens, réseaux et copyright. Le menu de navigation de l’en-tête est retiré ; seul le menu de pied de page reste enregistré.
