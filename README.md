@@ -28,7 +28,7 @@ Apparence > Thèmes > « CRI — Conseil Recherche Innovation » > Activer. À l
 
 ## Modèle de contenu
 
-Le type **Collaborateur** regroupe les six portraits de l’équipe sous l’archive `/collaborateurs/`, présentée en trombi : chaque vignette reprend l’image à la une (repli sur les initiales si absente), le nom et une description courte. Les pages Drupal correspondantes sont classées automatiquement à l’import et leurs anciennes URL, y compris les anciennes URL racine WordPress, sont redirigées en 301.
+Le type **Collaborateur** dispose de ses fichiers ACF synchronisables (`post_type_collaborateur.json` et `group_cri_collaborateur.json`) et regroupe les six portraits de l’équipe sous l’archive `/collaborateurs/`, présentée en trombi : chaque vignette reprend l’image à la une (repli sur les initiales si absente), le nom et une description courte. Les pages Drupal correspondantes sont classées automatiquement à l’import et leurs anciennes URL, y compris les anciennes URL racine WordPress, sont redirigées en 301.
 
 | Type | Slug WordPress | Préfixe URL | Taxonomies |
 |---|---|---|---|
@@ -39,6 +39,8 @@ Le type **Collaborateur** regroupe les six portraits de l’équipe sous l’arc
 | Page | page | racine | — |
 
 Le type Drupal « invention » devient « creation ». Le type Drupal « actualite » est fusionné dans « article » : les actualités importées deviennent automatiquement des articles, les anciennes URL `/actus/<slug>` redirigent en 301 vers `/articles/<slug>` et l’ancienne archive `/actus` vers `/articles`. Le type natif « Posts » de WordPress, inutilisé, est masqué dans l’administration pour laisser un seul menu « Articles ».
+
+Dans l’éditeur de blocs, le panneau latéral **Site actuel** propose le lien vers la fiche correspondante sur l’ancien site Drupal afin de comparer avant et après migration.
 
 ## Champs ACF
 

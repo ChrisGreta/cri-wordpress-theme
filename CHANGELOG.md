@@ -1,5 +1,10 @@
 # Journal des versions — thème CRI
 
+## 1.6.7 — 21 décembre 2026
+
+- Éditeur : panneau latéral « Site actuel » avec lien vers la fiche correspondante sur l’ancien site Drupal (ou vers l’accueil si aucun ancien chemin n’est connu).
+- ACF : ajout des fichiers synchronisables pour le type Collaborateur et son groupe de champs.
+
 ## 1.6.6 — 21 décembre 2026
 
 - Import : correction du nettoyage HTML qui vidait `post_content` (extraction du conteneur racine par XPath au lieu de `getElementById()` sur un fragment sans DTD). Les contenus existants seront remplis en relançant l’import.

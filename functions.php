@@ -18,6 +18,7 @@ require_once get_template_directory() . '/inc/media-library.php';
 require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/rest.php';
 require_once get_template_directory() . '/inc/importer.php';
+require_once get_template_directory() . '/inc/editor.php';
 
 add_action(
 	'after_setup_theme',

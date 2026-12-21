@@ -52,6 +52,7 @@ add_action(
 								array( 'key' => 'field_cri_actu_fin', 'label' => 'Date de fin', 'name' => 'date_fin', 'type' => 'text' ),
 						),
 						'creation' => array(),
+						'collaborateur' => array(),
 						'partenaire' => array(
 								array( 'key' => 'field_cri_partenaire_description', 'label' => 'Description', 'name' => 'description', 'type' => 'textarea', 'rows' => 4 ),
 								array( 'key' => 'field_cri_partenaire_account', 'label' => 'Compte utilisateur', 'name' => 'account', 'type' => 'user', 'return_format' => 'array' ),
