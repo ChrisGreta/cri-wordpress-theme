@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.23 — 21 décembre 2026
+
+- Pied de page : présentation du CRI, logo République française / Greta Auvergne Agence 43 et coordonnées disposés en trois colonnes pour réduire la hauteur. Le titre, le texte de bienvenue, l’adresse et le courriel sont mis à jour.
+
 ## 1.7.22 — 21 décembre 2026
 
 - Accessibilité : la barre supérieure est remplacée par un bouton flottant portant le pictogramme fauteuil roulant. Il ouvre un panneau accessible (taille du texte, contraste élevé, soulignement des liens, réduction des animations) avec fermeture par bouton, touche Échap ou clic extérieur.

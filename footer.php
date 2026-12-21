@@ -9,15 +9,16 @@
 <footer class="site-footer" role="contentinfo">
 	<div class="wrap site-footer__inner">
 		<div class="site-footer__brand">
-			<p class="site-footer__title"><?php echo esc_html( cri_site_option( 'cri_footer_title', get_bloginfo( 'name' ) ) ); ?></p>
-			<?php $cri_footer_text = cri_site_option( 'cri_footer_text', get_bloginfo( 'description', 'display' ) ); ?>
+			<p class="site-footer__title"><?php echo esc_html( cri_site_option( 'cri_footer_title', cri_footer_default_title() ) ); ?></p>
+			<?php $cri_footer_text = cri_site_option( 'cri_footer_text', cri_footer_default_text() ); ?>
 			<?php if ( $cri_footer_text ) : ?><p class="site-footer__text"><?php echo esc_html( $cri_footer_text ); ?></p><?php endif; ?>
-			<figure class="site-footer__logo">
-				<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo-republique-greta-agence43.jpg' ); ?>" width="308" height="99" alt="République française — Greta Auvergne, Agence 43" loading="lazy" decoding="async">
-			</figure>
 		</div>
+		<figure class="site-footer__logo">
+			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo-republique-greta-agence43.jpg' ); ?>" width="308" height="99" alt="" loading="lazy" decoding="async">
+			<figcaption class="site-footer__logo-caption">République française — Greta Auvergne, Agence 43</figcaption>
+		</figure>
 		<div class="site-footer__contact">
-			<?php $cri_footer_address = cri_site_option( 'cri_footer_address', "CRI — Greta Auvergne\nAgence 43\n27, Boulevard du Président Bertrand\n43003 Le Puy-en-Velay Cedex" ); ?>
+			<?php $cri_footer_address = cri_site_option( 'cri_footer_address', cri_footer_default_address() ); ?>
 			<?php if ( $cri_footer_address ) : ?><p class="site-footer__address"><?php echo nl2br( esc_html( $cri_footer_address ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p><?php endif; ?>
 			<?php $cri_footer_email = cri_site_option( 'cri_footer_email', 'cri@greta-auvergne.fr' ); ?>
 			<?php if ( $cri_footer_email ) : ?><p><a href="<?php echo esc_url( 'mailto:' . $cri_footer_email ); ?>"><?php echo esc_html( $cri_footer_email ); ?></a></p><?php endif; ?>

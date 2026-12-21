@@ -175,11 +175,58 @@ function cri_upgrade_footer_address() {
 	}
 	$address = (string) get_theme_mod( 'cri_footer_address', '' );
 	if ( '' !== $address && ( false !== strpos( $address, 'Lycée Lafayette' ) || false !== strpos( $address, 'Robert Schuman' ) ) ) {
-		set_theme_mod( 'cri_footer_address', "CRI — Greta Auvergne\nAgence 43\n27, Boulevard du Président Bertrand\n43003 Le Puy-en-Velay Cedex" );
+		set_theme_mod( 'cri_footer_address', cri_footer_default_address() );
 	}
 	update_option( 'cri_footer_address_version', '1' );
 }
 add_action( 'init', 'cri_upgrade_footer_address', 6 );
+
+/**
+ * Titre par défaut du pied de page.
+ *
+ * @return string
+ */
+function cri_footer_default_title() {
+	return 'Conseil Recherche Innovation du Greta Auvergne - Agence 43';
+}
+
+/**
+ * Texte de bienvenue par défaut du pied de page.
+ *
+ * @return string
+ */
+function cri_footer_default_text() {
+	return 'Bienvenue sur le site du CRI, le département Conseil-Recherche-Innovation du Greta Auvergne, Agence 43. Nous partageons ici nos réflexions, nos créations et nos pratiques innovantes pour l’éducation et la formation de tous les adultes.';
+}
+
+/**
+ * Adresse par défaut du pied de page.
+ *
+ * @return string
+ */
+function cri_footer_default_address() {
+	return "CRI — Greta Auvergne\nAgence 43\n27, Boulevard du Président Bertrand\n43003 Le Puy-en-Velay Cedex";
+}
+
+/**
+ * Applique une fois les informations de pied de page demandées, sans écraser les réglages ultérieurs.
+ *
+ * @return void
+ */
+function cri_upgrade_footer_identity() {
+	if ( '1' === get_option( 'cri_footer_identity_version' ) ) {
+		return;
+	}
+	set_theme_mod( 'cri_footer_title', cri_footer_default_title() );
+	set_theme_mod( 'cri_footer_text', cri_footer_default_text() );
+	set_theme_mod( 'cri_footer_address', cri_footer_default_address() );
+	$email = (string) get_theme_mod( 'cri_footer_email', '' );
+	if ( '' === $email ) {
+		set_theme_mod( 'cri_footer_email', 'cri@greta-auvergne.fr' );
+	}
+	update_option( 'cri_footer_identity_version', '1' );
+}
+add_action( 'init', 'cri_upgrade_footer_identity', 7 );
 
 /**
  * Retourne l'identifiant de l'image du logo de l'en-tête.
@@ -319,8 +366,8 @@ function cri_customize_register( $wp_customize ) {
 		'cri_header_tagline' => array( 'label' => 'Accroche de l’en-tête', 'description' => 'Laisser vide pour utiliser la description du site.', 'sanitize' => 'sanitize_text_field' ),
 		'cri_header_button_label' => array( 'label' => 'Libellé du bouton d’en-tête', 'description' => 'Facultatif. Laisser vide pour masquer le bouton.', 'sanitize' => 'sanitize_text_field' ),
 		'cri_header_button_url' => array( 'label' => 'Lien du bouton d’en-tête', 'description' => 'Adresse relative ou absolue du bouton.', 'sanitize' => 'esc_url_raw' ),
-		'cri_footer_title' => array( 'label' => 'Titre du pied de page', 'description' => 'Laisser vide pour utiliser le nom du site.', 'sanitize' => 'sanitize_text_field' ),
-		'cri_footer_text' => array( 'label' => 'Texte du pied de page', 'description' => 'Laisser vide pour utiliser la description du site.', 'sanitize' => 'sanitize_textarea_field', 'type' => 'textarea' ),
+		'cri_footer_title' => array( 'label' => 'Titre du pied de page', 'description' => 'Laisser vide pour utiliser « Conseil Recherche Innovation du Greta Auvergne - Agence 43 ».', 'sanitize' => 'sanitize_text_field' ),
+		'cri_footer_text' => array( 'label' => 'Texte du pied de page', 'description' => 'Laisser vide pour utiliser le texte de bienvenue par défaut.', 'sanitize' => 'sanitize_textarea_field', 'type' => 'textarea' ),
 		'cri_footer_address' => array( 'label' => 'Adresse postale', 'description' => 'Une ligne par ligne d’adresse. Facultatif.', 'sanitize' => 'sanitize_textarea_field', 'type' => 'textarea' ),
 		'cri_footer_email' => array( 'label' => 'Courriel de contact', 'description' => 'Facultatif.', 'sanitize' => 'sanitize_email', 'type' => 'email' ),
 		'cri_footer_phone' => array( 'label' => 'Téléphone', 'description' => 'Facultatif.', 'sanitize' => 'sanitize_text_field', 'type' => 'tel' ),
