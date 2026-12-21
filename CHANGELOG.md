@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.30 — 21 décembre 2026
+
+- Vérificateur de liens : suivi des chaînes de redirection jusqu’à l’URL finale, puis remplacement automatique des liens redirigés dans le contenu et les champs d’URL lorsqu’ils aboutissent à une page valide.
+
 ## 1.7.29 — 21 décembre 2026
 
 - Vérificateur de liens : correction des liens d’onglets, de recherche et de pagination, qui perdaient la page et le filtre (`#038;page=…`).

@@ -100,6 +100,7 @@ function cri_link_checker_admin_css() {
 .cri-lc-link--ok .cri-lc-link__state{background:#edfaef;color:#1e6b2e}
 .cri-lc-link--redirect .cri-lc-link__state{background:#fef6e7;color:#7a4b00}
 .cri-lc-link--broken .cri-lc-link__state,.cri-lc-link--invalid .cri-lc-link__state{background:#fcf0f1;color:#8a2424}
+.cri-lc-link--replaced .cri-lc-link__state{background:#edfaef;color:#1e6b2e}
 .cri-lc-url{word-break:break-all;background:transparent;padding:0;font-size:12px}
 .cri-lc-code,.cri-lc-source,.cri-lc-error,.cri-lc-target{display:inline-block;margin-left:.35rem;color:#50575e}
 .cri-lc-error{color:#8a2424}
@@ -274,7 +275,7 @@ function cri_link_checker_prepare_url( $raw, $post_id = 0 ) {
 }
 
 /**
- * Vérifie une URL par requête HTTP sans suivre automatiquement les redirections.
+ * Vérifie une URL, suit les redirections et renvoie l'URL finale si elle répond.
  *
  * @param string $raw     URL d'origine.
  * @param int    $post_id Contenu d'origine.
@@ -288,40 +289,183 @@ function cri_link_checker_check_url( $raw, $post_id = 0 ) {
 	if ( 'invalid' === $prepared['status'] ) {
 		return array( 'status' => 'invalid', 'code' => 0, 'error' => isset( $prepared['error'] ) ? $prepared['error'] : 'Adresse invalide.', 'final_url' => '' );
 	}
-	$target   = $prepared['target'];
-	$timeout  = (int) apply_filters( 'cri_link_checker_timeout', 6 );
-	$response = wp_remote_get(
-		$target,
-		array(
-			'timeout'             => $timeout > 0 ? $timeout : 6,
-			'redirection'         => 0,
-			'sslverify'           => true,
-			'limit_response_size' => 2048,
-			'user-agent'          => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36 CRI-LinkChecker/1.0; +' . home_url( '/' ),
-		)
+	$target        = $prepared['target'];
+	$timeout       = (int) apply_filters( 'cri_link_checker_timeout', 6 );
+	$max_redirects = (int) apply_filters( 'cri_link_checker_max_redirects', 5 );
+	if ( $max_redirects < 0 ) {
+		$max_redirects = 0;
+	}
+	$args = array(
+		'timeout'             => $timeout > 0 ? $timeout : 6,
+		'redirection'         => 0,
+		'sslverify'           => true,
+		'limit_response_size' => 2048,
+		'user-agent'          => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36 CRI-LinkChecker/1.0; +' . home_url( '/' ),
 	);
-	if ( is_wp_error( $response ) ) {
-		return array( 'status' => 'broken', 'code' => 0, 'error' => $response->get_error_message(), 'final_url' => '' );
+	$current       = $target;
+	$fragment      = (string) wp_parse_url( $target, PHP_URL_FRAGMENT );
+	$first_code    = 0;
+	$hops          = 0;
+	$seen          = array( strtolower( $target ) => true );
+	while ( true ) {
+		$response = wp_remote_get( $current, $args );
+		if ( is_wp_error( $response ) ) {
+			return array( 'status' => 'broken', 'code' => 0, 'error' => $response->get_error_message(), 'final_url' => '' );
+		}
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		if ( $code >= 300 && $code < 400 ) {
+			if ( ! $first_code ) {
+				$first_code = $code;
+			}
+			$location = wp_remote_retrieve_header( $response, 'location' );
+			if ( is_array( $location ) ) {
+				$location = end( $location );
+			}
+			$location = is_string( $location ) ? trim( $location ) : '';
+			if ( '' === $location ) {
+				return array( 'status' => 'broken', 'code' => $code, 'error' => 'Redirection sans adresse de destination.', 'final_url' => '' );
+			}
+			$next = WP_Http::make_absolute_url( $location, $current );
+			if ( ! is_string( $next ) || '' === $next || ! preg_match( '#^https?://#i', $next ) || ! wp_parse_url( $next, PHP_URL_HOST ) ) {
+				return array( 'status' => 'broken', 'code' => $code, 'error' => 'Redirection vers une adresse invalide.', 'final_url' => '' );
+			}
+			$next_key = strtolower( $next );
+			if ( isset( $seen[ $next_key ] ) ) {
+				return array( 'status' => 'broken', 'code' => $code, 'error' => 'Boucle de redirection détectée.', 'final_url' => $next );
+			}
+			if ( $hops >= $max_redirects ) {
+				return array( 'status' => 'broken', 'code' => $code, 'error' => 'Trop de redirections successives (maximum ' . $max_redirects . ').', 'final_url' => $next );
+			}
+			$seen[ $next_key ] = true;
+			$current           = $next;
+			$hops++;
+			continue;
+		}
+		if ( $code >= 200 && $code < 300 ) {
+			if ( $hops > 0 || $first_code > 0 ) {
+				$final = $current;
+				if ( '' !== $fragment && '' === (string) wp_parse_url( $final, PHP_URL_FRAGMENT ) ) {
+					$final .= '#' . $fragment;
+				}
+				return array( 'status' => 'redirect', 'code' => $first_code, 'error' => '', 'final_url' => $final );
+			}
+			return array( 'status' => 'ok', 'code' => $code, 'error' => '', 'final_url' => '' );
+		}
+		$message = wp_remote_retrieve_response_message( $response );
+		$error   = 'HTTP ' . $code . ( $message ? ' ' . $message : '' );
+		if ( 403 === $code || 429 === $code ) {
+			$error .= ' — accès refusé au vérificateur, à contrôler manuellement.';
+		}
+		if ( $hops > 0 || $first_code > 0 ) {
+			$error = 'Redirection vers ' . $current . ' : ' . $error;
+		}
+		return array( 'status' => 'broken', 'code' => $code, 'error' => $error, 'final_url' => $current );
 	}
-	$code     = (int) wp_remote_retrieve_response_code( $response );
-	$location = wp_remote_retrieve_header( $response, 'location' );
-	if ( is_array( $location ) ) {
-		$location = end( $location );
+}
+
+/**
+ * Remplace les URL redirigées dans les attributs href du contenu HTML.
+ *
+ * @param string               $content Contenu.
+ * @param array<string,string> $map     Ancienne URL => nouvelle URL.
+ * @return string
+ */
+function cri_link_checker_replace_hrefs( $content, $map ) {
+	if ( '' === $content || empty( $map ) || ! is_array( $map ) ) {
+		return $content;
 	}
-	$location = is_string( $location ) ? trim( $location ) : '';
-	if ( $code >= 300 && $code < 400 ) {
-		$final = $location ? WP_Http::make_absolute_url( $location, $target ) : '';
-		return array( 'status' => 'redirect', 'code' => $code, 'error' => '', 'final_url' => $final );
+	$pattern = '/(<a\b[^>]*?\bhref\s*=\s*)("([^"]*)"|\'([^\']*)\'|([^\s>]+))/i';
+	$result  = preg_replace_callback(
+		$pattern,
+		function ( $matches ) use ( $map ) {
+			$token = $matches[2];
+			$quote = '"';
+			$value = $token;
+			if ( strlen( $token ) >= 2 && ( '"' === $token[0] || "'" === $token[0] ) ) {
+				$quote = $token[0];
+				$value = substr( $token, 1, -1 );
+			}
+			$decoded = html_entity_decode( trim( $value ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			if ( ! isset( $map[ $decoded ] ) ) {
+				return $matches[0];
+			}
+			return $matches[1] . $quote . htmlspecialchars( $map[ $decoded ], ENT_QUOTES, 'UTF-8' ) . $quote;
+		},
+		$content
+	);
+	return is_string( $result ) ? $result : $content;
+}
+
+/**
+ * Remplace les URL redirigées dans une valeur de méta (chaîne ou tableau).
+ *
+ * @param mixed                $value   Valeur.
+ * @param array<string,string> $map     Ancienne URL => nouvelle URL.
+ * @param bool                 $changed Passe à vrai si une valeur change.
+ * @return mixed
+ */
+function cri_link_checker_replace_urls_in_value( $value, $map, &$changed ) {
+	if ( is_array( $value ) ) {
+		foreach ( $value as $key => $part ) {
+			$value[ $key ] = cri_link_checker_replace_urls_in_value( $part, $map, $changed );
+		}
+		return $value;
 	}
-	if ( $code >= 200 && $code < 300 ) {
-		return array( 'status' => 'ok', 'code' => $code, 'error' => '', 'final_url' => '' );
+	if ( ! is_scalar( $value ) ) {
+		return $value;
 	}
-	$message = wp_remote_retrieve_response_message( $response );
-	$error   = 'HTTP ' . $code . ( $message ? ' ' . $message : '' );
-	if ( 403 === $code || 429 === $code ) {
-		$error .= ' — accès refusé au vérificateur, à contrôler manuellement.';
+	$raw     = (string) $value;
+	$decoded = html_entity_decode( trim( $raw ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	if ( isset( $map[ $decoded ] ) ) {
+		$changed = true;
+		return $map[ $decoded ];
 	}
-	return array( 'status' => 'broken', 'code' => $code, 'error' => $error, 'final_url' => '' );
+	return $value;
+}
+
+/**
+ * Applique les remplacements de redirections à un contenu et à ses champs d'URL.
+ *
+ * @param WP_Post              $post Contenu.
+ * @param array<string,string> $map  Ancienne URL => nouvelle URL.
+ * @return array{changed:bool,content:bool,meta:string[]}
+ */
+function cri_link_checker_apply_redirect_replacements( $post, $map ) {
+	$out = array( 'changed' => false, 'content' => false, 'meta' => array() );
+	if ( ! $post || empty( $map ) ) {
+		return $out;
+	}
+	$old_content = (string) $post->post_content;
+	$new_content = cri_link_checker_replace_hrefs( $old_content, $map );
+	if ( $new_content !== $old_content ) {
+		$updated = wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => (int) $post->ID,
+					'post_content' => $new_content,
+				)
+			),
+			true
+		);
+		if ( ! is_wp_error( $updated ) ) {
+			$out['changed'] = true;
+			$out['content'] = true;
+		}
+	}
+	foreach ( array_keys( cri_link_checker_meta_fields( $post->post_type ) ) as $key ) {
+		$value = get_post_meta( $post->ID, $key, true );
+		if ( '' === $value || null === $value || array() === $value ) {
+			continue;
+		}
+		$changed   = false;
+		$new_value = cri_link_checker_replace_urls_in_value( $value, $map, $changed );
+		if ( $changed ) {
+			update_post_meta( $post->ID, $key, wp_slash( $new_value ) );
+			$out['changed'] = true;
+			$out['meta'][]  = $key;
+		}
+	}
+	return $out;
 }
 
 /**
@@ -337,7 +481,7 @@ function cri_link_checker_check_post( $post_id ) {
 	}
 	$collected = cri_link_checker_collect_links( $post );
 	$links     = array();
-	$summary   = array( 'total' => 0, 'ok' => 0, 'redirect' => 0, 'broken' => 0, 'invalid' => 0, 'skipped' => 0 );
+	$summary   = array( 'total' => 0, 'ok' => 0, 'redirect' => 0, 'broken' => 0, 'invalid' => 0, 'skipped' => 0, 'replaced' => 0 );
 	foreach ( $collected as $item ) {
 		$check = cri_link_checker_check_url( $item['url'], $post->ID );
 		if ( 'skipped' === $check['status'] ) {
@@ -356,6 +500,41 @@ function cri_link_checker_check_post( $post_id ) {
 			'final_url'  => (string) $check['final_url'],
 			'checked_at' => time(),
 		);
+	}
+	$redirect_map = array();
+	foreach ( $links as $link_item ) {
+		if ( 'redirect' !== $link_item['status'] || '' === $link_item['final_url'] ) {
+			continue;
+		}
+		$old_url = html_entity_decode( trim( (string) $link_item['url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$new_url = html_entity_decode( trim( (string) $link_item['final_url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		if ( '' !== $old_url && '' !== $new_url && $old_url !== $new_url && preg_match( '#^https?://#i', $new_url ) ) {
+			$redirect_map[ $old_url ] = $new_url;
+		}
+	}
+	if ( ! empty( $redirect_map ) && apply_filters( 'cri_link_checker_auto_replace_redirects', true, $post ) && current_user_can( 'edit_post', $post->ID ) ) {
+		$applied = cri_link_checker_apply_redirect_replacements( $post, $redirect_map );
+		if ( ! empty( $applied['changed'] ) ) {
+			$fresh     = get_post( $post->ID );
+			$remaining = array();
+			if ( $fresh ) {
+				foreach ( array_keys( cri_link_checker_collect_links( $fresh ) ) as $remaining_key ) {
+					$remaining[ $remaining_key ] = true;
+				}
+			}
+			foreach ( $links as &$link_item ) {
+				if ( 'redirect' !== $link_item['status'] || '' === $link_item['final_url'] ) {
+					continue;
+				}
+				$old_url = html_entity_decode( trim( (string) $link_item['url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+				if ( ! isset( $remaining[ strtolower( $old_url ) ] ) ) {
+					$link_item['replaced'] = true;
+					$summary['redirect']--;
+					$summary['replaced']++;
+				}
+			}
+			unset( $link_item );
+		}
 	}
 	$issues   = $summary['broken'] + $summary['invalid'];
 	$status   = $issues > 0 ? 'broken' : ( $summary['redirect'] > 0 ? 'redirect' : ( $summary['total'] > 0 ? 'ok' : 'none' ) );
@@ -648,7 +827,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 	?>
 	<div class="wrap cri-lc-wrap">
 		<h1>Vérifier Liens 🖇️ <span class="title-count">— <?php echo esc_html( $label ); ?></span></h1>
-		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à corriger sont signalés en rouge, les redirections en orange.</p>
+		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à corriger sont signalés en rouge, les redirections en orange. Les redirections sont suivies jusqu’à leur destination ; un lien redirigé vers une page valide est remplacé automatiquement. </p>
 
 		<nav class="cri-lc-tabs" aria-label="Filtrer par état des liens">
 			<?php foreach ( $filters as $key => $filter_label ) : ?>
@@ -725,11 +904,13 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 										<ul class="cri-lc-links">
 											<?php foreach ( $links as $link ) : ?>
 												<?php
-												$lstatus = isset( $link['status'] ) ? (string) $link['status'] : 'broken';
-												$lurl    = isset( $link['url'] ) ? (string) $link['url'] : '';
-												$lstate  = isset( $link_labels[ $lstatus ] ) ? $link_labels[ $lstatus ] : 'Cassé';
+												$lstatus   = isset( $link['status'] ) ? (string) $link['status'] : 'broken';
+												$lurl      = isset( $link['url'] ) ? (string) $link['url'] : '';
+												$lreplaced = ! empty( $link['replaced'] );
+												$lclass    = $lreplaced ? 'replaced' : $lstatus;
+												$lstate    = $lreplaced ? 'Remplacé' : ( isset( $link_labels[ $lstatus ] ) ? $link_labels[ $lstatus ] : 'Cassé' );
 												?>
-												<li class="cri-lc-link cri-lc-link--<?php echo esc_attr( $lstatus ); ?>">
+												<li class="cri-lc-link cri-lc-link--<?php echo esc_attr( $lclass ); ?>">
 													<span class="cri-lc-link__state"><?php echo esc_html( $lstate ); ?></span>
 													<?php if ( preg_match( '#^https?://#i', $lurl ) ) : ?>
 														<a class="cri-lc-url" href="<?php echo esc_url( $lurl ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $lurl ); ?></a>
