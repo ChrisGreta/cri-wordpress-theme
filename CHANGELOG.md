@@ -1,5 +1,10 @@
 # Journal des versions — thème CRI
 
+## 1.7.26 — 21 décembre 2026
+
+- En-tête : le clic et l’appui long sur le logo visent désormais le lien vers l’accueil, sans afficher ni ouvrir le chemin de l’image.
+- Menu principal : suppression de l’entrée « Accueil », le logo assurant le retour à l’accueil.
+
 ## 1.7.25 — 21 décembre 2026
 
 - Partenaires / pages de contenu : retrait de la ligne « Logo » (« Logo explicite ») de la colonne d’informations des pages partenaires et projets.

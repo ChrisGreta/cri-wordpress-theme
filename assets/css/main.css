@@ -38,6 +38,7 @@ p{margin:0 0 var(--cri-space-m)}
 .site-branding{display:flex;align-items:center;gap:1rem;min-width:0}
 .site-branding__logo,.site-branding>.custom-logo-link{flex:0 0 auto;display:block}
 .custom-logo{max-height:96px;width:auto}
+.site-branding .custom-logo-link img,.site-branding__logo img{pointer-events:none}
 .site-branding__text{display:flex;flex-direction:column;gap:.15rem;min-width:0}
 .site-branding--has-logo .site-branding__text{display:none}
 .site-title{margin:0;font-family:var(--cri-font-serif);font-size:1.35rem;font-weight:700;line-height:1.1}

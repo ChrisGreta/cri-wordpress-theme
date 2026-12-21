@@ -62,7 +62,6 @@ function cri_seed_default_menus() {
 		'Menu principal' => array(
 			'location' => 'primary',
 			'items'    => array(
-				array( 'Accueil', home_url( '/' ) ),
 				array( 'Articles', get_post_type_archive_link( 'article' ) ? get_post_type_archive_link( 'article' ) : home_url( '/articles/' ) ),
 				array( 'Projets', get_post_type_archive_link( 'projet' ) ? get_post_type_archive_link( 'projet' ) : home_url( '/projets/' ) ),
 				array( 'Outils et créations', get_post_type_archive_link( 'creation' ) ? get_post_type_archive_link( 'creation' ) : home_url( '/outils/' ) ),
@@ -114,6 +113,38 @@ function cri_seed_default_menus() {
 	update_option( 'cri_default_menus_seeded', 1 );
 }
 add_action( 'init', 'cri_seed_default_menus', 30 );
+
+/**
+ * Retire l'entrée « Accueil » du menu principal : le logo de l'en-tête assure le retour à l'accueil.
+ */
+function cri_remove_home_menu_item() {
+	if ( '1' === get_option( 'cri_home_menu_item_removed' ) ) {
+		return;
+	}
+	$locations = get_nav_menu_locations();
+	$menu_id   = isset( $locations['primary'] ) ? (int) $locations['primary'] : 0;
+	if ( ! $menu_id ) {
+		$menu    = wp_get_nav_menu_object( 'Menu principal' );
+		$menu_id = $menu ? (int) $menu->term_id : 0;
+	}
+	if ( ! $menu_id ) {
+		return;
+	}
+	$items = wp_get_nav_menu_items( $menu_id );
+	if ( $items && ! is_wp_error( $items ) ) {
+		$home = untrailingslashit( home_url( '/' ) );
+		foreach ( $items as $item ) {
+			$title  = strtolower( remove_accents( trim( wp_strip_all_tags( (string) $item->title ) ) ) );
+			$url    = untrailingslashit( (string) $item->url );
+			$is_home = ( 'accueil' === $title ) || ( $url === $home );
+			if ( $is_home ) {
+				wp_delete_post( (int) $item->ID, true );
+			}
+		}
+	}
+	update_option( 'cri_home_menu_item_removed', '1' );
+}
+add_action( 'init', 'cri_remove_home_menu_item', 31 );
 
 add_action(
 	'wp_enqueue_scripts',
