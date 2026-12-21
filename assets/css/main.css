@@ -138,10 +138,10 @@ p{margin:0 0 var(--cri-space-m)}
 .partner-list__items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
 .partner-list__items li{display:flex;align-items:center;gap:.55rem}
 /* Partenaires */
-.partner-filters{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;background:var(--cri-paper);border:1px solid var(--cri-border);border-top:4px solid var(--cri-primary);border-radius:var(--cri-radius-lg);padding:1rem 1.2rem;margin-bottom:var(--cri-space-l)}
-.partner-filters label{display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cri-muted)}
-.partner-filters select{font:inherit;font-size:1rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--cri-ink);padding:.5rem 2rem .5rem .65rem;border:1px solid var(--cri-border);border-radius:var(--cri-radius);background:var(--cri-paper);min-width:12rem}
-.partner-filters .btn{cursor:pointer}
+.partner-filters,.archive-filters{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;background:var(--cri-paper);border:1px solid var(--cri-border);border-top:4px solid var(--cri-primary);border-radius:var(--cri-radius-lg);padding:1rem 1.2rem;margin-bottom:var(--cri-space-l)}
+.partner-filters label,.archive-filters label{display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cri-muted)}
+.partner-filters select,.archive-filters select{font:inherit;font-size:1rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--cri-ink);padding:.5rem 2rem .5rem .65rem;border:1px solid var(--cri-border);border-radius:var(--cri-radius);background:var(--cri-paper);min-width:12rem}
+.partner-filters .btn,.archive-filters .btn{cursor:pointer}
 /* Formulaires et pagination */
 input[type=search],select{font:inherit;padding:.65rem .9rem;border:1px solid var(--cri-border);border-radius:var(--cri-radius);background:var(--cri-paper)}
 input[type=search]{min-width:min(100%,18rem)}

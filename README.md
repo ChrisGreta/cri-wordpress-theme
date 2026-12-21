@@ -2,7 +2,7 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI × Greta Auvergne.
 
-Version courante : **1.6.0** — voir CHANGELOG.md.
+Version courante : **1.7.0** — voir CHANGELOG.md.
 
 ## Palette et design
 
@@ -41,6 +41,8 @@ Le type **Collaborateur** dispose de ses fichiers ACF synchronisables (`post_typ
 Le type Drupal « invention » devient « creation ». Le type Drupal « actualite » est fusionné dans « article » : les actualités importées deviennent automatiquement des articles, les anciennes URL `/actus/<slug>` redirigent en 301 vers `/articles/<slug>` et l’ancienne archive `/actus` vers `/articles`. Le type natif « Posts » de WordPress, inutilisé, est masqué dans l’administration pour laisser un seul menu « Articles ».
 
 Dans l’éditeur de blocs, le panneau latéral **Site actuel** propose le lien vers la fiche correspondante sur l’ancien site Drupal afin de comparer avant et après migration.
+
+Les archives /articles/, /projets/ et /outils/ proposent des filtres GET cumulables, dans le même style que l’annuaire des partenaires : thématique (taxonomie theme) pour les trois, co-financement pour les projets, type de création pour les outils, plus une recherche par mot-clé. Les paramètres sont `f_theme`, `f_cofinancement`, `f_type_creation` et `recherche`. La sélection est conservée dans la pagination et un lien Réinitialiser efface les critères.
 
 ## Champs ACF
 

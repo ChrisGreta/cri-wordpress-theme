@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.0 — 21 décembre 2026
+
+- Archives Articles, Projets et Outils : ajout de filtres cumulables par thématique, co-financement (Projets) ou type de création (Outils), avec recherche par mot-clé, compteur de résultats, réinitialisation et conservation des filtres dans la pagination. Le rendu reprend la barre de filtres de l’annuaire des partenaires, avec des champs étiquetés et une zone de résultat annoncée aux lecteurs d’écran.
+
 ## 1.6.9 — 21 décembre 2026
 
 - Import : remplacement du paquet partiel de 47 nœuds par le paquet complet reconstruit depuis le dump Drupal 7 fourni — 411 contenus (260 articles, 84 projets, 52 créations dont 10 brouillons, 15 pages éditoriales dont 6 collaborateurs), avec corps de texte, médias, fichiers et relations. La fiche 514 et les autres contenus absents sont désormais importés.
