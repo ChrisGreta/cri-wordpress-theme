@@ -1418,6 +1418,428 @@ function cri_link_checker_ajax_fix_post() {
 add_action( 'wp_ajax_cri_link_fix_post', 'cri_link_checker_ajax_fix_post' );
 
 /**
+ * Décrit la correction automatique enregistrée pour un lien.
+ *
+ * @param array $link Lien issu du dernier contrôle.
+ * @return array{action_key:string,action:string,diagnostic:string,new_url:string}
+ */
+function cri_link_checker_correction_info( $link ) {
+	$url       = isset( $link['url'] ) ? html_entity_decode( trim( (string) $link['url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '';
+	$status    = isset( $link['status'] ) ? (string) $link['status'] : '';
+	$code      = isset( $link['code'] ) ? (int) $link['code'] : 0;
+	$error     = isset( $link['error'] ) ? trim( (string) $link['error'] ) : '';
+	$final     = isset( $link['final_url'] ) ? html_entity_decode( trim( (string) $link['final_url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '';
+	$recovered = isset( $link['recovered_url'] ) ? html_entity_decode( trim( (string) $link['recovered_url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '';
+	$info      = array( 'action_key' => 'replace', 'action' => 'Remplacement automatique', 'diagnostic' => '', 'new_url' => $final );
+	if ( '' !== $recovered ) {
+		$info['action_key'] = 'media';
+		$info['action']     = 'Média Drupal récupéré et lien remplacé';
+		$info['diagnostic'] = 'Ancien média Drupal introuvable';
+		$info['new_url']    = $recovered;
+		return $info;
+	}
+	if ( 'expired' === $status ) {
+		$info['action_key'] = 'obsolete';
+		$info['action']     = 'Lien obsolète : encart gris sans hyperlien';
+		$info['diagnostic'] = '' !== $error ? $error : 'Domaine introuvable ou expiré';
+		$info['new_url']    = '';
+		return $info;
+	}
+	if ( 'redirect' === $status ) {
+		if ( 404 === $code ) {
+			$info['action_key'] = 'root';
+			$info['action']     = 'Erreur 404 : remplacement par la racine du site';
+			$info['diagnostic'] = 'HTTP 404 — page introuvable';
+			$info['new_url']    = $final;
+			return $info;
+		}
+		if ( '' !== $final && cri_link_checker_is_https_upgrade( $url, $final ) ) {
+			$info['action_key'] = 'https';
+			$info['action']     = 'Redirection : passage de HTTP à HTTPS';
+			$info['diagnostic'] = 'Redirection HTTP ' . ( $code ? $code : 301 );
+			$info['new_url']    = $final;
+			return $info;
+		}
+		$info['action_key'] = 'redirect';
+		$info['action']     = 'Redirection : remplacement par l’URL finale';
+		$info['diagnostic'] = $code ? 'Redirection HTTP ' . $code : 'Redirection HTTP';
+		$info['new_url']    = $final;
+		return $info;
+	}
+	if ( '' !== $error ) {
+		$info['diagnostic'] = $error;
+	} elseif ( $code > 0 ) {
+		$info['diagnostic'] = 'HTTP ' . $code;
+	} else {
+		$info['diagnostic'] = 'Lien corrigé';
+	}
+	return $info;
+}
+
+/**
+ * Rassemble les corrections de liens enregistrées pour un type de contenu ou pour tous.
+ *
+ * @param string $scope Type de contenu, ou « all » pour tous les types suivis.
+ * @return array<int,array<string,mixed>> Lignes de correction.
+ */
+function cri_link_checker_collect_corrections( $scope = 'all' ) {
+	$types = cri_link_checker_post_types();
+	if ( 'all' === $scope ) {
+		$selected = array_keys( $types );
+	} elseif ( isset( $types[ $scope ] ) ) {
+		$selected = array( $scope );
+	} else {
+		return array();
+	}
+	$ids = get_posts(
+		array(
+			'post_type'           => $selected,
+			'post_status'         => cri_link_checker_post_statuses(),
+			'posts_per_page'      => -1,
+			'fields'              => 'ids',
+			'orderby'             => 'ID',
+			'order'               => 'ASC',
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+			'suppress_filters'    => true,
+		)
+	);
+	$rows = array();
+	foreach ( array_map( 'intval', (array) $ids ) as $post_id ) {
+		$post = get_post( $post_id );
+		if ( ! $post ) {
+			continue;
+		}
+		$result = get_post_meta( $post_id, '_cri_link_check', true );
+		if ( ! is_array( $result ) || empty( $result['links'] ) || ! is_array( $result['links'] ) ) {
+			continue;
+		}
+		$checked     = isset( $result['checked_at'] ) ? (int) $result['checked_at'] : 0;
+		$state       = get_post_status_object( $post->post_status );
+		$state_label = $state ? $state->label : (string) $post->post_status;
+		$title       = html_entity_decode( wp_strip_all_tags( (string) get_the_title( $post_id ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		if ( '' === trim( $title ) ) {
+			$title = '(Sans titre)';
+		}
+		foreach ( $result['links'] as $link ) {
+			if ( ! is_array( $link ) || empty( $link['replaced'] ) ) {
+				continue;
+			}
+			$info   = cri_link_checker_correction_info( $link );
+			$url    = isset( $link['url'] ) ? html_entity_decode( trim( (string) $link['url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '';
+			$source = '';
+			if ( ! empty( $link['sources'] ) && is_array( $link['sources'] ) ) {
+				$source = implode( ', ', array_map( 'strval', $link['sources'] ) );
+			}
+			$rows[] = array(
+				'post_type'   => $post->post_type,
+				'type_label'  => isset( $types[ $post->post_type ] ) ? $types[ $post->post_type ] : $post->post_type,
+				'post_id'     => $post_id,
+				'title'       => $title,
+				'post_status' => $state_label,
+				'date'        => $checked ? wp_date( 'd/m/Y H:i', $checked ) : '',
+				'url'         => $url,
+				'diagnostic'  => $info['diagnostic'],
+				'action_key'  => $info['action_key'],
+				'action'      => $info['action'],
+				'new_url'     => $info['new_url'],
+				'source'      => $source,
+			);
+		}
+	}
+	$order = array_flip( array_keys( $types ) );
+	usort(
+		$rows,
+		static function ( $a, $b ) use ( $order ) {
+			$oa = isset( $order[ $a['post_type'] ] ) ? $order[ $a['post_type'] ] : 999;
+			$ob = isset( $order[ $b['post_type'] ] ) ? $order[ $b['post_type'] ] : 999;
+			if ( $oa !== $ob ) {
+				return $oa <=> $ob;
+			}
+			$title_cmp = strcasecmp( $a['title'], $b['title'] );
+			if ( 0 !== $title_cmp ) {
+				return $title_cmp;
+			}
+			return strcasecmp( $a['url'], $b['url'] );
+		}
+	);
+	return $rows;
+}
+
+/**
+ * Échappe une valeur texte pour un flux XML.
+ *
+ * @param mixed $value Valeur.
+ * @return string
+ */
+function cri_link_checker_xlsx_escape( $value ) {
+	$value = (string) $value;
+	if ( function_exists( 'wp_check_invalid_utf8' ) ) {
+		$value = wp_check_invalid_utf8( $value );
+	}
+	$value = preg_replace( '/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', (string) $value );
+	return htmlspecialchars( (string) $value, ENT_QUOTES | ENT_XML1, 'UTF-8' );
+}
+
+/**
+ * Lettre de colonne Excel à partir de son indice zéro.
+ *
+ * @param int $index Indice de colonne.
+ * @return string
+ */
+function cri_link_checker_xlsx_column_letter( $index ) {
+	$number = (int) $index + 1;
+	$letter = '';
+	while ( $number > 0 ) {
+		$remainder = ( $number - 1 ) % 26;
+		$letter    = chr( 65 + $remainder ) . $letter;
+		$number    = intdiv( $number - 1, 26 );
+	}
+	return $letter;
+}
+
+/**
+ * Construit une feuille de calcul XML pour le classeur Excel.
+ *
+ * @param array<int,string>  $headers     En-têtes de colonnes.
+ * @param array<int,array>   $rows        Lignes de valeurs.
+ * @param array<int,float>   $widths      Largeurs de colonnes.
+ * @param bool               $first_sheet Feuille sélectionnée à l'ouverture.
+ * @return string
+ */
+function cri_link_checker_xlsx_sheet( $headers, $rows, $widths, $first_sheet = false ) {
+	$headers   = array_values( (array) $headers );
+	$rows      = array_values( (array) $rows );
+	$max_row   = count( $rows ) + 1;
+	$last_col  = cri_link_checker_xlsx_column_letter( count( $headers ) - 1 );
+	$body      = '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+	$body     .= '<dimension ref="A1:' . $last_col . $max_row . '"/>';
+	$body     .= '<sheetViews><sheetView' . ( $first_sheet ? ' tabSelected="1"' : '' ) . ' workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>';
+	$body     .= '<sheetFormatPr defaultRowHeight="15"/><cols>';
+	foreach ( array_values( (array) $widths ) as $width_index => $width_value ) {
+		$width_number = (float) $width_value;
+		$body        .= '<col min="' . ( $width_index + 1 ) . '" max="' . ( $width_index + 1 ) . '" width="' . $width_number . '" customWidth="1"/>';
+	}
+	$body .= '</cols><sheetData>';
+	$all_rows = array_merge( array( $headers ), $rows );
+	foreach ( $all_rows as $row_index => $row_values ) {
+		$row_number = $row_index + 1;
+		$style      = 1 === $row_number ? '1' : '2';
+		$body      .= '<row r="' . $row_number . '"' . ( 1 === $row_number ? ' ht="28" customHeight="1"' : '' ) . '>';
+		$col_index  = 0;
+		foreach ( array_values( (array) $row_values ) as $value ) {
+			$ref = cri_link_checker_xlsx_column_letter( $col_index ) . $row_number;
+			if ( is_int( $value ) || is_float( $value ) ) {
+				$body .= '<c r="' . $ref . '" s="' . $style . '"><v>' . $value . '</v></c>';
+			} else {
+				$body .= '<c r="' . $ref . '" s="' . $style . '" t="inlineStr"><is><t xml:space="preserve">' . cri_link_checker_xlsx_escape( $value ) . '</t></is></c>';
+			}
+			$col_index++;
+		}
+		$body .= '</row>';
+	}
+	$body .= '</sheetData><autoFilter ref="A1:' . $last_col . $max_row . '"/></worksheet>';
+	return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n" . $body;
+}
+
+/**
+ * Écrit un classeur Excel .xlsx minimal à partir de feuilles XML.
+ *
+ * @param string                           $path   Chemin du fichier temporaire.
+ * @param array<int,array{name:string,xml:string}> $sheets Feuilles du classeur.
+ * @return true|WP_Error
+ */
+function cri_link_checker_write_xlsx( $path, $sheets ) {
+	if ( ! class_exists( 'ZipArchive' ) ) {
+		return new WP_Error( 'cri_lc_zip_missing', 'Extension ZIP de PHP indisponible.' );
+	}
+	$zip = new ZipArchive();
+	@unlink( $path );
+	if ( true !== $zip->open( $path, ZipArchive::CREATE | ZipArchive::OVERWRITE ) ) {
+		return new WP_Error( 'cri_lc_zip_open', 'Impossible de créer le classeur Excel.' );
+	}
+	$sheet_overrides = '';
+	$sheet_defs      = '';
+	$sheet_rels      = '';
+	$sheet_number    = 0;
+	foreach ( $sheets as $sheet ) {
+		$sheet_number++;
+		$sheet_name      = isset( $sheet['name'] ) ? (string) $sheet['name'] : 'Feuille ' . $sheet_number;
+		$sheet_xml       = isset( $sheet['xml'] ) ? (string) $sheet['xml'] : '';
+		$sheet_overrides .= '<Override PartName="/xl/worksheets/sheet' . $sheet_number . '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+		$sheet_defs      .= '<sheet name="' . cri_link_checker_xlsx_escape( $sheet_name ) . '" sheetId="' . $sheet_number . '" r:id="rId' . $sheet_number . '"/>';
+		$sheet_rels      .= '<Relationship Id="rId' . $sheet_number . '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' . $sheet_number . '.xml"/>';
+		if ( ! $zip->addFromString( 'xl/worksheets/sheet' . $sheet_number . '.xml', $sheet_xml ) ) {
+			$zip->close();
+			return new WP_Error( 'cri_lc_zip_write', 'Impossible d’écrire une feuille du classeur Excel.' );
+		}
+	}
+	$styles_rel_id = 'rId' . ( $sheet_number + 1 );
+	$sheet_rels   .= '<Relationship Id="' . $styles_rel_id . '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>';
+	$content_types = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n"
+		. '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+		. '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+		. '<Default Extension="xml" ContentType="application/xml"/>'
+		. '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+		. '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+		. $sheet_overrides
+		. '</Types>';
+	$root_rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n"
+		. '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+		. '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+		. '</Relationships>';
+	$workbook = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n"
+		. '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+		. '<bookViews><workbookView xWindow="0" yWindow="0" windowWidth="24000" windowHeight="12000"/></bookViews>'
+		. '<sheets>' . $sheet_defs . '</sheets></workbook>';
+	$workbook_rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n"
+		. '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+		. $sheet_rels
+		. '</Relationships>';
+	$styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n"
+		. '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+		. '<fonts count="2"><font><sz val="11"/><color rgb="FF000000"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font></fonts>'
+		. '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF067BA8"/><bgColor indexed="64"/></patternFill></fill></fills>'
+		. '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'
+		. '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+		. '<cellXfs count="3">'
+		. '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+		. '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'
+		. '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'
+		. '</cellXfs>'
+		. '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
+		. '<dxfs count="0"/>'
+		. '<tableStyles count="0" defaultTableStyle="TableStyleMedium2" defaultPivotStyle="PivotStyleLight16"/>'
+		. '</styleSheet>';
+	$entries = array(
+		'[Content_Types].xml'        => $content_types,
+		'_rels/.rels'                => $root_rels,
+		'xl/workbook.xml'            => $workbook,
+		'xl/_rels/workbook.xml.rels' => $workbook_rels,
+		'xl/styles.xml'              => $styles,
+	);
+	foreach ( $entries as $entry_name => $entry_xml ) {
+		if ( ! $zip->addFromString( $entry_name, $entry_xml ) ) {
+			$zip->close();
+			return new WP_Error( 'cri_lc_zip_write', 'Impossible d’écrire la structure du classeur Excel.' );
+		}
+	}
+	if ( ! $zip->close() ) {
+		return new WP_Error( 'cri_lc_zip_close', 'Impossible de finaliser le classeur Excel.' );
+	}
+	return true;
+}
+
+/**
+ * Télécharge les corrections au format CSV de secours, lisible par Excel.
+ *
+ * @param string             $filename Nom du fichier.
+ * @param array<int,string>  $headers  En-têtes.
+ * @param array<int,array>   $rows     Lignes.
+ */
+function cri_link_checker_send_corrections_csv( $filename, $headers, $rows ) {
+	while ( ob_get_level() > 0 ) {
+		ob_end_clean();
+	}
+	nocache_headers();
+	header( 'Content-Type: text/csv; charset=UTF-8' );
+	header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
+	$out = fopen( 'php://output', 'w' );
+	if ( ! $out ) {
+		return;
+	}
+	fwrite( $out, "\xEF\xBB\xBF" );
+	fputcsv( $out, $headers, ';', '"', '' );
+	foreach ( $rows as $row ) {
+		fputcsv( $out, $row, ';', '"', '' );
+	}
+	fclose( $out );
+}
+
+/**
+ * Point d'entrée admin-post : exporte les corrections de liens en Excel.
+ */
+function cri_link_checker_export_corrections() {
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		wp_die( esc_html__( 'Accès refusé.', 'cri' ), '', array( 'response' => 403 ) );
+	}
+	check_admin_referer( 'cri_link_checker_export_corrections' );
+	$types = cri_link_checker_post_types();
+	$scope = isset( $_GET['scope'] ) ? sanitize_key( wp_unslash( $_GET['scope'] ) ) : 'all';
+	if ( 'all' !== $scope && ! isset( $types[ $scope ] ) ) {
+		$scope = 'all';
+	}
+	$rows    = cri_link_checker_collect_corrections( $scope );
+	$headers = array( 'Type de contenu', 'ID', 'Titre du contenu', 'Statut du contenu', 'Date de correction', 'URL en erreur', 'Diagnostic initial', 'Action corrective', 'Nouvelle URL', 'Source du lien' );
+	$export_rows = array();
+	foreach ( $rows as $row ) {
+		$new_value = '' !== $row['new_url'] ? $row['new_url'] : ( 'obsolete' === $row['action_key'] ? 'Aucune (lien retiré)' : '—' );
+		$export_rows[] = array( $row['type_label'], (int) $row['post_id'], $row['title'], $row['post_status'], $row['date'], $row['url'], $row['diagnostic'], $row['action'], $new_value, $row['source'] );
+	}
+	$selected_types = 'all' === $scope ? $types : array( $scope => $types[ $scope ] );
+	$stats          = array();
+	foreach ( $selected_types as $type_key => $type_label ) {
+		$stats[ $type_key ] = array( 'label' => $type_label, 'total' => 0, 'posts' => array(), 'media' => 0, 'redirect' => 0, 'obsolete' => 0, 'other' => 0 );
+	}
+	foreach ( $rows as $row ) {
+		$type_key = $row['post_type'];
+		if ( ! isset( $stats[ $type_key ] ) ) {
+			continue;
+		}
+		$stats[ $type_key ]['total']++;
+		$stats[ $type_key ]['posts'][ (int) $row['post_id'] ] = true;
+		if ( 'media' === $row['action_key'] ) {
+			$stats[ $type_key ]['media']++;
+		} elseif ( 'obsolete' === $row['action_key'] ) {
+			$stats[ $type_key ]['obsolete']++;
+		} elseif ( in_array( $row['action_key'], array( 'https', 'root', 'redirect' ), true ) ) {
+			$stats[ $type_key ]['redirect']++;
+		} else {
+			$stats[ $type_key ]['other']++;
+		}
+	}
+	$summary_rows = array();
+	foreach ( $stats as $stat ) {
+		$summary_rows[] = array( $stat['label'], (int) $stat['total'], count( $stat['posts'] ), (int) $stat['media'], (int) $stat['redirect'], (int) $stat['obsolete'], (int) $stat['other'] );
+	}
+	$sheet_one   = cri_link_checker_xlsx_sheet( $headers, $export_rows, array( 18, 8, 42, 15, 18, 55, 36, 50, 55, 26 ), true );
+	$sheet_two   = cri_link_checker_xlsx_sheet( array( 'Type de contenu', 'Total des corrections', 'Contenus concernés', 'Médias Drupal', 'Redirections / HTTPS / 404', 'Liens obsolètes', 'Autres' ), $summary_rows, array( 24, 20, 20, 18, 28, 18, 12 ), false );
+	$scope_slug  = 'all' === $scope ? 'tous-types' : sanitize_title( $types[ $scope ] );
+	$date_slug   = wp_date( 'Y-m-d' );
+	$filename    = 'corrections-liens-' . $scope_slug . '-' . $date_slug . '.xlsx';
+	if ( ! class_exists( 'ZipArchive' ) ) {
+		cri_link_checker_send_corrections_csv( preg_replace( '/\.xlsx$/', '.csv', $filename ), $headers, $export_rows );
+		exit;
+	}
+	$tmp_path = tempnam( sys_get_temp_dir(), 'cri-lc-' );
+	if ( ! $tmp_path ) {
+		wp_die( esc_html__( 'Impossible de préparer le fichier temporaire de l’export.', 'cri' ) );
+	}
+	$built = cri_link_checker_write_xlsx(
+		$tmp_path,
+		array(
+			array( 'name' => 'Corrections', 'xml' => $sheet_one ),
+			array( 'name' => 'Synthèse par type', 'xml' => $sheet_two ),
+		)
+	);
+	if ( is_wp_error( $built ) ) {
+		@unlink( $tmp_path );
+		wp_die( esc_html( $built->get_error_message() ) );
+	}
+	while ( ob_get_level() > 0 ) {
+		ob_end_clean();
+	}
+	nocache_headers();
+	header( 'Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' );
+	header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
+	header( 'Content-Length: ' . filesize( $tmp_path ) );
+	readfile( $tmp_path );
+	@unlink( $tmp_path );
+	exit;
+}
+add_action( 'admin_post_cri_link_checker_export_corrections', 'cri_link_checker_export_corrections' );
+
+/**
  * Libellés des statuts d'analyse.
  *
  * @return array<string,string>
@@ -1655,6 +2077,26 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		)
 	);
 	$fixable_ids  = array_map( 'intval', (array) $fixable_ids );
+	$export_type_url = wp_nonce_url(
+		add_query_arg(
+			array(
+				'action' => 'cri_link_checker_export_corrections',
+				'scope'  => $post_type,
+			),
+			admin_url( 'admin-post.php' )
+		),
+		'cri_link_checker_export_corrections'
+	);
+	$export_all_url  = wp_nonce_url(
+		add_query_arg(
+			array(
+				'action' => 'cri_link_checker_export_corrections',
+				'scope'  => 'all',
+			),
+			admin_url( 'admin-post.php' )
+		),
+		'cri_link_checker_export_corrections'
+	);
 	$script_data  = array(
 		'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
 		'nonce'      => wp_create_nonce( 'cri_link_checker' ),
@@ -1664,7 +2106,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 	?>
 	<div class="wrap cri-lc-wrap">
 		<h1>Vérifier Liens 🖇️ <span class="title-count">— <?php echo esc_html( $label ); ?></span></h1>
-		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à vérifier sont signalés en rouge, les redirections en orange, les contenus corrigés en bleu. Le bouton « Corriger les liens » enchaîne le remplacement des liens redirigés vers une page valide et la récupération des anciens fichiers Drupal (/sites/default/files/…) présents dans le dossier copié par FTP ; le fichier est ajouté à la médiathèque puis le lien est remplacé. Après traitement, le contenu passe en « Corrigé » ; s’il reste des erreurs, il reste « À vérifier ». Les liens vers un domaine introuvable ou expiré sont convertis en encart grisé « Lien obsolète », sans href, avec explication au survol. La revérification de lot exclut les contenus sans lien, valides et déjà corrigés ; elle ne porte que sur les contenus non vérifiés, à vérifier, en délai dépassé ou en redirection. </p>
+		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à vérifier sont signalés en rouge, les redirections en orange, les contenus corrigés en bleu. Le bouton « Corriger les liens » enchaîne le remplacement des liens redirigés vers une page valide et la récupération des anciens fichiers Drupal (/sites/default/files/…) présents dans le dossier copié par FTP ; le fichier est ajouté à la médiathèque puis le lien est remplacé. Après traitement, le contenu passe en « Corrigé » ; s’il reste des erreurs, il reste « À vérifier ». Les liens vers un domaine introuvable ou expiré sont convertis en encart grisé « Lien obsolète », sans href, avec explication au survol. La revérification de lot exclut les contenus sans lien, valides et déjà corrigés ; elle ne porte que sur les contenus non vérifiés, à vérifier, en délai dépassé ou en redirection. Un export Excel réunit aussi les corrections enregistrées, avec l’URL en erreur, l’action corrective et la nouvelle URL, pour le type affiché ou pour tous les types. </p>
 
 		<nav class="cri-lc-tabs" aria-label="Filtrer par état des liens">
 			<?php foreach ( $filters as $key => $filter_label ) : ?>
@@ -1685,6 +2127,8 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		<div class="cri-lc-toolbar">
 			<button type="button" class="button button-primary" data-cri-lc-fix="all"<?php echo empty( $fixable_ids ) ? ' disabled' : ''; ?>><?php echo esc_html( sprintf( 'Corriger les liens (%s)', number_format_i18n( count( $fixable_ids ) ) ) ); ?></button>
 			<button type="button" class="button" data-cri-lc-scan="all"<?php echo empty( $pending_ids ) ? ' disabled' : ''; ?>><?php echo esc_html( sprintf( 'Analyser les contenus non vérifiés (%s)', number_format_i18n( count( $pending_ids ) ) ) ); ?></button>
+			<a class="button" href="<?php echo esc_url( $export_type_url ); ?>" title="Exporter les corrections enregistrées pour <?php echo esc_attr( $label ); ?>">Exporter ce type (Excel)</a>
+			<a class="button" href="<?php echo esc_url( $export_all_url ); ?>" title="Exporter les corrections enregistrées pour tous les types de contenu">Exporter tous les types (Excel)</a>
 			<label class="cri-lc-recheck" for="cri-lc-recheck-all"><input type="checkbox" id="cri-lc-recheck-all" data-cri-lc-recheck> Revérifier aussi les contenus déjà analysés (hors valides, corrigés et sans lien)</label>
 			<form method="get" action="<?php echo esc_url( admin_url( 'edit.php' ) ); ?>">
 				<input type="hidden" name="post_type" value="<?php echo esc_attr( $post_type ); ?>">

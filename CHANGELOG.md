@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.45 — 21 décembre 2026
+
+- Vérificateur de liens : ajout d’un export Excel `.xlsx` des corrections enregistrées, par type de contenu (Pages, Articles, Projets, Outils et créations, Partenaires, Collaborateurs) ou pour tous les types. La feuille « Corrections » indique le type, l’identifiant et le titre du contenu, son statut, la date, l’URL en erreur, le diagnostic initial, l’action corrective, la nouvelle URL et la source du lien. La feuille « Synthèse par type » récapitule le total des corrections, les contenus concernés, les médias Drupal récupérés, les redirections, les liens obsolètes et les autres corrections. Un export CSV de secours est produit si l’extension ZIP de PHP est indisponible.
+
 ## 1.7.44 — 21 décembre 2026
 
 - Vérificateur de liens : la revérification de lot exclut désormais les contenus sans lien, valides et déjà corrigés. La case « Revérifier aussi les contenus déjà analysés » ne sélectionne plus que les contenus non vérifiés ou encore à contrôler (à vérifier, délais dépassés, redirections) ; les contenus corrigés restent « Corrigé » et ne rebasculent pas en « À vérifier ».
