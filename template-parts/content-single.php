@@ -92,7 +92,7 @@ $cri_meta = array_filter( $cri_meta );
 							}
 							$cri_label = isset( $cri_row['description'] ) && $cri_row['description'] ? $cri_row['description'] : basename( $cri_url );
 							?>
-							<li><a href="<?php echo esc_url( $cri_url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $cri_label ); ?></a></li>
+							<li><a href="<?php echo esc_url( $cri_url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $cri_label ); ?> <span class="screen-reader-text">(nouvelle fenêtre)</span></a></li>
 						<?php endforeach; ?>
 					</ul>
 				</section>
@@ -181,10 +181,10 @@ $cri_meta = array_filter( $cri_meta );
 				<?php } ?>
 			<?php } ?>
 			<?php if ( $cri_site ) : ?>
-				<p><a class="btn btn--accent" href="<?php echo esc_url( $cri_site ); ?>" target="_blank" rel="noopener">Site web</a></p>
+				<p><a class="btn btn--accent" href="<?php echo esc_url( $cri_site ); ?>" target="_blank" rel="noopener">Site web <span class="screen-reader-text">(nouvelle fenêtre)</span></a></p>
 			<?php endif; ?>
 			<?php if ( $cri_fb ) : ?>
-				<p><a class="link-more" href="<?php echo esc_url( $cri_fb ); ?>" target="_blank" rel="noopener">Page Facebook</a></p>
+				<p><a class="link-more" href="<?php echo esc_url( $cri_fb ); ?>" target="_blank" rel="noopener">Page Facebook <span class="screen-reader-text">(nouvelle fenêtre)</span></a></p>
 			<?php endif; ?>
 			<?php
 			foreach ( array( 'theme' => 'Thèmes', 'cofinancement' => 'Co-financement', 'type_creation' => 'Type', 'nature' => 'Nature', 'pays' => 'Pays', 'langue' => 'Langues' ) as $cri_tax => $cri_tax_label ) {
@@ -198,7 +198,7 @@ $cri_meta = array_filter( $cri_meta );
 							if ( 'pays' === $cri_tax ) {
 									$cri_code = cri_country_code_from_term( $cri_term );
 									if ( $cri_code ) {
-											echo cri_flag_svg( $cri_code, array( 'class' => 'cri-flag--chip', 'label' => $cri_term->name ) ); // phpcs:ignore
+											echo cri_flag_svg( $cri_code, array( 'class' => 'cri-flag--chip', 'label' => '' ) ); // phpcs:ignore
 									}
 							}
 							echo '<a href="' . esc_url( get_term_link( $cri_term ) ) . '">' . esc_html( $cri_term->name ) . '</a></li>';
@@ -225,7 +225,7 @@ $cri_meta = array_filter( $cri_meta );
 								$cri_pt_code = ( $cri_pt_pays && ! is_wp_error( $cri_pt_pays ) ) ? cri_country_code_from_term( $cri_pt_pays[0] ) : '';
 								?>
 								<li>
-									<?php echo $cri_pt_code ? cri_flag_svg( $cri_pt_code, array( 'label' => get_the_title( $cri_pid ) ) ) : ''; // phpcs:ignore ?>
+									<?php echo $cri_pt_code ? cri_flag_svg( $cri_pt_code, array( 'label' => '' ) ) : ''; // phpcs:ignore ?>
 									<a href="<?php echo esc_url( get_permalink( $cri_pid ) ); ?>"><?php echo esc_html( get_the_title( $cri_pid ) ); ?></a>
 								</li>
 							<?php endforeach; ?>

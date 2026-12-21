@@ -1,5 +1,13 @@
 # Journal des versions — thème CRI
 
+## 1.6.1 — 21 décembre 2026
+
+- Accessibilité RGAA 4.1 AA / WCAG 2.1 AA : lien d’évitement focalisable vers `#main`, focus visible à contraste élevé (bleu CRI sur fond clair, blanc sur fonds sombres), anneaux de focus des champs renforcés et cibles tactiles portées à 24 px minimum pour les menus, liens de pied de page, boutons et étiquettes.
+- Navigation : menus du pied de page et réseaux regroupés dans des régions nommées, lien « Ailleurs sur le net… » relié à son titre, menu principal et sous-menus atteignables au clavier par `focus-within`, section active repérée par un libellé accessible.
+- Formulaires : formulaire de recherche dédié avec libellé masqué, rôle `search`, bouton nommé ; filtres Partenaires reliés à leurs étiquettes ; compteurs de résultats annoncés avec `role="status"`.
+- Contenus : hiérarchie de titres corrigée dans les archives, la recherche et l’annuaire (cartes en `h2` sous le `h1`, `h3` conservé sous les sections de l’accueil), sections de l’accueil nommées par leurs titres, drapeaux décoratifs masqués aux lecteurs d’écran, ouverture dans une nouvelle fenêtre annoncée.
+- Styles : styles `screen-reader-text`, tables et blocs larges rendus défilables sans débordement, `prefers-contrast:more`, `forced-colors`, et `prefers-reduced-motion` étendu aux animations et transformations.
+
 ## 1.6.0 — 21 décembre 2026
 
 - Menus dynamiques : emplacements `primary` (menu principal dans l’en-tête), `footer` (menu du pied de page) et `ailleurs` (menu « Ailleurs sur le net... » affiché dans le pied de page). Création unique de deux menus par défaut « Menu principal » et « Ailleurs sur le net... », sans écraser les menus personnalisés ; ils restent modifiables dans Apparence > Menus.

@@ -5,6 +5,7 @@
  * @package cri-wordpress-theme
  */
 $cri_type = get_post_type();
+$cri_heading = isset( $args['heading'] ) && in_array( $args['heading'], array( 'h2', 'h3', 'h4' ), true ) ? $args['heading'] : 'h3';
 $cri_desc = get_post_meta( get_the_ID(), 'description_courte', true );
 if ( ! $cri_desc ) {
 		$cri_desc = get_the_excerpt();
@@ -25,11 +26,11 @@ if ( 'partenaire' === $cri_type ) {
 		<?php if ( has_post_thumbnail() ) : ?>
 			<div class="card__media"><?php the_post_thumbnail( 'cri-card', array( 'loading' => 'lazy' ) ); ?></div>
 		<?php elseif ( $cri_flag ) : ?>
-			<div class="card__media card__media--flag"><?php echo cri_flag_svg( $cri_flag, array( 'class' => 'cri-flag--card', 'label' => get_the_title() ) ); // phpcs:ignore ?></div>
+			<div class="card__media card__media--flag"><?php echo cri_flag_svg( $cri_flag, array( 'class' => 'cri-flag--card', 'label' => isset( $cri_pays_terms[0] ) ? sprintf( 'Pays : %s', $cri_pays_terms[0]->name ) : get_the_title() ) ); // phpcs:ignore ?></div>
 		<?php endif; ?>
 		<div class="card__body">
 			<p class="card__type"><?php echo esc_html( cri_type_label( $cri_type ) ); ?></p>
-			<h3 class="card__title"><?php the_title(); ?></h3>
+			<<?php echo esc_html( $cri_heading ); ?> class="card__title"><?php the_title(); ?></<?php echo esc_html( $cri_heading ); ?>>
 			<?php if ( $cri_desc ) : ?><p class="card__desc"><?php echo esc_html( wp_trim_words( $cri_desc, 28 ) ); ?></p><?php endif; ?>
 		</div>
 	</a>

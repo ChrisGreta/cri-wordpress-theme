@@ -41,34 +41,34 @@ $cri_base     = get_post_type_archive_link( 'partenaire' );
 		<h1 class="page-title">Partenaires</h1>
 		<p class="lead">Les organisations partenaires des projets du Conseil Recherche Innovation. Filtrez par pays ou par nature.</p>
 	</header>
-	<form class="partner-filters" method="get" action="<?php echo esc_url( $cri_base ); ?>">
-		<label>Pays
-			<select name="pays">
+	<form class="partner-filters" role="search" aria-label="Filtrer les partenaires" method="get" action="<?php echo esc_url( $cri_base ); ?>">
+		<label for="cri-filter-pays">Pays
+			<select id="cri-filter-pays" name="pays">
 				<option value="">Tous les pays</option>
 				<?php if ( ! is_wp_error( $cri_pays_t ) ) : foreach ( $cri_pays_t as $cri_term ) : ?>
 					<option value="<?php echo esc_attr( $cri_term->slug ); ?>" <?php selected( $cri_pays, $cri_term->slug ); ?>><?php echo esc_html( $cri_term->name ); ?></option>
 				<?php endforeach; endif; ?>
 			</select>
 		</label>
-		<label>Nature
-			<select name="nature">
+		<label for="cri-filter-nature">Nature
+			<select id="cri-filter-nature" name="nature">
 				<option value="">Toutes les natures</option>
 				<?php if ( ! is_wp_error( $cri_nature_t ) ) : foreach ( $cri_nature_t as $cri_term ) : ?>
 					<option value="<?php echo esc_attr( $cri_term->slug ); ?>" <?php selected( $cri_nature, $cri_term->slug ); ?>><?php echo esc_html( $cri_term->name ); ?></option>
 				<?php endforeach; endif; ?>
 			</select>
 		</label>
-		<label>Recherche
-			<input type="search" name="s" value="<?php echo esc_attr( $cri_search ); ?>" placeholder="Nom du partenaire">
+		<label for="cri-filter-search">Recherche
+			<input type="search" id="cri-filter-search" name="s" value="<?php echo esc_attr( $cri_search ); ?>" placeholder="Nom du partenaire">
 		</label>
 		<button class="btn" type="submit">Filtrer</button>
 		<?php if ( $cri_pays || $cri_nature || $cri_search ) : ?><a class="link-more" href="<?php echo esc_url( $cri_base ); ?>">Réinitialiser</a><?php endif; ?>
 	</form>
-	<p class="lead"><?php echo esc_html( $cri_query->found_posts ); ?> partenaire(s)</p>
+	<p class="lead" role="status"><?php echo esc_html( $cri_query->found_posts ); ?> partenaire(s)</p>
 	<?php if ( $cri_query->have_posts() ) : ?>
 		<div class="card-grid">
 			<?php while ( $cri_query->have_posts() ) : $cri_query->the_post(); ?>
-				<?php get_template_part( 'template-parts/card' ); ?>
+				<?php get_template_part( 'template-parts/card', null, array( 'heading' => 'h2' ) ); ?>
 			<?php endwhile; ?>
 		</div>
 		<?php

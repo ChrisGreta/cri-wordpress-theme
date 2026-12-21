@@ -7,10 +7,10 @@
 get_header();
 $cri_partners_url = get_post_type_archive_link( 'partenaire' );
 ?>
-<section class="hero">
+<section class="hero" aria-labelledby="cri-hero-title">
 	<div class="wrap hero__inner">
 		<p class="eyebrow">Conseil Recherche Innovation</p>
-		<h1 class="hero__title"><?php bloginfo( 'name' ); ?></h1>
+		<h1 id="cri-hero-title" class="hero__title"><?php bloginfo( 'name' ); ?></h1>
 		<p class="hero__lead"><?php bloginfo( 'description' ); ?></p>
 		<div class="hero__actions">
 			<?php if ( $cri_partners_url ) : ?><a class="btn btn--accent" href="<?php echo esc_url( $cri_partners_url ); ?>">Annuaire des partenaires</a><?php endif; ?>
@@ -30,10 +30,10 @@ foreach ( $cri_sections as $cri_type => $cri_section ) :
 				continue;
 		}
 		?>
-		<section id="<?php echo esc_attr( $cri_section['id'] ); ?>" class="section">
+		<section id="<?php echo esc_attr( $cri_section['id'] ); ?>" class="section" aria-labelledby="cri-section-<?php echo esc_attr( $cri_section['id'] ); ?>-title">
 			<div class="wrap">
 				<div class="section__head">
-					<h2 class="section__title"><?php echo esc_html( $cri_section['label'] ); ?></h2>
+					<h2 id="cri-section-<?php echo esc_attr( $cri_section['id'] ); ?>-title" class="section__title"><?php echo esc_html( $cri_section['label'] ); ?></h2>
 					<?php $cri_archive = get_post_type_archive_link( $cri_type ); ?>
 					<?php if ( $cri_archive ) : ?><a class="link-more" href="<?php echo esc_url( $cri_archive ); ?>">Tout voir</a><?php endif; ?>
 				</div>

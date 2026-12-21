@@ -140,3 +140,7 @@ Depuis WordPress, ouvrir Apparence > Guide & import CRI puis cliquer « Téléch
 Les cibles pointent vers https://new.conseil-recherche-innovation.net ; les sources sont des chemins relatifs. Les pages absentes ou hors périmètre sont dirigées vers l’accueil, le contact ou l’archive pertinente ; les liens vers d’anciens projets absents pointent vers l’archive Projets.
 
 Pour les médias, chaque ancienne URL /sites/default/files/<ancien chemin> est encodée (espaces en %20, accents UTF-8 en hexadécimal minuscule, parenthèses conservées), par exemple /sites/default/files/public/In%20Diversity%20Lettre%20n%c2%b02%20Nov.%202011%20(FR).pdf, et redirigée vers /wp-content/uploads/cri-import/<nouveau chemin ASCII>. Le plan doit être mis à jour et commité à chaque évolution du thème ou de l’import. Si Search Console signale des variantes d’encodage ou des paramètres de requête non couverts, ajouter les règles regex correspondantes.
+
+## Accessibilité
+
+Le thème vise le niveau RGAA 4.1 AA / WCAG 2.1 AA : lien d’évitement vers le contenu principal, points de repère HTML5 nommés, un seul `h1` par page, hiérarchie de titres continue, focus visible à contraste élevé, menus et sous-menus utilisables au clavier, formulaires étiquetés, messages de résultats annoncés, cibles tactiles d’au moins 24 px et respect de `prefers-reduced-motion`, `prefers-contrast:more` et `forced-colors`. Les images importées conservent leur texte alternatif Drupal ; il reste à vérifier les contenus éditoriaux et à publier la déclaration d’accessibilité du site.

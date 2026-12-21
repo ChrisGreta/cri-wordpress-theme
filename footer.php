@@ -23,6 +23,7 @@
 		</div>
 		<div class="site-footer__navigation">
 			<?php
+			echo '<nav class="site-footer__menu" aria-label="Menu pied de page">';
 			if ( has_nav_menu( 'footer' ) ) {
 				wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'menu_class' => 'site-footer__list', 'depth' => 1 ) );
 			} else {
@@ -38,6 +39,7 @@
 					echo '</ul>';
 				}
 			}
+			echo '</nav>';
 			$cri_elsewhere_menu = '';
 			if ( has_nav_menu( 'ailleurs' ) ) {
 				$cri_elsewhere_menu = wp_nav_menu(
@@ -52,15 +54,15 @@
 				);
 			}
 			if ( $cri_elsewhere_menu ) {
-				echo '<div class="site-footer__elsewhere"><p class="site-footer__heading">Ailleurs sur le net...</p>' . $cri_elsewhere_menu . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '<nav class="site-footer__elsewhere" aria-labelledby="cri-footer-elsewhere-title"><p id="cri-footer-elsewhere-title" class="site-footer__heading">Ailleurs sur le net...</p>' . $cri_elsewhere_menu . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			$cri_social_links = cri_footer_social_links();
 			if ( $cri_social_links ) {
-				echo '<ul class="site-footer__social">';
+				echo '<nav class="site-footer__social-nav" aria-label="Réseaux et liens externes"><ul class="site-footer__social">';
 				foreach ( $cri_social_links as $cri_link ) {
 					echo '<li><a href="' . esc_url( $cri_link['url'] ) . '" rel="noopener">' . esc_html( $cri_link['label'] ) . '</a></li>';
 				}
-				echo '</ul>';
+				echo '</ul></nav>';
 			}
 			?>
 		</div>

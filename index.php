@@ -13,7 +13,7 @@ get_header();
 	<?php if ( have_posts() ) : ?>
 		<div class="card-grid">
 			<?php while ( have_posts() ) : the_post(); ?>
-				<?php get_template_part( 'template-parts/card' ); ?>
+				<?php get_template_part( 'template-parts/card', null, array( 'heading' => 'h2' ) ); ?>
 			<?php endwhile; ?>
 		</div>
 		<?php the_posts_pagination( array( 'mid_size' => 2 ) ); ?>
