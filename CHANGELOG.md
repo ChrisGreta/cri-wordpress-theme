@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.3 — 21 décembre 2026
+
+- Partenaires : le champ ACF « Drapeau (SVG) » (flag-svg) est désormais prioritaire pour le petit drapeau des cartes et les drapeaux de la fiche partenaire. S'il est vide, le drapeau local du pays issu de flag-icons reste utilisé en repli.
+
 ## 1.7.2 — 21 décembre 2026
 
 - Partenaires : second lot de présentations courtes issues des sites officiels ; le fichier import/partner-profiles.json couvre désormais 180 fiches, toujours sans écraser une description existante. La mise à jour du thème réapplique automatiquement les nouveaux profils aux partenaires dont description_courte est vide.

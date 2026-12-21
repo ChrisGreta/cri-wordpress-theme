@@ -196,10 +196,18 @@ $cri_meta = array_filter( $cri_meta );
 					foreach ( $cri_terms as $cri_term ) {
 							echo '<li class="chip">';
 							if ( 'pays' === $cri_tax ) {
-									$cri_code = cri_country_code_from_term( $cri_term );
-									if ( $cri_code ) {
-											echo cri_flag_svg( $cri_code, array( 'class' => 'cri-flag--chip', 'label' => '' ) ); // phpcs:ignore
-									}
+								$cri_chip_flag = '';
+								if ( 'partenaire' === get_post_type( $cri_id ) && function_exists( 'cri_partner_flag_html' ) ) {
+										$cri_chip_flag = cri_partner_flag_html( $cri_id, array( 'class' => 'cri-flag--chip', 'label' => '' ) );
+								} else {
+										$cri_code = cri_country_code_from_term( $cri_term );
+										if ( $cri_code ) {
+												$cri_chip_flag = cri_flag_svg( $cri_code, array( 'class' => 'cri-flag--chip', 'label' => '' ) );
+										}
+								}
+								if ( $cri_chip_flag ) {
+										echo $cri_chip_flag; // phpcs:ignore WordPress.Security.EscapeOutput -- Drapeau local ou champ ACF.
+								}
 							}
 							echo '<a href="' . esc_url( get_term_link( $cri_term ) ) . '">' . esc_html( $cri_term->name ) . '</a></li>';
 					}
@@ -221,11 +229,15 @@ $cri_meta = array_filter( $cri_meta );
 								if ( ! $cri_pt || 'partenaire' !== $cri_pt->post_type ) {
 										continue;
 								}
-								$cri_pt_pays = get_the_terms( $cri_pid, 'pays' );
-								$cri_pt_code = ( $cri_pt_pays && ! is_wp_error( $cri_pt_pays ) ) ? cri_country_code_from_term( $cri_pt_pays[0] ) : '';
+								$cri_pt_flag = function_exists( 'cri_partner_flag_html' ) ? cri_partner_flag_html( $cri_pid, array( 'label' => '' ) ) : '';
+								if ( ! $cri_pt_flag ) {
+										$cri_pt_pays = get_the_terms( $cri_pid, 'pays' );
+										$cri_pt_code = ( $cri_pt_pays && ! is_wp_error( $cri_pt_pays ) ) ? cri_country_code_from_term( $cri_pt_pays[0] ) : '';
+										$cri_pt_flag = $cri_pt_code ? cri_flag_svg( $cri_pt_code, array( 'label' => '' ) ) : '';
+								}
 								?>
 								<li>
-									<?php echo $cri_pt_code ? cri_flag_svg( $cri_pt_code, array( 'label' => '' ) ) : ''; // phpcs:ignore ?>
+									<?php echo $cri_pt_flag; // phpcs:ignore WordPress.Security.EscapeOutput -- Drapeau local ou champ ACF. ?>
 									<a href="<?php echo esc_url( get_permalink( $cri_pid ) ); ?>"><?php echo esc_html( get_the_title( $cri_pid ) ); ?></a>
 								</li>
 							<?php endforeach; ?>

@@ -2,7 +2,7 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI × Greta Auvergne.
 
-Version courante : **1.7.2** — voir CHANGELOG.md.
+Version courante : **1.7.3** — voir CHANGELOG.md.
 
 ## Palette et design
 
@@ -56,7 +56,7 @@ Les types de publication, taxonomies et groupes de champs sont versionnés en Lo
 
 ## Annuaire des partenaires et API
 
-La page /partenaires/ liste les partenaires avec filtres GET pays et nature (slug ou code pays ISO). Chaque carte affiche un petit drapeau SVG en haut à droite (paquet local flag-icons, aucun appel externe). Le pays est renseigné par import/partner-profiles.json : codes pays de l’ancienne liste Drupal et repli sur le ccTLD du site officiel. Une migration automatique à la mise à jour du thème crée les termes et rattache les fiches existantes sans écraser un pays déjà saisi. Le filtre Nature n’est affiché que si la taxonomie contient des termes.
+La page /partenaires/ liste les partenaires avec filtres GET pays et nature (slug ou code pays ISO). Chaque carte affiche un petit drapeau SVG en haut à droite : le champ ACF « Drapeau (SVG) » (flag-svg) est prioritaire, avec le drapeau local du pays (paquet flag-icons, aucun appel externe) en repli lorsqu’il est vide. Le pays est renseigné par import/partner-profiles.json : codes pays de l’ancienne liste Drupal et repli sur le ccTLD du site officiel. Une migration automatique à la mise à jour du thème crée les termes et rattache les fiches existantes sans écraser un pays déjà saisi. Le filtre Nature n’est affiché que si la taxonomie contient des termes.
 
 Le même fichier contient une présentation très courte en français pour 180 partenaires dont le site officiel a pu être lu. Elle est enregistrée dans description_courte à l’import et sur les fiches existantes si ce champ est vide, afin de respecter les corrections manuelles.
 

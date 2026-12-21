@@ -15,6 +15,7 @@ if ( ! $cri_desc ) {
 }
 $cri_flag       = '';
 $cri_flag_label = '';
+$cri_flag_html  = '';
 if ( 'partenaire' === $cri_type ) {
 		if ( function_exists( 'cri_partner_country_code' ) ) {
 				$cri_flag = cri_partner_country_code( get_the_ID() );
@@ -27,16 +28,22 @@ if ( 'partenaire' === $cri_type ) {
 		if ( $cri_flag ) {
 				$cri_flag_label = function_exists( 'cri_partner_country_name' ) ? cri_partner_country_name( $cri_flag ) : strtoupper( $cri_flag );
 		}
+		$cri_flag_alt = $cri_flag_label ? sprintf( 'Pays : %s', $cri_flag_label ) : 'Drapeau du partenaire';
+		if ( function_exists( 'cri_partner_flag_html' ) ) {
+				$cri_flag_html = cri_partner_flag_html( get_the_ID(), array( 'class' => 'cri-flag--badge', 'label' => $cri_flag_alt ) );
+		} elseif ( $cri_flag ) {
+				$cri_flag_html = cri_flag_svg( $cri_flag, array( 'class' => 'cri-flag--badge', 'label' => $cri_flag_alt ) );
+		}
 }
-$cri_card_classes = 'card card--' . $cri_type . ( $cri_flag ? ' card--has-flag' : '' );
+$cri_card_classes = 'card card--' . $cri_type . ( $cri_flag_html ? ' card--has-flag' : '' );
 ?>
 <article <?php post_class( $cri_card_classes ); ?>>
 	<a class="card__link" href="<?php the_permalink(); ?>">
 		<?php if ( has_post_thumbnail() ) : ?>
 			<div class="card__media"><?php the_post_thumbnail( 'cri-card', array( 'loading' => 'lazy' ) ); ?></div>
 		<?php endif; ?>
-		<?php if ( $cri_flag ) : ?>
-			<span class="card__flag" title="<?php echo esc_attr( $cri_flag_label ); ?>"><?php echo cri_flag_svg( $cri_flag, array( 'class' => 'cri-flag--badge', 'label' => sprintf( 'Pays : %s', $cri_flag_label ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- SVG du paquet local. ?></span>
+		<?php if ( $cri_flag_html ) : ?>
+			<span class="card__flag" title="<?php echo esc_attr( $cri_flag_label ? $cri_flag_label : 'Drapeau du partenaire' ); ?>"><?php echo $cri_flag_html; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG local ou image du champ ACF. ?></span>
 		<?php endif; ?>
 		<div class="card__body">
 			<p class="card__type"><?php echo esc_html( cri_type_label( $cri_type ) ); ?></p>

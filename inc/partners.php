@@ -154,6 +154,63 @@ function cri_partner_country_code( $post_id ) {
 }
 
 /**
+ * Rendu du drapeau d'un partenaire : champ ACF « Drapeau (SVG) » prioritaire,
+ * puis drapeau local du pays en repli.
+ *
+ * @param int   $post_id Identifiant du partenaire.
+ * @param array $args    class, label.
+ * @return string HTML du drapeau ou chaîne vide.
+ */
+function cri_partner_flag_html( $post_id, $args = array() ) {
+		$args  = wp_parse_args(
+				$args,
+				array(
+						'class' => '',
+						'label' => '',
+				)
+		);
+		$class = trim( 'cri-flag ' . $args['class'] );
+		$label = trim( (string) $args['label'] );
+		$raw   = function_exists( 'get_field' ) ? get_field( 'flag-svg', $post_id, false ) : get_post_meta( $post_id, 'flag-svg', true );
+		$id    = 0;
+		$url   = '';
+		if ( is_array( $raw ) ) {
+				$id  = isset( $raw['ID'] ) ? (int) $raw['ID'] : ( isset( $raw['id'] ) ? (int) $raw['id'] : 0 );
+				$url = isset( $raw['url'] ) ? (string) $raw['url'] : '';
+		} elseif ( is_numeric( $raw ) ) {
+				$id = (int) $raw;
+		} elseif ( is_string( $raw ) ) {
+				$raw = trim( $raw );
+				if ( ctype_digit( $raw ) ) {
+						$id = (int) $raw;
+				} else {
+						$url = $raw;
+				}
+		}
+		$html = '';
+		if ( $id ) {
+				$html = wp_get_attachment_image(
+						$id,
+						'full',
+						false,
+						array(
+								'class'   => $class,
+								'alt'     => $label,
+								'loading' => 'lazy',
+						)
+				);
+		}
+		if ( ! $html && $url ) {
+				$html = '<img class="' . esc_attr( $class ) . '" src="' . esc_url( $url ) . '" alt="' . esc_attr( $label ) . '" width="24" height="18" loading="lazy" decoding="async">';
+		}
+		if ( $html ) {
+				return $html;
+		}
+		$code = cri_partner_country_code( $post_id );
+		return $code ? cri_flag_svg( $code, array( 'class' => $args['class'], 'label' => $label ) ) : '';
+}
+
+/**
  * Applique pays et présentation courte à un partenaire sans écraser l'existant.
  *
  * @param int $post_id Identifiant du partenaire.
