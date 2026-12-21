@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.34 — 21 décembre 2026
+
+- Guide & import CRI : ajout de la ligne « Prochaine exécution du cron » dans le tableau État, juste sous la version du thème, avec l’heure du prochain passage toutes les 5 minutes et le délai restant.
+
 ## 1.7.33 — 21 décembre 2026
 
 - Vérificateur de liens : nouvelle fonction de correction « Corriger les liens » (par contenu ou par type) et fonction `cri_link_checker_fix_all()`. Elle remplace les liens redirigés vers une page valide et récupère les anciens fichiers Drupal depuis les dossiers locaux copiés par FTP (`cri-import-media`, `files`, `files/public`, `public`, `sites/default/files`), les ajoute à la médiathèque et remplace les liens. Après traitement, le contenu passe au statut « Corrigé » ; s’il reste des erreurs, il passe en « À vérifier ».

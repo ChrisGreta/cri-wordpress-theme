@@ -1338,6 +1338,13 @@ function cri_import_admin_page() {
 		}
 		echo '<h2>État</h2><table class="widefat striped" style="max-width:900px"><tbody>';
 		echo '<tr><th style="width:260px">Version du thème</th><td>' . esc_html( $status['version'] ) . '</td></tr>';
+		$now_cron   = (int) time();
+		$next_cron  = ( (int) floor( $now_cron / 300 ) + 1 ) * 300;
+		$delay_cron = max( 0, $next_cron - $now_cron );
+		$delay_text = $delay_cron >= 60
+			? sprintf( 'dans %d min %02d s', (int) floor( $delay_cron / 60 ), (int) ( $delay_cron % 60 ) )
+			: sprintf( 'dans %d s', $delay_cron );
+		echo '<tr><th>Prochaine exécution du cron</th><td>' . esc_html( wp_date( 'd/m/Y H:i:s', $next_cron ) . ' (' . $delay_text . ')' ) . '</td></tr>';
 		echo '<tr><th>Contenus dans le paquet</th><td>' . esc_html( $status['nodes'] ) . ' nœuds</td></tr>';
 		echo '<tr><th>Dossier média attendu</th><td><code>' . esc_html( $status['source'] ) . '</code> — ' . ( $status['source_exists'] ? 'présent' : 'absent' ) . '</td></tr>';
 		echo '<tr><th>Fichiers référencés</th><td>' . esc_html( $status['referenced'] ) . ' référencés, ' . esc_html( $status['present'] ) . ' présents dans le dossier</td></tr>';
