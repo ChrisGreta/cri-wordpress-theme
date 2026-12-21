@@ -2,13 +2,14 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI.
 
-Version courante : **1.2.0** — voir CHANGELOG.md.
+Version courante : **1.3.0** — voir CHANGELOG.md.
 
 ## Prérequis
 
 - WordPress 6.4+ (testé jusqu'à 6.8), PHP 8.1+.
 - Extension PHP DOM pour le nettoyage HTML de l'import (activée par défaut sur o2switch).
 - Advanced Custom Fields (gratuit ou pro) conseillé pour éditer confortablement les champs ; sans ACF le thème et l'import fonctionnent, les champs restent des métadonnées.
+- SEOPress (gratuit ou Pro) conseillé pour gérer titres, métas, Open Graph, X, sitemap XML et données structurées. Le thème prépare les métadonnées natives _seopress_* même avant l'installation du plugin et assure un affichage de repli.
 - WP-CLI facultatif : l'outil d'import existe aussi dans l'administration.
 
 ## Installation et déploiement
@@ -63,8 +64,9 @@ Paquet local flag-icons (https://flagicons.lipis.dev/, licence MIT), 278 drapeau
 Accès : Apparence > Guide & import CRI (ou Outils). Le guide affiche ce README et le journal des versions.
 
 1. Activer le thème.
-2. Déposer le dossier des médias à la racine du site : /home/dstj2742/new.conseil-recherche-innovation.net/cri-import-media/ en conservant l'arborescence public/... (ex. public/projets/logos/logo.png). Le dossier est protégé par .htaccess et à supprimer après import.
-3. Cliquer « Lancer l'import » ou exécuter wp cri-import run.
+2. Installer et activer SEOPress (recommandé) : l’import remplira ses champs natifs ; sinon les métadonnées sont tout de même préparées pour une activation ultérieure.
+3. Déposer le dossier des médias à la racine du site : /home/dstj2742/new.conseil-recherche-innovation.net/cri-import-media/ en conservant l'arborescence public/... (ex. public/projets/logos/logo.png). Le dossier est protégé par .htaccess et à supprimer après import.
+4. Cliquer « Lancer l'import » ou exécuter wp cri-import run. Les métadonnées SEO sont générées dans la foulée.
 
 La carte import/cri-media-map.json recense 627 fichiers publics et aequus : chaque entrée donne l'ancien nom (éventuellement mojibake), l'ancien chemin relatif, le fid, le type MIME, la taille et le nouveau chemin ASCII sans accent, espace ni parenthèse. L'importeur retrouve le fichier source sous son nom correct, sous sa variante mojibake ou sous une variante Unicode, puis le copie dans wp-content/uploads/cri-import/ avec le nom assaini. Les collisions sont résolues par suffixe de fid (ex. logo-714.png). Les liens src et href internes vers /sites/default/files/ sont réécrits vers les nouveaux attachments.
 
@@ -78,6 +80,7 @@ Commandes WP-CLI :
 - wp cri-import run [--batch=drupal7] [--dry-run] [--skip-media]
 - wp cri-import media [--source=/chemin] [--all] [--dry-run]
 - wp cri-import rollback --batch=drupal7
+- wp cri-import seo [--batch=drupal7]
 
 Par défaut l'import média parcourt les 627 entrées de la carte. L'option --all ajoute les fichiers supplémentaires trouvés sur le disque et les nettoie à la volée. Si une version antérieure du thème a déjà importé des médias sous leurs anciens noms, utiliser « Annuler l’import » puis relancer l'import pour appliquer les nouveaux chemins.
 
@@ -89,7 +92,7 @@ Limites connues du dump : 23 logos et 26 documents référencés par des fid abs
 - front-page.php, page.php, single.php, single-projet.php, single-creation.php, single-actualite.php, single-article.php, single-partenaire.php
 - archive.php, archive-projet.php, archive-creation.php, archive-actualite.php, archive-article.php, archive-partenaire.php, search.php, 404.php
 - template-parts/card.php, template-parts/content-single.php
-- inc/post-types.php, inc/acf-fields.php, inc/media-library.php, inc/rest.php, inc/flags.php, inc/flags-pack.php, inc/importer.php
+- inc/post-types.php, inc/acf-fields.php, inc/media-library.php, inc/seo.php, inc/rest.php, inc/flags.php, inc/flags-pack.php, inc/importer.php
 - import/cri-content.json, import/cri-media-map.json, import/redirections-301.csv, import/plan-redirections-301.csv
 - assets/css/main.css, assets/css/flags.css
 
@@ -103,6 +106,21 @@ Les médias restent rangés dans wp-content/uploads/cri-import/ selon l'arboresc
 - **Format** : PDF, Image, Audio, Vidéo, Document, Archive, Autre.
 
 À l'activation de la version 1.2.0 ou à la première visite d'administration, les 627 médias déjà importés sont réindexés automatiquement. Le bouton « Réindexer les taxonomies des médias » permet de relancer l'opération. Si Media Library Assistant est actif, ses options de taxonomie sont configurées automatiquement : colonnes, édition en masse, recherche de termes et filtre de liste sur Projet média. La médiathèque native propose aussi quatre filtres combinables (Projet, Période, Année, Format) et les colonnes correspondantes. Aucune URL de fichier n'est modifiée : le plan de redirections reste inchangé.
+
+## SEO, SEOPress et enrichissement des métadonnées
+
+Le thème écrit les métadonnées directement dans les clés natives de SEOPress, tout en restant lisible et modifiable dans l’administration du plugin :
+
+- `_seopress_titles_title` et `_seopress_titles_desc` : titre et meta description ;
+- `_seopress_social_fb_title`, `_seopress_social_fb_desc`, `_seopress_social_fb_img` et dimensions/pièce jointe : Open Graph ;
+- `_seopress_social_twitter_title`, `_seopress_social_twitter_desc`, `_seopress_social_twitter_img` : carte X/Twitter ;
+- `_seopress_analysis_target_kw` : mots-clés de travail pour l’analyse de contenu.
+
+À chaque import, `cri_seo_sync_all()` traite les 34 contenus, les partenaires créés et les termes des taxonomies thème, cofinancement, type de création, pays et nature. Les titres suivent `Titre — Type | CRI` lorsque la longueur le permet (sinon `Titre | CRI`, puis le titre seul). Les descriptions reprennent la description courte importée, puis l’extrait ou le contenu nettoyé, avec une phrase de repli par type. L’image de partage est l’image mise en avant ; le logo personnalisé ou l’icône du site sert d’image par défaut.
+
+Les valeurs générées sont mémorisées dans `_cri_seo_generated`. Si une valeur est modifiée à la main dans SEOPress, elle diffère de cet instantané : le thème la conserve et ne la réécrit plus. Le bouton « Régénérer les métadonnées SEO » (ou `wp cri-import seo`) complète uniquement les champs vides ou encore automatiques. L’ancien réglage Drupal est repris pour l’accueil : titre de marque et description historique « Le CRI (Conseil, Recherche, Innovation) est le laboratoire pédagogique du Greta du Velay spécialisé en ingénierie de formation. ».
+
+Après l’import, dans SEOPress : terminer l’assistant, vérifier que titres/métas, Open Graph, X et sitemap XML sont activés, puis renseigner l’identité Organisation (nom, logo, réseaux) pour les données structurées. Le thème ne modifie pas les réglages globaux du plugin. Si SEOPress n’est pas encore actif, le thème affiche lui-même les balises meta description, Open Graph et X de base à partir des mêmes métadonnées.
 
 ## Redirections 301
 

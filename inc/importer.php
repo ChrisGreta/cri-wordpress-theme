@@ -887,6 +887,10 @@ function cri_import_run( $args = array() ) {
 				}
 		}
 
+		if ( function_exists( 'cri_seo_sync_all' ) ) {
+				$report['seo'] = cri_seo_sync_all( $batch );
+		}
+
 		update_option( 'cri_import_last_batch', $batch );
 		update_option( 'cri_import_last_report', $report );
 		update_option( 'cri_import_last_time', current_time( 'mysql' ) );
@@ -968,6 +972,8 @@ function cri_import_status() {
 				'present'        => $present,
 				'last_batch'     => get_option( 'cri_import_last_batch', '' ),
 				'last_time'      => get_option( 'cri_import_last_time', '' ),
+				'seopress_active' => function_exists( 'cri_seo_seopress_active' ) ? cri_seo_seopress_active() : false,
+				'seo_last_sync'  => get_option( 'cri_seo_last_sync', array() ),
 				'counts'         => $counts,
 		);
 }
@@ -1013,6 +1019,16 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 						$report = cri_import_rollback( $assoc['batch'] ?? 'drupal7' );
 						WP_CLI::line( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) );
 				}
+				/**
+				 * Génère les métadonnées SEO (SEOPress).
+				 *
+				 * ## OPTIONS
+				 * [--batch=<lot>]
+				 */
+				public function seo( $args, $assoc ) {
+						$report = cri_seo_sync_all( $assoc['batch'] ?? 'drupal7' );
+						WP_CLI::line( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) );
+				}
 		}
 		WP_CLI::add_command( 'cri-import', 'CRI_Import_CLI_Command' );
 }
@@ -1037,6 +1053,9 @@ function cri_import_admin_page() {
 				} elseif ( 'media_terms' === $action ) {
 						$report = function_exists( 'cri_media_sync_all' ) ? cri_media_sync_all() : array();
 						$notice = '<p><strong>Taxonomies des médias réindexées.</strong></p><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre>';
+				} elseif ( 'seo' === $action ) {
+						$report = function_exists( 'cri_seo_sync_all' ) ? cri_seo_sync_all() : array();
+						$notice = '<p><strong>Métadonnées SEO générées.</strong></p><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre>';
 				} elseif ( 'rollback' === $action ) {
 						$report = cri_import_rollback();
 						$notice = '<p><strong>Import annulé.</strong></p><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre>';
@@ -1056,6 +1075,11 @@ function cri_import_admin_page() {
 		echo '<tr><th>Dernier import</th><td>' . esc_html( $status['last_batch'] ? $status['last_batch'] . ' le ' . $status['last_time'] : 'aucun' ) . '</td></tr>';
 		$mla_active = function_exists( 'cri_media_mla_active' ) && cri_media_mla_active();
 		echo '<tr><th>Media Library Assistant</th><td>' . ( $mla_active ? 'actif — taxonomies CRI ajoutées à son écran Assistant' : 'non détecté — filtres natifs actifs' ) . '</td></tr>';
+		echo '<tr><th>SEOPress</th><td>' . ( $status['seopress_active'] ? 'actif — métadonnées natives _seopress_* utilisées' : 'non détecté — les métadonnées sont préparées et un affichage de repli est assuré' ) . '</td></tr>';
+		if ( ! empty( $status['seo_last_sync']['time'] ) ) {
+				$seo_sync = $status['seo_last_sync'];
+				echo '<tr><th>Métadonnées SEO</th><td>' . esc_html( (int) $seo_sync['posts'] . ' contenus et ' . (int) $seo_sync['terms'] . ' termes traités le ' . $seo_sync['time'] . ' — ' . (int) ( $seo_sync['updated'] + $seo_sync['term_updated'] ) . ' champs mis à jour, ' . (int) ( $seo_sync['kept'] + $seo_sync['term_kept'] ) . ' valeurs personnalisées conservées' ) . '</td></tr>';
+		}
 		$last_sync = get_option( 'cri_media_last_sync', array() );
 		if ( is_array( $last_sync ) && ! empty( $last_sync['attachments'] ) ) {
 				echo '<tr><th>Taxonomies médias</th><td>' . esc_html( $last_sync['attachments'] . ' médias indexés le ' . ( $last_sync['time'] ?? '' ) . ' — ' . $last_sync['project_assigned'] . ' rattachés à un projet' ) . '</td></tr>';
@@ -1079,6 +1103,9 @@ function cri_import_admin_page() {
 		echo '<form method="post" style="margin-bottom:1em">';
 		wp_nonce_field( 'cri_import_action' );
 		echo '<input type="hidden" name="cri_action" value="media_terms"><button type="submit" class="button">Réindexer les taxonomies des médias</button> <span class="description">Projet, période quinquennale, année et format — compatibles Media Library Assistant.</span></form>';
+		echo '<form method="post" style="margin-bottom:1em">';
+		wp_nonce_field( 'cri_import_action' );
+		echo '<input type="hidden" name="cri_action" value="seo"><button type="submit" class="button">Régénérer les métadonnées SEO</button> <span class="description">Titres, descriptions, Open Graph, X et mots-clés cibles dans les champs SEOPress. Les valeurs modifiées manuellement sont conservées.</span></form>';
 		echo '<form method="post" onsubmit="return confirm(\'Supprimer tous les contenus, médias et termes créés par le lot drupal7 ?\');">';
 		wp_nonce_field( 'cri_import_action' );
 		echo '<input type="hidden" name="cri_action" value="rollback"><button type="submit" class="button button-link-delete">Annuler l’import</button> <span class="description">Supprime le lot drupal7 (posts, médias, termes) et ses correspondances.</span></form>';

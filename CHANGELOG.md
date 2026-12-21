@@ -1,5 +1,15 @@
 # Journal des versions — thème CRI
 
+## 1.3.0 — 21 décembre 2026
+
+- SEO : nouveau module inc/seo.php compatible SEOPress. À l’import, chaque contenu importé reçoit un titre SEO, une meta description, les titres et descriptions Open Graph et X, une image sociale issue de l’image mise en avant, des mots-clés cibles et les dimensions de l’image.
+- Meta descriptions : priorité à la description courte importée, puis au contenu, au HTML Drupal d’origine et à une phrase de repli par type. Les titres suivent le format Titre — Type | CRI lorsque la longueur le permet.
+- Taxonomies : titres et descriptions SEO générés pour les termes thème, cofinancement, type de création, pays et nature.
+- Protection des modifications : un instantané _cri_seo_generated empêche l’import et le bouton de régénération d’écraser une valeur éditée manuellement dans SEOPress.
+- Page d’accueil : titre de marque et description historique du CRI repris dans les filtres SEOPress ; balises de repli meta description, Open Graph et X si SEOPress n’est pas encore actif.
+- Administration : état SEOPress et dernière synchronisation SEO affichés dans Apparence > Guide & import CRI ; bouton « Régénérer les métadonnées SEO » et commande WP-CLI wp cri-import seo.
+- Aucune URL modifiée : les 855 règles du plan de redirections 301 restent inchangées.
+
 ## 1.2.0 — 21 décembre 2026
 
 - Médiathèque : quatre taxonomies d'attachement compatibles Media Library Assistant — Projet média (hiérarchique), Période quinquennale, Année et Format (PDF, Image, Audio, Vidéo, Document, Archive, Autre).
