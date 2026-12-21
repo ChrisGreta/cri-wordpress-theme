@@ -15,11 +15,11 @@ $cri_meta  = array();
 if ( 'projet' === $cri_type ) {
 		$cri_statut = get_post_meta( $cri_id, 'statut', true );
 		if ( $cri_statut ) {
-				$cri_meta['Statut'] = 'en_cours' === $cri_statut ? 'En cours' : 'Terminé';
+				$cri_meta['Statut'] = function_exists( 'cri_project_statut_label' ) ? cri_project_statut_label( $cri_statut ) : ( 'en_cours' === $cri_statut ? 'En cours' : 'Terminé' );
 		}
 		$cri_periode = get_post_meta( $cri_id, 'periode', true );
 		if ( $cri_periode ) {
-				$cri_meta['Période'] = $cri_periode;
+				$cri_meta['Période'] = function_exists( 'cri_project_period_label' ) ? cri_project_period_label( $cri_periode ) : $cri_periode;
 		}
 		$cri_logo_exp = get_post_meta( $cri_id, 'logo_explicite', true );
 		$cri_logo_map = array( 'logo_explicite' => 'Logo explicite', 'logo_nonexplicite' => 'Logo non explicite', 'logo_absent' => 'Sans logo' );
@@ -214,38 +214,41 @@ $cri_meta = array_filter( $cri_meta );
 					echo '</ul></div>';
 			}
 			?>
-			<?php
-			$cri_partenaires = get_post_meta( $cri_id, 'partenaires', true );
-			if ( $cri_partenaires && is_array( $cri_partenaires ) ) :
-				$cri_partenaires = array_filter( array_map( 'intval', $cri_partenaires ) );
-				if ( $cri_partenaires ) :
-					?>
-					<div class="partner-list">
-						<p class="chip-group__label">Partenaires</p>
-						<ul class="partner-list__items">
-							<?php foreach ( $cri_partenaires as $cri_pid ) : ?>
-								<?php
-								$cri_pt = get_post( $cri_pid );
-								if ( ! $cri_pt || 'partenaire' !== $cri_pt->post_type ) {
-										continue;
-								}
-								$cri_pt_flag = function_exists( 'cri_partner_flag_html' ) ? cri_partner_flag_html( $cri_pid, array( 'label' => '' ) ) : '';
-								if ( ! $cri_pt_flag ) {
-										$cri_pt_pays = get_the_terms( $cri_pid, 'pays' );
-										$cri_pt_code = ( $cri_pt_pays && ! is_wp_error( $cri_pt_pays ) ) ? cri_country_code_from_term( $cri_pt_pays[0] ) : '';
-										$cri_pt_flag = $cri_pt_code ? cri_flag_svg( $cri_pt_code, array( 'label' => '' ) ) : '';
-								}
-								?>
-								<li>
-									<?php echo $cri_pt_flag; // phpcs:ignore WordPress.Security.EscapeOutput -- Drapeau local ou champ ACF. ?>
-									<a href="<?php echo esc_url( get_permalink( $cri_pid ) ); ?>"><?php echo esc_html( get_the_title( $cri_pid ) ); ?></a>
-								</li>
-							<?php endforeach; ?>
-						</ul>
-					</div>
-				<?php endif; ?>
-			<?php endif; ?>
 		</aside>
 	</div>
+	<?php
+	if ( 'projet' === $cri_type ) :
+		$cri_partenaires = get_post_meta( $cri_id, 'partenaires', true );
+		if ( ! $cri_partenaires ) {
+			$cri_partenaires = cri_field( 'partenaires', $cri_id );
+		}
+		if ( $cri_partenaires && is_array( $cri_partenaires ) ) :
+			$cri_partenaires = array_unique( array_filter( array_map( 'intval', $cri_partenaires ) ) );
+			if ( $cri_partenaires ) :
+				$cri_partners_query = new WP_Query(
+					array(
+						'post_type'      => 'partenaire',
+						'post_status'    => 'publish',
+						'post__in'       => array_values( $cri_partenaires ),
+						'posts_per_page' => -1,
+						'orderby'        => 'post__in',
+					)
+				);
+				if ( $cri_partners_query->have_posts() ) :
+					?>
+					<section class="single-block single-partners" aria-labelledby="cri-projet-partenaires">
+						<h2 id="cri-projet-partenaires" class="single-block__title">Partenaires</h2>
+						<div class="card-grid">
+							<?php while ( $cri_partners_query->have_posts() ) : $cri_partners_query->the_post(); ?>
+								<?php get_template_part( 'template-parts/card', null, array( 'heading' => 'h3', 'show_desc' => false ) ); ?>
+							<?php endwhile; wp_reset_postdata(); ?>
+						</div>
+					</section>
+					<?php
+				endif;
+			endif;
+		endif;
+	endif;
+	?>
 </article>
 <?php if ( comments_open() || get_comments_number() ) : comments_template(); endif; ?>

@@ -155,6 +155,56 @@ function cri_type_label( $type = null ) {
 }
 
 /**
+ * Libellé lisible d'un statut de projet.
+ *
+ * @param string $statut Statut ACF.
+ * @return string
+ */
+function cri_project_statut_label( $statut ) {
+	$labels = array(
+		'en_cours' => 'En cours',
+		'termine'  => 'Terminé',
+	);
+	return isset( $labels[ $statut ] ) ? $labels[ $statut ] : (string) $statut;
+}
+
+/**
+ * Normalise l'affichage d'une période de projet.
+ *
+ * @param string $periode Période saisie.
+ * @return string
+ */
+function cri_project_period_label( $periode ) {
+	$periode = trim( (string) $periode );
+	if ( '' === $periode ) {
+		return '';
+	}
+	return preg_replace( '/\s*[-–—]\s*/u', '-', $periode );
+}
+
+/**
+ * Années de début des projets publiés, de la plus récente à la plus ancienne.
+ *
+ * @return array Année => année.
+ */
+function cri_project_years() {
+	static $years = null;
+	if ( null !== $years ) {
+		return $years;
+	}
+	global $wpdb;
+	$values = $wpdb->get_col( "SELECT DISTINCT pm.meta_value FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE p.post_type = 'projet' AND p.post_status = 'publish' AND pm.meta_key = 'periode' AND pm.meta_value <> ''" );
+	$years  = array();
+	foreach ( (array) $values as $value ) {
+		if ( preg_match( '/^\s*(\d{4})/', (string) $value, $match ) ) {
+			$years[ $match[1] ] = $match[1];
+		}
+	}
+	krsort( $years, SORT_NUMERIC );
+	return $years;
+}
+
+/**
  * Archives des types de contenu : tri par date décroissante.
  */
 add_action(

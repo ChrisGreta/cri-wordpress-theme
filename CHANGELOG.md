@@ -1,5 +1,10 @@
 # Journal des versions — thème CRI
 
+## 1.7.5 — 21 décembre 2026
+
+- Projets : badges de statut et de période sur les cartes, avec filtres correspondants dans l’archive.
+- Fiche projet : partenaires présentés en cartes sans description, sous le contenu principal.
+
 ## 1.7.4 — 21 décembre 2026
 
 - Archives : nettoyage des balises HTML dans le titre d’archive (les balises `<span>` de WordPress s’affichaient en clair sur les archives de taxonomie).

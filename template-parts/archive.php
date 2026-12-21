@@ -16,6 +16,8 @@ $cri_filter_defs = array(
 	'projet'   => array(
 		'theme'         => array( 'label' => 'Thématique', 'all' => 'Toutes les thématiques' ),
 		'cofinancement' => array( 'label' => 'Co-financement', 'all' => 'Tous les co-financements' ),
+		'statut'        => array( 'label' => 'Statut', 'all' => 'Tous les statuts', 'meta_key' => 'statut', 'options' => array( 'en_cours' => 'En cours', 'termine' => 'Terminé' ) ),
+		'annee'         => array( 'label' => 'Année', 'all' => 'Toutes les années', 'meta_key' => 'periode', 'year_start' => true ),
 	),
 	'creation' => array(
 		'theme'         => array( 'label' => 'Thématique', 'all' => 'Toutes les thématiques' ),
@@ -56,19 +58,40 @@ if ( $cri_filters ) {
 		'orderby'        => 'date',
 		'order'          => 'DESC',
 	);
-	$cri_tax_query = array();
-	foreach ( $cri_filters as $cri_tax_name => $cri_conf ) {
-		$cri_param = 'f_' . $cri_tax_name;
+	$cri_tax_query  = array();
+	$cri_meta_query = array();
+	foreach ( $cri_filters as $cri_filter_key => $cri_conf ) {
+		$cri_param = 'f_' . $cri_filter_key;
 		$cri_raw   = isset( $_GET[ $cri_param ] ) && is_string( $_GET[ $cri_param ] ) ? wp_unslash( $_GET[ $cri_param ] ) : '';
 		$cri_val   = sanitize_title( $cri_raw );
-		$cri_selected[ $cri_tax_name ] = $cri_val;
+		$cri_selected[ $cri_filter_key ] = $cri_val;
 		if ( $cri_val ) {
-			$cri_active      = true;
-			$cri_tax_query[] = array(
-				'taxonomy' => $cri_tax_name,
-				'field'    => 'slug',
-				'terms'    => array( $cri_val ),
-			);
+			$cri_active = true;
+			if ( isset( $cri_conf['meta_key'] ) ) {
+				if ( ! empty( $cri_conf['year_start'] ) ) {
+					if ( ! preg_match( '/^\d{4}$/', $cri_val ) ) {
+						$cri_selected[ $cri_filter_key ] = '';
+						continue;
+					}
+					$cri_meta_query[] = array(
+						'key'     => $cri_conf['meta_key'],
+						'value'   => '^' . $cri_val . '([^0-9]|$)',
+						'compare' => 'REGEXP',
+					);
+				} else {
+					$cri_meta_query[] = array(
+						'key'     => $cri_conf['meta_key'],
+						'value'   => $cri_val,
+						'compare' => '=',
+					);
+				}
+			} else {
+				$cri_tax_query[] = array(
+					'taxonomy' => $cri_filter_key,
+					'field'    => 'slug',
+					'terms'    => array( $cri_val ),
+				);
+			}
 		}
 	}
 	$cri_search_raw = isset( $_GET['recherche'] ) && is_string( $_GET['recherche'] ) ? wp_unslash( $_GET['recherche'] ) : '';
@@ -79,6 +102,9 @@ if ( $cri_filters ) {
 	}
 	if ( $cri_tax_query ) {
 		$cri_args['tax_query'] = $cri_tax_query;
+	}
+	if ( $cri_meta_query ) {
+		$cri_args['meta_query'] = $cri_meta_query;
 	}
 	$cri_query = new WP_Query( $cri_args );
 }
@@ -91,28 +117,42 @@ if ( $cri_filters ) {
 	</header>
 	<?php if ( $cri_filters ) : ?>
 		<form class="archive-filters" role="search" aria-label="<?php echo esc_attr( $cri_form_label ); ?>" method="get" action="<?php echo esc_url( $cri_base ); ?>">
-			<?php foreach ( $cri_filters as $cri_tax_name => $cri_conf ) : ?>
+			<?php foreach ( $cri_filters as $cri_filter_key => $cri_conf ) : ?>
 				<?php
-				$cri_terms = get_terms(
-					array(
-						'taxonomy'   => $cri_tax_name,
-						'hide_empty' => true,
-						'orderby'    => 'name',
-						'order'      => 'ASC',
-					)
-				);
-				if ( is_wp_error( $cri_terms ) || ! $cri_terms ) {
+				$cri_options = array();
+				if ( isset( $cri_conf['meta_key'] ) ) {
+					if ( ! empty( $cri_conf['year_start'] ) ) {
+						$cri_options = function_exists( 'cri_project_years' ) ? cri_project_years() : array();
+					} elseif ( ! empty( $cri_conf['options'] ) && is_array( $cri_conf['options'] ) ) {
+						$cri_options = $cri_conf['options'];
+					}
+				} else {
+					$cri_terms = get_terms(
+						array(
+							'taxonomy'   => $cri_filter_key,
+							'hide_empty' => true,
+							'orderby'    => 'name',
+							'order'      => 'ASC',
+						)
+					);
+					if ( ! is_wp_error( $cri_terms ) && $cri_terms ) {
+						foreach ( $cri_terms as $cri_term ) {
+							$cri_options[ $cri_term->slug ] = $cri_term->name;
+						}
+					}
+				}
+				if ( ! $cri_options ) {
 					continue;
 				}
-				$cri_param = 'f_' . $cri_tax_name;
-				$cri_id    = 'cri-filter-' . $cri_type . '-' . $cri_tax_name;
-				$cri_val   = isset( $cri_selected[ $cri_tax_name ] ) ? $cri_selected[ $cri_tax_name ] : '';
+				$cri_param = 'f_' . $cri_filter_key;
+				$cri_id    = 'cri-filter-' . $cri_type . '-' . $cri_filter_key;
+				$cri_val   = isset( $cri_selected[ $cri_filter_key ] ) ? $cri_selected[ $cri_filter_key ] : '';
 				?>
 				<label for="<?php echo esc_attr( $cri_id ); ?>"><?php echo esc_html( $cri_conf['label'] ); ?>
 					<select id="<?php echo esc_attr( $cri_id ); ?>" name="<?php echo esc_attr( $cri_param ); ?>">
 						<option value=""><?php echo esc_html( $cri_conf['all'] ); ?></option>
-						<?php foreach ( $cri_terms as $cri_term ) : ?>
-							<option value="<?php echo esc_attr( $cri_term->slug ); ?>" <?php selected( $cri_val, $cri_term->slug ); ?>><?php echo esc_html( $cri_term->name ); ?></option>
+						<?php foreach ( $cri_options as $cri_option_value => $cri_option_label ) : ?>
+							<option value="<?php echo esc_attr( $cri_option_value ); ?>" <?php selected( $cri_val, (string) $cri_option_value ); ?>><?php echo esc_html( $cri_option_label ); ?></option>
 						<?php endforeach; ?>
 					</select>
 				</label>
@@ -140,8 +180,8 @@ if ( $cri_filters ) {
 		<?php if ( $cri_filters ) : ?>
 			<?php
 			$cri_keep = array( 'recherche' => $cri_search );
-			foreach ( $cri_filters as $cri_tax_name => $cri_conf ) {
-				$cri_keep[ 'f_' . $cri_tax_name ] = isset( $cri_selected[ $cri_tax_name ] ) ? $cri_selected[ $cri_tax_name ] : '';
+			foreach ( $cri_filters as $cri_filter_key => $cri_conf ) {
+				$cri_keep[ 'f_' . $cri_filter_key ] = isset( $cri_selected[ $cri_filter_key ] ) ? $cri_selected[ $cri_filter_key ] : '';
 			}
 			$cri_keep  = array_filter(
 				$cri_keep,
