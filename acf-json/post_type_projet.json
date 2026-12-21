@@ -61,5 +61,6 @@
     },
     "query_var": "post_type_key",
     "can_export": true,
-    "delete_with_user": false
+    "delete_with_user": false,
+    "modified": 1797859503
 }

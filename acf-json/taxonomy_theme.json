@@ -44,5 +44,6 @@
         "with_front": false,
         "rewrite_hierarchical": false
     },
-    "query_var": "taxonomy_key"
+    "query_var": "taxonomy_key",
+    "modified": 1797859503
 }

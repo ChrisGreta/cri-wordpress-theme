@@ -2,6 +2,7 @@
 
 ## 1.5.1 — 21 décembre 2026
 
+- Local JSON : ajout de l’horodatage `modified` aux 14 fichiers pour qu’ACF propose bien la synchronisation lorsqu’un JSON est plus récent que la copie en base.
 - Partenaire : ajout des champs de l’export ACF de référence — compte utilisateur (`account`), nom du contact (`contact-name`), fonction (`function`), e-mail du contact (`contact_mail`), site web (`website`), page Facebook (`facebook_page`) et drapeau SVG (`flag-svg`). Le champ `site_web` est remplacé par `website` dans le groupe, l’import, l’API REST et le gabarit ; `site_web` reste accepté en repli pour les anciennes valeurs.
 - Taxonomie « Langues » (`langue`) rattachée aux partenaires, avec son fichier Local JSON `taxonomy_langue.json`, sa déclaration PHP de repli, l’affichage sur la fiche et les données REST.
 - Liens de contact et page Facebook affichés sur la fiche partenaire ; l’annuaire reste filtrable par pays et nature.
