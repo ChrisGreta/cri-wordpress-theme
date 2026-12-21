@@ -435,9 +435,33 @@ function cri_link_checker_apply_redirect_replacements( $post, $map ) {
 	if ( ! $post || empty( $map ) ) {
 		return $out;
 	}
-	$old_content = (string) $post->post_content;
-	$new_content = cri_link_checker_replace_hrefs( $old_content, $map );
-	if ( $new_content !== $old_content ) {
+	$old_content  = (string) $post->post_content;
+	$new_content  = cri_link_checker_replace_hrefs( $old_content, $map );
+	$content_diff = ( $new_content !== $old_content );
+	$meta_updates = array();
+	foreach ( array_keys( cri_link_checker_meta_fields( $post->post_type ) ) as $key ) {
+		$value = get_post_meta( $post->ID, $key, true );
+		if ( '' === $value || null === $value || array() === $value ) {
+			continue;
+		}
+		$changed   = false;
+		$new_value = cri_link_checker_replace_urls_in_value( $value, $map, $changed );
+		if ( $changed ) {
+			$meta_updates[ $key ] = $new_value;
+		}
+	}
+	if ( ! $content_diff && empty( $meta_updates ) ) {
+		return $out;
+	}
+	if ( function_exists( 'wp_save_post_revision' ) ) {
+		wp_save_post_revision( $post->ID );
+	}
+	foreach ( $meta_updates as $key => $new_value ) {
+		update_post_meta( $post->ID, $key, wp_slash( $new_value ) );
+		$out['changed'] = true;
+		$out['meta'][]  = $key;
+	}
+	if ( $content_diff ) {
 		$updated = wp_update_post(
 			wp_slash(
 				array(
@@ -452,20 +476,92 @@ function cri_link_checker_apply_redirect_replacements( $post, $map ) {
 			$out['content'] = true;
 		}
 	}
-	foreach ( array_keys( cri_link_checker_meta_fields( $post->post_type ) ) as $key ) {
-		$value = get_post_meta( $post->ID, $key, true );
-		if ( '' === $value || null === $value || array() === $value ) {
-			continue;
-		}
-		$changed   = false;
-		$new_value = cri_link_checker_replace_urls_in_value( $value, $map, $changed );
-		if ( $changed ) {
-			update_post_meta( $post->ID, $key, wp_slash( $new_value ) );
-			$out['changed'] = true;
-			$out['meta'][]  = $key;
-		}
+	if ( $out['changed'] && function_exists( 'wp_save_post_revision' ) ) {
+		wp_save_post_revision( $post->ID );
 	}
 	return $out;
+}
+
+/**
+ * Inclut les champs d'URL du thème dans les révisions WordPress.
+ *
+ * @param string[] $keys      Clés de méta révisionnées.
+ * @param string   $post_type Type de contenu.
+ * @return string[]
+ */
+function cri_link_checker_revision_meta_keys( $keys, $post_type ) {
+	$keys  = is_array( $keys ) ? $keys : array();
+	$types = cri_link_checker_post_types();
+	if ( isset( $types[ $post_type ] ) ) {
+		foreach ( array_keys( cri_link_checker_meta_fields( $post_type ) ) as $key ) {
+			if ( ! in_array( $key, $keys, true ) ) {
+				$keys[] = $key;
+			}
+		}
+	}
+	return $keys;
+}
+add_filter( 'wp_post_revision_meta_keys', 'cri_link_checker_revision_meta_keys', 10, 2 );
+
+/**
+ * Affiche les champs d'URL dans l'écran de comparaison des révisions.
+ *
+ * @param array $fields Champs de révision.
+ * @param mixed $post   Contenu comparé.
+ * @return array
+ */
+function cri_link_checker_revision_ui_fields( $fields, $post = null ) {
+	if ( ! is_array( $fields ) ) {
+		return $fields;
+	}
+	$post_type = '';
+	if ( is_object( $post ) && ! empty( $post->post_type ) ) {
+		$post_type = (string) $post->post_type;
+	} elseif ( is_array( $post ) && ! empty( $post['post_type'] ) ) {
+		$post_type = (string) $post['post_type'];
+	}
+	if ( '' === $post_type && function_exists( 'get_post_type' ) ) {
+		$post_type = (string) get_post_type();
+	}
+	$types = cri_link_checker_post_types();
+	if ( isset( $types[ $post_type ] ) ) {
+		foreach ( cri_link_checker_meta_fields( $post_type ) as $key => $label ) {
+			$fields[ $key ] = $label;
+		}
+	}
+	return $fields;
+}
+add_filter( '_wp_post_revision_fields', 'cri_link_checker_revision_ui_fields', 10, 2 );
+
+/**
+ * Lit la valeur d'un champ d'URL dans une révision.
+ *
+ * @param mixed  $value    Valeur par défaut.
+ * @param string $field    Clé du champ.
+ * @param mixed  $revision Révision.
+ * @param string $context  Contexte du diff.
+ * @return string
+ */
+function cri_link_checker_revision_field_value( $value, $field, $revision, $context = '' ) {
+	if ( ! is_object( $revision ) || empty( $revision->ID ) ) {
+		return $value;
+	}
+	$post_type = ! empty( $revision->post_parent ) ? get_post_type( (int) $revision->post_parent ) : '';
+	$types     = cri_link_checker_post_types();
+	if ( $post_type && isset( $types[ $post_type ] ) && in_array( $field, array_keys( cri_link_checker_meta_fields( $post_type ) ), true ) ) {
+		$meta = get_metadata( 'post', (int) $revision->ID, $field, true );
+		if ( is_array( $meta ) && isset( $meta['url'] ) ) {
+			return (string) $meta['url'];
+		}
+		if ( is_scalar( $meta ) ) {
+			return (string) $meta;
+		}
+		return '';
+	}
+	return $value;
+}
+foreach ( array_keys( cri_link_checker_meta_fields() ) as $cri_lc_field_key ) {
+	add_filter( '_wp_post_revision_field_' . $cri_lc_field_key, 'cri_link_checker_revision_field_value', 10, 4 );
 }
 
 /**

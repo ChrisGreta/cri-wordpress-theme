@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.31 — 21 décembre 2026
+
+- Vérificateur de liens : les champs d’URL (dont « Site web » des partenaires) sont désormais inclus dans les révisions WordPress et leur comparaison ; un remplacement automatique crée une révision avant et après modification.
+
 ## 1.7.30 — 21 décembre 2026
 
 - Vérificateur de liens : suivi des chaînes de redirection jusqu’à l’URL finale, puis remplacement automatique des liens redirigés dans le contenu et les champs d’URL lorsqu’ils aboutissent à une page valide.
