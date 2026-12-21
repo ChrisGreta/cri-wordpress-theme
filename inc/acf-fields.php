@@ -1,11 +1,28 @@
 <?php
 /**
- * Champs ACF déclarés en PHP.
+ * Champs ACF : repli PHP lorsque les fichiers JSON locaux ne sont pas chargés.
  *
  * @package cri-wordpress-theme
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/**
+ * Local JSON ACF : lecture et sauvegarde dans le dossier acf-json du thème.
+ */
+add_filter(
+	'acf/settings/save_json',
+	function () {
+		return get_stylesheet_directory() . '/acf-json';
+	}
+);
+add_filter(
+	'acf/settings/load_json',
+	function ( $paths ) {
+		$paths[] = get_stylesheet_directory() . '/acf-json';
+		return array_values( array_unique( $paths ) );
+	}
+);
 
 add_action(
 		'acf/init',
@@ -49,9 +66,13 @@ add_action(
 						if ( 'partenaire' === $post_type ) {
 								$fields = array_merge( $extra, array( $files[3] ) );
 						}
+						$group_key = 'group_cri_' . $post_type;
+						if ( function_exists( 'acf_get_local_field_group' ) && acf_get_local_field_group( $group_key ) ) {
+								continue;
+						}
 						acf_add_local_field_group(
 								array(
-										'key'      => 'group_cri_' . $post_type,
+										'key'      => $group_key,
 										'title'    => 'Champs CRI — ' . cri_type_label( $post_type ),
 										'fields'   => $fields,
 										'location' => array( array( array( 'param' => 'post_type', 'operator' => '==', 'value' => $post_type ) ) ),

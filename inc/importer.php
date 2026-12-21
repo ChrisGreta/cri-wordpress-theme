@@ -828,8 +828,27 @@ function cri_import_run( $args = array() ) {
 		$path_map = array();
 		foreach ( $nodes as $node ) {
 				$pid = cri_import_map_get( $batch, 'post', $node['nid'] );
-				if ( $pid && ! empty( $node['alias'] ) ) {
-						$path_map[ untrailingslashit( $node['alias'] ) ] = get_permalink( $pid );
+				if ( ! $pid ) {
+						continue;
+				}
+				$permalink = get_permalink( $pid );
+				if ( ! $permalink ) {
+						continue;
+				}
+				$path_map[ '/node/' . $node['nid'] ] = $permalink;
+				if ( ! empty( $node['alias'] ) ) {
+						$alias = untrailingslashit( $node['alias'] );
+						$path_map[ $alias ] = $permalink;
+						$base = basename( $alias );
+						if ( $base ) {
+								$path_map[ '/' . $base ] = $permalink;
+						}
+				}
+		}
+		foreach ( array( 'article' => '/articles', 'projet' => '/projets', 'creation' => '/outils', 'partenaire' => '/partenaires' ) as $cri_archive_type => $cri_archive_path ) {
+				$cri_archive_link = get_post_type_archive_link( $cri_archive_type );
+				if ( $cri_archive_link ) {
+						$path_map[ $cri_archive_path ] = $cri_archive_link;
 				}
 		}
 		foreach ( $nodes as $node ) {

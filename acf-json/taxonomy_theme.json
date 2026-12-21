@@ -1,0 +1,48 @@
+{
+    "key": "taxonomy_theme",
+    "title": "Thème",
+    "taxonomy": "theme",
+    "object_type": [
+        "article",
+        "projet",
+        "creation"
+    ],
+    "active": true,
+    "menu_order": 0,
+    "advanced_configuration": true,
+    "labels": {
+        "name": "Thèmes",
+        "singular_name": "Thème",
+        "menu_name": "Thèmes",
+        "all_items": "Tous les thèmes",
+        "edit_item": "Modifier thème",
+        "view_item": "Voir thème",
+        "update_item": "Mettre à jour thème",
+        "add_new_item": "Ajouter thème",
+        "new_item_name": "Nom thème",
+        "search_items": "Rechercher",
+        "popular_items": "Les plus utilisés",
+        "not_found": "Aucun terme trouvé"
+    },
+    "description": "Thèmes des articles, projets et créations.",
+    "public": true,
+    "publicly_queryable": true,
+    "hierarchical": true,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": true,
+    "show_in_rest": true,
+    "rest_base": "",
+    "rest_namespace": "wp/v2",
+    "rest_controller_class": "WP_REST_Terms_Controller",
+    "show_tagcloud": true,
+    "show_in_quick_edit": true,
+    "show_admin_column": false,
+    "rewrite": {
+        "permalink_rewrite": "taxonomy_key",
+        "slug": "theme",
+        "with_front": false,
+        "rewrite_hierarchical": false
+    },
+    "query_var": "taxonomy_key"
+}

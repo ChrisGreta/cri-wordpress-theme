@@ -1,0 +1,46 @@
+{
+    "key": "taxonomy_cofinancement",
+    "title": "Co-financement",
+    "taxonomy": "cofinancement",
+    "object_type": [
+        "projet"
+    ],
+    "active": true,
+    "menu_order": 0,
+    "advanced_configuration": true,
+    "labels": {
+        "name": "Co-financements",
+        "singular_name": "Co-financement",
+        "menu_name": "Co-financements",
+        "all_items": "Tous les co-financements",
+        "edit_item": "Modifier co-financement",
+        "view_item": "Voir co-financement",
+        "update_item": "Mettre à jour co-financement",
+        "add_new_item": "Ajouter co-financement",
+        "new_item_name": "Nom co-financement",
+        "search_items": "Rechercher",
+        "popular_items": "Les plus utilisés",
+        "not_found": "Aucun terme trouvé"
+    },
+    "description": "Co-financements des projets.",
+    "public": true,
+    "publicly_queryable": true,
+    "hierarchical": true,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": true,
+    "show_in_rest": true,
+    "rest_base": "",
+    "rest_namespace": "wp/v2",
+    "rest_controller_class": "WP_REST_Terms_Controller",
+    "show_tagcloud": true,
+    "show_in_quick_edit": true,
+    "show_admin_column": false,
+    "rewrite": {
+        "permalink_rewrite": "taxonomy_key",
+        "slug": "cofinancement",
+        "with_front": false,
+        "rewrite_hierarchical": false
+    },
+    "query_var": "taxonomy_key"
+}

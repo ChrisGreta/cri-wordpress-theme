@@ -1,5 +1,15 @@
 # Journal des versions — thème CRI
 
+## 1.5.0 — 21 décembre 2026
+
+- En-tête et pied de page éditables dans Apparence > Personnaliser : logo, titre, accroche, bouton facultatif, texte, adresse, courriel, téléphone, liens, réseaux et copyright. Le menu de navigation de l’en-tête est retiré ; seul le menu de pied de page reste enregistré.
+- Palette : six couleurs de base modifiables (bleu CRI, bleu ciel, orange CRI, rouge Greta, bleu marine Greta, fond sable clair). Les nuances profondes et voilées, le sable et la bordure sont recalculés automatiquement et injectés aussi dans les variables de blocs WordPress.
+- ACF Local JSON : types de publication article, projet, création et partenaire, taxonomies thème, co-financement, type de création, pays et nature, et groupes de champs versionnés dans `acf-json/`. ACF charge et réenregistre ces fichiers ; le PHP reste un repli.
+- Pages éditoriales : le paquet passe à 47 nœuds avec 15 pages (mentions légales et politique de confidentialité, contact, venir au CRI, présentation du département, sites du CRI, partenaires historiques, programmes précédents, plan du site dynamique, portraits et boîte à outils). Les pages système Drupal, doublons d’accueil et alias de sections sont redirigés.
+- Import : réécriture des liens `/node/<nid>`, des anciens alias de pages sans préfixe et des archives de sections ; le plan de redirections passe à 909 règles (282 contenus/pages/taxonomies + 627 médias) et 929 lignes d’audit.
+- Médiathèque : nouvelle taxonomie « Banques d’images libres » (Pixabay, Unsplash, Pexels, Wikimedia Commons, StockSnap, Burst, Kaboompics, Autre banque libre), visible dans les filtres, colonnes et MLA. Les crédits et licences des visuels libres sont à renseigner dans la légende ou la description du média.
+- Réglages : la palette, l’en-tête et le pied de page vivent dans le customizer natif, sans dépendance à ACF Pro.
+
 ## 1.4.0 — 21 décembre 2026
 
 - Fusion Actualités → Articles : le type de contenu actualite et ses gabarits sont retirés ; les 12 actualités du paquet d’import deviennent des articles, avec conservation des dates d’événement dans les champs date_actu et date_fin.

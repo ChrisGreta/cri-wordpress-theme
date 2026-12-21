@@ -18,6 +18,9 @@ function cri_register_content_model() {
 				'partenaire' => array( 'Partenaire', 'Partenaires', 'partenaires', 'dashicons-groups' ),
 		);
 		foreach ( $types as $slug => $cfg ) {
+				if ( post_type_exists( $slug ) ) {
+						continue;
+				}
 				register_post_type(
 						$slug,
 						array(
@@ -46,6 +49,9 @@ function cri_register_content_model() {
 				'nature'        => array( 'Nature', 'Natures', 'nature', array( 'partenaire' ), false ),
 		);
 		foreach ( $taxonomies as $slug => $cfg ) {
+				if ( taxonomy_exists( $slug ) ) {
+						continue;
+				}
 				register_taxonomy(
 						$slug,
 						$cfg[3],

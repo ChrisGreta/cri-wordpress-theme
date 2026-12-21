@@ -1,0 +1,46 @@
+{
+    "key": "taxonomy_type_creation",
+    "title": "Type de création",
+    "taxonomy": "type_creation",
+    "object_type": [
+        "creation"
+    ],
+    "active": true,
+    "menu_order": 0,
+    "advanced_configuration": true,
+    "labels": {
+        "name": "Types de création",
+        "singular_name": "Type de création",
+        "menu_name": "Types de création",
+        "all_items": "Tous les types de création",
+        "edit_item": "Modifier type de création",
+        "view_item": "Voir type de création",
+        "update_item": "Mettre à jour type de création",
+        "add_new_item": "Ajouter type de création",
+        "new_item_name": "Nom type de création",
+        "search_items": "Rechercher",
+        "popular_items": "Les plus utilisés",
+        "not_found": "Aucun terme trouvé"
+    },
+    "description": "Types de création.",
+    "public": true,
+    "publicly_queryable": true,
+    "hierarchical": true,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": true,
+    "show_in_rest": true,
+    "rest_base": "",
+    "rest_namespace": "wp/v2",
+    "rest_controller_class": "WP_REST_Terms_Controller",
+    "show_tagcloud": true,
+    "show_in_quick_edit": true,
+    "show_admin_column": false,
+    "rewrite": {
+        "permalink_rewrite": "custom_permalink",
+        "slug": "type-de-creation",
+        "with_front": false,
+        "rewrite_hierarchical": false
+    },
+    "query_var": "taxonomy_key"
+}

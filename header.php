@@ -17,30 +17,32 @@
 <header class="site-header" role="banner">
 	<div class="wrap site-header__inner">
 		<div class="site-branding">
-			<?php if ( has_custom_logo() ) : ?>
-				<?php the_custom_logo(); ?>
-			<?php else : ?>
-				<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
-				<?php $cri_tagline = get_bloginfo( 'description', 'display' ); ?>
-				<?php if ( $cri_tagline ) : ?><p class="site-tagline"><?php echo esc_html( $cri_tagline ); ?></p><?php endif; ?>
-			<?php endif; ?>
-		</div>
-		<nav class="site-nav" aria-label="Navigation principale">
 			<?php
-			if ( has_nav_menu( 'primary' ) ) {
-					wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'site-nav__list', 'depth' => 2 ) );
-			} else {
-					echo '<ul class="site-nav__list"><li><a href="' . esc_url( home_url( '/' ) ) . '">Accueil</a></li>';
-					foreach ( array( 'article' => 'Articles', 'projet' => 'Projets', 'creation' => 'Outils', 'partenaire' => 'Partenaires' ) as $cri_type => $cri_label ) {
-							$cri_link = get_post_type_archive_link( $cri_type );
-							if ( $cri_link ) {
-									echo '<li><a href="' . esc_url( $cri_link ) . '">' . esc_html( $cri_label ) . '</a></li>';
-							}
-					}
-					echo '</ul>';
-			}
+			$cri_logo_id = cri_header_logo_id();
+			if ( $cri_logo_id ) :
+				$cri_logo_alt = cri_site_option( 'cri_header_title', get_bloginfo( 'name' ) );
+				?>
+				<a class="custom-logo-link site-branding__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+					<?php echo wp_get_attachment_image( $cri_logo_id, 'full', false, array( 'class' => 'custom-logo', 'alt' => $cri_logo_alt ) ); ?>
+				</a>
+			<?php elseif ( has_custom_logo() ) : ?>
+				<?php the_custom_logo(); ?>
+			<?php endif; ?>
+			<div class="site-branding__text">
+				<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php echo esc_html( cri_site_option( 'cri_header_title', get_bloginfo( 'name' ) ) ); ?></a></p>
+				<?php $cri_tagline = cri_site_option( 'cri_header_tagline', get_bloginfo( 'description', 'display' ) ); ?>
+				<?php if ( $cri_tagline ) : ?><p class="site-tagline"><?php echo esc_html( $cri_tagline ); ?></p><?php endif; ?>
+			</div>
+		</div>
+		<?php
+		$cri_header_button_label = cri_site_option( 'cri_header_button_label' );
+		$cri_header_button_url   = cri_site_option( 'cri_header_button_url' );
+		if ( $cri_header_button_label && $cri_header_button_url ) :
 			?>
-		</nav>
+			<div class="site-header__actions">
+				<a class="btn btn--accent" href="<?php echo esc_url( $cri_header_button_url ); ?>"><?php echo esc_html( $cri_header_button_label ); ?></a>
+			</div>
+		<?php endif; ?>
 	</div>
 </header>
 <main id="main" class="site-main">

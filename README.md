@@ -2,17 +2,19 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI × Greta Auvergne.
 
-Version courante : **1.4.0** — voir CHANGELOG.md.
+Version courante : **1.5.0** — voir CHANGELOG.md.
 
 ## Palette et design
 
-La palette CRI × Greta Auvergne est déclarée dans `theme.json` et reprise dans `assets/css/main.css` : bleu CRI `#0A5A96`, bleu ciel `#A8D8F8`, orange CRI `#F28C1B`, rouge Greta `#A61E35` et bleu marine Greta `#1B2559`, avec leurs déclinaisons profondes et voilées. Le bandeau supérieur, le hero, les cartes par type, les boutons d’action et le pied de page combinent ces couleurs. Les réglages du customizer permettent de surcharger le bleu principal et le rouge d’action.
+La palette CRI × Greta Auvergne est déclarée dans `theme.json` et reprise dans `assets/css/main.css` : bleu CRI `#0A5A96`, bleu ciel `#A8D8F8`, orange CRI `#F28C1B`, rouge Greta `#A61E35`, bleu marine Greta `#1B2559` et fond sable clair `#F7F4EE`, avec leurs déclinaisons profondes et voilées. Le bandeau supérieur, le hero, les cartes par type, les boutons d’action et le pied de page combinent ces couleurs.
+
+Dans Apparence > Personnaliser > « Palette CRI × Greta Auvergne (6 couleurs) », les six couleurs de base sont modifiables ; les nuances profondes, voilées, le sable et la bordure sont recalculés automatiquement en CSS. Le même panneau comporte une section « En-tête et pied de page » pour le logo, le titre, l’accroche, le bouton facultatif, le texte, l’adresse, le courriel, le téléphone, les liens, les réseaux et le copyright. L’en-tête ne comporte pas de menu de navigation ; le menu de pied de page reste disponible si un menu y est assigné.
 
 ## Prérequis
 
 - WordPress 6.4+ (testé jusqu'à 6.8), PHP 8.1+.
 - Extension PHP DOM pour le nettoyage HTML de l'import (activée par défaut sur o2switch).
-- Advanced Custom Fields (gratuit ou pro) conseillé pour éditer confortablement les champs ; sans ACF le thème et l'import fonctionnent, les champs restent des métadonnées.
+- Advanced Custom Fields (gratuit ou pro) conseillé pour éditer confortablement les types, taxonomies et champs ; ils sont synchronisés par Local JSON dans `acf-json/`. Sans ACF, le repli PHP du thème et l’import continuent de fonctionner avec des métadonnées.
 - SEOPress (gratuit ou Pro) conseillé pour gérer titres, métas, Open Graph, X, sitemap XML et données structurées. Le thème prépare les métadonnées natives _seopress_* même avant l'installation du plugin et assure un affichage de repli.
 - WP-CLI facultatif : l'outil d'import existe aussi dans l'administration.
 
@@ -44,7 +46,7 @@ Le type Drupal « invention » devient « creation ». Le type Drupal « actuali
 - Article : date_actu et date_fin (dates d’article ou d’événement), credit, site_web, projet_lie, fichiers.
 - Partenaire : site_web, description ; pays et nature en taxonomies.
 
-Les groupes sont déclarés en PHP dans inc/acf-fields.php, donc versionnés avec le thème.
+Les types de publication, taxonomies et groupes de champs sont versionnés en Local JSON dans `acf-json/` : `post_type_*.json`, `taxonomy_*.json` et `group_cri_*.json`. ACF charge ces fichiers automatiquement et les réenregistre à chaque synchronisation ou modification depuis son interface (filtres `acf/settings/load_json` et `acf/settings/save_json` dans `inc/acf-fields.php`). Le PHP reste un repli si les JSON ne sont pas chargés. Les clés de champs existantes sont conservées.
 
 ## Annuaire des partenaires et API
 
@@ -72,7 +74,7 @@ Accès : Apparence > Guide & import CRI (ou Outils). Le guide affiche ce README 
 
 La carte import/cri-media-map.json recense 627 fichiers publics et aequus : chaque entrée donne l'ancien nom (éventuellement mojibake), l'ancien chemin relatif, le fid, le type MIME, la taille et le nouveau chemin ASCII sans accent, espace ni parenthèse. L'importeur retrouve le fichier source sous son nom correct, sous sa variante mojibake ou sous une variante Unicode, puis le copie dans wp-content/uploads/cri-import/ avec le nom assaini. Les collisions sont résolues par suffixe de fid (ex. logo-714.png). Les liens src et href internes vers /sites/default/files/ sont réécrits vers les nouveaux attachments.
 
-L'import lit le paquet normalisé import/cri-content.json (34 nœuds du dump nettoyé : 14 articles dont 12 ex-actualités, 11 projets, 7 créations et 2 pages). Chaque objet créé porte la méta _cri_import_batch (défaut drupal7) et une ligne de la table wp_cri_import_map (nid → post_id, fid → attachment_id, terme → term_id). Relancer met à jour au lieu de dupliquer. Le HTML d'origine est conservé dans _cri_original_html.
+L'import lit le paquet normalisé import/cri-content.json (47 nœuds du dump nettoyé : 14 articles dont 12 ex-actualités, 11 projets, 7 créations et 15 pages éditoriales — mentions légales et politique de confidentialité, contact, venir au CRI, présentation du département, sites du CRI, partenaires historiques, programmes précédents, plan du site, portraits et boîte à outils). Les pages système Drupal, doublons de la page d’accueil et alias de sections `/projets`, `/partenaires` et `/` sont exclus et redirigés. Chaque objet créé porte la méta _cri_import_batch (défaut drupal7) et une ligne de la table wp_cri_import_map (nid → post_id, fid → attachment_id, terme → term_id). Relancer met à jour au lieu de dupliquer. Le HTML d'origine est conservé dans _cri_original_html.
 
 Annulation : wp cri-import rollback --batch=drupal7 ou le bouton « Annuler l'import » supprime posts, médias et termes créés par le lot. Faire une sauvegarde de la base avant tout import.
 
@@ -94,20 +96,22 @@ Limites connues du dump : 23 logos et 26 documents référencés par des fid abs
 - front-page.php, page.php, single.php, single-projet.php, single-creation.php, single-article.php, single-partenaire.php
 - archive.php, archive-projet.php, archive-creation.php, archive-article.php, archive-partenaire.php, search.php, 404.php
 - template-parts/card.php, template-parts/content-single.php
-- inc/post-types.php, inc/acf-fields.php, inc/media-library.php, inc/seo.php, inc/rest.php, inc/flags.php, inc/flags-pack.php, inc/importer.php
+- inc/post-types.php, inc/acf-fields.php, inc/theme-options.php, inc/site-pages.php, inc/media-library.php, inc/seo.php, inc/rest.php, inc/flags.php, inc/flags-pack.php, inc/importer.php
+- acf-json/post_type_*.json, acf-json/taxonomy_*.json, acf-json/group_cri_*.json
 - import/cri-content.json, import/cri-media-map.json, import/redirections-301.csv, import/plan-redirections-301.csv
 - assets/css/main.css, assets/css/flags.css
 
 ## Médiathèque et Media Library Assistant
 
-Les médias restent rangés dans wp-content/uploads/cri-import/ selon l'arborescence Drupal, sans déplacement de fichiers. Quatre taxonomies sont attachées aux médias et exploitées par Media Library Assistant (MLA) :
+Les médias restent rangés dans wp-content/uploads/cri-import/ selon l'arborescence Drupal, sans déplacement de fichiers. Cinq taxonomies sont attachées aux médias et exploitées par Media Library Assistant (MLA) :
 
 - **Projet média** (hiérarchique) : les projets sont rangés sous leur quinquennat de début — 2001-2005, 2006-2010, 2011-2015, 2016-2020, 2021-2025, 2026-2030, etc. Un média rattaché à un projet hérite du terme du projet via logo, fichier ou relation projet lié.
 - **Période quinquennale** : calculée pour chaque fichier depuis l'année du document (segment de chemin, nom de fichier ou date Drupal).
 - **Année** : année exacte de 2001 à l'année courante.
 - **Format** : PDF, Image, Audio, Vidéo, Document, Archive, Autre.
+- **Banque d’images libres** : Pixabay, Unsplash, Pexels, Wikimedia Commons, StockSnap, Burst, Kaboompics, Autre banque libre. Cette taxonomie qualifie les visuels libres ajoutés à la mise en page ; les crédits et licences sont à consigner dans la légende ou la description du média. Aucune image libre n’est encore embarquée dans le thème.
 
-À l'activation de la version 1.2.0 ou à la première visite d'administration, les 627 médias déjà importés sont réindexés automatiquement. Le bouton « Réindexer les taxonomies des médias » permet de relancer l'opération. Si Media Library Assistant est actif, ses options de taxonomie sont configurées automatiquement : colonnes, édition en masse, recherche de termes et filtre de liste sur Projet média. La médiathèque native propose aussi quatre filtres combinables (Projet, Période, Année, Format) et les colonnes correspondantes. Aucune URL de fichier n'est modifiée : le plan de redirections reste inchangé.
+À l'activation de la version 1.2.0 ou à la première visite d'administration, les 627 médias déjà importés sont réindexés automatiquement. Le bouton « Réindexer les taxonomies des médias » permet de relancer l'opération. Si Media Library Assistant est actif, ses options de taxonomie sont configurées automatiquement : colonnes, édition en masse, recherche de termes et filtre de liste sur Projet média. La médiathèque native propose aussi cinq filtres combinables (Projet, Période, Année, Format, Banque d’images libres) et les colonnes correspondantes. Aucune URL de fichier n'est modifiée : le plan de redirections reste inchangé.
 
 ## SEO, SEOPress et enrichissement des métadonnées
 
@@ -118,7 +122,7 @@ Le thème écrit les métadonnées directement dans les clés natives de SEOPres
 - `_seopress_social_twitter_title`, `_seopress_social_twitter_desc`, `_seopress_social_twitter_img` : carte X/Twitter ;
 - `_seopress_analysis_target_kw` : mots-clés de travail pour l’analyse de contenu.
 
-À chaque import, `cri_seo_sync_all()` traite les 34 contenus, les partenaires créés et les termes des taxonomies thème, cofinancement, type de création, pays et nature. Les titres suivent `Titre — Type | CRI` lorsque la longueur le permet (sinon `Titre | CRI`, puis le titre seul). Les descriptions reprennent la description courte importée, puis l’extrait ou le contenu nettoyé, avec une phrase de repli par type. L’image de partage est l’image mise en avant ; le logo personnalisé ou l’icône du site sert d’image par défaut.
+À chaque import, `cri_seo_sync_all()` traite les 47 contenus, les partenaires créés et les termes des taxonomies thème, cofinancement, type de création, pays et nature. Les titres suivent `Titre — Type | CRI` lorsque la longueur le permet (sinon `Titre | CRI`, puis le titre seul). Les descriptions reprennent la description courte importée, puis l’extrait ou le contenu nettoyé, avec une phrase de repli par type. L’image de partage est l’image mise en avant ; le logo personnalisé ou l’icône du site sert d’image par défaut.
 
 Les valeurs générées sont mémorisées dans `_cri_seo_generated`. Si une valeur est modifiée à la main dans SEOPress, elle diffère de cet instantané : le thème la conserve et ne la réécrit plus. Le bouton « Régénérer les métadonnées SEO » (ou `wp cri-import seo`) complète uniquement les champs vides ou encore automatiques. L’ancien réglage Drupal est repris pour l’accueil : titre de marque et description historique « Le CRI (Conseil, Recherche, Innovation) est le laboratoire pédagogique du Greta du Velay spécialisé en ingénierie de formation. ».
 
@@ -128,11 +132,11 @@ Après l’import, dans SEOPress : terminer l’assistant, vérifier que titres/
 
 Le dossier import/ contient deux fichiers versionnés avec le thème :
 
-- redirections-301.csv — 868 règles prêtes à importer dans le plugin Redirection (format source,target,regex,code,type,hits,title,status) : 241 règles de contenus et taxonomies, plus 627 règles de médias Drupal. Les 12 anciennes URL d’actualités importées et l’ancienne archive `/actus` sont redirigées vers `/articles/`.
-- plan-redirections-301.csv — audit complet de 888 lignes (ancienne URL, nouvelle URL, code, type de contenu, statut de la source, identifiant, motif).
+- redirections-301.csv — 909 règles prêtes à importer dans le plugin Redirection (format source,target,regex,code,type,hits,title,status) : 282 règles de contenus, pages et taxonomies, plus 627 règles de médias Drupal. Les 12 anciennes URL d’actualités importées et l’ancienne archive `/actus` sont redirigées vers `/articles/` ; les pages Drupal importées redirigent vers leur nouvelle URL WordPress.
+- plan-redirections-301.csv — audit complet de 929 lignes (ancienne URL, nouvelle URL, code, type de contenu, statut de la source, identifiant, motif).
 
 Depuis WordPress, ouvrir Apparence > Guide & import CRI puis cliquer « Télécharger les redirections 301 (CSV) » (ou « Télécharger l’audit complet (CSV) »). Les téléchargements passent par admin-post.php, exigent la capacité manage_options et un nonce. Le même CSV reste accessible dans le dépôt GitHub.
 
-Les cibles pointent vers https://new.conseil-recherche-innovation.net ; les sources sont des chemins relatifs. Les contenus absents du dump sont dirigés vers l’archive de leur type, les brouillons vers l’archive et les termes vers leur nouvelle URL de taxonomie.
+Les cibles pointent vers https://new.conseil-recherche-innovation.net ; les sources sont des chemins relatifs. Les pages absentes ou hors périmètre sont dirigées vers l’accueil, le contact ou l’archive pertinente ; les liens vers d’anciens projets absents pointent vers l’archive Projets.
 
 Pour les médias, chaque ancienne URL /sites/default/files/<ancien chemin> est encodée (espaces en %20, accents UTF-8 en hexadécimal minuscule, parenthèses conservées), par exemple /sites/default/files/public/In%20Diversity%20Lettre%20n%c2%b02%20Nov.%202011%20(FR).pdf, et redirigée vers /wp-content/uploads/cri-import/<nouveau chemin ASCII>. Le plan doit être mis à jour et commité à chaque évolution du thème ou de l’import. Si Search Console signale des variantes d’encodage ou des paramètres de requête non couverts, ajouter les règles regex correspondantes.

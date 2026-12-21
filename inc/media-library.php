@@ -38,6 +38,12 @@ function cri_media_taxonomies() {
 						'slug'         => 'media-format',
 						'hierarchical' => false,
 				),
+				'cri_media_libre'   => array(
+						'singular'     => 'Banque d’images libres',
+						'plural'       => 'Banques d’images libres',
+						'slug'         => 'media-libre',
+						'hierarchical' => false,
+				),
 		);
 }
 
@@ -71,6 +77,24 @@ function cri_media_register_taxonomies() {
 		}
 }
 add_action( 'init', 'cri_media_register_taxonomies', 10 );
+
+/**
+ * Banques d’images libres proposées pour qualifier les visuels ajoutés à la mise en page.
+ *
+ * @return array<string,string>
+ */
+function cri_media_free_sources() {
+		return array(
+				'pixabay'          => 'Pixabay',
+				'unsplash'         => 'Unsplash',
+				'pexels'           => 'Pexels',
+				'wikimedia-commons'=> 'Wikimedia Commons',
+				'stocksnap'        => 'StockSnap',
+				'burst'            => 'Burst',
+				'kaboompics'       => 'Kaboompics',
+				'autre'            => 'Autre banque libre',
+		);
+}
 
 /**
  * Liste des quinquennats (2001-2005, 2006-2010, ...).
@@ -319,6 +343,9 @@ function cri_media_ensure_terms() {
 		}
 		foreach ( cri_media_formats() as $slug => $name ) {
 				cri_media_ensure_term( $name, 'cri_media_format', 0, $slug );
+		}
+		foreach ( cri_media_free_sources() as $slug => $name ) {
+				cri_media_ensure_term( $name, 'cri_media_libre', 0, $slug );
 		}
 		$max_year = max( 2026, (int) wp_date( 'Y' ) );
 		for ( $year = 2001; $year <= $max_year; $year++ ) {
@@ -691,6 +718,7 @@ function cri_media_admin_columns( $columns ) {
 						$new['cri_media_periode'] = 'Période';
 						$new['cri_media_annee']   = 'Année';
 						$new['cri_media_format']  = 'Format';
+						$new['cri_media_libre']   = 'Banque d’image';
 						$added                    = true;
 				}
 		}
@@ -699,6 +727,7 @@ function cri_media_admin_columns( $columns ) {
 				$new['cri_media_periode'] = 'Période';
 				$new['cri_media_annee']   = 'Année';
 				$new['cri_media_format']  = 'Format';
+				$new['cri_media_libre']   = 'Banque d’image';
 		}
 		return $new;
 }

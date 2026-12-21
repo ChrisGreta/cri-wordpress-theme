@@ -1,0 +1,46 @@
+{
+    "key": "taxonomy_pays",
+    "title": "Pays",
+    "taxonomy": "pays",
+    "object_type": [
+        "partenaire"
+    ],
+    "active": true,
+    "menu_order": 0,
+    "advanced_configuration": true,
+    "labels": {
+        "name": "Pays",
+        "singular_name": "Pays",
+        "menu_name": "Pays",
+        "all_items": "Tous les pays",
+        "edit_item": "Modifier pays",
+        "view_item": "Voir pays",
+        "update_item": "Mettre à jour pays",
+        "add_new_item": "Ajouter pays",
+        "new_item_name": "Nom pays",
+        "search_items": "Rechercher",
+        "popular_items": "Les plus utilisés",
+        "not_found": "Aucun terme trouvé"
+    },
+    "description": "Pays des partenaires.",
+    "public": true,
+    "publicly_queryable": true,
+    "hierarchical": false,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": true,
+    "show_in_rest": true,
+    "rest_base": "",
+    "rest_namespace": "wp/v2",
+    "rest_controller_class": "WP_REST_Terms_Controller",
+    "show_tagcloud": true,
+    "show_in_quick_edit": true,
+    "show_admin_column": false,
+    "rewrite": {
+        "permalink_rewrite": "taxonomy_key",
+        "slug": "pays",
+        "with_front": false,
+        "rewrite_hierarchical": false
+    },
+    "query_var": "taxonomy_key"
+}
