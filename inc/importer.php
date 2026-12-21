@@ -360,7 +360,7 @@ function cri_import_resolve_source_file( $source, $rel ) {
 function cri_import_media( $batch = 'drupal7', $args = array() ) {
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		require_once ABSPATH . 'wp-admin/includes/file.php';
-		$args      = wp_parse_args( $args, array( 'source' => null, 'dry_run' => false, 'all' => false ) );
+		$args      = wp_parse_args( $args, array( 'source' => null, 'dry_run' => false, 'all' => false, 'sync_terms' => true ) );
 		$source    = cri_import_media_dir( $args['source'] );
 		$dry       = ! empty( $args['dry_run'] );
 		$report    = array( 'source' => $source, 'source_exists' => is_dir( $source ), 'referenced' => 0, 'present' => 0, 'missing' => array(), 'imported' => 0, 'skipped' => 0, 'would_import' => 0, 'errors' => array() );
@@ -473,8 +473,17 @@ function cri_import_media( $batch = 'drupal7', $args = array() ) {
 				}
 				update_post_meta( $att, '_cri_import_batch', $batch );
 				update_post_meta( $att, '_cri_import_sha256', $hash );
+				if ( ! empty( $meta['timestamp'] ) ) {
+						update_post_meta( $att, '_cri_import_timestamp', (int) $meta['timestamp'] );
+				}
+				if ( function_exists( 'cri_media_assign_attachment_terms' ) ) {
+						cri_media_assign_attachment_terms( (int) $att, $meta );
+				}
 				cri_import_map_set( $batch, 'attachment', $rel, (int) $att );
 				$report['imported']++;
+		}
+		if ( ! $dry && ! empty( $args['sync_terms'] ) && function_exists( 'cri_media_sync_all' ) ) {
+				$report['taxonomies'] = cri_media_sync_all();
 		}
 		return $report;
 }
@@ -615,7 +624,7 @@ function cri_import_run( $args = array() ) {
 		cri_import_install();
 		$report = array( 'batch' => $batch, 'dry_run' => $dry, 'posts_created' => 0, 'posts_updated' => 0, 'terms_created' => 0, 'partners_created' => 0, 'partners_linked' => 0, 'relations' => 0, 'links_rewritten' => 0, 'unresolved_logos' => 0, 'unresolved_files' => 0, 'warnings' => array(), 'media' => array() );
 		if ( empty( $args['skip_media'] ) ) {
-				$report['media'] = cri_import_media( $batch, array( 'source' => $args['source'], 'dry_run' => $dry, 'all' => ! empty( $args['all'] ) ) );
+				$report['media'] = cri_import_media( $batch, array( 'source' => $args['source'], 'dry_run' => $dry, 'all' => ! empty( $args['all'] ), 'sync_terms' => false ) );
 		}
 		if ( $dry ) {
 				return $report;
@@ -808,6 +817,10 @@ function cri_import_run( $args = array() ) {
 						}
 						$report['partners_linked']++;
 				}
+		}
+
+		if ( function_exists( 'cri_media_sync_all' ) ) {
+				$report['media_taxonomies'] = cri_media_sync_all();
 		}
 
 		// Passe 3 : réécriture des liens internes et des images vers les nouveaux contenus.
@@ -1021,6 +1034,9 @@ function cri_import_admin_page() {
 				} elseif ( 'media' === $action ) {
 						$report = cri_import_media();
 						$notice = '<p><strong>Import des médias terminé.</strong></p><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre>';
+				} elseif ( 'media_terms' === $action ) {
+						$report = function_exists( 'cri_media_sync_all' ) ? cri_media_sync_all() : array();
+						$notice = '<p><strong>Taxonomies des médias réindexées.</strong></p><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre>';
 				} elseif ( 'rollback' === $action ) {
 						$report = cri_import_rollback();
 						$notice = '<p><strong>Import annulé.</strong></p><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre>';
@@ -1038,6 +1054,12 @@ function cri_import_admin_page() {
 		echo '<tr><th>Dossier média attendu</th><td><code>' . esc_html( $status['source'] ) . '</code> — ' . ( $status['source_exists'] ? 'présent' : 'absent' ) . '</td></tr>';
 		echo '<tr><th>Fichiers référencés</th><td>' . esc_html( $status['referenced'] ) . ' référencés, ' . esc_html( $status['present'] ) . ' présents dans le dossier</td></tr>';
 		echo '<tr><th>Dernier import</th><td>' . esc_html( $status['last_batch'] ? $status['last_batch'] . ' le ' . $status['last_time'] : 'aucun' ) . '</td></tr>';
+		$mla_active = function_exists( 'cri_media_mla_active' ) && cri_media_mla_active();
+		echo '<tr><th>Media Library Assistant</th><td>' . ( $mla_active ? 'actif — taxonomies CRI ajoutées à son écran Assistant' : 'non détecté — filtres natifs actifs' ) . '</td></tr>';
+		$last_sync = get_option( 'cri_media_last_sync', array() );
+		if ( is_array( $last_sync ) && ! empty( $last_sync['attachments'] ) ) {
+				echo '<tr><th>Taxonomies médias</th><td>' . esc_html( $last_sync['attachments'] . ' médias indexés le ' . ( $last_sync['time'] ?? '' ) . ' — ' . $last_sync['project_assigned'] . ' rattachés à un projet' ) . '</td></tr>';
+		}
 		if ( $status['counts'] ) {
 				$lines = array();
 				foreach ( $status['counts'] as $row ) {
@@ -1054,6 +1076,9 @@ function cri_import_admin_page() {
 		echo '<form method="post" style="margin-bottom:1em">';
 		wp_nonce_field( 'cri_import_action' );
 		echo '<input type="hidden" name="cri_action" value="media"><button type="submit" class="button">Importer les médias seulement</button></form>';
+		echo '<form method="post" style="margin-bottom:1em">';
+		wp_nonce_field( 'cri_import_action' );
+		echo '<input type="hidden" name="cri_action" value="media_terms"><button type="submit" class="button">Réindexer les taxonomies des médias</button> <span class="description">Projet, période quinquennale, année et format — compatibles Media Library Assistant.</span></form>';
 		echo '<form method="post" onsubmit="return confirm(\'Supprimer tous les contenus, médias et termes créés par le lot drupal7 ?\');">';
 		wp_nonce_field( 'cri_import_action' );
 		echo '<input type="hidden" name="cri_action" value="rollback"><button type="submit" class="button button-link-delete">Annuler l’import</button> <span class="description">Supprime le lot drupal7 (posts, médias, termes) et ses correspondances.</span></form>';

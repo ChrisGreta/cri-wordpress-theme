@@ -1,5 +1,14 @@
 # Journal des versions — thème CRI
 
+## 1.2.0 — 21 décembre 2026
+
+- Médiathèque : quatre taxonomies d'attachement compatibles Media Library Assistant — Projet média (hiérarchique), Période quinquennale, Année et Format (PDF, Image, Audio, Vidéo, Document, Archive, Autre).
+- Projets regroupés sous leur quinquennat de début (2001-2005, 2006-2010, 2011-2015, 2016-2020, 2021-2025, 2026-2030, etc.) dans la taxonomie Projet média.
+- Carte média enrichie : timestamp Drupal, année, période et format pour les 627 fichiers ; import automatique des termes année, période et format, rattachement des logos et fichiers aux projets liés, réindexation des médias déjà importés.
+- Media Library Assistant : ajout automatique des quatre taxonomies à l'écran Assistant (colonnes, édition en masse, recherche de termes, filtre de liste Projet média).
+- Médiathèque native : filtres combinables Projet, Période, Année et Format, colonnes dédiées ; bouton « Réindexer les taxonomies des médias » dans Apparence > Guide & import CRI.
+- Aucun fichier déplacé : les URLs et le plan de 855 redirections 301 restent inchangés.
+
 ## 1.1.0 — 21 décembre 2026
 
 - Carte média import/cri-media-map.json : 627 fichiers publics et aequus (fid, ancien nom, ancien chemin, type MIME, taille, nouveau chemin ASCII sans accent ni espace). Nettoyage des noms mojibake (UTF-8 relu en Windows-1252), résolution des collisions par suffixe de fid.

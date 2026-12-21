@@ -69,6 +69,12 @@ add_action(
 				if ( function_exists( 'cri_import_install' ) ) {
 						cri_import_install();
 				}
+				if ( function_exists( 'cri_media_register_taxonomies' ) && ! taxonomy_exists( 'cri_media_projet' ) ) {
+						cri_media_register_taxonomies();
+				}
+				if ( function_exists( 'cri_media_ensure_terms' ) ) {
+						cri_media_ensure_terms();
+				}
 				flush_rewrite_rules();
 		}
 );

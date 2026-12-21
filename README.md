@@ -2,7 +2,7 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI.
 
-Version courante : **1.1.0** — voir CHANGELOG.md.
+Version courante : **1.2.0** — voir CHANGELOG.md.
 
 ## Prérequis
 
@@ -89,9 +89,20 @@ Limites connues du dump : 23 logos et 26 documents référencés par des fid abs
 - front-page.php, page.php, single.php, single-projet.php, single-creation.php, single-actualite.php, single-article.php, single-partenaire.php
 - archive.php, archive-projet.php, archive-creation.php, archive-actualite.php, archive-article.php, archive-partenaire.php, search.php, 404.php
 - template-parts/card.php, template-parts/content-single.php
-- inc/post-types.php, inc/acf-fields.php, inc/rest.php, inc/flags.php, inc/flags-pack.php, inc/importer.php
+- inc/post-types.php, inc/acf-fields.php, inc/media-library.php, inc/rest.php, inc/flags.php, inc/flags-pack.php, inc/importer.php
 - import/cri-content.json, import/cri-media-map.json, import/redirections-301.csv, import/plan-redirections-301.csv
 - assets/css/main.css, assets/css/flags.css
+
+## Médiathèque et Media Library Assistant
+
+Les médias restent rangés dans wp-content/uploads/cri-import/ selon l'arborescence Drupal, sans déplacement de fichiers. Quatre taxonomies sont attachées aux médias et exploitées par Media Library Assistant (MLA) :
+
+- **Projet média** (hiérarchique) : les projets sont rangés sous leur quinquennat de début — 2001-2005, 2006-2010, 2011-2015, 2016-2020, 2021-2025, 2026-2030, etc. Un média rattaché à un projet hérite du terme du projet via logo, fichier ou relation projet lié.
+- **Période quinquennale** : calculée pour chaque fichier depuis l'année du document (segment de chemin, nom de fichier ou date Drupal).
+- **Année** : année exacte de 2001 à l'année courante.
+- **Format** : PDF, Image, Audio, Vidéo, Document, Archive, Autre.
+
+À l'activation de la version 1.2.0 ou à la première visite d'administration, les 627 médias déjà importés sont réindexés automatiquement. Le bouton « Réindexer les taxonomies des médias » permet de relancer l'opération. Si Media Library Assistant est actif, ses options de taxonomie sont configurées automatiquement : colonnes, édition en masse, recherche de termes et filtre de liste sur Projet média. La médiathèque native propose aussi quatre filtres combinables (Projet, Période, Année, Format) et les colonnes correspondantes. Aucune URL de fichier n'est modifiée : le plan de redirections reste inchangé.
 
 ## Redirections 301
 
