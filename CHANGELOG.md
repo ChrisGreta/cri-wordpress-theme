@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.18 — 21 décembre 2026
+
+- Recherche par thème et archives filtrées : 12 cartes par page en grille de 4 colonnes sur ordinateur (4 × 3), 3 colonnes sur écran intermédiaire, 2 sur tablette et 1 sur mobile.
+
 ## 1.7.17 — 21 décembre 2026
 
 - Accueil : bannière compactée (titre sur une ligne sur écran large, espacements réduits, suppression des boutons « Annuaire des partenaires » et « Derniers articles ») et ajout d’une ligne d’axes illustrés : réflexion (cerveau), création (crayon), innovation (ampoule) et éducation (cahier).
