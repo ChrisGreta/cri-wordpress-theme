@@ -51,7 +51,8 @@ if ( $cri_has_pays && $cri_has_nature ) {
 		<h1 class="page-title">Partenaires</h1>
 		<p class="lead"><?php echo esc_html( $cri_intro ); ?></p>
 	</header>
-	<form class="partner-filters" role="search" aria-label="Filtrer les partenaires" method="get" action="<?php echo esc_url( $cri_base ); ?>">
+	<?php get_template_part( 'template-parts/home-partners' ); ?>
+	<form id="annuaire-partenaires" class="partner-filters" role="search" aria-label="Filtrer les partenaires" method="get" action="<?php echo esc_url( $cri_base ); ?>">
 		<?php if ( $cri_has_pays ) : ?>
 			<label for="cri-filter-pays">Pays
 				<select id="cri-filter-pays" name="pays">

@@ -1,6 +1,6 @@
 <?php
 /**
- * Section Partenaires en bas de la page d'accueil.
+ * Section « Réseau des partenaires » de la page Partenaires.
  * La carte est un SVG statique généré hors ligne avec D3.js et les données Natural Earth.
  *
  * @package cri-wordpress-theme
@@ -8,7 +8,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$cri_partners_url = get_post_type_archive_link( 'partenaire' );
 $cri_map_file     = get_template_directory() . '/assets/images/carte-partenaires.svg';
 $cri_countries    = array(
 	'es' => array( 'Espagne', 51 ),
@@ -45,37 +44,35 @@ $cri_countries    = array(
 	'us' => array( 'États-Unis', 1 ),
 );
 ?>
-<section id="partenaires" class="section home-partners" aria-labelledby="cri-home-partners-title">
-	<div class="wrap">
-		<div class="home-partners__panel">
-			<div class="home-partners__intro">
+<section id="reseau-partenaires" class="partners-overview" aria-labelledby="cri-partners-overview-title">
+	<div class="partners-overview__panel">
+			<div class="partners-overview__intro">
 				<p class="eyebrow">Réseau international</p>
-				<h2 id="cri-home-partners-title" class="section__title">Nos partenaires en Europe</h2>
-				<p class="home-partners__lead">Le réseau du CRI réunit 305 partenaires : 291 dans 32 pays, dont 290 dans 31 pays d’Europe et 1 aux États-Unis, et 14 à l’échelle européenne. La carte présente les pays européens d’implantation selon le nombre de partenaires.</p>
-				<ul class="home-partners__stats">
+				<h2 id="cri-partners-overview-title" class="section__title">Nos partenaires en Europe</h2>
+				<p class="partners-overview__lead">Le réseau du CRI réunit 305 partenaires : 291 dans 32 pays, dont 290 dans 31 pays d’Europe et 1 aux États-Unis, et 14 à l’échelle européenne. La carte présente les pays européens d’implantation selon le nombre de partenaires.</p>
+				<ul class="partners-overview__stats">
 					<li><strong>305</strong><span>partenaires</span></li>
 					<li><strong>32</strong><span>pays</span></li>
 					<li><strong>14</strong><span>à l’échelle européenne</span></li>
 				</ul>
-				<?php if ( $cri_partners_url ) : ?><a class="btn btn--accent" href="<?php echo esc_url( $cri_partners_url ); ?>">Annuaire des partenaires</a><?php endif; ?>
+				<a class="btn btn--accent" href="#annuaire-partenaires">Rechercher un partenaire</a>
 			</div>
-			<figure class="home-partners__map">
+			<figure class="partners-overview__map">
 				<?php
 				if ( file_exists( $cri_map_file ) ) {
 					echo file_get_contents( $cri_map_file ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG statique du thème.
 				}
 				?>
-				<figcaption class="home-partners__caption">Carte de l’Europe : les pays partenaires sont classés par nombre de partenaires — bleu clair (1–2), bleu (3–9), orange (10–24), bordeaux (25 et plus). Un partenaire est situé aux États-Unis, hors carte.</figcaption>
+				<figcaption class="partners-overview__caption">Carte de l’Europe : les pays partenaires sont classés par nombre de partenaires — bleu clair (1–2), bleu (3–9), orange (10–24), bordeaux (25 et plus). Un partenaire est situé aux États-Unis, hors carte.</figcaption>
 			</figure>
 		</div>
-		<details class="home-partners__details">
-			<summary>Voir la répartition par pays</summary>
-			<ul class="home-partners__country-list">
+		<details class="partners-overview__details" open>
+			<summary>Répartition détaillée par pays</summary>
+			<ul class="partners-overview__country-list">
 				<?php foreach ( $cri_countries as $cri_code => $cri_country ) : ?>
-					<li><span class="home-partners__country-name"><?php echo esc_html( $cri_country[0] ); ?></span><span class="home-partners__country-count"><?php echo esc_html( $cri_country[1] ); ?></span></li>
+					<li><span class="partners-overview__country-name"><?php echo esc_html( $cri_country[0] ); ?></span><span class="partners-overview__country-count"><?php echo esc_html( $cri_country[1] ); ?></span></li>
 				<?php endforeach; ?>
 			</ul>
-			<p class="home-partners__note">14 partenaires supplémentaires interviennent à l’échelle européenne.</p>
-		</details>
-	</div>
+			<p class="partners-overview__note">14 partenaires supplémentaires interviennent à l’échelle européenne.</p>
+	</details>
 </section>

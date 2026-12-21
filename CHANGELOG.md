@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.16 — 21 décembre 2026
+
+- Page Partenaires : la carte de l’Europe et la répartition détaillée par pays y sont désormais intégrées, avant l’annuaire ; la section est retirée de la page d’accueil.
+
 ## 1.7.15 — 21 décembre 2026
 
 - Accueil : illustration ajoutée à droite de la bannière, avec versions WebP responsives et texte alternatif, et léger parallaxe au défilement respectant `prefers-reduced-motion`.

@@ -56,5 +56,4 @@ foreach ( $cri_sections as $cri_type => $cri_section ) :
 			</div>
 		</section>
 <?php endforeach; ?>
-<?php get_template_part( 'template-parts/home-partners' ); ?>
 <?php get_footer(); ?>

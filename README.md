@@ -2,7 +2,7 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI × Greta Auvergne.
 
-Version courante : **1.7.15** — voir CHANGELOG.md.
+Version courante : **1.7.16** — voir CHANGELOG.md.
 
 Le pied de page comporte deux zones de widgets dans Apparence > Widgets : « Pied de page — Accès rapide » et « Pied de page — Par thèmes ». Elles sont préremplies avec les widgets CRI correspondants ; les liens suivent automatiquement les archives, les pages importées et le flux RSS.
 
@@ -16,7 +16,7 @@ La bannière d’accueil associe le texte de présentation à l’illustration `
 
 ## Carte des partenaires
 
-La page d’accueil se termine par la section « Nos partenaires en Europe ». Sa carte est un SVG statique `assets/images/carte-partenaires.svg` généré hors ligne avec D3.js 7.9 et le jeu GeoJSON Natural Earth 1:110m, puis intégré directement au thème sans JavaScript côté visiteur. La carte est cadrée sur l’Europe, du Portugal à la Turquie et de la Scandinavie à la Méditerranée ; les pays sont colorés par nombre de partenaires et la répartition complète, États-Unis compris, est proposée dans un bloc dépliable accessible.
+La page Partenaires présente la section « Nos partenaires en Europe » avant l’annuaire. Sa carte est un SVG statique `assets/images/carte-partenaires.svg` généré hors ligne avec D3.js 7.9 et le jeu GeoJSON Natural Earth 1:110m, puis intégré directement au thème sans JavaScript côté visiteur. La carte est cadrée sur l’Europe, du Portugal à la Turquie et de la Scandinavie à la Méditerranée ; les pays sont colorés par nombre de partenaires et la répartition détaillée par pays, États-Unis compris, est proposée dans un bloc dépliable accessible.
 
 ## Page Contact et formulaire sécurisé
 
