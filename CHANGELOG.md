@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.33 — 21 décembre 2026
+
+- Vérificateur de liens : nouvelle fonction de correction « Corriger les liens » (par contenu ou par type) et fonction `cri_link_checker_fix_all()`. Elle remplace les liens redirigés vers une page valide et récupère les anciens fichiers Drupal depuis les dossiers locaux copiés par FTP (`cri-import-media`, `files`, `files/public`, `public`, `sites/default/files`), les ajoute à la médiathèque et remplace les liens. Après traitement, le contenu passe au statut « Corrigé » ; s’il reste des erreurs, il passe en « À vérifier ».
+
 ## 1.7.32 — 21 décembre 2026
 
 - Vérificateur de liens : récupération automatique des anciens médias Drupal manquants. Le fichier est d’abord cherché dans le dossier d’import local à la racine (`cri-import-media`), puis en secours sur l’ancien site ; il est ajouté à la médiathèque (PDF, Word, ODT, tableurs, images, archives, audio, etc.) et le lien cassé `/sites/default/files/…` est remplacé dans le contenu et ses champs, avec révision.

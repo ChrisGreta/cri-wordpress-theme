@@ -87,6 +87,7 @@ function cri_link_checker_admin_css() {
 .cri-lc-badge{display:inline-block;padding:.22rem .5rem;border-radius:999px;font-size:12px;font-weight:700;line-height:1.35;white-space:nowrap}
 .cri-lc-badge--broken{background:#fcf0f1;color:#8a2424;border:1px solid #d63638}
 .cri-lc-badge--redirect{background:#fef6e7;color:#7a4b00;border:1px solid #dba617}
+.cri-lc-badge--fixed{background:#e7f5ff;color:#0a4b78;border:1px solid #2271b1}
 .cri-lc-badge--ok{background:#edfaef;color:#1e6b2e;border:1px solid #00a32a}
 .cri-lc-badge--none{background:#f0f0f1;color:#50575e;border:1px solid #c3c4c7}
 .cri-lc-badge--unchecked{background:#f0f6fc;color:#0a4b78;border:1px solid #72aee6}
@@ -599,6 +600,54 @@ function cri_link_checker_legacy_media_rel( $raw ) {
 }
 
 /**
+ * Cherche un ancien fichier Drupal dans les dossiers locaux importés par FTP.
+ *
+ * @param string $rel Chemin relatif Drupal.
+ * @return string Chemin absolu du fichier, ou chaîne vide.
+ */
+function cri_link_checker_local_media_source( $rel ) {
+	$roots   = array();
+	$abspath = trailingslashit( ABSPATH );
+	if ( function_exists( 'cri_import_media_dir' ) ) {
+		$roots[] = cri_import_media_dir();
+	}
+	$roots[] = $abspath . 'cri-import-media';
+	$roots[] = $abspath . 'files';
+	$roots[] = $abspath . 'files/public';
+	$roots[] = $abspath . 'files-public';
+	$roots[] = $abspath . 'files_public';
+	$roots[] = $abspath . 'public';
+	$roots[] = $abspath . 'sites/default/files';
+	$roots[] = $abspath . 'sites/default/files/public';
+	$roots = (array) apply_filters( 'cri_link_checker_local_media_roots', $roots, $rel );
+	$rels  = array( $rel );
+	$short = preg_replace( '#^public/#i', '', $rel );
+	if ( is_string( $short ) && '' !== $short && $short !== $rel ) {
+		$rels[] = $short;
+	}
+	foreach ( array_unique( $roots ) as $root ) {
+		$root = untrailingslashit( (string) $root );
+		if ( '' === $root || ! is_dir( $root ) ) {
+			continue;
+		}
+		foreach ( $rels as $candidate_rel ) {
+			if ( function_exists( 'cri_import_resolve_source_file' ) ) {
+				$found = cri_import_resolve_source_file( $root, $candidate_rel );
+				if ( '' !== $found && is_readable( $found ) ) {
+					return $found;
+				}
+			} else {
+				$found = $root . '/' . ltrim( $candidate_rel, '/' );
+				if ( is_file( $found ) && is_readable( $found ) ) {
+					return $found;
+				}
+			}
+		}
+	}
+	return '';
+}
+
+/**
  * Retrouve un média déjà importé pour un ancien chemin Drupal.
  *
  * @param string $rel Chemin relatif Drupal.
@@ -654,13 +703,7 @@ function cri_link_checker_recover_legacy_media( $raw, $post_id = 0 ) {
 		return $url ? (string) $url : '';
 	}
 	$body         = '';
-	$local_source = '';
-	if ( function_exists( 'cri_import_media_dir' ) && function_exists( 'cri_import_resolve_source_file' ) ) {
-		$source_dir = cri_import_media_dir();
-		if ( is_dir( $source_dir ) ) {
-			$local_source = cri_import_resolve_source_file( $source_dir, $rel );
-		}
-	}
+	$local_source = cri_link_checker_local_media_source( $rel );
 	if ( '' !== $local_source && is_readable( $local_source ) ) {
 		$local_body = file_get_contents( $local_source ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		$body       = false === $local_body ? '' : (string) $local_body;
@@ -776,11 +819,12 @@ function cri_link_checker_recover_legacy_media( $raw, $post_id = 0 ) {
  * @param int $post_id Identifiant du contenu.
  * @return array|WP_Error Résultat enregistré.
  */
-function cri_link_checker_check_post( $post_id ) {
+function cri_link_checker_check_post( $post_id, $args = array() ) {
 	$post = get_post( (int) $post_id );
 	if ( ! $post ) {
 		return new WP_Error( 'cri_lc_missing', 'Contenu introuvable.' );
 	}
+	$args            = wp_parse_args( (array) $args, array( 'recover_all' => false ) );
 	$collected       = cri_link_checker_collect_links( $post );
 	$links           = array();
 	$summary         = array( 'total' => 0, 'ok' => 0, 'redirect' => 0, 'broken' => 0, 'invalid' => 0, 'skipped' => 0, 'replaced' => 0 );
@@ -793,7 +837,8 @@ function cri_link_checker_check_post( $post_id ) {
 		if ( 'skipped' === $check['status'] ) {
 			continue;
 		}
-		if ( 'broken' === $check['status'] && $can_replace && $recovered_count < $recover_limit && apply_filters( 'cri_link_checker_recover_legacy_media', true, $item['url'], $post ) ) {
+		$is_legacy_media = '' !== cri_link_checker_legacy_media_rel( $item['url'] );
+		if ( $is_legacy_media && ( ! empty( $args['recover_all'] ) || 'broken' === $check['status'] ) && $can_replace && $recovered_count < $recover_limit && apply_filters( 'cri_link_checker_recover_legacy_media', true, $item['url'], $post ) ) {
 			$maybe = cri_link_checker_recover_legacy_media( $item['url'], $post->ID );
 			if ( '' !== $maybe ) {
 				$recovered_url   = $maybe;
@@ -869,7 +914,7 @@ function cri_link_checker_check_post( $post_id ) {
 		unset( $link_item );
 	}
 	$issues   = $summary['broken'] + $summary['invalid'];
-	$status   = $issues > 0 ? 'broken' : ( $summary['redirect'] > 0 ? 'redirect' : ( $summary['total'] > 0 ? 'ok' : 'none' ) );
+	$status   = $issues > 0 ? 'broken' : ( $summary['redirect'] > 0 ? 'redirect' : ( $summary['total'] > 0 ? ( $summary['replaced'] > 0 ? 'fixed' : 'ok' ) : 'none' ) );
 	$result   = array(
 		'checked_at' => time(),
 		'links'      => $links,
@@ -880,6 +925,7 @@ function cri_link_checker_check_post( $post_id ) {
 	update_post_meta( $post->ID, '_cri_link_total', (int) $summary['total'] );
 	update_post_meta( $post->ID, '_cri_link_issues', (int) $issues );
 	update_post_meta( $post->ID, '_cri_link_redirects', (int) $summary['redirect'] );
+	update_post_meta( $post->ID, '_cri_link_replaced', (int) $summary['replaced'] );
 	return $result;
 }
 
@@ -897,7 +943,7 @@ function cri_link_checker_invalidate_on_save( $post_id, $post ) {
 	if ( ! $post || ! isset( $types[ $post->post_type ] ) ) {
 		return;
 	}
-	foreach ( array( '_cri_link_check', '_cri_link_status', '_cri_link_total', '_cri_link_issues', '_cri_link_redirects' ) as $key ) {
+	foreach ( array( '_cri_link_check', '_cri_link_status', '_cri_link_total', '_cri_link_issues', '_cri_link_redirects', '_cri_link_replaced' ) as $key ) {
 		delete_post_meta( $post_id, $key );
 	}
 }
@@ -933,14 +979,103 @@ function cri_link_checker_ajax_check_post() {
 add_action( 'wp_ajax_cri_link_check_post', 'cri_link_checker_ajax_check_post' );
 
 /**
+ * Corrige un contenu : redirections et médias Drupal récupérés depuis le dossier FTP.
+ *
+ * @param int $post_id Identifiant du contenu.
+ * @return array|WP_Error Résultat de l'analyse après correction.
+ */
+function cri_link_checker_fix_post( $post_id ) {
+	return cri_link_checker_check_post( $post_id, array( 'recover_all' => true ) );
+}
+
+/**
+ * Corrige les liens de plusieurs contenus.
+ *
+ * @param string $post_type Type de contenu, ou chaîne vide pour tous les types suivis.
+ * @param int[]  $post_ids  Identifiants précis, facultatif.
+ * @return array{total:int,fixed:int,remaining:int,errors:array}
+ */
+function cri_link_checker_fix_all( $post_type = '', $post_ids = array() ) {
+	$types  = array_keys( cri_link_checker_post_types() );
+	$ids    = array_map( 'intval', (array) $post_ids );
+	$report = array( 'total' => 0, 'fixed' => 0, 'remaining' => 0, 'errors' => array() );
+	if ( empty( $ids ) ) {
+		$query_types = '' !== $post_type && in_array( $post_type, $types, true ) ? array( $post_type ) : $types;
+		$ids         = get_posts(
+			array(
+				'post_type'           => $query_types,
+				'post_status'         => cri_link_checker_post_statuses(),
+				'posts_per_page'      => -1,
+				'fields'              => 'ids',
+				'orderby'             => 'ID',
+				'order'               => 'ASC',
+				'no_found_rows'       => true,
+				'ignore_sticky_posts' => true,
+				'suppress_filters'    => true,
+			)
+		);
+		$ids = array_map( 'intval', (array) $ids );
+	}
+	foreach ( $ids as $post_id ) {
+		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+			continue;
+		}
+		$result = cri_link_checker_fix_post( $post_id );
+		$report['total']++;
+		if ( is_wp_error( $result ) ) {
+			$report['errors'][ $post_id ] = $result->get_error_message();
+			$report['remaining']++;
+			continue;
+		}
+		$status = (string) get_post_meta( $post_id, '_cri_link_status', true );
+		if ( 'fixed' === $status ) {
+			$report['fixed']++;
+		} elseif ( in_array( $status, array( 'broken', 'redirect', 'unchecked' ), true ) ) {
+			$report['remaining']++;
+		}
+	}
+	return $report;
+}
+
+/**
+ * Point d'entrée AJAX : corrige un contenu (redirections + médias locaux).
+ */
+function cri_link_checker_ajax_fix_post() {
+	check_ajax_referer( 'cri_link_checker', 'nonce' );
+	$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
+	$post    = $post_id ? get_post( $post_id ) : null;
+	$types   = cri_link_checker_post_types();
+	if ( ! $post || ! isset( $types[ $post->post_type ] ) ) {
+		wp_send_json_error( array( 'message' => 'Contenu introuvable.' ), 404 );
+	}
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		wp_send_json_error( array( 'message' => 'Accès refusé.' ), 403 );
+	}
+	$result = cri_link_checker_fix_post( $post_id );
+	if ( is_wp_error( $result ) ) {
+		wp_send_json_error( array( 'message' => $result->get_error_message() ), 500 );
+	}
+	wp_send_json_success(
+		array(
+			'post_id'    => $post_id,
+			'status'     => (string) get_post_meta( $post_id, '_cri_link_status', true ),
+			'summary'    => $result['summary'],
+			'checked_at' => $result['checked_at'],
+		)
+	);
+}
+add_action( 'wp_ajax_cri_link_fix_post', 'cri_link_checker_ajax_fix_post' );
+
+/**
  * Libellés des statuts d'analyse.
  *
  * @return array<string,string>
  */
 function cri_link_checker_status_labels() {
 	return array(
-		'broken'    => 'À corriger',
+		'broken'    => 'À vérifier',
 		'redirect'  => 'Redirections',
+		'fixed'     => 'Corrigé',
 		'ok'        => 'Valides',
 		'none'      => 'Sans lien',
 		'unchecked' => 'Non vérifié',
@@ -964,6 +1099,8 @@ function cri_link_checker_badge_html( $status, $post_id = 0 ) {
 			$count = (int) get_post_meta( $post_id, '_cri_link_issues', true );
 		} elseif ( 'redirect' === $status ) {
 			$count = (int) get_post_meta( $post_id, '_cri_link_redirects', true );
+		} elseif ( 'fixed' === $status ) {
+			$count = (int) get_post_meta( $post_id, '_cri_link_replaced', true );
 		}
 	}
 	if ( $count > 0 ) {
@@ -992,8 +1129,8 @@ function cri_link_checker_counts( $post_type ) {
 		'suppress_filters' => true,
 	);
 	$all        = new WP_Query( $base );
-	$counts     = array( 'all' => (int) $all->found_posts, 'broken' => 0, 'redirect' => 0, 'ok' => 0, 'none' => 0, 'unchecked' => 0 );
-	foreach ( array( 'broken', 'redirect', 'ok', 'none' ) as $status ) {
+	$counts     = array( 'all' => (int) $all->found_posts, 'broken' => 0, 'redirect' => 0, 'fixed' => 0, 'ok' => 0, 'none' => 0, 'unchecked' => 0 );
+	foreach ( array( 'broken', 'redirect', 'fixed', 'ok', 'none' ) as $status ) {
 		$args = array_merge(
 			$base,
 			array(
@@ -1072,7 +1209,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		wp_die( esc_html__( 'Accès refusé.', 'cri' ), '', array( 'response' => 403 ) );
 	}
 
-	$allowed_filters = array( 'all', 'broken', 'redirect', 'ok', 'unchecked', 'none' );
+	$allowed_filters = array( 'all', 'broken', 'redirect', 'fixed', 'ok', 'unchecked', 'none' );
 	$current_filter  = isset( $_GET['link_status'] ) ? sanitize_key( wp_unslash( $_GET['link_status'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ( ! in_array( $current_filter, $allowed_filters, true ) ) {
 		$current_filter = 'all';
@@ -1100,7 +1237,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 				'compare' => 'NOT EXISTS',
 			),
 		);
-	} elseif ( in_array( $current_filter, array( 'broken', 'redirect', 'ok', 'none' ), true ) ) {
+	} elseif ( in_array( $current_filter, array( 'broken', 'redirect', 'fixed', 'ok', 'none' ), true ) ) {
 		$args['meta_key']   = '_cri_link_status';
 		$args['meta_value'] = $current_filter;
 	}
@@ -1110,8 +1247,9 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 	$counts = cri_link_checker_counts( $post_type );
 	$filters = array(
 		'all'       => 'Tous',
-		'broken'    => 'À corriger',
+		'broken'    => 'À vérifier',
 		'redirect'  => 'Redirections',
+		'fixed'     => 'Corrigés',
 		'unchecked' => 'Non vérifiés',
 		'ok'        => 'Valides',
 		'none'      => 'Sans lien',
@@ -1150,16 +1288,43 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		)
 	);
 	$pending_ids  = array_map( 'intval', (array) $pending_ids );
+	$fixable_ids  = get_posts(
+		array(
+			'post_type'           => $post_type,
+			'post_status'         => cri_link_checker_post_statuses(),
+			'posts_per_page'      => -1,
+			'fields'              => 'ids',
+			'orderby'             => 'ID',
+			'order'               => 'ASC',
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+			'suppress_filters'    => true,
+			'meta_query'          => array(
+				'relation' => 'OR',
+				array(
+					'key'     => '_cri_link_status',
+					'compare' => 'NOT EXISTS',
+				),
+				array(
+					'key'     => '_cri_link_status',
+					'value'   => array( 'broken', 'redirect', 'unchecked' ),
+					'compare' => 'IN',
+				),
+			),
+		)
+	);
+	$fixable_ids  = array_map( 'intval', (array) $fixable_ids );
 	$script_data  = array(
 		'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
 		'nonce'      => wp_create_nonce( 'cri_link_checker' ),
 		'ids'        => $all_ids,
 		'pendingIds' => $pending_ids,
+		'fixableIds' => $fixable_ids,
 	);
 	?>
 	<div class="wrap cri-lc-wrap">
 		<h1>Vérifier Liens 🖇️ <span class="title-count">— <?php echo esc_html( $label ); ?></span></h1>
-		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à corriger sont signalés en rouge, les redirections en orange. Les redirections sont suivies jusqu’à leur destination ; un lien redirigé vers une page valide est remplacé automatiquement. Un ancien fichier Drupal manquant (/sites/default/files/…) est recherché dans le dossier d’import local, puis récupéré dans la médiathèque avant de remplacer le lien. </p>
+		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à vérifier sont signalés en rouge, les redirections en orange, les contenus corrigés en bleu. Le bouton « Corriger les liens » enchaîne le remplacement des liens redirigés vers une page valide et la récupération des anciens fichiers Drupal (/sites/default/files/…) présents dans le dossier copié par FTP ; le fichier est ajouté à la médiathèque puis le lien est remplacé. Après traitement, le contenu passe en « Corrigé » ; s’il reste des erreurs, il reste « À vérifier ». </p>
 
 		<nav class="cri-lc-tabs" aria-label="Filtrer par état des liens">
 			<?php foreach ( $filters as $key => $filter_label ) : ?>
@@ -1178,7 +1343,8 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		</nav>
 
 		<div class="cri-lc-toolbar">
-			<button type="button" class="button button-primary" data-cri-lc-scan="all"<?php echo empty( $pending_ids ) ? ' disabled' : ''; ?>><?php echo esc_html( sprintf( 'Analyser les contenus non vérifiés (%s)', number_format_i18n( count( $pending_ids ) ) ) ); ?></button>
+			<button type="button" class="button button-primary" data-cri-lc-fix="all"<?php echo empty( $fixable_ids ) ? ' disabled' : ''; ?>><?php echo esc_html( sprintf( 'Corriger les liens (%s)', number_format_i18n( count( $fixable_ids ) ) ) ); ?></button>
+			<button type="button" class="button" data-cri-lc-scan="all"<?php echo empty( $pending_ids ) ? ' disabled' : ''; ?>><?php echo esc_html( sprintf( 'Analyser les contenus non vérifiés (%s)', number_format_i18n( count( $pending_ids ) ) ) ); ?></button>
 			<label class="cri-lc-recheck" for="cri-lc-recheck-all"><input type="checkbox" id="cri-lc-recheck-all" data-cri-lc-recheck> Revérifier aussi les contenus déjà vérifiés</label>
 			<form method="get" action="<?php echo esc_url( admin_url( 'edit.php' ) ); ?>">
 				<input type="hidden" name="post_type" value="<?php echo esc_attr( $post_type ); ?>">
@@ -1270,7 +1436,10 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 							</td>
 							<td class="cri-lc-col-actions">
 								<div class="cri-lc-actions">
-									<button type="button" class="button button-small" data-cri-lc-scan="one" data-cri-lc-id="<?php echo (int) $post_id; ?>">Vérifier</button>
+									<?php if ( in_array( $status, array( 'broken', 'redirect', 'unchecked' ), true ) ) : ?>
+									<button type="button" class="button button-small" data-cri-lc-fix="one" data-cri-lc-id="<?php echo (int) $post_id; ?>">Corriger</button>
+								<?php endif; ?>
+								<button type="button" class="button button-small" data-cri-lc-scan="one" data-cri-lc-id="<?php echo (int) $post_id; ?>">Vérifier</button>
 									<a class="button button-link" href="<?php echo esc_url( $edit_link ); ?>">Modifier</a>
 								</div>
 							</td>
@@ -1314,17 +1483,18 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		var busy = false;
 		var recheck = document.querySelector('[data-cri-lc-recheck]');
 		var scanAll = document.querySelector('[data-cri-lc-scan="all"]');
+		var fixAll = document.querySelector('[data-cri-lc-fix="all"]');
 		var progress = document.querySelector('.cri-lc-progress');
 		var bar = document.querySelector('[data-cri-lc-bar]');
 		var text = document.querySelector('[data-cri-lc-text]');
 		function update(done, total, label) {
 			if (progress) { progress.hidden = false; }
 			if (bar) { bar.style.width = (total ? Math.round((done / total) * 100) : 0) + '%'; }
-			if (text) { text.textContent = label + ' : ' + done + ' sur ' + total + ' contenu(s) analysé(s).'; }
+			if (text) { text.textContent = label + ' : ' + done + ' sur ' + total + ' contenu(s) traité(s).'; }
 		}
-		function ask(id) {
+		function ask(id, action) {
 			var body = new FormData();
-			body.append('action', 'cri_link_check_post');
+			body.append('action', action || 'cri_link_check_post');
 			body.append('nonce', cfg.nonce);
 			body.append('post_id', String(id));
 			return fetch(cfg.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body })
@@ -1340,26 +1510,34 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 			if (recheck && recheck.checked) { return cfg.ids || []; }
 			return cfg.pendingIds || [];
 		}
-		function refreshScanButton() {
-			if (!scanAll) { return; }
-			var ids = selectedIds();
-			var count = ids.length;
-			if (recheck && recheck.checked) {
-				scanAll.textContent = 'Revérifier tous les contenus (' + count + ')';
-			} else if (count === 0) {
-				scanAll.textContent = 'Tous les contenus sont vérifiés';
-			} else {
-				scanAll.textContent = 'Analyser les contenus non vérifiés (' + count + ')';
+		function refreshButtons() {
+			if (scanAll) {
+				var ids = selectedIds();
+				var count = ids.length;
+				if (recheck && recheck.checked) {
+					scanAll.textContent = 'Revérifier tous les contenus (' + count + ')';
+				} else if (count === 0) {
+					scanAll.textContent = 'Tous les contenus sont vérifiés';
+				} else {
+					scanAll.textContent = 'Analyser les contenus non vérifiés (' + count + ')';
+				}
+				scanAll.disabled = busy || count === 0;
 			}
-			scanAll.disabled = busy || count === 0;
+			if (fixAll) {
+				var fcount = (cfg.fixableIds || []).length;
+				fixAll.textContent = fcount === 0 ? 'Aucun contenu à corriger' : 'Corriger les liens (' + fcount + ')';
+				fixAll.disabled = busy || fcount === 0;
+			}
+			document.querySelectorAll('[data-cri-lc-scan="one"], [data-cri-lc-fix="one"]').forEach(function (button) {
+				button.disabled = busy;
+			});
 		}
-		function run(ids) {
+		function run(ids, action, label) {
 			if (busy || !ids || !ids.length) { return; }
 			busy = true;
-			document.querySelectorAll('[data-cri-lc-scan]').forEach(function (button) { button.disabled = true; });
+			refreshButtons();
 			var index = 0;
 			var errors = 0;
-			var label = 'Analyse des liens';
 			function step() {
 				if (index >= ids.length) {
 					update(ids.length, ids.length, label + (errors ? ' — ' + errors + ' erreur(s)' : ''));
@@ -1367,7 +1545,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 					return;
 				}
 				update(index, ids.length, label);
-				ask(ids[index])
+				ask(ids[index], action)
 					.then(function () { index++; update(index, ids.length, label); step(); })
 					.catch(function () { errors++; index++; update(index, ids.length, label); step(); });
 			}
@@ -1378,11 +1556,19 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 				event.preventDefault();
 				var single = button.getAttribute('data-cri-lc-id');
 				var ids = single ? [parseInt(single, 10)] : selectedIds();
-				run(ids);
+				run(ids, 'cri_link_check_post', 'Analyse des liens');
 			});
 		});
-		if (recheck) { recheck.addEventListener('change', refreshScanButton); }
-		refreshScanButton();
+		document.querySelectorAll('[data-cri-lc-fix]').forEach(function (button) {
+			button.addEventListener('click', function (event) {
+				event.preventDefault();
+				var single = button.getAttribute('data-cri-lc-id');
+				var ids = single ? [parseInt(single, 10)] : (cfg.fixableIds || []);
+				run(ids, 'cri_link_fix_post', 'Correction des liens');
+			});
+		});
+		if (recheck) { recheck.addEventListener('change', refreshButtons); }
+		refreshButtons();
 	})();
 	</script>
 	<?php
