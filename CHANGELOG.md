@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.24 — 21 décembre 2026
+
+- Administration : ajout du vérificateur de liens « Vérifier Liens 🖇️ » dans le sous-menu de chaque type de contenu (pages, articles, projets, outils et créations, partenaires, collaborateurs). Analyse des liens du contenu et des champs de site web, signalement des liens cassés, invalides et redirigés, filtres par statut, colonne de statut dans les listes et analyse individuelle ou complète des contenus.
+
 ## 1.7.23 — 21 décembre 2026
 
 - Pied de page : présentation du CRI, logo République française / Greta Auvergne Agence 43 et coordonnées disposés en trois colonnes pour réduire la hauteur. Le titre, le texte de bienvenue, l’adresse et le courriel sont mis à jour.

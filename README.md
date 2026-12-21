@@ -2,7 +2,7 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI × Greta Auvergne.
 
-Version courante : **1.7.23** — voir CHANGELOG.md.
+Version courante : **1.7.24** — voir CHANGELOG.md.
 
 Le pied de page comporte une section « Navigation utile » en trois colonnes verticales : le menu ou les liens du site et « Accès rapide » à gauche, « Ailleurs sur le net... » au centre, et « Par thèmes » à droite (10 thèmes tirés aléatoirement à chaque affichage). Deux zones de widgets dans Apparence > Widgets — « Pied de page — Accès rapide » et « Pied de page — Par thèmes » — permettent de les personnaliser ; les liens suivent automatiquement les archives, les pages importées et le flux RSS. Le logo République française / Greta Auvergne, Agence 43 est affiché sur fond blanc dans le pied de page. Les articles sans image à la une reprennent automatiquement l’image à la une de leur projet lié. Les outils d’accessibilité s’ouvrent depuis un bouton flottant à l’icône fauteuil roulant, avec fermeture par Échap, bouton dédié ou clic extérieur. Un bandeau met en avant les productions pédagogiques du Greta Auvergne — Agence 43 sous « Outils et créations » sur l’accueil et en tête des résultats de recherche.
 
@@ -174,3 +174,7 @@ Pour les médias, chaque ancienne URL /sites/default/files/<ancien chemin> est e
 ## Accessibilité
 
 Le thème vise le niveau RGAA 4.1 AA / WCAG 2.1 AA : lien d’évitement vers le contenu principal, points de repère HTML5 nommés, un seul `h1` par page, hiérarchie de titres continue, focus visible à contraste élevé, menus et sous-menus utilisables au clavier, formulaires étiquetés, messages de résultats annoncés, cibles tactiles d’au moins 24 px et respect de `prefers-reduced-motion`, `prefers-contrast:more` et `forced-colors`. Une barre d’accessibilité en haut de page propose aussi d’agrandir ou réduire le texte (90 % à 140 %), d’activer un contraste élevé, de souligner les liens et de réduire les animations ; les choix sont mémorisés dans le navigateur. Les images importées conservent leur texte alternatif Drupal ; il reste à vérifier les contenus éditoriaux et à publier la déclaration d’accessibilité du site.
+
+## Vérifier Liens 🖇️
+
+Chaque type de contenu (pages, articles, projets, outils et créations, partenaires, collaborateurs) dispose dans son sous-menu d’administration de « Vérifier Liens 🖇️ ». L’écran analyse les liens des contenus et les champs de site web (site web, site web du projet, page Facebook) : il signale les liens cassés ou invalides en rouge, les redirections en orange, les liens valides en vert, et permet de filtrer les contenus (tous, à corriger, redirections, non vérifiés, valides, sans lien) puis de lancer l’analyse d’un contenu ou de tous les contenus du type. Une colonne « Liens » indique le statut dans chaque liste d’administration ; toute modification du contenu réinitialise son contrôle.

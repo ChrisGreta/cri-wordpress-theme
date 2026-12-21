@@ -23,6 +23,7 @@ require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/rest.php';
 require_once get_template_directory() . '/inc/importer.php';
 require_once get_template_directory() . '/inc/editor.php';
+require_once get_template_directory() . '/inc/link-checker.php';
 
 add_action(
 	'after_setup_theme',

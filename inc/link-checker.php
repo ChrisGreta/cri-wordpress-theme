@@ -1,0 +1,835 @@
+<?php
+/**
+ * Vérificateur de liens des contenus et des sites web partenaires.
+ *
+ * Analyse les liens hypertextes du contenu éditorial et les champs d'URL
+ * (site web, page Facebook) des types de contenus, signale les liens cassés,
+ * invalides ou redirigés, puis permet de filtrer et de revérifier les contenus.
+ *
+ * @package cri-wordpress-theme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Types de contenus soumis au vérificateur de liens.
+ *
+ * @return array<string,string> Clé : type de contenu, valeur : libellé.
+ */
+function cri_link_checker_post_types() {
+	return apply_filters(
+		'cri_link_checker_post_types',
+		array(
+			'page'          => 'Pages',
+			'article'       => 'Articles',
+			'projet'        => 'Projets',
+			'creation'      => 'Outils et créations',
+			'partenaire'    => 'Partenaires',
+			'collaborateur' => 'Collaborateurs',
+		)
+	);
+}
+
+/**
+ * Statuts de contenus analysés.
+ *
+ * @return string[]
+ */
+function cri_link_checker_post_statuses() {
+	return array( 'publish', 'future', 'draft', 'pending', 'private' );
+}
+
+/**
+ * Champs de métadonnées contenant une URL à vérifier.
+ *
+ * @param string $post_type Type de contenu.
+ * @return array<string,string> Clé de méta => libellé affiché.
+ */
+function cri_link_checker_meta_fields( $post_type = '' ) {
+	$fields = array(
+		'website'         => 'Site web',
+		'site_web'        => 'Site web (champ ACF)',
+		'site_web_projet' => 'Site web du projet',
+		'facebook_page'   => 'Page Facebook',
+	);
+	return apply_filters( 'cri_link_checker_meta_fields', $fields, $post_type );
+}
+
+/**
+ * Feuille de style des écrans d'administration du vérificateur.
+ *
+ * @return string
+ */
+function cri_link_checker_admin_css() {
+	return <<<'CSS'
+.cri-lc-wrap .cri-lc-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 1.1rem}
+.cri-lc-tab{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .7rem;border:1px solid #c3c4c7;border-radius:4px;background:#fff;text-decoration:none;color:#1d2327;font-size:13px;font-weight:600}
+.cri-lc-tab:hover{background:#f6f7f7;color:#135e96}
+.cri-lc-tab.is-active{background:#2271b1;border-color:#2271b1;color:#fff}
+.cri-lc-tab .cri-lc-tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:1.5rem;height:1.35rem;padding:0 .3rem;border-radius:999px;background:rgba(0,0,0,.08);font-size:11px;line-height:1}
+.cri-lc-tab.is-active .cri-lc-tab-count{background:rgba(255,255,255,.22)}
+.cri-lc-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:0 0 1rem}
+.cri-lc-toolbar form{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0 0 0 auto}
+.cri-lc-progress{display:flex;flex-direction:column;gap:.35rem;margin:0 0 1rem;padding:.8rem 1rem;background:#fff;border:1px solid #c3c4c7;border-radius:4px;max-width:760px}
+.cri-lc-progress[hidden]{display:none}
+.cri-lc-progress__track{height:10px;background:#dcdcde;border-radius:999px;overflow:hidden}
+.cri-lc-progress__bar{height:100%;width:0;background:#2271b1;transition:width .2s ease}
+.cri-lc-progress__text{margin:0;font-size:13px;color:#1d2327}
+.cri-lc-table{table-layout:auto}
+.cri-lc-table .cri-lc-col-title{width:44%}
+.cri-lc-table .cri-lc-col-status{width:13%}
+.cri-lc-table .cri-lc-col-count{width:9%}
+.cri-lc-table .cri-lc-col-date{width:15%}
+.cri-lc-table .cri-lc-col-actions{width:19%}
+.cri-lc-item-title{display:block;font-size:14px;line-height:1.35}
+.cri-lc-item-meta{display:block;margin-top:.2rem;color:#646970;font-size:12px}
+.cri-lc-badge{display:inline-block;padding:.22rem .5rem;border-radius:999px;font-size:12px;font-weight:700;line-height:1.35;white-space:nowrap}
+.cri-lc-badge--broken{background:#fcf0f1;color:#8a2424;border:1px solid #d63638}
+.cri-lc-badge--redirect{background:#fef6e7;color:#7a4b00;border:1px solid #dba617}
+.cri-lc-badge--ok{background:#edfaef;color:#1e6b2e;border:1px solid #00a32a}
+.cri-lc-badge--none{background:#f0f0f1;color:#50575e;border:1px solid #c3c4c7}
+.cri-lc-badge--unchecked{background:#f0f6fc;color:#0a4b78;border:1px solid #72aee6}
+.cri-lc-count{font-variant-numeric:tabular-nums}
+.cri-lc-details{margin-top:.45rem}
+.cri-lc-details summary{cursor:pointer;color:#2271b1;font-size:12px;font-weight:600}
+.cri-lc-links{margin:.45rem 0 0;padding:0;list-style:none;border:1px solid #dcdcde;border-radius:4px;background:#f6f7f7;max-height:260px;overflow:auto}
+.cri-lc-link{padding:.45rem .6rem;border-bottom:1px solid #dcdcde;font-size:12px;line-height:1.45}
+.cri-lc-link:last-child{border-bottom:0}
+.cri-lc-link__state{display:inline-block;margin-right:.35rem;padding:.08rem .38rem;border-radius:3px;font-weight:700}
+.cri-lc-link--ok .cri-lc-link__state{background:#edfaef;color:#1e6b2e}
+.cri-lc-link--redirect .cri-lc-link__state{background:#fef6e7;color:#7a4b00}
+.cri-lc-link--broken .cri-lc-link__state,.cri-lc-link--invalid .cri-lc-link__state{background:#fcf0f1;color:#8a2424}
+.cri-lc-url{word-break:break-all;background:transparent;padding:0;font-size:12px}
+.cri-lc-code,.cri-lc-source,.cri-lc-error,.cri-lc-target{display:inline-block;margin-left:.35rem;color:#50575e}
+.cri-lc-error{color:#8a2424}
+.cri-lc-target{word-break:break-all}
+.cri-lc-actions{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.cri-lc-admin-column{white-space:nowrap}
+CSS;
+}
+
+/**
+ * Indique si l'écran d'administration courant relève du vérificateur.
+ *
+ * @return bool
+ */
+function cri_link_checker_is_admin_screen() {
+	if ( ! is_admin() ) {
+		return false;
+	}
+	$types  = cri_link_checker_post_types();
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( $screen && 'edit' === $screen->base && isset( $types[ $screen->post_type ] ) ) {
+		return true;
+	}
+	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( 0 === strpos( $page, 'cri-link-checker-' ) ) {
+		$type = substr( $page, strlen( 'cri-link-checker-' ) );
+		return isset( $types[ $type ] );
+	}
+	return false;
+}
+
+/**
+ * Ajoute la feuille de style du vérificateur dans l'administration.
+ */
+function cri_link_checker_admin_style() {
+	if ( cri_link_checker_is_admin_screen() ) {
+		echo '<style id="cri-lc-admin-css">' . cri_link_checker_admin_css() . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+}
+add_action( 'admin_head', 'cri_link_checker_admin_style' );
+
+/**
+ * Ajoute le sous-menu « Vérifier Liens 🖇️ » à chaque type de contenu.
+ */
+function cri_link_checker_admin_menu() {
+	foreach ( cri_link_checker_post_types() as $type => $label ) {
+		$object = get_post_type_object( $type );
+		if ( ! $object ) {
+			continue;
+		}
+		$parent = 'edit.php?post_type=' . $type;
+		$cap    = ! empty( $object->cap->edit_posts ) ? $object->cap->edit_posts : 'edit_posts';
+		add_submenu_page(
+			$parent,
+			'Vérifier Liens 🖇️ — ' . $label,
+			'Vérifier Liens 🖇️',
+			$cap,
+			'cri-link-checker-' . $type,
+			function () use ( $type, $label ) {
+				cri_link_checker_render_page( $type, $label );
+			}
+		);
+	}
+}
+add_action( 'admin_menu', 'cri_link_checker_admin_menu', 20 );
+
+/**
+ * Collecte les liens d'un contenu : liens du corps et champs d'URL.
+ *
+ * @param WP_Post $post Contenu.
+ * @return array<string,array{url:string,sources:string[]}>
+ */
+function cri_link_checker_collect_links( $post ) {
+	$found = array();
+	$add   = static function ( $raw, $source ) use ( &$found ) {
+		$raw = trim( (string) $raw );
+		if ( '' === $raw ) {
+			return;
+		}
+		$raw = html_entity_decode( $raw, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$raw = trim( $raw );
+		if ( '' === $raw || 0 === strpos( $raw, '#' ) ) {
+			return;
+		}
+		if ( preg_match( '/^(?:mailto|tel|javascript|data|skype|sms):/i', $raw ) ) {
+			return;
+		}
+		$key = strtolower( $raw );
+		if ( ! isset( $found[ $key ] ) ) {
+			$found[ $key ] = array( 'url' => $raw, 'sources' => array() );
+		}
+		if ( ! in_array( $source, $found[ $key ]['sources'], true ) ) {
+			$found[ $key ]['sources'][] = $source;
+		}
+	};
+
+	$content = (string) $post->post_content;
+	if ( '' !== $content && preg_match_all( '/<a\b[^>]*?\bhref\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))/i', $content, $matches, PREG_SET_ORDER ) ) {
+		foreach ( $matches as $match ) {
+			$value = '';
+			if ( isset( $match[1] ) && '' !== $match[1] ) {
+				$value = $match[1];
+			} elseif ( isset( $match[2] ) && '' !== $match[2] ) {
+				$value = $match[2];
+			} elseif ( isset( $match[3] ) ) {
+				$value = $match[3];
+			}
+			$add( $value, 'Contenu' );
+		}
+	}
+
+	foreach ( cri_link_checker_meta_fields( $post->post_type ) as $key => $label ) {
+		$value = get_post_meta( $post->ID, $key, true );
+		if ( is_array( $value ) ) {
+			if ( isset( $value['url'] ) ) {
+				$add( $value['url'], $label );
+			} else {
+				foreach ( $value as $part ) {
+					if ( is_scalar( $part ) ) {
+						$add( (string) $part, $label );
+					}
+				}
+			}
+		} elseif ( is_scalar( $value ) ) {
+			$add( (string) $value, $label );
+		}
+	}
+
+	return $found;
+}
+
+/**
+ * Normalise et valide une URL avant vérification.
+ *
+ * @param string $raw     URL telle que saisie.
+ * @param int    $post_id Contenu d'origine.
+ * @return array{status:string,target?:string,error?:string}
+ */
+function cri_link_checker_prepare_url( $raw, $post_id = 0 ) {
+	$raw = trim( html_entity_decode( (string) $raw, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	if ( '' === $raw ) {
+		return array( 'status' => 'invalid', 'error' => 'Lien vide.' );
+	}
+	if ( 0 === strpos( $raw, '#' ) || preg_match( '/^(?:mailto|tel|javascript|data|skype|sms):/i', $raw ) ) {
+		return array( 'status' => 'skipped' );
+	}
+	$scheme = strtolower( (string) wp_parse_url( $raw, PHP_URL_SCHEME ) );
+	if ( '' !== $scheme && ! in_array( $scheme, array( 'http', 'https' ), true ) ) {
+		return array( 'status' => 'skipped' );
+	}
+	$target = $raw;
+	if ( 0 === strpos( $target, '//' ) ) {
+		$target = 'https:' . $target;
+	} elseif ( 0 === strpos( $target, '/' ) ) {
+		$target = home_url( $target );
+	} elseif ( '' === $scheme ) {
+		if ( preg_match( '/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(?:[\/?#]|$)/i', $target ) ) {
+			return array( 'status' => 'invalid', 'error' => 'Protocole manquant (http:// ou https://).' );
+		}
+		$base = get_permalink( $post_id );
+		if ( $base ) {
+			$target = WP_Http::make_absolute_url( $target, $base );
+		} else {
+			$target = home_url( '/' . ltrim( $target, '/' ) );
+		}
+	}
+	$parts = wp_parse_url( $target );
+	if ( ! is_array( $parts ) || empty( $parts['host'] ) || empty( $parts['scheme'] ) || ! in_array( strtolower( $parts['scheme'] ), array( 'http', 'https' ), true ) ) {
+		return array( 'status' => 'invalid', 'error' => 'Adresse mal formée.' );
+	}
+	return array( 'status' => 'ok', 'target' => $target );
+}
+
+/**
+ * Vérifie une URL par requête HTTP sans suivre automatiquement les redirections.
+ *
+ * @param string $raw     URL d'origine.
+ * @param int    $post_id Contenu d'origine.
+ * @return array{status:string,code:int,error:string,final_url:string}
+ */
+function cri_link_checker_check_url( $raw, $post_id = 0 ) {
+	$prepared = cri_link_checker_prepare_url( $raw, $post_id );
+	if ( 'skipped' === $prepared['status'] ) {
+		return array( 'status' => 'skipped', 'code' => 0, 'error' => '', 'final_url' => '' );
+	}
+	if ( 'invalid' === $prepared['status'] ) {
+		return array( 'status' => 'invalid', 'code' => 0, 'error' => isset( $prepared['error'] ) ? $prepared['error'] : 'Adresse invalide.', 'final_url' => '' );
+	}
+	$target   = $prepared['target'];
+	$timeout  = (int) apply_filters( 'cri_link_checker_timeout', 6 );
+	$response = wp_remote_get(
+		$target,
+		array(
+			'timeout'             => $timeout > 0 ? $timeout : 6,
+			'redirection'         => 0,
+			'sslverify'           => true,
+			'limit_response_size' => 2048,
+			'user-agent'          => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36 CRI-LinkChecker/1.0; +' . home_url( '/' ),
+		)
+	);
+	if ( is_wp_error( $response ) ) {
+		return array( 'status' => 'broken', 'code' => 0, 'error' => $response->get_error_message(), 'final_url' => '' );
+	}
+	$code     = (int) wp_remote_retrieve_response_code( $response );
+	$location = wp_remote_retrieve_header( $response, 'location' );
+	if ( is_array( $location ) ) {
+		$location = end( $location );
+	}
+	$location = is_string( $location ) ? trim( $location ) : '';
+	if ( $code >= 300 && $code < 400 ) {
+		$final = $location ? WP_Http::make_absolute_url( $location, $target ) : '';
+		return array( 'status' => 'redirect', 'code' => $code, 'error' => '', 'final_url' => $final );
+	}
+	if ( $code >= 200 && $code < 300 ) {
+		return array( 'status' => 'ok', 'code' => $code, 'error' => '', 'final_url' => '' );
+	}
+	$message = wp_remote_retrieve_response_message( $response );
+	$error   = 'HTTP ' . $code . ( $message ? ' ' . $message : '' );
+	if ( 403 === $code || 429 === $code ) {
+		$error .= ' — accès refusé au vérificateur, à contrôler manuellement.';
+	}
+	return array( 'status' => 'broken', 'code' => $code, 'error' => $error, 'final_url' => '' );
+}
+
+/**
+ * Analyse tous les liens d'un contenu et enregistre le résultat.
+ *
+ * @param int $post_id Identifiant du contenu.
+ * @return array|WP_Error Résultat enregistré.
+ */
+function cri_link_checker_check_post( $post_id ) {
+	$post = get_post( (int) $post_id );
+	if ( ! $post ) {
+		return new WP_Error( 'cri_lc_missing', 'Contenu introuvable.' );
+	}
+	$collected = cri_link_checker_collect_links( $post );
+	$links     = array();
+	$summary   = array( 'total' => 0, 'ok' => 0, 'redirect' => 0, 'broken' => 0, 'invalid' => 0, 'skipped' => 0 );
+	foreach ( $collected as $item ) {
+		$check = cri_link_checker_check_url( $item['url'], $post->ID );
+		if ( 'skipped' === $check['status'] ) {
+			continue;
+		}
+		$summary['total']++;
+		if ( isset( $summary[ $check['status'] ] ) ) {
+			$summary[ $check['status'] ]++;
+		}
+		$links[] = array(
+			'url'        => $item['url'],
+			'sources'    => $item['sources'],
+			'status'     => $check['status'],
+			'code'       => (int) $check['code'],
+			'error'      => (string) $check['error'],
+			'final_url'  => (string) $check['final_url'],
+			'checked_at' => time(),
+		);
+	}
+	$issues   = $summary['broken'] + $summary['invalid'];
+	$status   = $issues > 0 ? 'broken' : ( $summary['redirect'] > 0 ? 'redirect' : ( $summary['total'] > 0 ? 'ok' : 'none' ) );
+	$result   = array(
+		'checked_at' => time(),
+		'links'      => $links,
+		'summary'    => $summary,
+	);
+	update_post_meta( $post->ID, '_cri_link_check', wp_slash( $result ) );
+	update_post_meta( $post->ID, '_cri_link_status', $status );
+	update_post_meta( $post->ID, '_cri_link_total', (int) $summary['total'] );
+	update_post_meta( $post->ID, '_cri_link_issues', (int) $issues );
+	update_post_meta( $post->ID, '_cri_link_redirects', (int) $summary['redirect'] );
+	return $result;
+}
+
+/**
+ * Invalide l'analyse d'un contenu lorsqu'il est modifié.
+ *
+ * @param int     $post_id Identifiant du contenu.
+ * @param WP_Post $post    Contenu.
+ */
+function cri_link_checker_invalidate_on_save( $post_id, $post ) {
+	if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
+		return;
+	}
+	$types = cri_link_checker_post_types();
+	if ( ! $post || ! isset( $types[ $post->post_type ] ) ) {
+		return;
+	}
+	foreach ( array( '_cri_link_check', '_cri_link_status', '_cri_link_total', '_cri_link_issues', '_cri_link_redirects' ) as $key ) {
+		delete_post_meta( $post_id, $key );
+	}
+}
+add_action( 'save_post', 'cri_link_checker_invalidate_on_save', 10, 2 );
+
+/**
+ * Point d'entrée AJAX : analyse un contenu.
+ */
+function cri_link_checker_ajax_check_post() {
+	check_ajax_referer( 'cri_link_checker', 'nonce' );
+	$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
+	$post    = $post_id ? get_post( $post_id ) : null;
+	$types   = cri_link_checker_post_types();
+	if ( ! $post || ! isset( $types[ $post->post_type ] ) ) {
+		wp_send_json_error( array( 'message' => 'Contenu introuvable.' ), 404 );
+	}
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		wp_send_json_error( array( 'message' => 'Accès refusé.' ), 403 );
+	}
+	$result = cri_link_checker_check_post( $post_id );
+	if ( is_wp_error( $result ) ) {
+		wp_send_json_error( array( 'message' => $result->get_error_message() ), 500 );
+	}
+	wp_send_json_success(
+		array(
+			'post_id'   => $post_id,
+			'status'    => (string) get_post_meta( $post_id, '_cri_link_status', true ),
+			'summary'   => $result['summary'],
+			'checked_at' => $result['checked_at'],
+		)
+	);
+}
+add_action( 'wp_ajax_cri_link_check_post', 'cri_link_checker_ajax_check_post' );
+
+/**
+ * Libellés des statuts d'analyse.
+ *
+ * @return array<string,string>
+ */
+function cri_link_checker_status_labels() {
+	return array(
+		'broken'    => 'À corriger',
+		'redirect'  => 'Redirections',
+		'ok'        => 'Valides',
+		'none'      => 'Sans lien',
+		'unchecked' => 'Non vérifié',
+	);
+}
+
+/**
+ * Pastille de statut d'un contenu.
+ *
+ * @param string $status  Statut.
+ * @param int    $post_id Identifiant du contenu, facultatif pour afficher le nombre.
+ * @return string HTML.
+ */
+function cri_link_checker_badge_html( $status, $post_id = 0 ) {
+	$labels = cri_link_checker_status_labels();
+	$status = isset( $labels[ $status ] ) ? $status : 'unchecked';
+	$label  = $labels[ $status ];
+	$count  = 0;
+	if ( $post_id ) {
+		if ( 'broken' === $status ) {
+			$count = (int) get_post_meta( $post_id, '_cri_link_issues', true );
+		} elseif ( 'redirect' === $status ) {
+			$count = (int) get_post_meta( $post_id, '_cri_link_redirects', true );
+		}
+	}
+	if ( $count > 0 ) {
+		$label .= ' (' . number_format_i18n( $count ) . ')';
+	}
+	return '<span class="cri-lc-badge cri-lc-badge--' . esc_attr( $status ) . '">' . esc_html( $label ) . '</span>';
+}
+
+/**
+ * Compte les contenus d'un type par statut d'analyse.
+ *
+ * @param string $post_type Type de contenu.
+ * @return array<string,int>
+ */
+function cri_link_checker_counts( $post_type ) {
+	static $cache = array();
+	if ( isset( $cache[ $post_type ] ) ) {
+		return $cache[ $post_type ];
+	}
+	$base = array(
+		'post_type'        => $post_type,
+		'post_status'      => cri_link_checker_post_statuses(),
+		'posts_per_page'   => 1,
+		'fields'           => 'ids',
+		'ignore_sticky_posts' => true,
+		'suppress_filters' => true,
+	);
+	$all        = new WP_Query( $base );
+	$counts     = array( 'all' => (int) $all->found_posts, 'broken' => 0, 'redirect' => 0, 'ok' => 0, 'none' => 0, 'unchecked' => 0 );
+	foreach ( array( 'broken', 'redirect', 'ok', 'none' ) as $status ) {
+		$args = array_merge(
+			$base,
+			array(
+				'meta_key'   => '_cri_link_status',
+				'meta_value' => $status,
+			)
+		);
+		$query = new WP_Query( $args );
+		$counts[ $status ] = (int) $query->found_posts;
+	}
+	$unchecked = new WP_Query(
+		array_merge(
+			$base,
+			array(
+				'meta_query' => array(
+					array(
+						'key'     => '_cri_link_status',
+						'compare' => 'NOT EXISTS',
+					),
+				),
+			)
+		)
+	);
+	$counts['unchecked'] = (int) $unchecked->found_posts;
+	$cache[ $post_type ] = $counts;
+	return $counts;
+}
+
+/**
+ * Ajoute une colonne de statut dans les listes d'administration des contenus.
+ */
+function cri_link_checker_add_admin_columns() {
+	foreach ( array_keys( cri_link_checker_post_types() ) as $type ) {
+		add_filter(
+			'manage_' . $type . '_posts_columns',
+			function ( $columns ) {
+				$columns['cri_links'] = 'Liens';
+				return $columns;
+			},
+			20
+		);
+		add_action(
+			'manage_' . $type . '_posts_custom_column',
+			function ( $column, $post_id ) use ( $type ) {
+				if ( 'cri_links' !== $column ) {
+					return;
+				}
+				$status = (string) get_post_meta( $post_id, '_cri_link_status', true );
+				if ( '' === $status ) {
+					$status = 'unchecked';
+				}
+				$url = admin_url( 'edit.php?post_type=' . $type . '&page=cri-link-checker-' . $type . '&link_status=' . $status );
+				echo '<a class="cri-lc-admin-column" href="' . esc_url( $url ) . '">' . cri_link_checker_badge_html( $status, (int) $post_id ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			},
+			10,
+			2
+		);
+	}
+}
+add_action( 'admin_init', 'cri_link_checker_add_admin_columns' );
+
+/**
+ * Affiche l'écran « Vérifier Liens 🖇️ » d'un type de contenu.
+ *
+ * @param string $post_type Type de contenu.
+ * @param string $label     Libellé du type.
+ */
+function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
+	$types = cri_link_checker_post_types();
+	if ( ! isset( $types[ $post_type ] ) ) {
+		return;
+	}
+	$object = get_post_type_object( $post_type );
+	$cap    = ( $object && ! empty( $object->cap->edit_posts ) ) ? $object->cap->edit_posts : 'edit_posts';
+	if ( ! current_user_can( $cap ) ) {
+		wp_die( esc_html__( 'Accès refusé.', 'cri' ), '', array( 'response' => 403 ) );
+	}
+
+	$allowed_filters = array( 'all', 'broken', 'redirect', 'ok', 'unchecked', 'none' );
+	$current_filter  = isset( $_GET['link_status'] ) ? sanitize_key( wp_unslash( $_GET['link_status'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( ! in_array( $current_filter, $allowed_filters, true ) ) {
+		$current_filter = 'all';
+	}
+	$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$paged  = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$per_page = 25;
+
+	$args = array(
+		'post_type'           => $post_type,
+		'post_status'         => cri_link_checker_post_statuses(),
+		'posts_per_page'      => $per_page,
+		'paged'               => $paged,
+		'orderby'             => 'modified',
+		'order'               => 'DESC',
+		'ignore_sticky_posts' => true,
+	);
+	if ( '' !== $search ) {
+		$args['s'] = $search;
+	}
+	if ( 'unchecked' === $current_filter ) {
+		$args['meta_query'] = array(
+			array(
+				'key'     => '_cri_link_status',
+				'compare' => 'NOT EXISTS',
+			),
+		);
+	} elseif ( in_array( $current_filter, array( 'broken', 'redirect', 'ok', 'none' ), true ) ) {
+		$args['meta_key']   = '_cri_link_status';
+		$args['meta_value'] = $current_filter;
+	}
+	$query = new WP_Query( $args );
+
+	$base_url = menu_page_url( 'cri-link-checker-' . $post_type, false );
+	if ( ! $base_url ) {
+		$base_url = admin_url( 'edit.php?post_type=' . $post_type . '&page=cri-link-checker-' . $post_type );
+	}
+	$counts = cri_link_checker_counts( $post_type );
+	$filters = array(
+		'all'       => 'Tous',
+		'broken'    => 'À corriger',
+		'redirect'  => 'Redirections',
+		'unchecked' => 'Non vérifiés',
+		'ok'        => 'Valides',
+		'none'      => 'Sans lien',
+	);
+	$all_ids = get_posts(
+		array(
+			'post_type'           => $post_type,
+			'post_status'         => cri_link_checker_post_statuses(),
+			'posts_per_page'      => -1,
+			'fields'              => 'ids',
+			'orderby'             => 'ID',
+			'order'               => 'ASC',
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+			'suppress_filters'    => true,
+		)
+	);
+	$all_ids      = array_map( 'intval', (array) $all_ids );
+	$script_data  = array(
+		'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+		'nonce'   => wp_create_nonce( 'cri_link_checker' ),
+		'ids'     => $all_ids,
+	);
+	?>
+	<div class="wrap cri-lc-wrap">
+		<h1>Vérifier Liens 🖇️ <span class="title-count">— <?php echo esc_html( $label ); ?></span></h1>
+		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à corriger sont signalés en rouge, les redirections en orange.</p>
+
+		<nav class="cri-lc-tabs" aria-label="Filtrer par état des liens">
+			<?php foreach ( $filters as $key => $filter_label ) : ?>
+				<?php
+				$tab_url = add_query_arg( 'link_status', $key, $base_url );
+				if ( '' !== $search ) {
+					$tab_url = add_query_arg( 's', $search, $tab_url );
+				}
+				$is_active = $current_filter === $key;
+				?>
+				<a class="cri-lc-tab<?php echo $is_active ? ' is-active' : ''; ?>" href="<?php echo esc_url( $tab_url ); ?>"<?php echo $is_active ? ' aria-current="page"' : ''; ?>>
+					<?php echo esc_html( $filter_label ); ?>
+					<span class="cri-lc-tab-count"><?php echo esc_html( number_format_i18n( isset( $counts[ $key ] ) ? $counts[ $key ] : 0 ) ); ?></span>
+				</a>
+			<?php endforeach; ?>
+		</nav>
+
+		<div class="cri-lc-toolbar">
+			<button type="button" class="button button-primary" data-cri-lc-scan="all"<?php echo empty( $all_ids ) ? ' disabled' : ''; ?>>Analyser tous les contenus (<?php echo esc_html( number_format_i18n( count( $all_ids ) ) ); ?>)</button>
+			<form method="get" action="<?php echo esc_url( admin_url( 'edit.php' ) ); ?>">
+				<input type="hidden" name="post_type" value="<?php echo esc_attr( $post_type ); ?>">
+				<input type="hidden" name="page" value="<?php echo esc_attr( 'cri-link-checker-' . $post_type ); ?>">
+				<input type="hidden" name="link_status" value="<?php echo esc_attr( $current_filter ); ?>">
+				<label class="screen-reader-text" for="cri-lc-search">Rechercher un contenu</label>
+				<input type="search" id="cri-lc-search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="Titre ou contenu…">
+				<button type="submit" class="button">Filtrer</button>
+				<?php if ( '' !== $search ) : ?><a class="button button-link" href="<?php echo esc_url( add_query_arg( 'link_status', $current_filter, $base_url ) ); ?>">Effacer la recherche</a><?php endif; ?>
+			</form>
+		</div>
+
+		<div class="cri-lc-progress" hidden role="status" aria-live="polite">
+			<div class="cri-lc-progress__track"><div class="cri-lc-progress__bar" data-cri-lc-bar></div></div>
+			<p class="cri-lc-progress__text" data-cri-lc-text>Analyse des liens…</p>
+		</div>
+
+		<?php if ( $query->have_posts() ) : ?>
+			<table class="wp-list-table widefat fixed striped cri-lc-table">
+				<thead>
+					<tr>
+						<th scope="col" class="cri-lc-col-title">Contenu</th>
+						<th scope="col" class="cri-lc-col-status">Statut</th>
+						<th scope="col" class="cri-lc-col-count">Liens</th>
+						<th scope="col" class="cri-lc-col-date">Dernière vérification</th>
+						<th scope="col" class="cri-lc-col-actions">Actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php while ( $query->have_posts() ) : $query->the_post(); ?>
+						<?php
+						$post_id = (int) get_the_ID();
+						$result  = get_post_meta( $post_id, '_cri_link_check', true );
+						$status  = (string) get_post_meta( $post_id, '_cri_link_status', true );
+						if ( '' === $status ) {
+							$status = 'unchecked';
+						}
+						if ( ! is_array( $result ) ) {
+							$result = array();
+						}
+						$links   = isset( $result['links'] ) && is_array( $result['links'] ) ? $result['links'] : array();
+						$checked = isset( $result['checked_at'] ) ? (int) $result['checked_at'] : 0;
+						$state   = get_post_status_object( get_post_status( $post_id ) );
+						$state_label = $state ? $state->label : (string) get_post_status( $post_id );
+						$link_labels = array( 'ok' => 'OK', 'redirect' => 'Redirection', 'broken' => 'Cassé', 'invalid' => 'Invalide' );
+						$edit_link   = get_edit_post_link( $post_id );
+						?>
+						<tr>
+							<td class="cri-lc-col-title">
+								<strong class="cri-lc-item-title"><a href="<?php echo esc_url( $edit_link ); ?>"><?php echo esc_html( get_the_title( $post_id ) ? get_the_title( $post_id ) : '(Sans titre)' ); ?></a></strong>
+								<span class="cri-lc-item-meta">ID <?php echo (int) $post_id; ?> · <?php echo esc_html( $state_label ); ?></span>
+								<?php if ( $links ) : ?>
+									<details class="cri-lc-details">
+										<summary>Voir les <?php echo esc_html( number_format_i18n( count( $links ) ) ); ?> lien<?php echo count( $links ) > 1 ? 's' : ''; ?> analysé<?php echo count( $links ) > 1 ? 's' : ''; ?></summary>
+										<ul class="cri-lc-links">
+											<?php foreach ( $links as $link ) : ?>
+												<?php
+												$lstatus = isset( $link['status'] ) ? (string) $link['status'] : 'broken';
+												$lurl    = isset( $link['url'] ) ? (string) $link['url'] : '';
+												$lstate  = isset( $link_labels[ $lstatus ] ) ? $link_labels[ $lstatus ] : 'Cassé';
+												?>
+												<li class="cri-lc-link cri-lc-link--<?php echo esc_attr( $lstatus ); ?>">
+													<span class="cri-lc-link__state"><?php echo esc_html( $lstate ); ?></span>
+													<?php if ( preg_match( '#^https?://#i', $lurl ) ) : ?>
+														<a class="cri-lc-url" href="<?php echo esc_url( $lurl ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $lurl ); ?></a>
+													<?php else : ?>
+														<code class="cri-lc-url"><?php echo esc_html( $lurl ); ?></code>
+													<?php endif; ?>
+													<?php if ( ! empty( $link['code'] ) ) : ?><span class="cri-lc-code">HTTP <?php echo (int) $link['code']; ?></span><?php endif; ?>
+													<?php if ( ! empty( $link['sources'] ) ) : ?><span class="cri-lc-source">Source : <?php echo esc_html( implode( ', ', (array) $link['sources'] ) ); ?></span><?php endif; ?>
+													<?php if ( ! empty( $link['final_url'] ) ) : ?><span class="cri-lc-target">→ <?php echo esc_html( (string) $link['final_url'] ); ?></span><?php endif; ?>
+													<?php if ( ! empty( $link['error'] ) ) : ?><span class="cri-lc-error"><?php echo esc_html( (string) $link['error'] ); ?></span><?php endif; ?>
+												</li>
+											<?php endforeach; ?>
+										</ul>
+									</details>
+								<?php endif; ?>
+							</td>
+							<td class="cri-lc-col-status"><?php echo cri_link_checker_badge_html( $status, $post_id ); ?></td>
+							<td class="cri-lc-col-count">
+								<?php if ( $checked ) : ?>
+									<span class="cri-lc-count"><?php echo esc_html( number_format_i18n( (int) get_post_meta( $post_id, '_cri_link_total', true ) ) ); ?></span>
+								<?php else : ?>—<?php endif; ?>
+							</td>
+							<td class="cri-lc-col-date">
+								<?php echo $checked ? esc_html( wp_date( 'd/m/Y H:i', $checked ) ) : '—'; ?>
+							</td>
+							<td class="cri-lc-col-actions">
+								<div class="cri-lc-actions">
+									<button type="button" class="button button-small" data-cri-lc-scan="one" data-cri-lc-id="<?php echo (int) $post_id; ?>">Vérifier</button>
+									<a class="button button-link" href="<?php echo esc_url( $edit_link ); ?>">Modifier</a>
+								</div>
+							</td>
+						</tr>
+					<?php endwhile; ?>
+				</tbody>
+			</table>
+
+			<?php
+			$pagination_args = array( 'link_status' => $current_filter );
+			if ( '' !== $search ) {
+				$pagination_args['s'] = $search;
+			}
+			$pagination_base = add_query_arg( $pagination_args, $base_url );
+			$pagination_base = add_query_arg( 'paged', '%#%', $pagination_base );
+			$pagination      = paginate_links(
+				array(
+					'total'     => (int) $query->max_num_pages,
+					'current'   => $paged,
+					'base'      => $pagination_base,
+					'format'    => '',
+					'prev_text' => '← Précédent',
+					'next_text' => 'Suivant →',
+				)
+			);
+			if ( $pagination ) :
+				?>
+				<nav class="tablenav" aria-label="Pagination des contenus analysés"><div class="tablenav-pages"><?php echo wp_kses_post( $pagination ); ?></div></nav>
+			<?php endif; ?>
+		<?php else : ?>
+			<p>Aucun contenu ne correspond à ce filtre.</p>
+		<?php endif; ?>
+		<?php wp_reset_postdata(); ?>
+	</div>
+	<script>
+	window.criLinkCheckerData = <?php echo wp_json_encode( $script_data ); ?>;
+	(function () {
+		'use strict';
+		var cfg = window.criLinkCheckerData || {};
+		if (!cfg.ajaxUrl || !cfg.nonce) { return; }
+		var busy = false;
+		var progress = document.querySelector('.cri-lc-progress');
+		var bar = document.querySelector('[data-cri-lc-bar]');
+		var text = document.querySelector('[data-cri-lc-text]');
+		function update(done, total, label) {
+			if (progress) { progress.hidden = false; }
+			if (bar) { bar.style.width = (total ? Math.round((done / total) * 100) : 0) + '%'; }
+			if (text) { text.textContent = label + ' : ' + done + ' sur ' + total + ' contenu(s) analysé(s).'; }
+		}
+		function ask(id) {
+			var body = new FormData();
+			body.append('action', 'cri_link_check_post');
+			body.append('nonce', cfg.nonce);
+			body.append('post_id', String(id));
+			return fetch(cfg.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body })
+				.then(function (response) { return response.json(); })
+				.then(function (payload) {
+					if (!payload || !payload.success) {
+						throw new Error(payload && payload.data && payload.data.message ? payload.data.message : 'Erreur inconnue');
+					}
+					return payload.data;
+				});
+		}
+		function run(ids) {
+			if (busy || !ids || !ids.length) { return; }
+			busy = true;
+			document.querySelectorAll('[data-cri-lc-scan]').forEach(function (button) { button.disabled = true; });
+			var index = 0;
+			var errors = 0;
+			var label = 'Analyse des liens';
+			function step() {
+				if (index >= ids.length) {
+					update(ids.length, ids.length, label + (errors ? ' — ' + errors + ' erreur(s)' : ''));
+					window.setTimeout(function () { window.location.reload(); }, 700);
+					return;
+				}
+				update(index, ids.length, label);
+				ask(ids[index])
+					.then(function () { index++; update(index, ids.length, label); step(); })
+					.catch(function () { errors++; index++; update(index, ids.length, label); step(); });
+			}
+			step();
+		}
+		document.querySelectorAll('[data-cri-lc-scan]').forEach(function (button) {
+			button.addEventListener('click', function (event) {
+				event.preventDefault();
+				var single = button.getAttribute('data-cri-lc-id');
+				var ids = single ? [parseInt(single, 10)] : (cfg.ids || []);
+				run(ids);
+			});
+		});
+	})();
+	</script>
+	<?php
+}
