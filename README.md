@@ -1,20 +1,93 @@
-# Thème WordPress du CRI
+# Thème CRI — Conseil Recherche Innovation
 
-Thème classique en PHP pour le nouveau site WordPress (new.conseil-recherche-innovation.net), qui remplace le site Drupal 7 conseil-recherche-innovation.net.
+Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI.
 
-## Parti pris
+Version courante : **1.0.0** — voir CHANGELOG.md.
 
-- **Gabarits PHP classiques** : le squelette des pages reste dans le thème (header.php, footer.php, single-*.php, archive-*.php, search.php, 404.php), versionné ici. Pas de thème par blocs : l'éditeur sert à rédiger le contenu, pas à décider de la mise en page.
-- **Héritage d'Ipsum** (thème WordPress.org, GPLv2) pour le système de design : échelle typographique fluide, échelle d'espacement, tons neutres, base accessible et responsive sans bibliothèque externe.
-- **theme.json** pour les préréglages (palette, tailles de police, espacements), et réglages d'apparence dans le personnaliseur (couleur d'accent, options d'affichage) pour garder des facilités d'apparence sans lâcher le rendu.
-- **Champs ACF** pour les données métier de chaque type de contenu, avec des gabarits dédiés.
+## Prérequis
 
-## Contenu attendu (provisoire, à confirmer avec le dump Drupal 7)
+- WordPress 6.4+ (testé jusqu'à 6.8), PHP 8.1+.
+- Extension PHP DOM pour le nettoyage HTML de l'import (activée par défaut sur o2switch).
+- Advanced Custom Fields (gratuit ou pro) conseillé pour éditer confortablement les champs ; sans ACF le thème et l'import fonctionnent, les champs restent des métadonnées.
+- WP-CLI facultatif : l'outil d'import existe aussi dans l'administration.
 
-- Types de contenu : article, projet, actualité, création, page.
-- Taxonomies : thème, co-financement.
-- Fichiers joints sur les créations et les actualités.
+## Installation et déploiement
 
-## Déploiement
+Le dépôt GitHub ChrisGreta/cri-wordpress-theme est cloné dans wp-content/themes/cri-wordpress-theme sur o2switch. Un cron toutes les 5 minutes exécute git pull --ff-only et journalise dans /home/dstj2742/deploy-cri.log. Ne jamais modifier ces fichiers depuis l'éditeur WordPress : toute évolution passe par le dépôt.
 
-o2switch : clone du dépôt dans `wp-content/themes/cri-wordpress-theme`, mis à jour par une tâche cron `git pull --ff-only` toutes les cinq minutes, journal dans le dossier `deploy` du site.
+## Activation
+
+Apparence > Thèmes > « CRI — Conseil Recherche Innovation » > Activer. À l'activation, le thème crée la table de correspondance de l'import et enregistre les permaliens ; ouvrir Réglages > Permaliens une fois si les archives renvoient une 404.
+
+## Modèle de contenu
+
+| Type | Slug WordPress | Préfixe URL | Taxonomies |
+|---|---|---|---|
+| Article | article | /articles/ | thème |
+| Projet | projet | /projets/ | thème, co-financement |
+| Actualité | actualite | /actus/ | thème |
+| Création | creation | /outils/ | thème, type de création |
+| Partenaire | partenaire | /partenaires/ | pays, nature |
+| Page | page | racine | — |
+
+Le type Drupal « invention » devient « creation ».
+
+## Champs ACF
+
+- Tous types : description_courte (chapo, aussi copié dans l'extrait), logo en image mise en avant.
+- Projet : logo_explicite (logo_explicite / logo_nonexplicite / logo_absent), statut (en_cours / termine), periode, site_web, credit, partenaires (relation vers Partenaire), fichiers (répéteur : fichier + description).
+- Création : credit, site_web, projet_lie (relation vers Projet), fichiers.
+- Actualité : date_actu, date_fin, credit, site_web, projet_lie, fichiers.
+- Article : credit, site_web, projet_lie, fichiers.
+- Partenaire : site_web, description ; pays et nature en taxonomies.
+
+Les groupes sont déclarés en PHP dans inc/acf-fields.php, donc versionnés avec le thème.
+
+## Annuaire des partenaires et API
+
+La page /partenaires/ liste les partenaires avec filtres GET pays et nature (slug ou code pays ISO). Chaque partenaire affiche le drapeau de son pays (SVG local, aucun appel externe).
+
+API publique en lecture :
+
+- GET /wp-json/cri/v1/partenaires — paramètres pays, nature, search, page, per_page (max 100).
+- GET /wp-json/cri/v1/partenaires/{slug}.
+
+Chaque fiche renvoie id, title, slug, url, logo, site_web, description, excerpt, pays, nature, projets liés et flag_code.
+
+## Drapeaux
+
+Paquet local flag-icons (https://flagicons.lipis.dev/, licence MIT), 278 drapeaux 4x3 embarqués dans inc/flags-pack.php. Helper PHP cri_flag_svg('fr'), détection depuis un terme pays avec cri_country_code_from_term(), shortcode [drapeau pays="fr"]. Aucune requête vers un CDN.
+
+## Import Drupal 7 réversible
+
+Accès : Apparence > Guide & import CRI (ou Outils). Le guide affiche ce README et le journal des versions.
+
+1. Activer le thème.
+2. Déposer le dossier des médias à la racine du site : /home/dstj2742/new.conseil-recherche-innovation.net/cri-import-media/ en conservant l'arborescence public/... (ex. public/projets/logos/logo.png). Le dossier est protégé par .htaccess et à supprimer après import.
+3. Cliquer « Lancer l'import » ou exécuter wp cri-import run.
+
+L'import lit le paquet normalisé import/cri-content.json (34 nœuds du dump nettoyé). Chaque objet créé porte la méta _cri_import_batch (défaut drupal7) et une ligne de la table wp_cri_import_map (nid → post_id, fid → attachment_id, terme → term_id). Relancer met à jour au lieu de dupliquer. Le HTML d'origine est conservé dans _cri_original_html.
+
+Annulation : wp cri-import rollback --batch=drupal7 ou le bouton « Annuler l'import » supprime posts, médias et termes créés par le lot. Faire une sauvegarde de la base avant tout import.
+
+Commandes WP-CLI :
+
+- wp cri-import status
+- wp cri-import run [--batch=drupal7] [--dry-run] [--skip-media]
+- wp cri-import media [--source=/chemin] [--all] [--dry-run]
+- wp cri-import rollback --batch=drupal7
+
+Limites connues du dump : 23 logos et 26 documents référencés par des fid absents de file_managed ne peuvent pas être rapprochés automatiquement ; seuls les fichiers présents dans le dossier média et référencés par un uri public:// sont importés. Les 33 partenaires distincts cités dans 7 projets sont créés et reliés aux projets ; pays et nature restent à renseigner.
+
+## Structure
+
+- style.css, theme.json, functions.php, header.php, footer.php
+- front-page.php, page.php, single.php, single-projet.php, single-creation.php, single-actualite.php, single-article.php, single-partenaire.php
+- archive.php, archive-projet.php, archive-creation.php, archive-actualite.php, archive-article.php, archive-partenaire.php, search.php, 404.php
+- template-parts/card.php, template-parts/content-single.php
+- inc/post-types.php, inc/acf-fields.php, inc/rest.php, inc/flags.php, inc/flags-pack.php, inc/importer.php
+- import/cri-content.json, assets/css/main.css, assets/css/flags.css
+
+## Redirections 301
+
+Le dossier import/ contient deux fichiers : plan-redirections-301.csv (audit de toutes les anciennes URL, avec le motif de chaque règle) et redirections-301.csv (228 règles prêtes à importer dans le plugin Redirection, format source,target,regex,code,type,hits,title,status). Les cibles pointent vers https://new.conseil-recherche-innovation.net ; les sources sont des chemins relatifs. Les contenus absents du dump sont dirigés vers l’archive de leur type, les brouillons vers l’archive et les termes vers leur nouvelle URL de taxonomie.

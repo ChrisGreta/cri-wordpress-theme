@@ -1,0 +1,61 @@
+<?php
+/**
+ * Champs ACF déclarés en PHP.
+ *
+ * @package cri-wordpress-theme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action(
+		'acf/init',
+		function () {
+				if ( ! function_exists( 'acf_add_local_field_group' ) ) {
+						return;
+				}
+				$files = array(
+						array( 'key' => 'field_cri_fichiers', 'label' => 'Fichiers', 'name' => 'fichiers', 'type' => 'repeater', 'button_label' => 'Ajouter un fichier', 'sub_fields' => array(
+								array( 'key' => 'field_cri_fichier_file', 'label' => 'Fichier', 'name' => 'fichier', 'type' => 'file', 'return_format' => 'id', 'required' => 1 ),
+								array( 'key' => 'field_cri_fichier_desc', 'label' => 'Description', 'name' => 'description', 'type' => 'text' ),
+						) ),
+						array( 'key' => 'field_cri_description_courte', 'label' => 'Description courte', 'name' => 'description_courte', 'type' => 'textarea', 'rows' => 2 ),
+						array( 'key' => 'field_cri_credit', 'label' => 'Crédit', 'name' => 'credit', 'type' => 'text' ),
+						array( 'key' => 'field_cri_site_web', 'label' => 'Site web', 'name' => 'site_web', 'type' => 'url' ),
+						array( 'key' => 'field_cri_projet_lie', 'label' => 'Projet lié', 'name' => 'projet_lie', 'type' => 'relationship', 'post_type' => array( 'projet' ), 'return_format' => 'id' ),
+				);
+				$groups = array(
+						'projet' => array(
+								array( 'key' => 'field_cri_projet_logo_explicite', 'label' => 'Logo explicite', 'name' => 'logo_explicite', 'type' => 'select', 'choices' => array( 'logo_explicite' => 'Logo explicite', 'logo_nonexplicite' => 'Logo non explicite', 'logo_absent' => 'Sans logo' ) ),
+								array( 'key' => 'field_cri_projet_statut', 'label' => 'Statut', 'name' => 'statut', 'type' => 'select', 'choices' => array( 'en_cours' => 'En cours', 'termine' => 'Terminé' ) ),
+								array( 'key' => 'field_cri_projet_periode', 'label' => 'Période', 'name' => 'periode', 'type' => 'text' ),
+								array( 'key' => 'field_cri_projet_partenaires', 'label' => 'Partenaires', 'name' => 'partenaires', 'type' => 'relationship', 'post_type' => array( 'partenaire' ), 'return_format' => 'id' ),
+						),
+						'actualite' => array(
+								array( 'key' => 'field_cri_actu_date', 'label' => 'Date de l’actualité', 'name' => 'date_actu', 'type' => 'text' ),
+								array( 'key' => 'field_cri_actu_fin', 'label' => 'Date de fin', 'name' => 'date_fin', 'type' => 'text' ),
+						),
+						'partenaire' => array(
+								array( 'key' => 'field_cri_partenaire_description', 'label' => 'Description', 'name' => 'description', 'type' => 'textarea', 'rows' => 4 ),
+						),
+				);
+				foreach ( $groups as $post_type => $extra ) {
+						$fields = array_merge( $extra, array( $files[1], $files[2], $files[3] ) );
+						if ( 'projet' === $post_type ) {
+								$fields = array_merge( $fields, array( $files[0] ) );
+						} else {
+								$fields = array_merge( $fields, array( $files[4], $files[0] ) );
+						}
+						if ( 'partenaire' === $post_type ) {
+								$fields = array_merge( $extra, array( $files[3] ) );
+						}
+						acf_add_local_field_group(
+								array(
+										'key'      => 'group_cri_' . $post_type,
+										'title'    => 'Champs CRI — ' . cri_type_label( $post_type ),
+										'fields'   => $fields,
+										'location' => array( array( array( 'param' => 'post_type', 'operator' => '==', 'value' => $post_type ) ) ),
+								)
+						);
+				}
+		}
+);

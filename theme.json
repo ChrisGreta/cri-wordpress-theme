@@ -1,0 +1,179 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "72rem",
+      "wideSize": "82rem"
+    },
+    "color": {
+      "defaultPalette": false,
+      "palettes": [
+        {
+          "slug": "cri",
+          "name": "CRI",
+          "colors": [
+            {
+              "slug": "primary",
+              "name": "Bleu CRI",
+              "color": "#0A5A96"
+            },
+            {
+              "slug": "primary-dark",
+              "name": "Bleu profond",
+              "color": "#063E68"
+            },
+            {
+              "slug": "sky",
+              "name": "Bleu clair",
+              "color": "#A8D8F8"
+            },
+            {
+              "slug": "ink",
+              "name": "Encre",
+              "color": "#16202B"
+            },
+            {
+              "slug": "muted",
+              "name": "Gris texte",
+              "color": "#55616D"
+            },
+            {
+              "slug": "surface",
+              "name": "Surface chaude",
+              "color": "#F4F2EC"
+            },
+            {
+              "slug": "sand",
+              "name": "Sable",
+              "color": "#E0E0D8"
+            },
+            {
+              "slug": "paper",
+              "name": "Blanc",
+              "color": "#FFFFFF"
+            },
+            {
+              "slug": "accent",
+              "name": "Terracotta",
+              "color": "#B4432B"
+            },
+            {
+              "slug": "border",
+              "name": "Bordure",
+              "color": "#D9D4C7"
+            }
+          ]
+        }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "fontFamilies": [
+        {
+          "slug": "sans",
+          "name": "Sans-serif système",
+          "fontFamily": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+        },
+        {
+          "slug": "serif",
+          "name": "Serif éditorial",
+          "fontFamily": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "small",
+          "name": "Petit",
+          "size": "0.875rem"
+        },
+        {
+          "slug": "medium",
+          "name": "Courant",
+          "size": "1.0625rem"
+        },
+        {
+          "slug": "large",
+          "name": "Chapeau",
+          "size": "clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem)"
+        },
+        {
+          "slug": "x-large",
+          "name": "Sous-titre",
+          "size": "clamp(1.5rem, 1.25rem + 1.2vw, 2.125rem)"
+        },
+        {
+          "slug": "xx-large",
+          "name": "Titre",
+          "size": "clamp(2rem, 1.5rem + 2.6vw, 3.25rem)"
+        }
+      ]
+    },
+    "spacing": {
+      "units": [
+        "px",
+        "rem",
+        "em",
+        "%",
+        "vw"
+      ],
+      "spacingSizes": [
+        {
+          "slug": "20",
+          "name": "1",
+          "size": "0.5rem"
+        },
+        {
+          "slug": "30",
+          "name": "2",
+          "size": "0.875rem"
+        },
+        {
+          "slug": "40",
+          "name": "3",
+          "size": "1.25rem"
+        },
+        {
+          "slug": "50",
+          "name": "4",
+          "size": "2rem"
+        },
+        {
+          "slug": "60",
+          "name": "5",
+          "size": "3rem"
+        },
+        {
+          "slug": "70",
+          "name": "6",
+          "size": "4.5rem"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--surface)",
+      "text": "var(--wp--preset--color--ink)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--sans)",
+      "fontSize": "var(--wp--preset--font-size--medium)",
+      "lineHeight": "1.6"
+    },
+    "elements": {
+      "link": {
+        "color": {
+          "text": "var(--wp--preset--color--primary)"
+        }
+      },
+      "heading": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--serif)",
+          "lineHeight": "1.15"
+        }
+      }
+    }
+  }
+}

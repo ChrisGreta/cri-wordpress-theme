@@ -1,0 +1,17 @@
+/*
+Theme Name: CRI — Conseil Recherche Innovation
+Theme URI: https://new.conseil-recherche-innovation.net/
+Author: Conseil Recherche Innovation
+Author URI: https://www.conseil-recherche-innovation.net/
+Description: Thème classique PHP du site Conseil Recherche Innovation. Types de contenu article, projet, actualité, création et partenaire, champs ACF, annuaire des partenaires filtrable par pays et nature avec drapeaux SVG locaux, API REST et outil d'import réversible Drupal 7. Design system hérité d'Ipsum (typographie fluide, échelle d'espacement).
+Version: 1.0.0
+Requires at least: 6.4
+Tested up to: 6.8
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: cri
+Tags: custom-logo, custom-menu, featured-images, translation-ready
+*/
+
+/* Les styles du thème sont dans assets/css/main.css et assets/css/flags.css. */

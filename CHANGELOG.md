@@ -1,0 +1,23 @@
+# Journal des versions — thème CRI
+
+## 1.0.0 — 21 décembre 2026
+
+Première version complète du thème classique PHP, prête à activer.
+
+- Types de contenu : article, projet, actualité, création, partenaire, page ; préfixes d'URL /articles/, /projets/, /actus/, /outils/, /partenaires/.
+- Taxonomies : thème, co-financement, type de création, statut de projet (champ), pays, nature.
+- Champs ACF déclarés en PHP (description courte, logo explicite, statut, période, dates, crédit, site web, projet lié, partenaires, fichiers en répéteur).
+- Annuaire des partenaires filtrable par pays et par nature, avec drapeaux SVG locaux (278 drapeaux, paquet flag-icons MIT).
+- API REST publique : /wp-json/cri/v1/partenaires et /wp-json/cri/v1/partenaires/{slug}.
+- Design system hérité d'Ipsum : theme.json, typographie fluide, palette bleu #0A5A96, encre #16202B, surface #F4F2EC, terracotta #B4432B ; réglages customizer.
+- Outil d'import Drupal 7 réversible dans Apparence > Guide & import CRI : import par lots idempotent, correspondance nid→post_id, média depuis un dossier à la racine du site, rollback par lot.
+- Guide du thème consultable depuis l'administration (cette page) : README.md et ce journal.
+
+## 0.2.0 — 21 décembre 2026
+
+- Intégration des drapeaux pays flag-icons en SVG local (278 drapeaux 4x3), helper cri_flag_svg(), shortcode [drapeau pays="fr"], CSS dédié.
+- functions.php initial et feuille de style des drapeaux.
+
+## 0.1.0 — 21 décembre 2026
+
+- Création du dépôt cri-wordpress-theme et README de cadrage : approche thème PHP classique, héritage du design Ipsum, modèle de contenu, déploiement o2switch par cron.

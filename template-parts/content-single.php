@@ -1,0 +1,183 @@
+<?php
+/**
+ * Contenu détaillé d'un article, projet, actualité, création, partenaire ou page.
+ *
+ * @package cri-wordpress-theme
+ */
+$cri_id    = get_the_ID();
+$cri_type  = get_post_type();
+$cri_desc  = get_post_meta( $cri_id, 'description_courte', true );
+$cri_site  = get_post_meta( $cri_id, 'site_web', true );
+$cri_meta  = array();
+if ( 'projet' === $cri_type ) {
+		$cri_statut = get_post_meta( $cri_id, 'statut', true );
+		if ( $cri_statut ) {
+				$cri_meta['Statut'] = 'en_cours' === $cri_statut ? 'En cours' : 'Terminé';
+		}
+		$cri_periode = get_post_meta( $cri_id, 'periode', true );
+		if ( $cri_periode ) {
+				$cri_meta['Période'] = $cri_periode;
+		}
+		$cri_logo_exp = get_post_meta( $cri_id, 'logo_explicite', true );
+		$cri_logo_map = array( 'logo_explicite' => 'Logo explicite', 'logo_nonexplicite' => 'Logo non explicite', 'logo_absent' => 'Sans logo' );
+		if ( $cri_logo_exp && isset( $cri_logo_map[ $cri_logo_exp ] ) ) {
+				$cri_meta['Logo'] = $cri_logo_map[ $cri_logo_exp ];
+		}
+}
+if ( 'actualite' === $cri_type ) {
+		$cri_meta['Date de l’actualité'] = get_post_meta( $cri_id, 'date_actu', true );
+		$cri_meta['Date de fin']          = get_post_meta( $cri_id, 'date_fin', true );
+}
+$cri_credit = get_post_meta( $cri_id, 'credit', true );
+if ( $cri_credit ) {
+		$cri_meta['Crédit'] = $cri_credit;
+}
+$cri_meta = array_filter( $cri_meta );
+?>
+<article <?php post_class( 'wrap single-layout' ); ?>>
+	<header class="single-head">
+		<p class="eyebrow"><?php echo esc_html( cri_type_label( $cri_type ) ); ?></p>
+		<h1 class="single-title"><?php the_title(); ?></h1>
+		<?php if ( $cri_desc ) : ?><p class="lead"><?php echo esc_html( $cri_desc ); ?></p><?php endif; ?>
+	</header>
+	<?php if ( has_post_thumbnail() ) : ?>
+		<figure class="single-media"><?php the_post_thumbnail( 'cri-hero' ); ?></figure>
+	<?php endif; ?>
+	<div class="single-grid">
+		<div class="single-content">
+			<?php if ( get_the_content() ) : ?>
+				<div class="prose"><?php the_content(); ?></div>
+			<?php endif; ?>
+			<?php
+			$cri_fichiers = get_post_meta( $cri_id, 'fichiers', true );
+			if ( ! $cri_fichiers ) {
+					$cri_fichiers = cri_field( 'fichiers', $cri_id );
+			}
+			if ( is_array( $cri_fichiers ) && $cri_fichiers ) :
+				?>
+				<section class="single-block">
+					<h2 class="single-block__title">Documents</h2>
+					<ul class="doc-list">
+						<?php foreach ( $cri_fichiers as $cri_row ) : ?>
+							<?php
+							$cri_fid = isset( $cri_row['fichier'] ) ? $cri_row['fichier'] : 0;
+							$cri_url = '';
+							if ( is_numeric( $cri_fid ) ) {
+									$cri_url = wp_get_attachment_url( (int) $cri_fid );
+							} elseif ( is_array( $cri_fid ) && isset( $cri_fid['url'] ) ) {
+									$cri_url = $cri_fid['url'];
+							}
+							if ( ! $cri_url ) {
+									continue;
+							}
+							$cri_label = isset( $cri_row['description'] ) && $cri_row['description'] ? $cri_row['description'] : basename( $cri_url );
+							?>
+							<li><a href="<?php echo esc_url( $cri_url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $cri_label ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</section>
+			<?php endif; ?>
+			<?php
+			$cri_projets = get_post_meta( $cri_id, 'projet_lie', true );
+			if ( $cri_projets ) :
+				if ( ! is_array( $cri_projets ) ) {
+						$cri_projets = array( $cri_projets );
+				}
+				$cri_projets = array_filter( array_map( 'intval', $cri_projets ) );
+				$cri_pq     = new WP_Query( array( 'post_type' => 'projet', 'post__in' => $cri_projets ? $cri_projets : array( 0 ), 'posts_per_page' => -1, 'orderby' => 'post__in' ) );
+				if ( $cri_pq->have_posts() ) :
+					?>
+					<section class="single-block">
+						<h2 class="single-block__title">Projet lié</h2>
+						<div class="card-grid card-grid--compact">
+							<?php while ( $cri_pq->have_posts() ) : $cri_pq->the_post(); ?>
+								<?php get_template_part( 'template-parts/card' ); ?>
+							<?php endwhile; wp_reset_postdata(); ?>
+						</div>
+					</section>
+				<?php endif; ?>
+			<?php endif; ?>
+			<?php
+			if ( 'partenaire' === $cri_type ) {
+					$cri_linked = get_post_meta( $cri_id, 'projets_lies', true );
+					if ( $cri_linked ) {
+							if ( ! is_array( $cri_linked ) ) {
+									$cri_linked = array( $cri_linked );
+							}
+							$cri_linked = array_filter( array_map( 'intval', $cri_linked ) );
+							$cri_lq     = new WP_Query( array( 'post_type' => 'projet', 'post__in' => $cri_linked ? $cri_linked : array( 0 ), 'posts_per_page' => -1, 'orderby' => 'post__in' ) );
+							if ( $cri_lq->have_posts() ) {
+									echo '<section class="single-block"><h2 class="single-block__title">Projets</h2><div class="card-grid card-grid--compact">';
+									while ( $cri_lq->have_posts() ) {
+											$cri_lq->the_post();
+											get_template_part( 'template-parts/card' );
+									}
+									echo '</div></section>';
+									wp_reset_postdata();
+							}
+					}
+			}
+			?>
+		</div>
+		<aside class="single-aside">
+			<?php if ( $cri_meta ) : ?>
+				<dl class="meta-list">
+					<?php foreach ( $cri_meta as $cri_label => $cri_value ) : ?>
+						<div class="meta-list__row"><dt><?php echo esc_html( $cri_label ); ?></dt><dd><?php echo esc_html( $cri_value ); ?></dd></div>
+					<?php endforeach; ?>
+				</dl>
+			<?php endif; ?>
+			<?php if ( $cri_site ) : ?>
+				<p><a class="btn btn--accent" href="<?php echo esc_url( $cri_site ); ?>" target="_blank" rel="noopener">Site web</a></p>
+			<?php endif; ?>
+			<?php
+			foreach ( array( 'theme' => 'Thèmes', 'cofinancement' => 'Co-financement', 'type_creation' => 'Type', 'nature' => 'Nature', 'pays' => 'Pays' ) as $cri_tax => $cri_tax_label ) {
+					$cri_terms = get_the_terms( $cri_id, $cri_tax );
+					if ( ! $cri_terms || is_wp_error( $cri_terms ) ) {
+							continue;
+					}
+					echo '<div class="chip-group"><p class="chip-group__label">' . esc_html( $cri_tax_label ) . '</p><ul class="chips">';
+					foreach ( $cri_terms as $cri_term ) {
+							echo '<li class="chip">';
+							if ( 'pays' === $cri_tax ) {
+									$cri_code = cri_country_code_from_term( $cri_term );
+									if ( $cri_code ) {
+											echo cri_flag_svg( $cri_code, array( 'class' => 'cri-flag--chip', 'label' => $cri_term->name ) ); // phpcs:ignore
+									}
+							}
+							echo '<a href="' . esc_url( get_term_link( $cri_term ) ) . '">' . esc_html( $cri_term->name ) . '</a></li>';
+					}
+					echo '</ul></div>';
+			}
+			?>
+			<?php
+			$cri_partenaires = get_post_meta( $cri_id, 'partenaires', true );
+			if ( $cri_partenaires && is_array( $cri_partenaires ) ) :
+				$cri_partenaires = array_filter( array_map( 'intval', $cri_partenaires ) );
+				if ( $cri_partenaires ) :
+					?>
+					<div class="partner-list">
+						<p class="chip-group__label">Partenaires</p>
+						<ul class="partner-list__items">
+							<?php foreach ( $cri_partenaires as $cri_pid ) : ?>
+								<?php
+								$cri_pt = get_post( $cri_pid );
+								if ( ! $cri_pt || 'partenaire' !== $cri_pt->post_type ) {
+										continue;
+								}
+								$cri_pt_pays = get_the_terms( $cri_pid, 'pays' );
+								$cri_pt_code = ( $cri_pt_pays && ! is_wp_error( $cri_pt_pays ) ) ? cri_country_code_from_term( $cri_pt_pays[0] ) : '';
+								?>
+								<li>
+									<?php echo $cri_pt_code ? cri_flag_svg( $cri_pt_code, array( 'label' => get_the_title( $cri_pid ) ) ) : ''; // phpcs:ignore ?>
+									<a href="<?php echo esc_url( get_permalink( $cri_pid ) ); ?>"><?php echo esc_html( get_the_title( $cri_pid ) ); ?></a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
+				<?php endif; ?>
+			<?php endif; ?>
+		</aside>
+	</div>
+</article>
+<?php if ( comments_open() || get_comments_number() ) : comments_template(); endif; ?>
