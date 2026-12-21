@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.36 — 21 décembre 2026
+
+- Vérificateur de liens : une redirection HTTP 301 vers la même adresse en HTTPS n’est plus seulement signalée comme valide ; l’URL d’origine est automatiquement réécrite en HTTPS dans le contenu ou le champ « Site web », puis le contenu passe en « Corrigé ».
+
 ## 1.7.35 — 21 décembre 2026
 
 - Vérificateur de liens : une redirection HTTP 301 vers la même adresse en HTTPS (même hôte, même chemin et même requête) est désormais considérée comme un lien valide et non comme une redirection à corriger.

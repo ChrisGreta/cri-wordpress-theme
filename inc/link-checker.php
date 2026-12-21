@@ -373,7 +373,7 @@ function cri_link_checker_check_url( $raw, $post_id = 0 ) {
 		if ( $code >= 200 && $code < 300 ) {
 			if ( $hops > 0 || $first_code > 0 ) {
 				if ( cri_link_checker_is_https_upgrade( $target, $current ) ) {
-					return array( 'status' => 'ok', 'code' => $code, 'error' => '', 'final_url' => '' );
+					return array( 'status' => 'redirect', 'code' => $first_code ? $first_code : $code, 'error' => '', 'final_url' => $current );
 				}
 				$final = $current;
 				if ( '' !== $fragment && '' === (string) wp_parse_url( $final, PHP_URL_FRAGMENT ) ) {
