@@ -1,5 +1,12 @@
 # Journal des versions — thème CRI
 
+## 1.6.9 — 21 décembre 2026
+
+- Import : remplacement du paquet partiel de 47 nœuds par le paquet complet reconstruit depuis le dump Drupal 7 fourni — 411 contenus (260 articles, 84 projets, 52 créations dont 10 brouillons, 15 pages éditoriales dont 6 collaborateurs), avec corps de texte, médias, fichiers et relations. La fiche 514 et les autres contenus absents sont désormais importés.
+- Médias : logos et fichiers de chaque contenu enrichis de leur URI et nom de fichier d’origine pour l’image mise en avant et le répéteur de fichiers.
+- Redirections : plan reconstruit pour toutes les anciennes URL des contenus importés (1 596 lignes d’audit, 1 426 règles Redirection dont 627 médias).
+- Documentation : volumes et décompte des redirections actualisés.
+
 ## 1.6.8 — 21 décembre 2026
 
 - Import : correction définitive du nettoyage HTML. Le conteneur racine est désormais capturé avant la suppression des attributs, sinon son `id` disparaissait et `post_content` restait vide. Un simple réimport remplit les contenus existants sans toucher aux médias.

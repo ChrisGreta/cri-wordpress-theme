@@ -1,71 +1,71 @@
 ancienne_url,nouvelle_url,code,type_contenu,statut_source,source_id,motif
 /pages/les-sites-du-cri-greta-auvergne-agence-43/,https://new.conseil-recherche-innovation.net/les-sites-du-cri-greta-auvergne-agence-43/,301,Page,publiée,79,page Drupal importée — redirection vers la nouvelle URL
-/projets/valorize-high-skilled-migrants/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,489,nœud absent du dump — redirection de repli vers l’archive
-/articles/12-competences-pour-lemploi/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,490,nœud absent du dump — redirection de repli vers l’archive
-/actus/rester-actif/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,491,nœud absent du dump — redirection de repli vers l’archive Articles
-/actus/se-former-pour-rester-actif/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,491,nœud absent du dump — redirection de repli vers l’archive Articles
+/projets/valorize-high-skilled-migrants/,https://new.conseil-recherche-innovation.net/projets/valorize-high-skilled-migrants/,aucune,Projet,importé publié,489,chemin conservé — aucune règle nécessaire
+/articles/12-competences-pour-lemploi/,https://new.conseil-recherche-innovation.net/articles/12-competences-pour-lemploi/,aucune,Article,importé publié,490,chemin conservé — aucune règle nécessaire
+/actus/rester-actif/,https://new.conseil-recherche-innovation.net/articles/se-former-pour-rester-actif/,301,Article,importé publié,491,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/se-former-pour-rester-actif/,https://new.conseil-recherche-innovation.net/articles/se-former-pour-rester-actif/,301,Article,importé publié,491,actualité fusionnée dans Articles — redirection vers la nouvelle URL
 /pages/chapo-page-daccueil/,https://new.conseil-recherche-innovation.net/,301,(absent du dump),absent,492,nœud absent du dump — redirection de repli vers l’archive
 /pages/chapo-page-daccueil-v2/,https://new.conseil-recherche-innovation.net/,301,Page,publiée,492,ancien doublon de la page d’accueil
-/articles/jobclub-etude-de-cas/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,493,nœud absent du dump — redirection de repli vers l’archive
-/vhsm/,https://new.conseil-recherche-innovation.net/,301,(absent du dump),absent,494,nœud absent du dump — redirection de repli vers l’archive
-/projets/allo-tolerance/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,495,nœud absent du dump — redirection de repli vers l’archive
-/actus/rester-actif-0/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,496,nœud absent du dump — redirection de repli vers l’archive Articles
-/projets/extra-3d/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,497,nœud absent du dump — redirection de repli vers l’archive
-/projets/boosting-individual-competences/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,498,nœud absent du dump — redirection de repli vers l’archive
-/projets/open-badges-adult-education/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,499,nœud absent du dump — redirection de repli vers l’archive
-/articles/comprendre-les-badges-pour-en-beneficier/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,500,nœud absent du dump — redirection de repli vers l’archive
-/pages/mathieu-gauzins/,https://new.conseil-recherche-innovation.net/collaborateurs/mathieu-gauzins/,301,Collaborateur,publiée,501,page Drupal importée — redirection vers la nouvelle URL
-/projets/vivar/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,502,nœud absent du dump — redirection de repli vers l’archive
-/projets/fablab/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,503,nœud absent du dump — redirection de repli vers l’archive
-/projets/fablab-development-network/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,503,nœud absent du dump — redirection de repli vers l’archive
-/projets/culinart/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,504,nœud absent du dump — redirection de repli vers l’archive
-/projets/brefe/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,505,nœud absent du dump — redirection de repli vers l’archive
-/projets/valorize-nfil/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,506,nœud absent du dump — redirection de repli vers l’archive
-/projets/valorize-non-formal-and-informal-learning-accross-europe/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,506,nœud absent du dump — redirection de repli vers l’archive
-/articles/3-guides-sur-les-badges-ouverts/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,507,nœud absent du dump — redirection de repli vers l’archive
+/articles/jobclub-etude-de-cas/,https://new.conseil-recherche-innovation.net/articles/jobclub-etude-de-cas/,aucune,Article,importé publié,493,chemin conservé — aucune règle nécessaire
+/vhsm/,https://new.conseil-recherche-innovation.net/articles/vhsm/,301,Article,importé publié,494,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/projets/allo-tolerance/,https://new.conseil-recherche-innovation.net/projets/allo-tolerance/,aucune,Projet,importé publié,495,chemin conservé — aucune règle nécessaire
+/actus/rester-actif-0/,https://new.conseil-recherche-innovation.net/articles/rester-actif-0/,301,Article,importé publié,496,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/projets/extra-3d/,https://new.conseil-recherche-innovation.net/projets/extra-3d/,aucune,Projet,importé publié,497,chemin conservé — aucune règle nécessaire
+/projets/boosting-individual-competences/,https://new.conseil-recherche-innovation.net/projets/boosting-individual-competences/,aucune,Projet,importé publié,498,chemin conservé — aucune règle nécessaire
+/projets/open-badges-adult-education/,https://new.conseil-recherche-innovation.net/projets/open-badges-adult-education/,aucune,Projet,importé publié,499,chemin conservé — aucune règle nécessaire
+/articles/comprendre-les-badges-pour-en-beneficier/,https://new.conseil-recherche-innovation.net/articles/comprendre-les-badges-pour-en-beneficier/,aucune,Article,importé publié,500,chemin conservé — aucune règle nécessaire
+/pages/mathieu-gauzins/,https://new.conseil-recherche-innovation.net/mathieu-gauzins/,301,Collaborateur,publiée,501,page Drupal importée — redirection vers la nouvelle URL
+/projets/vivar/,https://new.conseil-recherche-innovation.net/projets/vivar/,aucune,Projet,importé publié,502,chemin conservé — aucune règle nécessaire
+/projets/fablab/,https://new.conseil-recherche-innovation.net/projets/fablab-development-network/,301,Projet,importé publié,503,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/projets/fablab-development-network/,https://new.conseil-recherche-innovation.net/projets/fablab-development-network/,aucune,Projet,importé publié,503,chemin conservé — aucune règle nécessaire
+/projets/culinart/,https://new.conseil-recherche-innovation.net/projets/culinart/,aucune,Projet,importé publié,504,chemin conservé — aucune règle nécessaire
+/projets/brefe/,https://new.conseil-recherche-innovation.net/projets/brefe/,aucune,Projet,importé publié,505,chemin conservé — aucune règle nécessaire
+/projets/valorize-nfil/,https://new.conseil-recherche-innovation.net/projets/valorize-non-formal-and-informal-learning-accross-europe/,301,Projet,importé publié,506,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/projets/valorize-non-formal-and-informal-learning-accross-europe/,https://new.conseil-recherche-innovation.net/projets/valorize-non-formal-and-informal-learning-accross-europe/,aucune,Projet,importé publié,506,chemin conservé — aucune règle nécessaire
+/articles/3-guides-sur-les-badges-ouverts/,https://new.conseil-recherche-innovation.net/articles/3-guides-sur-les-badges-ouverts/,aucune,Article,importé publié,507,chemin conservé — aucune règle nécessaire
 /pages/mentions-legales-et-politique-de-confidentialite/,https://new.conseil-recherche-innovation.net/mentions-legales-et-politique-de-confidentialite/,301,Page,publiée,508,page Drupal importée — redirection vers la nouvelle URL
-/projets/new-vet/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,509,nœud absent du dump — redirection de repli vers l’archive
-/actus/votre-experience-de-la-formation-professionnelle/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,510,nœud absent du dump — redirection de repli vers l’archive Articles
-/projets/eu-obp-european-open-badges-platform/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,511,nœud absent du dump — redirection de repli vers l’archive
-/projets/liditec/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,512,nœud absent du dump — redirection de repli vers l’archive
-/projets/s4eg/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,513,nœud absent du dump — redirection de repli vers l’archive
-/outils/accelerer-lemploi-des-refugies-et-des-primo-arrivants/,https://new.conseil-recherche-innovation.net/outils/,301,(absent du dump),absent,514,nœud absent du dump — redirection de repli vers l’archive
-/projets/virti/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,515,nœud absent du dump — redirection de repli vers l’archive
-/articles/le-potentiel-de-la-realite-virtuelle-pour-la-formation-des-detenus/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,516,nœud absent du dump — redirection de repli vers l’archive
-/articles/le-potentiel-de-la-realite-virtuelle-pour-la-formation-des-personnes-detenues/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,516,nœud absent du dump — redirection de repli vers l’archive
-/actus/partagez-votre-experience-de-la-formation-professionnelle/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,517,nœud absent du dump — redirection de repli vers l’archive Articles
-/projets/inclusion-educativa-en-la-diversidad/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,518,nœud absent du dump — redirection de repli vers l’archive
-/projets/inclusion-educative-dans-la-diversite/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,518,nœud absent du dump — redirection de repli vers l’archive
-/projets/learning-helping/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,519,nœud absent du dump — redirection de repli vers l’archive
-/projets/virtual-internships-tech-centers/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,520,nœud absent du dump — redirection de repli vers l’archive
-/actus/la-caravane-de-lalternance/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,521,nœud absent du dump — redirection de repli vers l’archive Articles
-/projets/wide-welness-digital-education/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,522,nœud absent du dump — redirection de repli vers l’archive
-/projets/wide-wellness-digital-education/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,522,nœud absent du dump — redirection de repli vers l’archive
-/projets/vision-visualising-future-through-training/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,523,nœud absent du dump — redirection de repli vers l’archive
-/projets/step2lab-systematic-transition-prison-labour-market/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,524,nœud absent du dump — redirection de repli vers l’archive
-/projets/ctvr-creative-teaching-through-virtual-reality/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,525,nœud absent du dump — redirection de repli vers l’archive
-/actus/les-outils-europeens-au-service-de-la-mobilite/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,526,nœud absent du dump — redirection de repli vers l’archive Articles
-/articles/affiches-lutte-contre-les-discours-de-haine/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,527,nœud absent du dump — redirection de repli vers l’archive
-/pages/christophe-leydier/,https://new.conseil-recherche-innovation.net/collaborateurs/christophe-leydier/,301,Collaborateur,publiée,529,page Drupal importée — redirection vers la nouvelle URL
-/actus/prendre-en-compte-les-differences-lecole/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,530,nœud absent du dump — redirection de repli vers l’archive Articles
-/actus/badgez-toutes-vos-competences/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,531,nœud absent du dump — redirection de repli vers l’archive Articles
-/actus/ctvr-creative-teaching-through-virtual-reality/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,532,nœud absent du dump — redirection de repli vers l’archive Articles
-/projets/techvetlab/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,533,nœud absent du dump — redirection de repli vers l’archive
-/actus/step2lab-systematictransition-prison-labour-market-3/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,538,nœud absent du dump — redirection de repli vers l’archive Articles
-/actus/une-formation-pour-ameliorer-linsertion-professionnelle-des-detenus/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,538,nœud absent du dump — redirection de repli vers l’archive Articles
-/actus/des-jeux-pour-lemploi/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,540,nœud absent du dump — redirection de repli vers l’archive Articles
-/projets/self-learn/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,541,nœud absent du dump — redirection de repli vers l’archive
-/actus/la-realite-virtuelle-pour-former-les-detenus/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,542,nœud absent du dump — redirection de repli vers l’archive Articles
-/actus/la-realite-virtuelle-pour-former-les-personnes-detenues/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,542,nœud absent du dump — redirection de repli vers l’archive Articles
-/actus/quand-la-realite/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,543,nœud absent du dump — redirection de repli vers l’archive Articles
-/actus/quand-la-realite-virtuelle-devient-un-outil-de-formation/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,543,nœud absent du dump — redirection de repli vers l’archive Articles
-/projets/close/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,544,nœud absent du dump — redirection de repli vers l’archive
-/articles/connectez-vous-lavenir-de-la-formation-avec-ctvr-restez-informe-grace-nos-newsletters/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,545,nœud absent du dump — redirection de repli vers l’archive
-/articles/connectez-vous-lavenir-de-la-formation-avec-nos-newsletters-ctvr/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,545,nœud absent du dump — redirection de repli vers l’archive
-/actus/lapplication-self-learn/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,546,nœud absent du dump — redirection de repli vers l’archive Articles
-/outils/le-temps-presse/,https://new.conseil-recherche-innovation.net/outils/,301,(absent du dump),absent,547,nœud absent du dump — redirection de repli vers l’archive
-/outils/virti-une-application-de-realite-virtuelle/,https://new.conseil-recherche-innovation.net/outils/,301,(absent du dump),absent,548,nœud absent du dump — redirection de repli vers l’archive
-/pages/johane-steiner/,https://new.conseil-recherche-innovation.net/collaborateurs/johane-steiner/,301,Collaborateur,publiée,549,page Drupal importée — redirection vers la nouvelle URL
+/projets/new-vet/,https://new.conseil-recherche-innovation.net/projets/new-vet/,aucune,Projet,importé publié,509,chemin conservé — aucune règle nécessaire
+/actus/votre-experience-de-la-formation-professionnelle/,https://new.conseil-recherche-innovation.net/articles/votre-experience-de-la-formation-professionnelle/,301,Article,importé publié,510,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/projets/eu-obp-european-open-badges-platform/,https://new.conseil-recherche-innovation.net/projets/eu-obp-european-open-badges-platform/,aucune,Projet,importé publié,511,chemin conservé — aucune règle nécessaire
+/projets/liditec/,https://new.conseil-recherche-innovation.net/projets/liditec/,aucune,Projet,importé publié,512,chemin conservé — aucune règle nécessaire
+/projets/s4eg/,https://new.conseil-recherche-innovation.net/projets/s4eg/,aucune,Projet,importé publié,513,chemin conservé — aucune règle nécessaire
+/outils/accelerer-lemploi-des-refugies-et-des-primo-arrivants/,https://new.conseil-recherche-innovation.net/outils/accelerer-lemploi-des-refugies-et-des-primo-arrivants/,aucune,Création,importé publié,514,chemin conservé — aucune règle nécessaire
+/projets/virti/,https://new.conseil-recherche-innovation.net/projets/virti/,aucune,Projet,importé publié,515,chemin conservé — aucune règle nécessaire
+/articles/le-potentiel-de-la-realite-virtuelle-pour-la-formation-des-detenus/,https://new.conseil-recherche-innovation.net/articles/le-potentiel-de-la-realite-virtuelle-pour-la-formation-des-personnes-detenues/,301,Article,importé publié,516,contenu importé — redirection vers la nouvelle URL
+/articles/le-potentiel-de-la-realite-virtuelle-pour-la-formation-des-personnes-detenues/,https://new.conseil-recherche-innovation.net/articles/le-potentiel-de-la-realite-virtuelle-pour-la-formation-des-personnes-detenues/,aucune,Article,importé publié,516,chemin conservé — aucune règle nécessaire
+/actus/partagez-votre-experience-de-la-formation-professionnelle/,https://new.conseil-recherche-innovation.net/articles/partagez-votre-experience-de-la-formation-professionnelle/,301,Article,importé publié,517,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/projets/inclusion-educativa-en-la-diversidad/,https://new.conseil-recherche-innovation.net/projets/inclusion-educative-dans-la-diversite/,301,Projet,importé publié,518,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/projets/inclusion-educative-dans-la-diversite/,https://new.conseil-recherche-innovation.net/projets/inclusion-educative-dans-la-diversite/,aucune,Projet,importé publié,518,chemin conservé — aucune règle nécessaire
+/projets/learning-helping/,https://new.conseil-recherche-innovation.net/projets/learning-helping/,aucune,Projet,importé publié,519,chemin conservé — aucune règle nécessaire
+/projets/virtual-internships-tech-centers/,https://new.conseil-recherche-innovation.net/projets/virtual-internships-tech-centers/,aucune,Projet,importé publié,520,chemin conservé — aucune règle nécessaire
+/actus/la-caravane-de-lalternance/,https://new.conseil-recherche-innovation.net/articles/la-caravane-de-lalternance/,301,Article,importé publié,521,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/projets/wide-welness-digital-education/,https://new.conseil-recherche-innovation.net/projets/wide-wellness-digital-education/,301,Projet,importé publié,522,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/projets/wide-wellness-digital-education/,https://new.conseil-recherche-innovation.net/projets/wide-wellness-digital-education/,aucune,Projet,importé publié,522,chemin conservé — aucune règle nécessaire
+/projets/vision-visualising-future-through-training/,https://new.conseil-recherche-innovation.net/projets/vision-visualising-future-through-training/,aucune,Projet,importé publié,523,chemin conservé — aucune règle nécessaire
+/projets/step2lab-systematic-transition-prison-labour-market/,https://new.conseil-recherche-innovation.net/projets/step2lab-systematic-transition-prison-labour-market/,aucune,Projet,importé publié,524,chemin conservé — aucune règle nécessaire
+/projets/ctvr-creative-teaching-through-virtual-reality/,https://new.conseil-recherche-innovation.net/projets/ctvr-creative-teaching-through-virtual-reality/,aucune,Projet,importé publié,525,chemin conservé — aucune règle nécessaire
+/actus/les-outils-europeens-au-service-de-la-mobilite/,https://new.conseil-recherche-innovation.net/articles/les-outils-europeens-au-service-de-la-mobilite/,301,Article,importé publié,526,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/articles/affiches-lutte-contre-les-discours-de-haine/,https://new.conseil-recherche-innovation.net/articles/affiches-lutte-contre-les-discours-de-haine/,aucune,Article,importé publié,527,chemin conservé — aucune règle nécessaire
+/pages/christophe-leydier/,https://new.conseil-recherche-innovation.net/christophe-leydier/,301,Collaborateur,publiée,529,page Drupal importée — redirection vers la nouvelle URL
+/actus/prendre-en-compte-les-differences-lecole/,https://new.conseil-recherche-innovation.net/articles/prendre-en-compte-les-differences-lecole/,301,Article,importé publié,530,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/badgez-toutes-vos-competences/,https://new.conseil-recherche-innovation.net/articles/badgez-toutes-vos-competences/,301,Article,importé publié,531,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/ctvr-creative-teaching-through-virtual-reality/,https://new.conseil-recherche-innovation.net/articles/ctvr-creative-teaching-through-virtual-reality/,301,Article,importé publié,532,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/projets/techvetlab/,https://new.conseil-recherche-innovation.net/projets/techvetlab/,aucune,Projet,importé publié,533,chemin conservé — aucune règle nécessaire
+/actus/step2lab-systematictransition-prison-labour-market-3/,https://new.conseil-recherche-innovation.net/articles/une-formation-pour-ameliorer-linsertion-professionnelle-des-detenus/,301,Article,importé publié,538,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/une-formation-pour-ameliorer-linsertion-professionnelle-des-detenus/,https://new.conseil-recherche-innovation.net/articles/une-formation-pour-ameliorer-linsertion-professionnelle-des-detenus/,301,Article,importé publié,538,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/des-jeux-pour-lemploi/,https://new.conseil-recherche-innovation.net/articles/des-jeux-pour-lemploi/,301,Article,importé publié,540,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/projets/self-learn/,https://new.conseil-recherche-innovation.net/projets/self-learn/,aucune,Projet,importé publié,541,chemin conservé — aucune règle nécessaire
+/actus/la-realite-virtuelle-pour-former-les-detenus/,https://new.conseil-recherche-innovation.net/articles/la-realite-virtuelle-pour-former-les-personnes-detenues/,301,Article,importé publié,542,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/la-realite-virtuelle-pour-former-les-personnes-detenues/,https://new.conseil-recherche-innovation.net/articles/la-realite-virtuelle-pour-former-les-personnes-detenues/,301,Article,importé publié,542,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/quand-la-realite/,https://new.conseil-recherche-innovation.net/articles/quand-la-realite-virtuelle-devient-un-outil-de-formation/,301,Article,importé publié,543,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/quand-la-realite-virtuelle-devient-un-outil-de-formation/,https://new.conseil-recherche-innovation.net/articles/quand-la-realite-virtuelle-devient-un-outil-de-formation/,301,Article,importé publié,543,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/projets/close/,https://new.conseil-recherche-innovation.net/projets/close/,aucune,Projet,importé publié,544,chemin conservé — aucune règle nécessaire
+/articles/connectez-vous-lavenir-de-la-formation-avec-ctvr-restez-informe-grace-nos-newsletters/,https://new.conseil-recherche-innovation.net/articles/connectez-vous-lavenir-de-la-formation-avec-nos-newsletters-ctvr/,301,Article,importé publié,545,contenu importé — redirection vers la nouvelle URL
+/articles/connectez-vous-lavenir-de-la-formation-avec-nos-newsletters-ctvr/,https://new.conseil-recherche-innovation.net/articles/connectez-vous-lavenir-de-la-formation-avec-nos-newsletters-ctvr/,aucune,Article,importé publié,545,chemin conservé — aucune règle nécessaire
+/actus/lapplication-self-learn/,https://new.conseil-recherche-innovation.net/articles/lapplication-self-learn/,301,Article,importé publié,546,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/outils/le-temps-presse/,https://new.conseil-recherche-innovation.net/outils/le-temps-presse/,aucune,Création,importé publié,547,chemin conservé — aucune règle nécessaire
+/outils/virti-une-application-de-realite-virtuelle/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,548,contenu non publié — redirection vers l’archive
+/pages/johane-steiner/,https://new.conseil-recherche-innovation.net/johane-steiner/,301,Collaborateur,publiée,549,page Drupal importée — redirection vers la nouvelle URL
 /outils/site-ressource-pour-lemploi-des-refugies/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,550,contenu non publié — redirection vers l’archive
 /outils/outils-et-ressources-pour-lemploi-des-refugies/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,550,contenu non publié — redirection vers l’archive
 /outils/mettre-en-place-un-projet-de-realite-virtuelle-pour-des-personnes-detenues/,https://new.conseil-recherche-innovation.net/outils/mettre-en-place-un-projet-de-realite-virtuelle-pour-des-personnes-detenues/,aucune,Création,importé publié,551,chemin conservé — aucune règle nécessaire
@@ -105,93 +105,93 @@ ancienne_url,nouvelle_url,code,type_contenu,statut_source,source_id,motif
 /outils/cas-dutilisation-de-lia-pour-la-formation/,https://new.conseil-recherche-innovation.net/outils/cas-dutilisation-de-lia-en-formation/,301,Création,importé publié,587,ancien alias ou préfixe différent — 301 vers la nouvelle URL
 /outils/cas-dutilisation-de-lia-en-formation/,https://new.conseil-recherche-innovation.net/outils/cas-dutilisation-de-lia-en-formation/,aucune,Création,importé publié,587,chemin conservé — aucune règle nécessaire
 /projets/tutor-ia/,https://new.conseil-recherche-innovation.net/projets/tutor-ia/,aucune,Projet,importé publié,588,chemin conservé — aucune règle nécessaire
-/node/79/,https://new.conseil-recherche-innovation.net/les-sites-du-cri-greta-auvergne-agence-43/,301,Page,publiée,79,page Drupal importée — redirection vers la nouvelle URL
-/node/489/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,489,URL Drupal directe d’un nœud absent
-/node/490/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,490,URL Drupal directe d’un nœud absent
-/node/491/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,491,URL Drupal directe d’un nœud absent — repli archive Articles
+/node/79/,https://new.conseil-recherche-innovation.net/les-sites-du-cri-greta-auvergne-agence-43/,301,Page,publiée,79,URL Drupal directe
+/node/489/,https://new.conseil-recherche-innovation.net/projets/valorize-high-skilled-migrants/,301,Projet,importé publié,489,URL Drupal directe
+/node/490/,https://new.conseil-recherche-innovation.net/articles/12-competences-pour-lemploi/,301,Article,importé publié,490,URL Drupal directe
+/node/491/,https://new.conseil-recherche-innovation.net/articles/se-former-pour-rester-actif/,301,Article,importé publié,491,URL Drupal directe
 /node/492/,https://new.conseil-recherche-innovation.net/,301,Page,publiée,492,ancien doublon de la page d’accueil
-/node/493/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,493,URL Drupal directe d’un nœud absent
-/node/494/,https://new.conseil-recherche-innovation.net/,301,(absent du dump),absent,494,URL Drupal directe d’un nœud absent
-/node/495/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,495,URL Drupal directe d’un nœud absent
-/node/496/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,496,URL Drupal directe d’un nœud absent — repli archive Articles
-/node/497/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,497,URL Drupal directe d’un nœud absent
-/node/498/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,498,URL Drupal directe d’un nœud absent
-/node/499/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,499,URL Drupal directe d’un nœud absent
-/node/500/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,500,URL Drupal directe d’un nœud absent
-/node/501/,https://new.conseil-recherche-innovation.net/collaborateurs/mathieu-gauzins/,301,Collaborateur,publiée,501,page Drupal importée — redirection vers la nouvelle URL
-/node/502/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,502,URL Drupal directe d’un nœud absent
-/node/503/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,503,URL Drupal directe d’un nœud absent
-/node/504/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,504,URL Drupal directe d’un nœud absent
-/node/505/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,505,URL Drupal directe d’un nœud absent
-/node/506/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,506,URL Drupal directe d’un nœud absent
-/node/507/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,507,URL Drupal directe d’un nœud absent
-/node/508/,https://new.conseil-recherche-innovation.net/mentions-legales-et-politique-de-confidentialite/,301,Page,publiée,508,page Drupal importée — redirection vers la nouvelle URL
-/node/509/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,509,URL Drupal directe d’un nœud absent
-/node/510/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,510,URL Drupal directe d’un nœud absent — repli archive Articles
-/node/511/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,511,URL Drupal directe d’un nœud absent
-/node/512/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,512,URL Drupal directe d’un nœud absent
-/node/513/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,513,URL Drupal directe d’un nœud absent
-/node/514/,https://new.conseil-recherche-innovation.net/outils/,301,(absent du dump),absent,514,URL Drupal directe d’un nœud absent
-/node/515/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,515,URL Drupal directe d’un nœud absent
-/node/516/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,516,URL Drupal directe d’un nœud absent
-/node/517/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,517,URL Drupal directe d’un nœud absent — repli archive Articles
-/node/518/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,518,URL Drupal directe d’un nœud absent
-/node/519/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,519,URL Drupal directe d’un nœud absent
-/node/520/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,520,URL Drupal directe d’un nœud absent
-/node/521/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,521,URL Drupal directe d’un nœud absent — repli archive Articles
-/node/522/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,522,URL Drupal directe d’un nœud absent
-/node/523/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,523,URL Drupal directe d’un nœud absent
-/node/524/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,524,URL Drupal directe d’un nœud absent
-/node/525/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,525,URL Drupal directe d’un nœud absent
-/node/526/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,526,URL Drupal directe d’un nœud absent — repli archive Articles
-/node/527/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,527,URL Drupal directe d’un nœud absent
-/node/529/,https://new.conseil-recherche-innovation.net/collaborateurs/christophe-leydier/,301,Collaborateur,publiée,529,page Drupal importée — redirection vers la nouvelle URL
-/node/530/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,530,URL Drupal directe d’un nœud absent — repli archive Articles
-/node/531/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,531,URL Drupal directe d’un nœud absent — repli archive Articles
-/node/532/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,532,URL Drupal directe d’un nœud absent — repli archive Articles
-/node/533/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,533,URL Drupal directe d’un nœud absent
-/node/538/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,538,URL Drupal directe d’un nœud absent — repli archive Articles
-/node/540/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,540,URL Drupal directe d’un nœud absent — repli archive Articles
-/node/541/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,541,URL Drupal directe d’un nœud absent
-/node/542/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,542,URL Drupal directe d’un nœud absent — repli archive Articles
-/node/543/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,543,URL Drupal directe d’un nœud absent — repli archive Articles
-/node/544/,https://new.conseil-recherche-innovation.net/projets/,301,(absent du dump),absent,544,URL Drupal directe d’un nœud absent
-/node/545/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,545,URL Drupal directe d’un nœud absent
-/node/546/,https://new.conseil-recherche-innovation.net/articles/,301,(absent du dump),absent,546,URL Drupal directe d’un nœud absent — repli archive Articles
-/node/547/,https://new.conseil-recherche-innovation.net/outils/,301,(absent du dump),absent,547,URL Drupal directe d’un nœud absent
-/node/548/,https://new.conseil-recherche-innovation.net/outils/,301,(absent du dump),absent,548,URL Drupal directe d’un nœud absent
-/node/549/,https://new.conseil-recherche-innovation.net/collaborateurs/johane-steiner/,301,Collaborateur,publiée,549,page Drupal importée — redirection vers la nouvelle URL
+/node/493/,https://new.conseil-recherche-innovation.net/articles/jobclub-etude-de-cas/,301,Article,importé publié,493,URL Drupal directe
+/node/494/,https://new.conseil-recherche-innovation.net/articles/vhsm/,301,Article,importé publié,494,URL Drupal directe
+/node/495/,https://new.conseil-recherche-innovation.net/projets/allo-tolerance/,301,Projet,importé publié,495,URL Drupal directe
+/node/496/,https://new.conseil-recherche-innovation.net/articles/rester-actif-0/,301,Article,importé publié,496,URL Drupal directe
+/node/497/,https://new.conseil-recherche-innovation.net/projets/extra-3d/,301,Projet,importé publié,497,URL Drupal directe
+/node/498/,https://new.conseil-recherche-innovation.net/projets/boosting-individual-competences/,301,Projet,importé publié,498,URL Drupal directe
+/node/499/,https://new.conseil-recherche-innovation.net/projets/open-badges-adult-education/,301,Projet,importé publié,499,URL Drupal directe
+/node/500/,https://new.conseil-recherche-innovation.net/articles/comprendre-les-badges-pour-en-beneficier/,301,Article,importé publié,500,URL Drupal directe
+/node/501/,https://new.conseil-recherche-innovation.net/mathieu-gauzins/,301,Collaborateur,publiée,501,URL Drupal directe
+/node/502/,https://new.conseil-recherche-innovation.net/projets/vivar/,301,Projet,importé publié,502,URL Drupal directe
+/node/503/,https://new.conseil-recherche-innovation.net/projets/fablab-development-network/,301,Projet,importé publié,503,URL Drupal directe
+/node/504/,https://new.conseil-recherche-innovation.net/projets/culinart/,301,Projet,importé publié,504,URL Drupal directe
+/node/505/,https://new.conseil-recherche-innovation.net/projets/brefe/,301,Projet,importé publié,505,URL Drupal directe
+/node/506/,https://new.conseil-recherche-innovation.net/projets/valorize-non-formal-and-informal-learning-accross-europe/,301,Projet,importé publié,506,URL Drupal directe
+/node/507/,https://new.conseil-recherche-innovation.net/articles/3-guides-sur-les-badges-ouverts/,301,Article,importé publié,507,URL Drupal directe
+/node/508/,https://new.conseil-recherche-innovation.net/mentions-legales-et-politique-de-confidentialite/,301,Page,publiée,508,URL Drupal directe
+/node/509/,https://new.conseil-recherche-innovation.net/projets/new-vet/,301,Projet,importé publié,509,URL Drupal directe
+/node/510/,https://new.conseil-recherche-innovation.net/articles/votre-experience-de-la-formation-professionnelle/,301,Article,importé publié,510,URL Drupal directe
+/node/511/,https://new.conseil-recherche-innovation.net/projets/eu-obp-european-open-badges-platform/,301,Projet,importé publié,511,URL Drupal directe
+/node/512/,https://new.conseil-recherche-innovation.net/projets/liditec/,301,Projet,importé publié,512,URL Drupal directe
+/node/513/,https://new.conseil-recherche-innovation.net/projets/s4eg/,301,Projet,importé publié,513,URL Drupal directe
+/node/514/,https://new.conseil-recherche-innovation.net/outils/accelerer-lemploi-des-refugies-et-des-primo-arrivants/,301,Création,importé publié,514,URL Drupal directe
+/node/515/,https://new.conseil-recherche-innovation.net/projets/virti/,301,Projet,importé publié,515,URL Drupal directe
+/node/516/,https://new.conseil-recherche-innovation.net/articles/le-potentiel-de-la-realite-virtuelle-pour-la-formation-des-personnes-detenues/,301,Article,importé publié,516,URL Drupal directe
+/node/517/,https://new.conseil-recherche-innovation.net/articles/partagez-votre-experience-de-la-formation-professionnelle/,301,Article,importé publié,517,URL Drupal directe
+/node/518/,https://new.conseil-recherche-innovation.net/projets/inclusion-educative-dans-la-diversite/,301,Projet,importé publié,518,URL Drupal directe
+/node/519/,https://new.conseil-recherche-innovation.net/projets/learning-helping/,301,Projet,importé publié,519,URL Drupal directe
+/node/520/,https://new.conseil-recherche-innovation.net/projets/virtual-internships-tech-centers/,301,Projet,importé publié,520,URL Drupal directe
+/node/521/,https://new.conseil-recherche-innovation.net/articles/la-caravane-de-lalternance/,301,Article,importé publié,521,URL Drupal directe
+/node/522/,https://new.conseil-recherche-innovation.net/projets/wide-wellness-digital-education/,301,Projet,importé publié,522,URL Drupal directe
+/node/523/,https://new.conseil-recherche-innovation.net/projets/vision-visualising-future-through-training/,301,Projet,importé publié,523,URL Drupal directe
+/node/524/,https://new.conseil-recherche-innovation.net/projets/step2lab-systematic-transition-prison-labour-market/,301,Projet,importé publié,524,URL Drupal directe
+/node/525/,https://new.conseil-recherche-innovation.net/projets/ctvr-creative-teaching-through-virtual-reality/,301,Projet,importé publié,525,URL Drupal directe
+/node/526/,https://new.conseil-recherche-innovation.net/articles/les-outils-europeens-au-service-de-la-mobilite/,301,Article,importé publié,526,URL Drupal directe
+/node/527/,https://new.conseil-recherche-innovation.net/articles/affiches-lutte-contre-les-discours-de-haine/,301,Article,importé publié,527,URL Drupal directe
+/node/529/,https://new.conseil-recherche-innovation.net/christophe-leydier/,301,Collaborateur,publiée,529,URL Drupal directe
+/node/530/,https://new.conseil-recherche-innovation.net/articles/prendre-en-compte-les-differences-lecole/,301,Article,importé publié,530,URL Drupal directe
+/node/531/,https://new.conseil-recherche-innovation.net/articles/badgez-toutes-vos-competences/,301,Article,importé publié,531,URL Drupal directe
+/node/532/,https://new.conseil-recherche-innovation.net/articles/ctvr-creative-teaching-through-virtual-reality/,301,Article,importé publié,532,URL Drupal directe
+/node/533/,https://new.conseil-recherche-innovation.net/projets/techvetlab/,301,Projet,importé publié,533,URL Drupal directe
+/node/538/,https://new.conseil-recherche-innovation.net/articles/une-formation-pour-ameliorer-linsertion-professionnelle-des-detenus/,301,Article,importé publié,538,URL Drupal directe
+/node/540/,https://new.conseil-recherche-innovation.net/articles/des-jeux-pour-lemploi/,301,Article,importé publié,540,URL Drupal directe
+/node/541/,https://new.conseil-recherche-innovation.net/projets/self-learn/,301,Projet,importé publié,541,URL Drupal directe
+/node/542/,https://new.conseil-recherche-innovation.net/articles/la-realite-virtuelle-pour-former-les-personnes-detenues/,301,Article,importé publié,542,URL Drupal directe
+/node/543/,https://new.conseil-recherche-innovation.net/articles/quand-la-realite-virtuelle-devient-un-outil-de-formation/,301,Article,importé publié,543,URL Drupal directe
+/node/544/,https://new.conseil-recherche-innovation.net/projets/close/,301,Projet,importé publié,544,URL Drupal directe
+/node/545/,https://new.conseil-recherche-innovation.net/articles/connectez-vous-lavenir-de-la-formation-avec-nos-newsletters-ctvr/,301,Article,importé publié,545,URL Drupal directe
+/node/546/,https://new.conseil-recherche-innovation.net/articles/lapplication-self-learn/,301,Article,importé publié,546,URL Drupal directe
+/node/547/,https://new.conseil-recherche-innovation.net/outils/le-temps-presse/,301,Création,importé publié,547,URL Drupal directe
+/node/548/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,548,URL Drupal directe
+/node/549/,https://new.conseil-recherche-innovation.net/johane-steiner/,301,Collaborateur,publiée,549,URL Drupal directe
 /node/550/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,550,URL Drupal directe
 /node/551/,https://new.conseil-recherche-innovation.net/outils/mettre-en-place-un-projet-de-realite-virtuelle-pour-des-personnes-detenues/,301,Création,importé publié,551,URL Drupal directe
 /node/552/,https://new.conseil-recherche-innovation.net/projets/ramap/,301,Projet,importé publié,552,URL Drupal directe
-/node/553/,https://new.conseil-recherche-innovation.net/articles/lalternance-distance/,301,Article,importé publié,553,URL Drupal directe — actualité fusionnée dans Articles
+/node/553/,https://new.conseil-recherche-innovation.net/articles/lalternance-distance/,301,Article,importé publié,553,URL Drupal directe
 /node/554/,https://new.conseil-recherche-innovation.net/projets/e20c/,301,Projet,importé publié,554,URL Drupal directe
-/node/555/,https://new.conseil-recherche-innovation.net/articles/step2lab-systematictransition-prison-labour-market/,301,Article,importé publié,555,URL Drupal directe — actualité fusionnée dans Articles
-/node/556/,https://new.conseil-recherche-innovation.net/articles/vision-visualising-future-through-training/,301,Article,importé publié,556,URL Drupal directe — actualité fusionnée dans Articles
-/node/558/,https://new.conseil-recherche-innovation.net/la-boite-outils-du-tuteur2/,301,Page,publiée,558,page Drupal importée — redirection vers la nouvelle URL
+/node/555/,https://new.conseil-recherche-innovation.net/articles/step2lab-systematictransition-prison-labour-market/,301,Article,importé publié,555,URL Drupal directe
+/node/556/,https://new.conseil-recherche-innovation.net/articles/vision-visualising-future-through-training/,301,Article,importé publié,556,URL Drupal directe
+/node/558/,https://new.conseil-recherche-innovation.net/la-boite-outils-du-tuteur2/,301,Page,publiée,558,URL Drupal directe
 /node/560/,https://new.conseil-recherche-innovation.net/projets/skills4ai/,301,Projet,importé publié,560,URL Drupal directe
 /node/561/,https://new.conseil-recherche-innovation.net/outils/la-boite-outils-du-tuteur/,301,Création,importé publié,561,URL Drupal directe
-/node/562/,https://new.conseil-recherche-innovation.net/articles/une-traversee-pas-comme-les-autres/,301,Article,importé publié,562,URL Drupal directe — actualité fusionnée dans Articles
+/node/562/,https://new.conseil-recherche-innovation.net/articles/une-traversee-pas-comme-les-autres/,301,Article,importé publié,562,URL Drupal directe
 /node/563/,https://new.conseil-recherche-innovation.net/projets/seeing-invisible/,301,Projet,importé publié,563,URL Drupal directe
 /node/564/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,564,URL Drupal directe
 /node/565/,https://new.conseil-recherche-innovation.net/outils/espace-video-ramap/,301,Création,importé publié,565,URL Drupal directe
-/node/566/,https://new.conseil-recherche-innovation.net/articles/utilisation-de-lintelligence-articificielle/,301,Article,importé publié,566,URL Drupal directe — actualité fusionnée dans Articles
-/node/567/,https://new.conseil-recherche-innovation.net/articles/prendre-en-compte-et-developper-le-bien-etre-en-formation/,301,Article,importé publié,567,URL Drupal directe — actualité fusionnée dans Articles
-/node/568/,https://new.conseil-recherche-innovation.net/articles/self-learn-une-application-de-remise-niveau/,301,Article,importé publié,568,URL Drupal directe — actualité fusionnée dans Articles
+/node/566/,https://new.conseil-recherche-innovation.net/articles/utilisation-de-lintelligence-articificielle/,301,Article,importé publié,566,URL Drupal directe
+/node/567/,https://new.conseil-recherche-innovation.net/articles/prendre-en-compte-et-developper-le-bien-etre-en-formation/,301,Article,importé publié,567,URL Drupal directe
+/node/568/,https://new.conseil-recherche-innovation.net/articles/self-learn-une-application-de-remise-niveau/,301,Article,importé publié,568,URL Drupal directe
 /node/573/,https://new.conseil-recherche-innovation.net/articles/lia-et-la-formation-des-adultes/,301,Article,importé publié,573,URL Drupal directe
-/node/574/,https://new.conseil-recherche-innovation.net/articles/comprendre-lia-et-ses-enjeux/,301,Article,importé publié,574,URL Drupal directe — actualité fusionnée dans Articles
-/node/575/,https://new.conseil-recherche-innovation.net/articles/creer-sa-premiere-formation-en-ligne/,301,Article,importé publié,575,URL Drupal directe — actualité fusionnée dans Articles
+/node/574/,https://new.conseil-recherche-innovation.net/articles/comprendre-lia-et-ses-enjeux/,301,Article,importé publié,574,URL Drupal directe
+/node/575/,https://new.conseil-recherche-innovation.net/articles/creer-sa-premiere-formation-en-ligne/,301,Article,importé publié,575,URL Drupal directe
 /node/576/,https://new.conseil-recherche-innovation.net/projets/bv2i/,301,Projet,importé publié,576,URL Drupal directe
-/node/577/,https://new.conseil-recherche-innovation.net/articles/close-lhotel-du-departement/,301,Article,importé publié,577,URL Drupal directe — actualité fusionnée dans Articles
+/node/577/,https://new.conseil-recherche-innovation.net/articles/close-lhotel-du-departement/,301,Article,importé publié,577,URL Drupal directe
 /node/578/,https://new.conseil-recherche-innovation.net/projets/reconnecting-education-homeless-people/,301,Projet,importé publié,578,URL Drupal directe
 /node/579/,https://new.conseil-recherche-innovation.net/projets/didactech/,301,Projet,importé publié,579,URL Drupal directe
 /node/580/,https://new.conseil-recherche-innovation.net/outils/lutter-contre-la-recidive-par-lacces-lemploi/,301,Création,importé publié,580,URL Drupal directe
 /node/581/,https://new.conseil-recherche-innovation.net/projets/women4agreeneu/,301,Projet,importé publié,581,URL Drupal directe
 /node/582/,https://new.conseil-recherche-innovation.net/articles/nature-humaine/,301,Article,importé publié,582,URL Drupal directe
-/node/583/,https://new.conseil-recherche-innovation.net/articles/comment-ameliorer-lacces-des-femmes-aux-greentech/,301,Article,importé publié,583,URL Drupal directe — actualité fusionnée dans Articles
+/node/583/,https://new.conseil-recherche-innovation.net/articles/comment-ameliorer-lacces-des-femmes-aux-greentech/,301,Article,importé publié,583,URL Drupal directe
 /node/584/,https://new.conseil-recherche-innovation.net/projets/invisibles/,301,Projet,importé publié,584,URL Drupal directe
 /node/585/,https://new.conseil-recherche-innovation.net/projets/damet/,301,Projet,importé publié,585,URL Drupal directe
-/node/586/,https://new.conseil-recherche-innovation.net/articles/les-femmes-dans-la-transition-ecologique/,301,Article,importé publié,586,URL Drupal directe — actualité fusionnée dans Articles
+/node/586/,https://new.conseil-recherche-innovation.net/articles/les-femmes-dans-la-transition-ecologique/,301,Article,importé publié,586,URL Drupal directe
 /node/587/,https://new.conseil-recherche-innovation.net/outils/cas-dutilisation-de-lia-en-formation/,301,Création,importé publié,587,URL Drupal directe
 /node/588/,https://new.conseil-recherche-innovation.net/projets/tutor-ia/,301,Projet,importé publié,588,URL Drupal directe
 /taxonomy/term/2/,https://new.conseil-recherche-innovation.net/theme/apprentissage-informel/,301,Thème,terme migré,2,URL Drupal de terme
@@ -887,23 +887,23 @@ ancienne_url,nouvelle_url,code,type_contenu,statut_source,source_id,motif
 /sites/default/files/public/vip_support_de_discussion_la_maison.pdf,https://new.conseil-recherche-innovation.net/wp-content/uploads/cri-import/public/vip-support-de-discussion-la-maison.pdf,301,Média,référencé dans file_managed,837,Nom de fichier nettoyé — redirection vers la médiathèque WordPress
 /sites/default/files/public/visages_ronds_-_tableau.pdf,https://new.conseil-recherche-innovation.net/wp-content/uploads/cri-import/public/visages-ronds-tableau.pdf,301,Média,référencé dans file_managed,824,Nom de fichier nettoyé — redirection vers la médiathèque WordPress
 /pages/programmes-pr%c3%a9c%c3%a9dents/,https://new.conseil-recherche-innovation.net/programmes-precedents/,301,Page,publiée,1,page Drupal importée — redirection vers la nouvelle URL
-/node/1/,https://new.conseil-recherche-innovation.net/programmes-precedents/,301,Page,publiée,1,page Drupal importée — redirection vers la nouvelle URL
-/pages/pierre-l-carrolaggi/,https://new.conseil-recherche-innovation.net/collaborateurs/pierre-l-carrolaggi/,301,Collaborateur,publiée,9,page Drupal importée — redirection vers la nouvelle URL
-/node/9/,https://new.conseil-recherche-innovation.net/collaborateurs/pierre-l-carrolaggi/,301,Collaborateur,publiée,9,page Drupal importée — redirection vers la nouvelle URL
+/node/1/,https://new.conseil-recherche-innovation.net/programmes-precedents/,301,Page,publiée,1,URL Drupal directe
+/pages/pierre-l-carrolaggi/,https://new.conseil-recherche-innovation.net/pierre-l-carrolaggi/,301,Collaborateur,publiée,9,page Drupal importée — redirection vers la nouvelle URL
+/node/9/,https://new.conseil-recherche-innovation.net/pierre-l-carrolaggi/,301,Collaborateur,publiée,9,URL Drupal directe
 /pages/le-laboratoire-pedagogique-du-greta-du-velay-cri/,https://new.conseil-recherche-innovation.net/le-laboratoire-pedagogique-du-greta-du-velay-cri/,301,Page,publiée,74,page Drupal importée — redirection vers la nouvelle URL
-/node/74/,https://new.conseil-recherche-innovation.net/le-laboratoire-pedagogique-du-greta-du-velay-cri/,301,Page,publiée,74,page Drupal importée — redirection vers la nouvelle URL
+/node/74/,https://new.conseil-recherche-innovation.net/le-laboratoire-pedagogique-du-greta-du-velay-cri/,301,Page,publiée,74,URL Drupal directe
 /pages/les-partenaires-du-cri/,https://new.conseil-recherche-innovation.net/les-partenaires-du-cri/,301,Page,publiée,75,page Drupal importée — redirection vers la nouvelle URL
-/node/75/,https://new.conseil-recherche-innovation.net/les-partenaires-du-cri/,301,Page,publiée,75,page Drupal importée — redirection vers la nouvelle URL
+/node/75/,https://new.conseil-recherche-innovation.net/les-partenaires-du-cri/,301,Page,publiée,75,URL Drupal directe
 /pages/contact/,https://new.conseil-recherche-innovation.net/contact/,301,Page,publiée,76,page Drupal importée — redirection vers la nouvelle URL
-/node/76/,https://new.conseil-recherche-innovation.net/contact/,301,Page,publiée,76,page Drupal importée — redirection vers la nouvelle URL
+/node/76/,https://new.conseil-recherche-innovation.net/contact/,301,Page,publiée,76,URL Drupal directe
 /pages/venir-au-cri/,https://new.conseil-recherche-innovation.net/venir-au-cri/,301,Page,publiée,77,page Drupal importée — redirection vers la nouvelle URL
-/node/77/,https://new.conseil-recherche-innovation.net/venir-au-cri/,301,Page,publiée,77,page Drupal importée — redirection vers la nouvelle URL
+/node/77/,https://new.conseil-recherche-innovation.net/venir-au-cri/,301,Page,publiée,77,URL Drupal directe
 /pages/plan-du-site/,https://new.conseil-recherche-innovation.net/plan-du-site/,301,Page,publiée,80,page Drupal importée — redirection vers la nouvelle URL
-/node/80/,https://new.conseil-recherche-innovation.net/plan-du-site/,301,Page,publiée,80,page Drupal importée — redirection vers la nouvelle URL
-/pages/c%c3%a9line-gibert/,https://new.conseil-recherche-innovation.net/collaborateurs/celine-gibert/,301,Collaborateur,publiée,87,page Drupal importée — redirection vers la nouvelle URL
-/node/87/,https://new.conseil-recherche-innovation.net/collaborateurs/celine-gibert/,301,Collaborateur,publiée,87,page Drupal importée — redirection vers la nouvelle URL
-/pages/valerie-alibert/,https://new.conseil-recherche-innovation.net/collaborateurs/valerie-alibert/,301,Collaborateur,publiée,482,page Drupal importée — redirection vers la nouvelle URL
-/node/482/,https://new.conseil-recherche-innovation.net/collaborateurs/valerie-alibert/,301,Collaborateur,publiée,482,page Drupal importée — redirection vers la nouvelle URL
+/node/80/,https://new.conseil-recherche-innovation.net/plan-du-site/,301,Page,publiée,80,URL Drupal directe
+/pages/c%c3%a9line-gibert/,https://new.conseil-recherche-innovation.net/celine-gibert/,301,Collaborateur,publiée,87,page Drupal importée — redirection vers la nouvelle URL
+/node/87/,https://new.conseil-recherche-innovation.net/celine-gibert/,301,Collaborateur,publiée,87,URL Drupal directe
+/pages/valerie-alibert/,https://new.conseil-recherche-innovation.net/valerie-alibert/,301,Collaborateur,publiée,482,page Drupal importée — redirection vers la nouvelle URL
+/node/482/,https://new.conseil-recherche-innovation.net/valerie-alibert/,301,Collaborateur,publiée,482,URL Drupal directe
 /pages/recevoir-les-nouvelles-par-courriel/,https://new.conseil-recherche-innovation.net/contact/,301,Page,publiée,78,page système — abonnement courriel obsolète
 /node/78/,https://new.conseil-recherche-innovation.net/contact/,301,Page,publiée,78,page système — abonnement courriel obsolète
 /pages/authake-user-management-authentication-and-acl-cakephp/,https://new.conseil-recherche-innovation.net/,301,Page,publiée,93,ancienne page technique hors périmètre
@@ -928,9 +928,670 @@ ancienne_url,nouvelle_url,code,type_contenu,statut_source,source_id,motif
 /projets/terrem-vie/,https://new.conseil-recherche-innovation.net/projets/,301,Lien de page,absent,,lien de contenu vers un ancien projet absent
 /projets/epitome/,https://new.conseil-recherche-innovation.net/projets/,301,Lien de page,absent,,lien de contenu vers un ancien projet absent
 /encadrer-les-personnes-les-plus-en-difficulte/,https://new.conseil-recherche-innovation.net/projets/,301,Lien de page,absent,,lien de contenu vers un ancien projet absent
-/pierre-l-carrolaggi/,https://new.conseil-recherche-innovation.net/collaborateurs/pierre-l-carrolaggi/,301,Collaborateur,publiée,9,ancienne URL racine WordPress de collaborateur — redirection vers la nouvelle URL
-/celine-gibert/,https://new.conseil-recherche-innovation.net/collaborateurs/celine-gibert/,301,Collaborateur,publiée,87,ancienne URL racine WordPress de collaborateur — redirection vers la nouvelle URL
-/valerie-alibert/,https://new.conseil-recherche-innovation.net/collaborateurs/valerie-alibert/,301,Collaborateur,publiée,482,ancienne URL racine WordPress de collaborateur — redirection vers la nouvelle URL
-/mathieu-gauzins/,https://new.conseil-recherche-innovation.net/collaborateurs/mathieu-gauzins/,301,Collaborateur,publiée,501,ancienne URL racine WordPress de collaborateur — redirection vers la nouvelle URL
-/christophe-leydier/,https://new.conseil-recherche-innovation.net/collaborateurs/christophe-leydier/,301,Collaborateur,publiée,529,ancienne URL racine WordPress de collaborateur — redirection vers la nouvelle URL
-/johane-steiner/,https://new.conseil-recherche-innovation.net/collaborateurs/johane-steiner/,301,Collaborateur,publiée,549,ancienne URL racine WordPress de collaborateur — redirection vers la nouvelle URL
+/pierre-l-carrolaggi/,https://new.conseil-recherche-innovation.net/pierre-l-carrolaggi/,aucune,Collaborateur,publiée,9,chemin conservé — aucune règle nécessaire
+/celine-gibert/,https://new.conseil-recherche-innovation.net/celine-gibert/,aucune,Collaborateur,publiée,87,chemin conservé — aucune règle nécessaire
+/valerie-alibert/,https://new.conseil-recherche-innovation.net/valerie-alibert/,aucune,Collaborateur,publiée,482,chemin conservé — aucune règle nécessaire
+/mathieu-gauzins/,https://new.conseil-recherche-innovation.net/mathieu-gauzins/,aucune,Collaborateur,publiée,501,chemin conservé — aucune règle nécessaire
+/christophe-leydier/,https://new.conseil-recherche-innovation.net/christophe-leydier/,aucune,Collaborateur,publiée,529,chemin conservé — aucune règle nécessaire
+/johane-steiner/,https://new.conseil-recherche-innovation.net/johane-steiner/,aucune,Collaborateur,publiée,549,chemin conservé — aucune règle nécessaire
+/articles/diesenet-s%c3%a9toffe/,https://new.conseil-recherche-innovation.net/articles/diesenet-setoffe/,301,Article,importé publié,13,contenu importé — redirection vers la nouvelle URL
+/node/13/,https://new.conseil-recherche-innovation.net/articles/diesenet-setoffe/,301,Article,importé publié,13,URL Drupal directe
+/articles/rencontres-dautrans-2005-les-territoires-de-linternet/,https://new.conseil-recherche-innovation.net/articles/rencontres-dautrans-2005-les-territoires-de-linternet/,aucune,Article,importé publié,16,chemin conservé — aucune règle nécessaire
+/node/16/,https://new.conseil-recherche-innovation.net/articles/rencontres-dautrans-2005-les-territoires-de-linternet/,301,Article,importé publié,16,URL Drupal directe
+/articles/citim-aspects-techniques-et-justification-des-choix/,https://new.conseil-recherche-innovation.net/articles/citim-aspects-techniques-et-justification-des-choix/,aucune,Article,importé publié,17,chemin conservé — aucune règle nécessaire
+/node/17/,https://new.conseil-recherche-innovation.net/articles/citim-aspects-techniques-et-justification-des-choix/,301,Article,importé publié,17,URL Drupal directe
+/articles/guidemploi-dans-lemploi-par-le-net-sur-france-5/,https://new.conseil-recherche-innovation.net/articles/guidemploi-dans-lemploi-par-le-net-sur-france-5/,aucune,Article,importé publié,18,chemin conservé — aucune règle nécessaire
+/node/18/,https://new.conseil-recherche-innovation.net/articles/guidemploi-dans-lemploi-par-le-net-sur-france-5/,301,Article,importé publié,18,URL Drupal directe
+/articles/pr%c3%a9sentation-de-citim-%c3%a0-oslo/,https://new.conseil-recherche-innovation.net/articles/presentation-de-citim-a-oslo/,301,Article,importé publié,19,contenu importé — redirection vers la nouvelle URL
+/node/19/,https://new.conseil-recherche-innovation.net/articles/presentation-de-citim-a-oslo/,301,Article,importé publié,19,URL Drupal directe
+/articles/comment-toucher-et-int%c3%a9resser-les-publics-les-plus-%c3%a9loign%c3%a9s-des-tic-2%c3%a8me-guide-du-r%c3%a9seau/,https://new.conseil-recherche-innovation.net/articles/comment-toucher-et-interesser-les-publics-les-plus-eloignes-des-tic-2eme-guide-du-reseau/,301,Article,importé publié,20,contenu importé — redirection vers la nouvelle URL
+/node/20/,https://new.conseil-recherche-innovation.net/articles/comment-toucher-et-interesser-les-publics-les-plus-eloignes-des-tic-2eme-guide-du-reseau/,301,Article,importé publié,20,URL Drupal directe
+/articles/environnements-distribu%c3%a9s-pour-le-learning-et-grid-technologies/,https://new.conseil-recherche-innovation.net/articles/environnements-distribues-pour-le-learning-et-grid-technologies/,301,Article,importé publié,22,contenu importé — redirection vers la nouvelle URL
+/node/22/,https://new.conseil-recherche-innovation.net/articles/environnements-distribues-pour-le-learning-et-grid-technologies/,301,Article,importé publié,22,URL Drupal directe
+/articles/comptes-rendus-des-rencontres-du-e-learning-1/,https://new.conseil-recherche-innovation.net/articles/comptes-rendus-des-rencontres-du-e-learning-1/,aucune,Article,importé publié,24,chemin conservé — aucune règle nécessaire
+/node/24/,https://new.conseil-recherche-innovation.net/articles/comptes-rendus-des-rencontres-du-e-learning-1/,301,Article,importé publié,24,URL Drupal directe
+/articles/prot%c3%a9ger-des-pages-en-lecture-avec-mediawiki/,https://new.conseil-recherche-innovation.net/articles/proteger-des-pages-en-lecture-avec-mediawiki/,301,Article,importé publié,25,contenu importé — redirection vers la nouvelle URL
+/node/25/,https://new.conseil-recherche-innovation.net/articles/proteger-des-pages-en-lecture-avec-mediawiki/,301,Article,importé publié,25,URL Drupal directe
+/articles/les-journ%c3%a9es-greco-laisserons-nous-les-technologies-d%c3%a9cider-%c3%a0-notre-place/,https://new.conseil-recherche-innovation.net/articles/les-journees-greco-laisserons-nous-les-technologies-decider-a-notre-place/,301,Article,importé publié,26,contenu importé — redirection vers la nouvelle URL
+/node/26/,https://new.conseil-recherche-innovation.net/articles/les-journees-greco-laisserons-nous-les-technologies-decider-a-notre-place/,301,Article,importé publié,26,URL Drupal directe
+/articles/roumics-2005-les-tic-laccompagnement-socioprofessionnel-lemploi-la-formation/,https://new.conseil-recherche-innovation.net/articles/roumics-2005-les-tic-laccompagnement-socioprofessionnel-lemploi-la-formation/,aucune,Article,importé publié,27,chemin conservé — aucune règle nécessaire
+/node/27/,https://new.conseil-recherche-innovation.net/articles/roumics-2005-les-tic-laccompagnement-socioprofessionnel-lemploi-la-formation/,301,Article,importé publié,27,URL Drupal directe
+/articles/restrict-pages-under-mediawiki/,https://new.conseil-recherche-innovation.net/articles/restrict-pages-under-mediawiki/,aucune,Article,importé publié,34,chemin conservé — aucune règle nécessaire
+/node/34/,https://new.conseil-recherche-innovation.net/articles/restrict-pages-under-mediawiki/,301,Article,importé publié,34,URL Drupal directe
+/articles/compte-rendu-des-roumics-les-tic-et-laccompagnement-socioprofessionnel-lemploi-la-formation/,https://new.conseil-recherche-innovation.net/articles/compte-rendu-des-roumics-les-tic-et-laccompagnement-socioprofessionnel-lemploi-la-formation/,aucune,Article,importé publié,35,chemin conservé — aucune règle nécessaire
+/node/35/,https://new.conseil-recherche-innovation.net/articles/compte-rendu-des-roumics-les-tic-et-laccompagnement-socioprofessionnel-lemploi-la-formation/,301,Article,importé publié,35,URL Drupal directe
+/articles/all-tall-quelles-comp%c3%a9tences-cl%c3%a9s-pour-les-enseignants-et-les-formateurs-au-21%c3%a8me-si%c3%a8cle/,https://new.conseil-recherche-innovation.net/articles/all-tall-quelles-competences-cles-pour-les-enseignants-et-les-formateurs-au-21eme-siecle/,301,Article,importé publié,37,contenu importé — redirection vers la nouvelle URL
+/node/37/,https://new.conseil-recherche-innovation.net/articles/all-tall-quelles-competences-cles-pour-les-enseignants-et-les-formateurs-au-21eme-siecle/,301,Article,importé publié,37,URL Drupal directe
+/articles/compte-rendu-des-rencontres-du-elearning-2/,https://new.conseil-recherche-innovation.net/articles/compte-rendu-des-rencontres-du-elearning-2/,aucune,Article,importé publié,39,chemin conservé — aucune règle nécessaire
+/node/39/,https://new.conseil-recherche-innovation.net/articles/compte-rendu-des-rencontres-du-elearning-2/,301,Article,importé publié,39,URL Drupal directe
+/articles/projet-de-loi-sur-les-droits-d%e2%80%99auteur-et-droits-voisins-dans-la-soci%c3%a9t%c3%a9-de-l%e2%80%99information/,https://new.conseil-recherche-innovation.net/articles/projet-de-loi-sur-les-droits-dauteur-et-droits-voisins-dans-la-societe-de-linformation/,301,Article,importé publié,42,contenu importé — redirection vers la nouvelle URL
+/node/42/,https://new.conseil-recherche-innovation.net/articles/projet-de-loi-sur-les-droits-dauteur-et-droits-voisins-dans-la-societe-de-linformation/,301,Article,importé publié,42,URL Drupal directe
+/articles/apprendre-le-vietnamien-autrement/,https://new.conseil-recherche-innovation.net/articles/apprendre-le-vietnamien-autrement/,aucune,Article,importé publié,43,chemin conservé — aucune règle nécessaire
+/node/43/,https://new.conseil-recherche-innovation.net/articles/apprendre-le-vietnamien-autrement/,301,Article,importé publié,43,URL Drupal directe
+/articles/conf%c3%a9rence-audio-sur-internet-et-citoyennet%c3%a9/,https://new.conseil-recherche-innovation.net/articles/conference-audio-sur-internet-et-citoyennete/,301,Article,importé publié,47,contenu importé — redirection vers la nouvelle URL
+/node/47/,https://new.conseil-recherche-innovation.net/articles/conference-audio-sur-internet-et-citoyennete/,301,Article,importé publié,47,URL Drupal directe
+/articles/google-watching-nous/,https://new.conseil-recherche-innovation.net/articles/google-watching-nous/,aucune,Article,importé publié,49,chemin conservé — aucune règle nécessaire
+/node/49/,https://new.conseil-recherche-innovation.net/articles/google-watching-nous/,301,Article,importé publié,49,URL Drupal directe
+/articles/les-technologies-d%e2%80%99information-et-de-communication-opportunit%c3%a9-ou-obstacle-dans-les/,https://new.conseil-recherche-innovation.net/articles/les-technologies-dinformation-et-de-communication-opportunite-ou-obstacle-dans-les/,301,Article,importé publié,53,contenu importé — redirection vers la nouvelle URL
+/node/53/,https://new.conseil-recherche-innovation.net/articles/les-technologies-dinformation-et-de-communication-opportunite-ou-obstacle-dans-les/,301,Article,importé publié,53,URL Drupal directe
+/articles/un-antispam-pour-dotclear/,https://new.conseil-recherche-innovation.net/articles/un-antispam-pour-dotclear/,aucune,Article,importé publié,54,chemin conservé — aucune règle nécessaire
+/node/54/,https://new.conseil-recherche-innovation.net/articles/un-antispam-pour-dotclear/,301,Article,importé publié,54,URL Drupal directe
+/articles/un-manuel-daide-%c3%a0-l%c3%a9valuation-de-crit%c3%a8res-daccessibilit%c3%a9/,https://new.conseil-recherche-innovation.net/articles/un-manuel-daide-a-levaluation-de-criteres-daccessibilite/,301,Article,importé publié,57,contenu importé — redirection vers la nouvelle URL
+/node/57/,https://new.conseil-recherche-innovation.net/articles/un-manuel-daide-a-levaluation-de-criteres-daccessibilite/,301,Article,importé publié,57,URL Drupal directe
+/articles/la-revue-alsic-publie-une-%c3%a9tude-d%c3%a9taill%c3%a9e-sur-citim/,https://new.conseil-recherche-innovation.net/articles/la-revue-alsic-publie-une-etude-detaillee-sur-citim/,301,Article,importé publié,59,contenu importé — redirection vers la nouvelle URL
+/node/59/,https://new.conseil-recherche-innovation.net/articles/la-revue-alsic-publie-une-etude-detaillee-sur-citim/,301,Article,importé publié,59,URL Drupal directe
+/articles/rapprocher-l%e2%80%99europe-des-jeunes-citoyens-un-point-europe-au-greta-du-velay/,https://new.conseil-recherche-innovation.net/articles/rapprocher-leurope-des-jeunes-citoyens-un-point-europe-au-greta-du-velay/,301,Article,importé publié,60,contenu importé — redirection vers la nouvelle URL
+/node/60/,https://new.conseil-recherche-innovation.net/articles/rapprocher-leurope-des-jeunes-citoyens-un-point-europe-au-greta-du-velay/,301,Article,importé publié,60,URL Drupal directe
+/articles/ajax-la-r%c3%a9volution-dun-retour-en-arri%c3%a8re/,https://new.conseil-recherche-innovation.net/articles/ajax-la-revolution-dun-retour-en-arriere/,301,Article,importé publié,61,contenu importé — redirection vers la nouvelle URL
+/node/61/,https://new.conseil-recherche-innovation.net/articles/ajax-la-revolution-dun-retour-en-arriere/,301,Article,importé publié,61,URL Drupal directe
+/articles/jeunes-en-rupture-sociale-similarit%c3%a9s-culturelles-diversit%c3%a9-et-bonnes-pratiques/,https://new.conseil-recherche-innovation.net/articles/jeunes-en-rupture-sociale-similarites-culturelles-diversite-et-bonnes-pratiques/,301,Article,importé publié,62,contenu importé — redirection vers la nouvelle URL
+/node/62/,https://new.conseil-recherche-innovation.net/articles/jeunes-en-rupture-sociale-similarites-culturelles-diversite-et-bonnes-pratiques/,301,Article,importé publié,62,URL Drupal directe
+/articles/acc%c3%a8s-public-et-appropriation-des-tic-en-milieu-rural/,https://new.conseil-recherche-innovation.net/articles/acces-public-et-appropriation-des-tic-en-milieu-rural/,301,Article,importé publié,64,contenu importé — redirection vers la nouvelle URL
+/node/64/,https://new.conseil-recherche-innovation.net/articles/acces-public-et-appropriation-des-tic-en-milieu-rural/,301,Article,importé publié,64,URL Drupal directe
+/articles/tiresias-une-famille-de-polices-adapt%c3%a9es-aux-personnes-malvoyantes/,https://new.conseil-recherche-innovation.net/articles/tiresias-une-famille-de-polices-adaptees-aux-personnes-malvoyantes/,301,Article,importé publié,65,contenu importé — redirection vers la nouvelle URL
+/node/65/,https://new.conseil-recherche-innovation.net/articles/tiresias-une-famille-de-polices-adaptees-aux-personnes-malvoyantes/,301,Article,importé publié,65,URL Drupal directe
+/articles/travaillez-pour-google-cest-gratuit/,https://new.conseil-recherche-innovation.net/articles/travaillez-pour-google-cest-gratuit/,aucune,Article,importé publié,67,chemin conservé — aucune règle nécessaire
+/node/67/,https://new.conseil-recherche-innovation.net/articles/travaillez-pour-google-cest-gratuit/,301,Article,importé publié,67,URL Drupal directe
+/articles/consultation-publique-sur-la-strategie-e-inclusion/,https://new.conseil-recherche-innovation.net/articles/consultation-publique-sur-la-strategie-e-inclusion/,aucune,Article,importé publié,73,chemin conservé — aucune règle nécessaire
+/node/73/,https://new.conseil-recherche-innovation.net/articles/consultation-publique-sur-la-strategie-e-inclusion/,301,Article,importé publié,73,URL Drupal directe
+/pages/le-cri-greta-du-velay/,https://new.conseil-recherche-innovation.net/le-laboratoire-pedagogique-du-greta-du-velay-cri/,301,Page,publiée,74,page Drupal importée — redirection vers la nouvelle URL
+/pages/le-laboratoire-p%c3%a9dagogique-du-greta-du-velay-cri/,https://new.conseil-recherche-innovation.net/le-laboratoire-pedagogique-du-greta-du-velay-cri/,301,Page,publiée,74,page Drupal importée — redirection vers la nouvelle URL
+/pages/les-sites-du-cri-greta-du-velay/,https://new.conseil-recherche-innovation.net/les-sites-du-cri-greta-auvergne-agence-43/,301,Page,publiée,79,page Drupal importée — redirection vers la nouvelle URL
+/articles/intercoop-naissance-du-r%c3%a9seau-des-r%c3%a9seaux-coop%c3%a9ratifs/,https://new.conseil-recherche-innovation.net/articles/intercoop-naissance-du-reseau-des-reseaux-cooperatifs/,301,Article,importé publié,81,contenu importé — redirection vers la nouvelle URL
+/node/81/,https://new.conseil-recherche-innovation.net/articles/intercoop-naissance-du-reseau-des-reseaux-cooperatifs/,301,Article,importé publié,81,URL Drupal directe
+/articles/ruralitic-2007-%c3%a0-aurillac-%c2%ab-information-et-formation-des-%c3%a9lus-%c2%bb/,https://new.conseil-recherche-innovation.net/articles/ruralitic-2007-a-aurillac-information-et-formation-des-elus/,301,Article,importé publié,82,contenu importé — redirection vers la nouvelle URL
+/node/82/,https://new.conseil-recherche-innovation.net/articles/ruralitic-2007-a-aurillac-information-et-formation-des-elus/,301,Article,importé publié,82,URL Drupal directe
+/articles/faciliter-le-recrutement-de-cadres-issus-de-limmigration/,https://new.conseil-recherche-innovation.net/articles/faciliter-le-recrutement-de-cadres-issus-de-limmigration/,aucune,Article,importé publié,89,chemin conservé — aucune règle nécessaire
+/node/89/,https://new.conseil-recherche-innovation.net/articles/faciliter-le-recrutement-de-cadres-issus-de-limmigration/,301,Article,importé publié,89,URL Drupal directe
+/articles/s%e2%80%99informer-sur-les-conditions-de-vie-en-france/,https://new.conseil-recherche-innovation.net/articles/sinformer-sur-les-conditions-de-vie-en-france/,301,Article,importé publié,90,contenu importé — redirection vers la nouvelle URL
+/node/90/,https://new.conseil-recherche-innovation.net/articles/sinformer-sur-les-conditions-de-vie-en-france/,301,Article,importé publié,90,URL Drupal directe
+/articles/le-guide-cr%c3%a9atif-n%c2%b04-espaces-publics-num%c3%a9riques-et-%c3%a9cole/,https://new.conseil-recherche-innovation.net/articles/le-guide-creatif-n-4-espaces-publics-numeriques-et-ecole/,301,Article,importé publié,91,contenu importé — redirection vers la nouvelle URL
+/node/91/,https://new.conseil-recherche-innovation.net/articles/le-guide-creatif-n-4-espaces-publics-numeriques-et-ecole/,301,Article,importé publié,91,URL Drupal directe
+/articles/le-point-de-vue-dune-participante-%c3%a0-un-programme-de-qualification-des-employ%c3%a9s-issus-de/,https://new.conseil-recherche-innovation.net/articles/le-point-de-vue-dune-participante-a-un-programme-de-qualification-des-employes-issus-de/,301,Article,importé publié,94,contenu importé — redirection vers la nouvelle URL
+/node/94/,https://new.conseil-recherche-innovation.net/articles/le-point-de-vue-dune-participante-a-un-programme-de-qualification-des-employes-issus-de/,301,Article,importé publié,94,URL Drupal directe
+/articles/guide-pour-la-culture-num%c3%a9rique-des-immigr%c3%a9s-en-europe/,https://new.conseil-recherche-innovation.net/articles/guide-pour-la-culture-numerique-des-immigres-en-europe/,301,Article,importé publié,95,contenu importé — redirection vers la nouvelle URL
+/node/95/,https://new.conseil-recherche-innovation.net/articles/guide-pour-la-culture-numerique-des-immigres-en-europe/,301,Article,importé publié,95,URL Drupal directe
+/articles/le-recrutement-par-simulation/,https://new.conseil-recherche-innovation.net/articles/le-recrutement-par-simulation/,aucune,Article,importé publié,96,chemin conservé — aucune règle nécessaire
+/node/96/,https://new.conseil-recherche-innovation.net/articles/le-recrutement-par-simulation/,301,Article,importé publié,96,URL Drupal directe
+/articles/des-ressources-fle/,https://new.conseil-recherche-innovation.net/articles/des-ressources-fle/,aucune,Article,importé publié,97,chemin conservé — aucune règle nécessaire
+/node/97/,https://new.conseil-recherche-innovation.net/articles/des-ressources-fle/,301,Article,importé publié,97,URL Drupal directe
+/articles/comprendre-le-monde-du-travail-en-france/,https://new.conseil-recherche-innovation.net/articles/comprendre-le-monde-du-travail-en-france/,aucune,Article,importé publié,98,chemin conservé — aucune règle nécessaire
+/node/98/,https://new.conseil-recherche-innovation.net/articles/comprendre-le-monde-du-travail-en-france/,301,Article,importé publié,98,URL Drupal directe
+/articles/e-stas-le-symposium-des-technologies-pour-laction-sociale/,https://new.conseil-recherche-innovation.net/articles/e-stas-le-symposium-des-technologies-pour-laction-sociale/,aucune,Article,importé publié,99,chemin conservé — aucune règle nécessaire
+/node/99/,https://new.conseil-recherche-innovation.net/articles/e-stas-le-symposium-des-technologies-pour-laction-sociale/,301,Article,importé publié,99,URL Drupal directe
+/articles/une-p%c3%a9tition-pour-l%e2%80%99accessibilit%c3%a9-num%c3%a9rique-des-services-publics/,https://new.conseil-recherche-innovation.net/articles/une-petition-pour-laccessibilite-numerique-des-services-publics/,301,Article,importé publié,101,contenu importé — redirection vers la nouvelle URL
+/node/101/,https://new.conseil-recherche-innovation.net/articles/une-petition-pour-laccessibilite-numerique-des-services-publics/,301,Article,importé publié,101,URL Drupal directe
+/articles/beaut%c3%a9-informatique/,https://new.conseil-recherche-innovation.net/articles/beaute-informatique/,301,Article,importé publié,102,contenu importé — redirection vers la nouvelle URL
+/node/102/,https://new.conseil-recherche-innovation.net/articles/beaute-informatique/,301,Article,importé publié,102,URL Drupal directe
+/articles/diesa-la-place-de-limmigration-dans-une-entreprise-de-restauration-catalane/,https://new.conseil-recherche-innovation.net/articles/diesa-la-place-de-limmigration-dans-une-entreprise-de-restauration-catalane/,aucune,Article,importé publié,104,chemin conservé — aucune règle nécessaire
+/node/104/,https://new.conseil-recherche-innovation.net/articles/diesa-la-place-de-limmigration-dans-une-entreprise-de-restauration-catalane/,301,Article,importé publié,104,URL Drupal directe
+/articles/small-guide-hotel-managers-and-their-webmasters/,https://new.conseil-recherche-innovation.net/articles/small-guide-hotel-managers-and-their-webmasters/,aucune,Article,importé publié,105,chemin conservé — aucune règle nécessaire
+/node/105/,https://new.conseil-recherche-innovation.net/articles/small-guide-hotel-managers-and-their-webmasters/,301,Article,importé publié,105,URL Drupal directe
+/articles/inkludino-une-agence-pour-lemploi-des-salari%c3%a9s-issus-de-l%e2%80%99immigration/,https://new.conseil-recherche-innovation.net/articles/inkludino-une-agence-pour-lemploi-des-salaries-issus-de-limmigration/,301,Article,importé publié,107,contenu importé — redirection vers la nouvelle URL
+/node/107/,https://new.conseil-recherche-innovation.net/articles/inkludino-une-agence-pour-lemploi-des-salaries-issus-de-limmigration/,301,Article,importé publié,107,URL Drupal directe
+/articles/blogs-et-wikis-comme-outils-dapprentissage/,https://new.conseil-recherche-innovation.net/articles/blogs-et-wikis-comme-outils-dapprentissage/,aucune,Article,importé publié,109,chemin conservé — aucune règle nécessaire
+/node/109/,https://new.conseil-recherche-innovation.net/articles/blogs-et-wikis-comme-outils-dapprentissage/,301,Article,importé publié,109,URL Drupal directe
+/articles/un-portail-europ%c3%a9en-sur-lint%c3%a9gration/,https://new.conseil-recherche-innovation.net/articles/un-portail-europeen-sur-lintegration/,301,Article,importé publié,112,contenu importé — redirection vers la nouvelle URL
+/node/112/,https://new.conseil-recherche-innovation.net/articles/un-portail-europeen-sur-lintegration/,301,Article,importé publié,112,URL Drupal directe
+/articles/graphvizons-notre-r%c3%a9seau/,https://new.conseil-recherche-innovation.net/articles/graphvizons-notre-reseau/,301,Article,importé publié,114,contenu importé — redirection vers la nouvelle URL
+/node/114/,https://new.conseil-recherche-innovation.net/articles/graphvizons-notre-reseau/,301,Article,importé publié,114,URL Drupal directe
+/articles/intercultural-dialogue-and-european-citizenship-conference/,https://new.conseil-recherche-innovation.net/articles/intercultural-dialogue-and-european-citizenship-conference/,aucune,Article,importé publié,115,chemin conservé — aucune règle nécessaire
+/node/115/,https://new.conseil-recherche-innovation.net/articles/intercultural-dialogue-and-european-citizenship-conference/,301,Article,importé publié,115,URL Drupal directe
+/articles/mmix/,https://new.conseil-recherche-innovation.net/articles/mmix/,aucune,Article,importé publié,116,chemin conservé — aucune règle nécessaire
+/node/116/,https://new.conseil-recherche-innovation.net/articles/mmix/,301,Article,importé publié,116,URL Drupal directe
+/articles/inscription-%c3%a0-la-conf%c3%a9rence-professionnelles/,https://new.conseil-recherche-innovation.net/articles/inscription-a-la-conference-professionnelles/,301,Article,importé publié,117,contenu importé — redirection vers la nouvelle URL
+/node/117/,https://new.conseil-recherche-innovation.net/articles/inscription-a-la-conference-professionnelles/,301,Article,importé publié,117,URL Drupal directe
+/articles/inscription-%c3%a0-la-conf%c3%a9rence-public-et-groupes/,https://new.conseil-recherche-innovation.net/articles/inscription-a-la-conference-public-et-groupes/,301,Article,importé publié,118,contenu importé — redirection vers la nouvelle URL
+/node/118/,https://new.conseil-recherche-innovation.net/articles/inscription-a-la-conference-public-et-groupes/,301,Article,importé publié,118,URL Drupal directe
+/articles/parution-du-woork-handbook/,https://new.conseil-recherche-innovation.net/articles/parution-du-woork-handbook/,aucune,Article,importé publié,121,chemin conservé — aucune règle nécessaire
+/node/121/,https://new.conseil-recherche-innovation.net/articles/parution-du-woork-handbook/,301,Article,importé publié,121,URL Drupal directe
+/articles/barcamp-de-la-formation-tout-au-long-de-la-vie/,https://new.conseil-recherche-innovation.net/articles/barcamp-de-la-formation-tout-au-long-de-la-vie/,aucune,Article,importé publié,122,chemin conservé — aucune règle nécessaire
+/node/122/,https://new.conseil-recherche-innovation.net/articles/barcamp-de-la-formation-tout-au-long-de-la-vie/,301,Article,importé publié,122,URL Drupal directe
+/articles/kiwi/,https://new.conseil-recherche-innovation.net/articles/kiwi/,aucune,Article,importé publié,123,chemin conservé — aucune règle nécessaire
+/node/123/,https://new.conseil-recherche-innovation.net/articles/kiwi/,301,Article,importé publié,123,URL Drupal directe
+/articles/d%c3%a9couvrir-linterculturel-par-le-jeu/,https://new.conseil-recherche-innovation.net/articles/decouvrir-linterculturel-par-le-jeu/,301,Article,importé publié,125,contenu importé — redirection vers la nouvelle URL
+/node/125/,https://new.conseil-recherche-innovation.net/articles/decouvrir-linterculturel-par-le-jeu/,301,Article,importé publié,125,URL Drupal directe
+/articles/le-web-social-et-la-population-immigr%c3%a9e/,https://new.conseil-recherche-innovation.net/articles/le-web-social-et-la-population-immigree/,301,Article,importé publié,126,contenu importé — redirection vers la nouvelle URL
+/node/126/,https://new.conseil-recherche-innovation.net/articles/le-web-social-et-la-population-immigree/,301,Article,importé publié,126,URL Drupal directe
+/articles/un-r%c3%a9seau-pour-lemploi-des-nouveaux-danois/,https://new.conseil-recherche-innovation.net/articles/un-reseau-pour-lemploi-des-nouveaux-danois/,301,Article,importé publié,128,contenu importé — redirection vers la nouvelle URL
+/node/128/,https://new.conseil-recherche-innovation.net/articles/un-reseau-pour-lemploi-des-nouveaux-danois/,301,Article,importé publié,128,URL Drupal directe
+/articles/comment-aborder-la-communication-interculturelle-de-mani%c3%a8re-participative-avec-des-groupes/,https://new.conseil-recherche-innovation.net/articles/comment-aborder-la-communication-interculturelle-de-maniere-participative-avec-des-groupes/,301,Article,importé publié,129,contenu importé — redirection vers la nouvelle URL
+/node/129/,https://new.conseil-recherche-innovation.net/articles/comment-aborder-la-communication-interculturelle-de-maniere-participative-avec-des-groupes/,301,Article,importé publié,129,URL Drupal directe
+/articles/les-nouveaux-danois/,https://new.conseil-recherche-innovation.net/articles/les-nouveaux-danois/,aucune,Article,importé publié,131,chemin conservé — aucune règle nécessaire
+/node/131/,https://new.conseil-recherche-innovation.net/articles/les-nouveaux-danois/,301,Article,importé publié,131,URL Drupal directe
+/articles/une-formation-aux-comp%c3%a9tences-cl%c3%a9s-pour-lemploi/,https://new.conseil-recherche-innovation.net/articles/une-formation-aux-competences-cles-pour-lemploi/,301,Article,importé publié,132,contenu importé — redirection vers la nouvelle URL
+/node/132/,https://new.conseil-recherche-innovation.net/articles/une-formation-aux-competences-cles-pour-lemploi/,301,Article,importé publié,132,URL Drupal directe
+/articles/une-bibliographie-sur-le-fran%c3%a7ais-langue-seconde/,https://new.conseil-recherche-innovation.net/articles/une-bibliographie-sur-le-francais-langue-seconde/,301,Article,importé publié,133,contenu importé — redirection vers la nouvelle URL
+/node/133/,https://new.conseil-recherche-innovation.net/articles/une-bibliographie-sur-le-francais-langue-seconde/,301,Article,importé publié,133,URL Drupal directe
+/articles/s%c3%a9minaire-nouveaux-outils-pour-lapprentissage-des-langues-par-les-migrants/,https://new.conseil-recherche-innovation.net/articles/seminaire-nouveaux-outils-pour-lapprentissage-des-langues-par-les-migrants/,301,Article,importé publié,135,contenu importé — redirection vers la nouvelle URL
+/node/135/,https://new.conseil-recherche-innovation.net/articles/seminaire-nouveaux-outils-pour-lapprentissage-des-langues-par-les-migrants/,301,Article,importé publié,135,URL Drupal directe
+/articles/les-ressources-utiles-sur-atoutcri/,https://new.conseil-recherche-innovation.net/articles/les-ressources-utiles-sur-atoutcri/,aucune,Article,importé publié,136,chemin conservé — aucune règle nécessaire
+/node/136/,https://new.conseil-recherche-innovation.net/articles/les-ressources-utiles-sur-atoutcri/,301,Article,importé publié,136,URL Drupal directe
+/articles/journ%c3%a9e-d%c3%a9tude-%c2%ab-migrants-connect%c3%a9s-%c2%bb/,https://new.conseil-recherche-innovation.net/articles/journee-detude-migrants-connectes/,301,Article,importé publié,137,contenu importé — redirection vers la nouvelle URL
+/node/137/,https://new.conseil-recherche-innovation.net/articles/journee-detude-migrants-connectes/,301,Article,importé publié,137,URL Drupal directe
+/articles/ushahidi/,https://new.conseil-recherche-innovation.net/articles/ushahidi/,aucune,Article,importé publié,138,chemin conservé — aucune règle nécessaire
+/node/138/,https://new.conseil-recherche-innovation.net/articles/ushahidi/,301,Article,importé publié,138,URL Drupal directe
+/articles/womens-ict-based-enterprise-development/,https://new.conseil-recherche-innovation.net/articles/womens-ict-based-enterprise-development/,aucune,Article,importé publié,139,chemin conservé — aucune règle nécessaire
+/node/139/,https://new.conseil-recherche-innovation.net/articles/womens-ict-based-enterprise-development/,301,Article,importé publié,139,URL Drupal directe
+/articles/un-r%c3%a9seau-pour-les-professionnels-noirs-network-black-professionnals/,https://new.conseil-recherche-innovation.net/articles/un-reseau-pour-les-professionnels-noirs-network-black-professionnals/,301,Article,importé publié,142,contenu importé — redirection vers la nouvelle URL
+/node/142/,https://new.conseil-recherche-innovation.net/articles/un-reseau-pour-les-professionnels-noirs-network-black-professionnals/,301,Article,importé publié,142,URL Drupal directe
+/articles/foire-aux-guides-p%c3%a9dagogiques-de-d%c3%a9couverte-du-patrimoine/,https://new.conseil-recherche-innovation.net/articles/foire-aux-guides-pedagogiques-de-decouverte-du-patrimoine/,301,Article,importé publié,143,contenu importé — redirection vers la nouvelle URL
+/node/143/,https://new.conseil-recherche-innovation.net/articles/foire-aux-guides-pedagogiques-de-decouverte-du-patrimoine/,301,Article,importé publié,143,URL Drupal directe
+/articles/migrants-connect%c3%a9s-annonc%c3%a9-dans-leveil-de-la-haute-loire/,https://new.conseil-recherche-innovation.net/articles/migrants-connectes-annonce-dans-leveil-de-la-haute-loire/,301,Article,importé publié,144,contenu importé — redirection vers la nouvelle URL
+/node/144/,https://new.conseil-recherche-innovation.net/articles/migrants-connectes-annonce-dans-leveil-de-la-haute-loire/,301,Article,importé publié,144,URL Drupal directe
+/articles/jembrasse-tes-yeux-sur-france-culture/,https://new.conseil-recherche-innovation.net/articles/jembrasse-tes-yeux-sur-france-culture/,aucune,Article,importé publié,145,chemin conservé — aucune règle nécessaire
+/node/145/,https://new.conseil-recherche-innovation.net/articles/jembrasse-tes-yeux-sur-france-culture/,301,Article,importé publié,145,URL Drupal directe
+/articles/tic-et-migration-mobilit%c3%a9-et-coh%c3%a9sion-%c3%a0-l%c3%a8re-num%c3%a9rique/,https://new.conseil-recherche-innovation.net/articles/tic-et-migration-mobilite-et-cohesion-a-lere-numerique/,301,Article,importé publié,146,contenu importé — redirection vers la nouvelle URL
+/node/146/,https://new.conseil-recherche-innovation.net/articles/tic-et-migration-mobilite-et-cohesion-a-lere-numerique/,301,Article,importé publié,146,URL Drupal directe
+/articles/int%c3%a9gration-des-%c3%a9l%c3%a8ves-issus-de-limmigration/,https://new.conseil-recherche-innovation.net/articles/integration-des-eleves-issus-de-limmigration/,301,Article,importé publié,147,contenu importé — redirection vers la nouvelle URL
+/node/147/,https://new.conseil-recherche-innovation.net/articles/integration-des-eleves-issus-de-limmigration/,301,Article,importé publié,147,URL Drupal directe
+/articles/mod%c3%a8les-dici-et-dailleurs-la-soci%c3%a9t%c3%a9-de-linformation-en-ses-territoires/,https://new.conseil-recherche-innovation.net/articles/modeles-dici-et-dailleurs-la-societe-de-linformation-en-ses-territoires/,301,Article,importé publié,148,contenu importé — redirection vers la nouvelle URL
+/node/148/,https://new.conseil-recherche-innovation.net/articles/modeles-dici-et-dailleurs-la-societe-de-linformation-en-ses-territoires/,301,Article,importé publié,148,URL Drupal directe
+/articles/nouveau-site-web-pour-le-programme-tic-%e2%80%93-migrations/,https://new.conseil-recherche-innovation.net/articles/nouveau-site-web-pour-le-programme-tic-migrations/,301,Article,importé publié,149,contenu importé — redirection vers la nouvelle URL
+/node/149/,https://new.conseil-recherche-innovation.net/articles/nouveau-site-web-pour-le-programme-tic-migrations/,301,Article,importé publié,149,URL Drupal directe
+/articles/culture-cultures-quelles-p%c3%a9dagogies-de-linterculturel/,https://new.conseil-recherche-innovation.net/articles/culture-cultures-quelles-pedagogies-de-linterculturel/,301,Article,importé publié,150,contenu importé — redirection vers la nouvelle URL
+/node/150/,https://new.conseil-recherche-innovation.net/articles/culture-cultures-quelles-pedagogies-de-linterculturel/,301,Article,importé publié,150,URL Drupal directe
+/articles/conf%c3%a9rence-diaspora-d%c3%a9veloppement/,https://new.conseil-recherche-innovation.net/articles/conference-diaspora-developpement/,301,Article,importé publié,151,contenu importé — redirection vers la nouvelle URL
+/node/151/,https://new.conseil-recherche-innovation.net/articles/conference-diaspora-developpement/,301,Article,importé publié,151,URL Drupal directe
+/articles/portfolio-num%c3%a9rique-et-int%c3%a9gration-des-migrants/,https://new.conseil-recherche-innovation.net/articles/portfolio-numerique-et-integration-des-migrants/,301,Article,importé publié,152,contenu importé — redirection vers la nouvelle URL
+/node/152/,https://new.conseil-recherche-innovation.net/articles/portfolio-numerique-et-integration-des-migrants/,301,Article,importé publié,152,URL Drupal directe
+/articles/les-%c3%a9lus-issus-de-limmigration-2001-2008/,https://new.conseil-recherche-innovation.net/articles/les-elus-issus-de-limmigration-2001-2008/,301,Article,importé publié,153,contenu importé — redirection vers la nouvelle URL
+/node/153/,https://new.conseil-recherche-innovation.net/articles/les-elus-issus-de-limmigration-2001-2008/,301,Article,importé publié,153,URL Drupal directe
+/articles/acad%c3%a9mie-en-lignefr/,https://new.conseil-recherche-innovation.net/articles/academie-en-lignefr/,301,Article,importé publié,154,contenu importé — redirection vers la nouvelle URL
+/node/154/,https://new.conseil-recherche-innovation.net/articles/academie-en-lignefr/,301,Article,importé publié,154,URL Drupal directe
+/articles/fran%c3%a7ais-langue-etrang%c3%a8re/,https://new.conseil-recherche-innovation.net/articles/francais-langue-etrangere/,301,Article,importé publié,155,contenu importé — redirection vers la nouvelle URL
+/node/155/,https://new.conseil-recherche-innovation.net/articles/francais-langue-etrangere/,301,Article,importé publié,155,URL Drupal directe
+/articles/symposium-netsuds-2009/,https://new.conseil-recherche-innovation.net/articles/symposium-netsuds-2009/,aucune,Article,importé publié,156,chemin conservé — aucune règle nécessaire
+/node/156/,https://new.conseil-recherche-innovation.net/articles/symposium-netsuds-2009/,301,Article,importé publié,156,URL Drupal directe
+/articles/ma-premi%c3%a8re-nuit-en-france/,https://new.conseil-recherche-innovation.net/articles/ma-premiere-nuit-en-france/,301,Article,importé publié,157,contenu importé — redirection vers la nouvelle URL
+/node/157/,https://new.conseil-recherche-innovation.net/articles/ma-premiere-nuit-en-france/,301,Article,importé publié,157,URL Drupal directe
+/articles/diaspora-migration-and-media-crossing-boudaries-new-directions/,https://new.conseil-recherche-innovation.net/articles/diaspora-migration-and-media-crossing-boudaries-new-directions/,aucune,Article,importé publié,158,chemin conservé — aucune règle nécessaire
+/node/158/,https://new.conseil-recherche-innovation.net/articles/diaspora-migration-and-media-crossing-boudaries-new-directions/,301,Article,importé publié,158,URL Drupal directe
+/articles/repr%c3%a9sentation-des-tic-en-milieu-migrant/,https://new.conseil-recherche-innovation.net/articles/representation-des-tic-en-milieu-migrant/,301,Article,importé publié,159,contenu importé — redirection vers la nouvelle URL
+/node/159/,https://new.conseil-recherche-innovation.net/articles/representation-des-tic-en-milieu-migrant/,301,Article,importé publié,159,URL Drupal directe
+/articles/appropriation-des-tic-par-les-diasporas-et-r%c3%a9percussions-pour-les-pays-dorigine/,https://new.conseil-recherche-innovation.net/articles/appropriation-des-tic-par-les-diasporas-et-repercussions-pour-les-pays-dorigine/,301,Article,importé publié,160,contenu importé — redirection vers la nouvelle URL
+/node/160/,https://new.conseil-recherche-innovation.net/articles/appropriation-des-tic-par-les-diasporas-et-repercussions-pour-les-pays-dorigine/,301,Article,importé publié,160,URL Drupal directe
+/articles/d%c3%a9racin%c3%a9s-sans-doute-mais-tr%c3%a8s-connect%c3%a9s/,https://new.conseil-recherche-innovation.net/articles/deracines-sans-doute-mais-tres-connectes/,301,Article,importé publié,161,contenu importé — redirection vers la nouvelle URL
+/node/161/,https://new.conseil-recherche-innovation.net/articles/deracines-sans-doute-mais-tres-connectes/,301,Article,importé publié,161,URL Drupal directe
+/articles/kick-migrant/,https://new.conseil-recherche-innovation.net/articles/kick-migrant/,aucune,Article,importé publié,162,chemin conservé — aucune règle nécessaire
+/node/162/,https://new.conseil-recherche-innovation.net/articles/kick-migrant/,301,Article,importé publié,162,URL Drupal directe
+/articles/nouvelle-revue-%c2%ab-pr%c3%a1cticas-en-educaci%c3%b3n-intercultural-%c2%bb/,https://new.conseil-recherche-innovation.net/articles/nouvelle-revue-practicas-en-educacion-intercultural/,301,Article,importé publié,163,contenu importé — redirection vers la nouvelle URL
+/node/163/,https://new.conseil-recherche-innovation.net/articles/nouvelle-revue-practicas-en-educacion-intercultural/,301,Article,importé publié,163,URL Drupal directe
+/articles/programme-provisoire-%c2%ab-netsuds-2009-%c2%bb/,https://new.conseil-recherche-innovation.net/articles/programme-provisoire-netsuds-2009/,301,Article,importé publié,164,contenu importé — redirection vers la nouvelle URL
+/node/164/,https://new.conseil-recherche-innovation.net/articles/programme-provisoire-netsuds-2009/,301,Article,importé publié,164,URL Drupal directe
+/articles/repenser-l%c3%a9ducation-%c3%a0-laide-des-tic/,https://new.conseil-recherche-innovation.net/articles/repenser-leducation-a-laide-des-tic/,301,Article,importé publié,165,contenu importé — redirection vers la nouvelle URL
+/node/165/,https://new.conseil-recherche-innovation.net/articles/repenser-leducation-a-laide-des-tic/,301,Article,importé publié,165,URL Drupal directe
+/articles/chansons-enfantines-du-monde-entier/,https://new.conseil-recherche-innovation.net/articles/chansons-enfantines-du-monde-entier/,aucune,Article,importé publié,166,chemin conservé — aucune règle nécessaire
+/node/166/,https://new.conseil-recherche-innovation.net/articles/chansons-enfantines-du-monde-entier/,301,Article,importé publié,166,URL Drupal directe
+/articles/mmce-le-multiculturel-dans-les-affaires/,https://new.conseil-recherche-innovation.net/articles/mmce-le-multiculturel-dans-les-affaires/,aucune,Article,importé publié,167,chemin conservé — aucune règle nécessaire
+/node/167/,https://new.conseil-recherche-innovation.net/articles/mmce-le-multiculturel-dans-les-affaires/,301,Article,importé publié,167,URL Drupal directe
+/articles/usage-des-tic-par-les-migrants-et-les-minorit%c3%a9s-ethniques/,https://new.conseil-recherche-innovation.net/articles/usage-des-tic-par-les-migrants-et-les-minorites-ethniques/,301,Article,importé publié,168,contenu importé — redirection vers la nouvelle URL
+/node/168/,https://new.conseil-recherche-innovation.net/articles/usage-des-tic-par-les-migrants-et-les-minorites-ethniques/,301,Article,importé publié,168,URL Drupal directe
+/articles/les-travailleurs-migrants-dans-lindustrie-du-sexe-au-royaume-uni/,https://new.conseil-recherche-innovation.net/articles/les-travailleurs-migrants-dans-lindustrie-du-sexe-au-royaume-uni/,aucune,Article,importé publié,169,chemin conservé — aucune règle nécessaire
+/node/169/,https://new.conseil-recherche-innovation.net/articles/les-travailleurs-migrants-dans-lindustrie-du-sexe-au-royaume-uni/,301,Article,importé publié,169,URL Drupal directe
+/articles/les-migrants-premi%c3%a8res-victimes-de-la-crise-%c3%a9conomique/,https://new.conseil-recherche-innovation.net/articles/les-migrants-premieres-victimes-de-la-crise-economique/,301,Article,importé publié,170,contenu importé — redirection vers la nouvelle URL
+/node/170/,https://new.conseil-recherche-innovation.net/articles/les-migrants-premieres-victimes-de-la-crise-economique/,301,Article,importé publié,170,URL Drupal directe
+/articles/vid%c3%a9os-sur-lapprentissage-informel/,https://new.conseil-recherche-innovation.net/articles/videos-sur-lapprentissage-informel/,301,Article,importé publié,171,contenu importé — redirection vers la nouvelle URL
+/node/171/,https://new.conseil-recherche-innovation.net/articles/videos-sur-lapprentissage-informel/,301,Article,importé publié,171,URL Drupal directe
+/articles/travail-et-migrations/,https://new.conseil-recherche-innovation.net/articles/travail-et-migrations/,aucune,Article,importé publié,172,chemin conservé — aucune règle nécessaire
+/node/172/,https://new.conseil-recherche-innovation.net/articles/travail-et-migrations/,301,Article,importé publié,172,URL Drupal directe
+/articles/lapproche-de-la-coupe-du-monde-de-football/,https://new.conseil-recherche-innovation.net/articles/lapproche-de-la-coupe-du-monde-de-football/,aucune,Article,importé publié,173,chemin conservé — aucune règle nécessaire
+/node/173/,https://new.conseil-recherche-innovation.net/articles/lapproche-de-la-coupe-du-monde-de-football/,301,Article,importé publié,173,URL Drupal directe
+/articles/am%c3%a9liorer-la-vie-des-travailleurs-migrants-%c3%a0-laide-des-tic/,https://new.conseil-recherche-innovation.net/articles/ameliorer-la-vie-des-travailleurs-migrants-a-laide-des-tic/,301,Article,importé publié,174,contenu importé — redirection vers la nouvelle URL
+/node/174/,https://new.conseil-recherche-innovation.net/articles/ameliorer-la-vie-des-travailleurs-migrants-a-laide-des-tic/,301,Article,importé publié,174,URL Drupal directe
+/articles/quelles-repr%c3%a9sentations-des-migrations-dans-les-m%c3%a9dias/,https://new.conseil-recherche-innovation.net/articles/quelles-representations-des-migrations-dans-les-medias/,301,Article,importé publié,175,contenu importé — redirection vers la nouvelle URL
+/node/175/,https://new.conseil-recherche-innovation.net/articles/quelles-representations-des-migrations-dans-les-medias/,301,Article,importé publié,175,URL Drupal directe
+/articles/le-peuplement-du-monde/,https://new.conseil-recherche-innovation.net/articles/le-peuplement-du-monde/,aucune,Article,importé publié,176,chemin conservé — aucune règle nécessaire
+/node/176/,https://new.conseil-recherche-innovation.net/articles/le-peuplement-du-monde/,301,Article,importé publié,176,URL Drupal directe
+/articles/lutilisation-des-%c2%ab-r%c3%a9seaux-sociaux-%c2%bb-en-ligne-par-les-migrants/,https://new.conseil-recherche-innovation.net/articles/lutilisation-des-reseaux-sociaux-en-ligne-par-les-migrants/,301,Article,importé publié,177,contenu importé — redirection vers la nouvelle URL
+/node/177/,https://new.conseil-recherche-innovation.net/articles/lutilisation-des-reseaux-sociaux-en-ligne-par-les-migrants/,301,Article,importé publié,177,URL Drupal directe
+/articles/documentation-sur-internet-migrations-internationales/,https://new.conseil-recherche-innovation.net/articles/documentation-sur-internet-migrations-internationales/,aucune,Article,importé publié,179,chemin conservé — aucune règle nécessaire
+/node/179/,https://new.conseil-recherche-innovation.net/articles/documentation-sur-internet-migrations-internationales/,301,Article,importé publié,179,URL Drupal directe
+/articles/au-del%c3%a0-des-migrations-de-travail-les-r%c3%a9seaux-de-migrations-et-les-espoirs-d%e2%80%99ascension/,https://new.conseil-recherche-innovation.net/articles/au-dela-des-migrations-de-travail-les-reseaux-de-migrations-et-les-espoirs-dascension/,301,Article,importé publié,180,contenu importé — redirection vers la nouvelle URL
+/node/180/,https://new.conseil-recherche-innovation.net/articles/au-dela-des-migrations-de-travail-les-reseaux-de-migrations-et-les-espoirs-dascension/,301,Article,importé publié,180,URL Drupal directe
+/articles/le-d%c3%a9veloppement-est-il-une-r%c3%a9ponse-aux-migrations-internationales/,https://new.conseil-recherche-innovation.net/articles/le-developpement-est-il-une-reponse-aux-migrations-internationales/,301,Article,importé publié,181,contenu importé — redirection vers la nouvelle URL
+/node/181/,https://new.conseil-recherche-innovation.net/articles/le-developpement-est-il-une-reponse-aux-migrations-internationales/,301,Article,importé publié,181,URL Drupal directe
+/articles/punk-funk-%e2%80%93-do-it-yourself-revolution-online-migrant-education/,https://new.conseil-recherche-innovation.net/articles/punk-funk-do-it-yourself-revolution-online-migrant-education/,301,Article,importé publié,183,contenu importé — redirection vers la nouvelle URL
+/node/183/,https://new.conseil-recherche-innovation.net/articles/punk-funk-do-it-yourself-revolution-online-migrant-education/,301,Article,importé publié,183,URL Drupal directe
+/articles/une-revue-des-r%c3%a9seaux-d%e2%80%99usages-des-tic/,https://new.conseil-recherche-innovation.net/articles/une-revue-des-reseaux-dusages-des-tic/,301,Article,importé publié,184,contenu importé — redirection vers la nouvelle URL
+/node/184/,https://new.conseil-recherche-innovation.net/articles/une-revue-des-reseaux-dusages-des-tic/,301,Article,importé publié,184,URL Drupal directe
+/articles/utilisations-novatrices-des-technologies-coop%c3%a9ratives-pour-lapprentissage-linguistique-des/,https://new.conseil-recherche-innovation.net/articles/utilisations-novatrices-des-technologies-cooperatives-pour-lapprentissage-linguistique-des/,301,Article,importé publié,185,contenu importé — redirection vers la nouvelle URL
+/node/185/,https://new.conseil-recherche-innovation.net/articles/utilisations-novatrices-des-technologies-cooperatives-pour-lapprentissage-linguistique-des/,301,Article,importé publié,185,URL Drupal directe
+/articles/le-1er-mars-2010-la-journ%c3%a9e-sans-immigr%c3%a9s/,https://new.conseil-recherche-innovation.net/articles/le-1er-mars-2010-la-journee-sans-immigres/,301,Article,importé publié,187,contenu importé — redirection vers la nouvelle URL
+/node/187/,https://new.conseil-recherche-innovation.net/articles/le-1er-mars-2010-la-journee-sans-immigres/,301,Article,importé publié,187,URL Drupal directe
+/articles/les-inrockuptibles-parlent-des-exclus-du-haut-d%c3%a9bit/,https://new.conseil-recherche-innovation.net/articles/les-inrockuptibles-parlent-des-exclus-du-haut-debit/,301,Article,importé publié,191,contenu importé — redirection vers la nouvelle URL
+/node/191/,https://new.conseil-recherche-innovation.net/articles/les-inrockuptibles-parlent-des-exclus-du-haut-debit/,301,Article,importé publié,191,URL Drupal directe
+/articles/le-dialogue-interculturel-dans-les-institutions-patrimoniales/,https://new.conseil-recherche-innovation.net/articles/le-dialogue-interculturel-dans-les-institutions-patrimoniales/,aucune,Article,importé publié,192,chemin conservé — aucune règle nécessaire
+/node/192/,https://new.conseil-recherche-innovation.net/articles/le-dialogue-interculturel-dans-les-institutions-patrimoniales/,301,Article,importé publié,192,URL Drupal directe
+/articles/portfolio-dune-rencontre-de-projet-makno/,https://new.conseil-recherche-innovation.net/articles/portfolio-dune-rencontre-de-projet-makno/,aucune,Article,importé publié,193,chemin conservé — aucune règle nécessaire
+/node/193/,https://new.conseil-recherche-innovation.net/articles/portfolio-dune-rencontre-de-projet-makno/,301,Article,importé publié,193,URL Drupal directe
+/articles/e-stas-2010/,https://new.conseil-recherche-innovation.net/articles/e-stas-2010/,aucune,Article,importé publié,196,chemin conservé — aucune règle nécessaire
+/node/196/,https://new.conseil-recherche-innovation.net/articles/e-stas-2010/,301,Article,importé publié,196,URL Drupal directe
+/articles/une-rencontre-europ%c3%a9enne-%c3%a0-v%c3%a9rone-culture-patrimoine-et-europe/,https://new.conseil-recherche-innovation.net/articles/une-rencontre-europeenne-a-verone-culture-patrimoine-et-europe/,301,Article,importé publié,197,contenu importé — redirection vers la nouvelle URL
+/node/197/,https://new.conseil-recherche-innovation.net/articles/une-rencontre-europeenne-a-verone-culture-patrimoine-et-europe/,301,Article,importé publié,197,URL Drupal directe
+/articles/migrants-connect%c3%a9s-sur-france-culture/,https://new.conseil-recherche-innovation.net/articles/migrants-connectes-sur-france-culture/,301,Article,importé publié,198,contenu importé — redirection vers la nouvelle URL
+/node/198/,https://new.conseil-recherche-innovation.net/articles/migrants-connectes-sur-france-culture/,301,Article,importé publié,198,URL Drupal directe
+/articles/fermeture-du-blogue-wikim-mais/,https://new.conseil-recherche-innovation.net/articles/fermeture-du-blogue-wikim-mais/,aucune,Article,importé publié,199,chemin conservé — aucune règle nécessaire
+/node/199/,https://new.conseil-recherche-innovation.net/articles/fermeture-du-blogue-wikim-mais/,301,Article,importé publié,199,URL Drupal directe
+/articles/forum-des-usages-coop%c3%a9ratifs-les-30-juin-1-et-2-juillet-%c3%a0-brest/,https://new.conseil-recherche-innovation.net/articles/forum-des-usages-cooperatifs-les-30-juin-1-et-2-juillet-a-brest/,301,Article,importé publié,203,contenu importé — redirection vers la nouvelle URL
+/node/203/,https://new.conseil-recherche-innovation.net/articles/forum-des-usages-cooperatifs-les-30-juin-1-et-2-juillet-a-brest/,301,Article,importé publié,203,URL Drupal directe
+/articles/une-pr%c3%a9sentation-crois%c3%a9e-des-villes-daccueil/,https://new.conseil-recherche-innovation.net/articles/une-presentation-croisee-des-villes-daccueil/,301,Article,importé publié,204,contenu importé — redirection vers la nouvelle URL
+/node/204/,https://new.conseil-recherche-innovation.net/articles/une-presentation-croisee-des-villes-daccueil/,301,Article,importé publié,204,URL Drupal directe
+/articles/sponsorat-du-patrimoine-local/,https://new.conseil-recherche-innovation.net/articles/sponsorat-du-patrimoine-local/,aucune,Article,importé publié,205,chemin conservé — aucune règle nécessaire
+/node/205/,https://new.conseil-recherche-innovation.net/articles/sponsorat-du-patrimoine-local/,301,Article,importé publié,205,URL Drupal directe
+/articles/un-quiz-sur-le-patrimoine-de-8-r%c3%a9gions-deurope/,https://new.conseil-recherche-innovation.net/articles/un-quiz-sur-le-patrimoine-de-8-regions-deurope/,301,Article,importé publié,206,contenu importé — redirection vers la nouvelle URL
+/node/206/,https://new.conseil-recherche-innovation.net/articles/un-quiz-sur-le-patrimoine-de-8-regions-deurope/,301,Article,importé publié,206,URL Drupal directe
+/articles/5plus-forum-nos-vies-dans-5-ans/,https://new.conseil-recherche-innovation.net/articles/5plus-forum-nos-vies-dans-5-ans/,aucune,Article,importé publié,207,chemin conservé — aucune règle nécessaire
+/node/207/,https://new.conseil-recherche-innovation.net/articles/5plus-forum-nos-vies-dans-5-ans/,301,Article,importé publié,207,URL Drupal directe
+/articles/appel-%c3%a0-contributions-2%c3%a8me-num%c3%a9ro-de-carnets-de-g%c3%a9ographes-espaces-virtuels/,https://new.conseil-recherche-innovation.net/articles/appel-a-contributions-2eme-numero-de-carnets-de-geographes-espaces-virtuels/,301,Article,importé publié,208,contenu importé — redirection vers la nouvelle URL
+/node/208/,https://new.conseil-recherche-innovation.net/articles/appel-a-contributions-2eme-numero-de-carnets-de-geographes-espaces-virtuels/,301,Article,importé publié,208,URL Drupal directe
+/projets/esofel/,https://new.conseil-recherche-innovation.net/projets/esofel/,aucune,Projet,importé publié,212,chemin conservé — aucune règle nécessaire
+/node/212/,https://new.conseil-recherche-innovation.net/projets/esofel/,301,Projet,importé publié,212,URL Drupal directe
+/node/214/,https://new.conseil-recherche-innovation.net/projets/talking-bikes/,301,Projet,importé publié,214,URL Drupal directe
+/projets/european-center-excellence-elearning/,https://new.conseil-recherche-innovation.net/projets/european-center-excellence-elearning/,aucune,Projet,importé publié,215,chemin conservé — aucune règle nécessaire
+/node/215/,https://new.conseil-recherche-innovation.net/projets/european-center-excellence-elearning/,301,Projet,importé publié,215,URL Drupal directe
+/projets/ca-me/,https://new.conseil-recherche-innovation.net/projets/ca-me/,aucune,Projet,importé publié,216,chemin conservé — aucune règle nécessaire
+/node/216/,https://new.conseil-recherche-innovation.net/projets/ca-me/,301,Projet,importé publié,216,URL Drupal directe
+/projets/lipaw/,https://new.conseil-recherche-innovation.net/projets/lipaw/,aucune,Projet,importé publié,217,chemin conservé — aucune règle nécessaire
+/node/217/,https://new.conseil-recherche-innovation.net/projets/lipaw/,301,Projet,importé publié,217,URL Drupal directe
+/projets/makno/,https://new.conseil-recherche-innovation.net/projets/makno/,aucune,Projet,importé publié,218,chemin conservé — aucune règle nécessaire
+/node/218/,https://new.conseil-recherche-innovation.net/projets/makno/,301,Projet,importé publié,218,URL Drupal directe
+/projets/e-lara/,https://new.conseil-recherche-innovation.net/projets/e-lara/,aucune,Projet,importé publié,219,chemin conservé — aucune règle nécessaire
+/node/219/,https://new.conseil-recherche-innovation.net/projets/e-lara/,301,Projet,importé publié,219,URL Drupal directe
+/projets/happy-tourist/,https://new.conseil-recherche-innovation.net/projets/happy-tourist/,aucune,Projet,importé publié,220,chemin conservé — aucune règle nécessaire
+/node/220/,https://new.conseil-recherche-innovation.net/projets/happy-tourist/,301,Projet,importé publié,220,URL Drupal directe
+/outils/diagnosticomp%c3%a9tences/,https://new.conseil-recherche-innovation.net/outils/diagnosticompetences/,301,Création,importé publié,222,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/222/,https://new.conseil-recherche-innovation.net/outils/diagnosticompetences/,301,Création,importé publié,222,URL Drupal directe
+/projets/wikim/,https://new.conseil-recherche-innovation.net/projets/wikim/,aucune,Projet,importé publié,224,chemin conservé — aucune règle nécessaire
+/node/224/,https://new.conseil-recherche-innovation.net/projets/wikim/,301,Projet,importé publié,224,URL Drupal directe
+/projets/elearning-einclusion/,https://new.conseil-recherche-innovation.net/projets/elearning-einclusion/,aucune,Projet,importé publié,226,chemin conservé — aucune règle nécessaire
+/node/226/,https://new.conseil-recherche-innovation.net/projets/elearning-einclusion/,301,Projet,importé publié,226,URL Drupal directe
+/projets/dialogue-interculturel-et-citoyennet%c3%a9-europ%c3%a9enne/,https://new.conseil-recherche-innovation.net/projets/dialogue-interculturel-et-citoyennete-europeenne/,301,Projet,importé publié,227,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/227/,https://new.conseil-recherche-innovation.net/projets/dialogue-interculturel-et-citoyennete-europeenne/,301,Projet,importé publié,227,URL Drupal directe
+/projets/diogene/,https://new.conseil-recherche-innovation.net/projets/diogene/,aucune,Projet,importé publié,228,chemin conservé — aucune règle nécessaire
+/node/228/,https://new.conseil-recherche-innovation.net/projets/diogene/,301,Projet,importé publié,228,URL Drupal directe
+/projets/aito/,https://new.conseil-recherche-innovation.net/projets/aito/,aucune,Projet,importé publié,229,chemin conservé — aucune règle nécessaire
+/node/229/,https://new.conseil-recherche-innovation.net/projets/aito/,301,Projet,importé publié,229,URL Drupal directe
+/projets/credit/,https://new.conseil-recherche-innovation.net/projets/credit/,aucune,Projet,importé publié,230,chemin conservé — aucune règle nécessaire
+/node/230/,https://new.conseil-recherche-innovation.net/projets/credit/,301,Projet,importé publié,230,URL Drupal directe
+/projets/e-learning-facilitators/,https://new.conseil-recherche-innovation.net/projets/e-learning-facilitators/,aucune,Projet,importé publié,231,chemin conservé — aucune règle nécessaire
+/node/231/,https://new.conseil-recherche-innovation.net/projets/e-learning-facilitators/,301,Projet,importé publié,231,URL Drupal directe
+/projets/migration-management/,https://new.conseil-recherche-innovation.net/projets/migration-management/,aucune,Projet,importé publié,232,chemin conservé — aucune règle nécessaire
+/node/232/,https://new.conseil-recherche-innovation.net/projets/migration-management/,301,Projet,importé publié,232,URL Drupal directe
+/projets/3l-welfare-lifelong-learning-welfare/,https://new.conseil-recherche-innovation.net/projets/3l-welfare-lifelong-learning-welfare/,aucune,Projet,importé publié,233,chemin conservé — aucune règle nécessaire
+/node/233/,https://new.conseil-recherche-innovation.net/projets/3l-welfare-lifelong-learning-welfare/,301,Projet,importé publié,233,URL Drupal directe
+/projets/epicea/,https://new.conseil-recherche-innovation.net/projets/epicea/,aucune,Projet,importé publié,234,chemin conservé — aucune règle nécessaire
+/node/234/,https://new.conseil-recherche-innovation.net/projets/epicea/,301,Projet,importé publié,234,URL Drupal directe
+/projets/office-interactors/,https://new.conseil-recherche-innovation.net/projets/office-interactors/,aucune,Projet,importé publié,235,chemin conservé — aucune règle nécessaire
+/node/235/,https://new.conseil-recherche-innovation.net/projets/office-interactors/,301,Projet,importé publié,235,URL Drupal directe
+/projets/2a2-apprendre-%c3%a0-apprendre/,https://new.conseil-recherche-innovation.net/projets/2a2-apprendre-a-apprendre/,301,Projet,importé publié,236,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/236/,https://new.conseil-recherche-innovation.net/projets/2a2-apprendre-a-apprendre/,301,Projet,importé publié,236,URL Drupal directe
+/node/237/,https://new.conseil-recherche-innovation.net/projets/terrem-vie/,301,Projet,importé publié,237,URL Drupal directe
+/projets/diese-dispositif-dint%c3%a9gration-par-lemploi-et-de-soutien-contre-lexclusion/,https://new.conseil-recherche-innovation.net/projets/diese-dispositif-dintegration-par-lemploi-et-de-soutien-contre-lexclusion/,301,Projet,importé publié,238,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/238/,https://new.conseil-recherche-innovation.net/projets/diese-dispositif-dintegration-par-lemploi-et-de-soutien-contre-lexclusion/,301,Projet,importé publié,238,URL Drupal directe
+/projets/neworkers/,https://new.conseil-recherche-innovation.net/projets/neworkers/,aucune,Projet,importé publié,239,chemin conservé — aucune règle nécessaire
+/node/239/,https://new.conseil-recherche-innovation.net/projets/neworkers/,301,Projet,importé publié,239,URL Drupal directe
+/projets/all-tall/,https://new.conseil-recherche-innovation.net/projets/all-tall/,aucune,Projet,importé publié,240,chemin conservé — aucune règle nécessaire
+/node/240/,https://new.conseil-recherche-innovation.net/projets/all-tall/,301,Projet,importé publié,240,URL Drupal directe
+/node/241/,https://new.conseil-recherche-innovation.net/projets/epitome/,301,Projet,importé publié,241,URL Drupal directe
+/projets/equality/,https://new.conseil-recherche-innovation.net/projets/equality/,aucune,Projet,importé publié,242,chemin conservé — aucune règle nécessaire
+/node/242/,https://new.conseil-recherche-innovation.net/projets/equality/,301,Projet,importé publié,242,URL Drupal directe
+/projets/inflow/,https://new.conseil-recherche-innovation.net/projets/inflow/,aucune,Projet,importé publié,243,chemin conservé — aucune règle nécessaire
+/node/243/,https://new.conseil-recherche-innovation.net/projets/inflow/,301,Projet,importé publié,243,URL Drupal directe
+/actus/agir-pour-faciliter-l%e2%80%99insertion-professionnelle-des-femmes-prises-dans-les-violences/,https://new.conseil-recherche-innovation.net/articles/agir-pour-faciliter-linsertion-professionnelle-des-femmes-prises-dans-les-violences/,301,Article,importé publié,246,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/246/,https://new.conseil-recherche-innovation.net/articles/agir-pour-faciliter-linsertion-professionnelle-des-femmes-prises-dans-les-violences/,301,Article,importé publié,246,URL Drupal directe
+/actus/questionnaires-en-ligne-pour-les-tuteurs-et-apprenants/,https://new.conseil-recherche-innovation.net/articles/questionnaires-en-ligne-pour-les-tuteurs-et-apprenants/,301,Article,importé publié,249,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/249/,https://new.conseil-recherche-innovation.net/articles/questionnaires-en-ligne-pour-les-tuteurs-et-apprenants/,301,Article,importé publié,249,URL Drupal directe
+/actus/connaissance-de-leurope-et-identit%c3%a9-europ%c3%a9enne/,https://new.conseil-recherche-innovation.net/articles/connaissance-de-leurope-et-identite-europeenne/,301,Article,importé publié,250,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/250/,https://new.conseil-recherche-innovation.net/articles/connaissance-de-leurope-et-identite-europeenne/,301,Article,importé publié,250,URL Drupal directe
+/actus/une-approche-cr%c3%a9ative-pour-d%c3%a9velopper-la-connaissance-en-contexte-de-diversit%c3%a9-culturelle/,https://new.conseil-recherche-innovation.net/articles/une-approche-creative-pour-developper-la-connaissance-en-contexte-de-diversite-culturelle/,301,Article,importé publié,251,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/251/,https://new.conseil-recherche-innovation.net/articles/une-approche-creative-pour-developper-la-connaissance-en-contexte-de-diversite-culturelle/,301,Article,importé publié,251,URL Drupal directe
+/actus/education-identit%c3%a9-et-citoyennet%c3%a9-europ%c3%a9enne-perception-des-formateurs/,https://new.conseil-recherche-innovation.net/articles/education-identite-et-citoyennete-europeenne-perception-des-formateurs/,301,Article,importé publié,252,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/252/,https://new.conseil-recherche-innovation.net/articles/education-identite-et-citoyennete-europeenne-perception-des-formateurs/,301,Article,importé publié,252,URL Drupal directe
+/actus/une-%c3%a9tude-sur-le-r%c3%b4le-du-facilitateur-dans-la-formation-%c3%a0-distance/,https://new.conseil-recherche-innovation.net/articles/une-etude-sur-le-role-du-facilitateur-dans-la-formation-a-distance/,301,Article,importé publié,253,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/253/,https://new.conseil-recherche-innovation.net/articles/une-etude-sur-le-role-du-facilitateur-dans-la-formation-a-distance/,301,Article,importé publié,253,URL Drupal directe
+/articles/les-entreprises-et-le-recrutement-de-cadres-issus-de-limmigration-une-enqu%c3%aate-europ%c3%a9enne/,https://new.conseil-recherche-innovation.net/articles/les-entreprises-et-le-recrutement-de-cadres-issus-de-limmigration-une-enquete-europeenne/,301,Article,importé publié,255,contenu importé — redirection vers la nouvelle URL
+/node/255/,https://new.conseil-recherche-innovation.net/articles/les-entreprises-et-le-recrutement-de-cadres-issus-de-limmigration-une-enquete-europeenne/,301,Article,importé publié,255,URL Drupal directe
+/outils/80-mots-et-expressions-au-service-des-personnels-de-sant%c3%a9/,https://new.conseil-recherche-innovation.net/outils/80-mots-et-expressions-au-service-des-personnels-de-sante/,301,Création,importé publié,256,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/256/,https://new.conseil-recherche-innovation.net/outils/80-mots-et-expressions-au-service-des-personnels-de-sante/,301,Création,importé publié,256,URL Drupal directe
+/outils/visite-d%c3%a9tude-%c3%a0-bing%c3%b6l/,https://new.conseil-recherche-innovation.net/outils/visite-detude-a-bingol/,301,Création,importé publié,258,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/258/,https://new.conseil-recherche-innovation.net/outils/visite-detude-a-bingol/,301,Création,importé publié,258,URL Drupal directe
+/outils/4-vid%c3%a9os-sur-les-soins-aux-personnes-%c3%a2g%c3%a9es/,https://new.conseil-recherche-innovation.net/outils/4-videos-sur-les-soins-aux-personnes-agees/,301,Création,importé publié,260,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/260/,https://new.conseil-recherche-innovation.net/outils/4-videos-sur-les-soins-aux-personnes-agees/,301,Création,importé publié,260,URL Drupal directe
+/outils/3-guides-pour-prendre-en-compte-la-culture-des-personnes-%c3%a2g%c3%a9es/,https://new.conseil-recherche-innovation.net/outils/3-guides-pour-prendre-en-compte-la-culture-des-personnes-agees/,301,Création,importé publié,261,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/261/,https://new.conseil-recherche-innovation.net/outils/3-guides-pour-prendre-en-compte-la-culture-des-personnes-agees/,301,Création,importé publié,261,URL Drupal directe
+/actus/foad-e-learning-pratique-et-probl%c3%a9matiques/,https://new.conseil-recherche-innovation.net/articles/foad-e-learning-pratique-et-problematiques/,301,Article,importé publié,266,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/266/,https://new.conseil-recherche-innovation.net/articles/foad-e-learning-pratique-et-problematiques/,301,Article,importé publié,266,URL Drupal directe
+/actus/agir-pour-faciliter-l%e2%80%99insertion-professionnelle-des-femmes-victimes-de-violence/,https://new.conseil-recherche-innovation.net/articles/exposition-de-sensibilisation-sur-les-violences-faites-aux-femmes/,301,Article,importé publié,267,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/exposition-de-sensibilisation-sur-les-violences-faites-aux-femmes/,https://new.conseil-recherche-innovation.net/articles/exposition-de-sensibilisation-sur-les-violences-faites-aux-femmes/,301,Article,importé publié,267,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/267/,https://new.conseil-recherche-innovation.net/articles/exposition-de-sensibilisation-sur-les-violences-faites-aux-femmes/,301,Article,importé publié,267,URL Drupal directe
+/actus/apprendre-%c3%a0-apprendre-une-cl%c3%a9-pour-la-formation-tout-au-long-de-la-vie/,https://new.conseil-recherche-innovation.net/articles/apprendre-a-apprendre-une-cle-pour-la-formation-tout-au-long-de-la-vie/,301,Article,importé publié,268,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/268/,https://new.conseil-recherche-innovation.net/articles/apprendre-a-apprendre-une-cle-pour-la-formation-tout-au-long-de-la-vie/,301,Article,importé publié,268,URL Drupal directe
+/actus/journ%c3%a9es-de-travail-sur-le-th%c3%a8me-immigration-formation-et-tic/,https://new.conseil-recherche-innovation.net/articles/journees-de-travail-sur-le-theme-immigration-formation-et-tic/,301,Article,importé publié,269,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/269/,https://new.conseil-recherche-innovation.net/articles/journees-de-travail-sur-le-theme-immigration-formation-et-tic/,301,Article,importé publié,269,URL Drupal directe
+/actus/colloque-e-learning-pour-le-d%c3%a9veloppement-des-territoires/,https://new.conseil-recherche-innovation.net/articles/colloque-e-learning-pour-le-developpement-des-territoires/,301,Article,importé publié,270,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/270/,https://new.conseil-recherche-innovation.net/articles/colloque-e-learning-pour-le-developpement-des-territoires/,301,Article,importé publié,270,URL Drupal directe
+/actus/bertrand-schwartz-aux-rencontres-du-elearning-2/,https://new.conseil-recherche-innovation.net/articles/bertrand-schwartz-aux-rencontres-du-elearning-2/,301,Article,importé publié,271,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/271/,https://new.conseil-recherche-innovation.net/articles/bertrand-schwartz-aux-rencontres-du-elearning-2/,301,Article,importé publié,271,URL Drupal directe
+/actus/diesenet-centre-de-ressources-pour-linsertion/,https://new.conseil-recherche-innovation.net/articles/diesenet-centre-de-ressources-pour-linsertion/,301,Article,importé publié,272,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/272/,https://new.conseil-recherche-innovation.net/articles/diesenet-centre-de-ressources-pour-linsertion/,301,Article,importé publié,272,URL Drupal directe
+/outils/alphabet-europ%c3%a9en/,https://new.conseil-recherche-innovation.net/outils/alphabet-europeen/,301,Création,importé publié,274,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/274/,https://new.conseil-recherche-innovation.net/outils/alphabet-europeen/,301,Création,importé publié,274,URL Drupal directe
+/outils/technologies-en-campagne-le-guide-cr%c3%a9atif-n%c2%b05-0/,https://new.conseil-recherche-innovation.net/outils/technologies-en-campagne-le-guide-creatif-n-5-0/,301,Création,importé publié,277,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/277/,https://new.conseil-recherche-innovation.net/outils/technologies-en-campagne-le-guide-creatif-n-5-0/,301,Création,importé publié,277,URL Drupal directe
+/outils/portfolio-dorganisme-pour-linterculturel/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,278,contenu non publié — redirection vers l’archive
+/node/278/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,278,URL Drupal directe
+/outils/guide-du-tuteur-accompagner-les-personnes-en-difficult%c3%a9-dans-l%e2%80%99emploi-0/,https://new.conseil-recherche-innovation.net/outils/guide-du-tuteur-accompagner-les-personnes-en-difficulte-dans-lemploi-0/,301,Création,importé publié,279,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/279/,https://new.conseil-recherche-innovation.net/outils/guide-du-tuteur-accompagner-les-personnes-en-difficulte-dans-lemploi-0/,301,Création,importé publié,279,URL Drupal directe
+/actus/les-rencontres-du-e-learning-3-sint%c3%a9resseront-aux-territoires-ruraux/,https://new.conseil-recherche-innovation.net/articles/les-rencontres-du-e-learning-3-sinteresseront-aux-territoires-ruraux/,301,Article,importé publié,280,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/280/,https://new.conseil-recherche-innovation.net/articles/les-rencontres-du-e-learning-3-sinteresseront-aux-territoires-ruraux/,301,Article,importé publié,280,URL Drupal directe
+/outils/pr%c3%a9senter-le-portfolio-dans-les-actions-dinsertion-0/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,281,contenu non publié — redirection vers l’archive
+/node/281/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,281,URL Drupal directe
+/outils/valoriser-lapprentissage-informel-sur-le-lieu-de-travail-0/,https://new.conseil-recherche-innovation.net/outils/valoriser-lapprentissage-informel-sur-le-lieu-de-travail-0/,aucune,Création,importé publié,282,chemin conservé — aucune règle nécessaire
+/node/282/,https://new.conseil-recherche-innovation.net/outils/valoriser-lapprentissage-informel-sur-le-lieu-de-travail-0/,301,Création,importé publié,282,URL Drupal directe
+/actus/l%e2%80%99internet-citoyen-au-puy-en-velay/,https://new.conseil-recherche-innovation.net/articles/linternet-citoyen-au-puy-en-velay/,301,Article,importé publié,283,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/283/,https://new.conseil-recherche-innovation.net/articles/linternet-citoyen-au-puy-en-velay/,301,Article,importé publié,283,URL Drupal directe
+/outils/les-besoins-de-formation-des-travailleurs-seniors-0/,https://new.conseil-recherche-innovation.net/outils/les-besoins-de-formation-des-travailleurs-seniors-0/,aucune,Création,importé publié,284,chemin conservé — aucune règle nécessaire
+/node/284/,https://new.conseil-recherche-innovation.net/outils/les-besoins-de-formation-des-travailleurs-seniors-0/,301,Création,importé publié,284,URL Drupal directe
+/outils/comment-d%c3%a9velopper-un-regard-critique-sur-l%e2%80%99internet/,https://new.conseil-recherche-innovation.net/outils/comment-developper-un-regard-critique-sur-linternet/,301,Création,importé publié,285,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/285/,https://new.conseil-recherche-innovation.net/outils/comment-developper-un-regard-critique-sur-linternet/,301,Création,importé publié,285,URL Drupal directe
+/outils/la-communication-par-sms-au-b%c3%a9n%c3%a9fice-de-l%e2%80%99insertion/,https://new.conseil-recherche-innovation.net/outils/la-communication-par-sms-au-benefice-de-linsertion/,301,Création,importé publié,292,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/292/,https://new.conseil-recherche-innovation.net/outils/la-communication-par-sms-au-benefice-de-linsertion/,301,Création,importé publié,292,URL Drupal directe
+/outils/%c3%a9tat-de-la-recherche-sur-lapprentissage-informel/,https://new.conseil-recherche-innovation.net/outils/etat-de-la-recherche-sur-lapprentissage-informel/,301,Création,importé publié,293,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/293/,https://new.conseil-recherche-innovation.net/outils/etat-de-la-recherche-sur-lapprentissage-informel/,301,Création,importé publié,293,URL Drupal directe
+/outils/comment-les-professionnelles-de-linsertion-utilisent-les-tic/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,294,contenu non publié — redirection vers l’archive
+/node/294/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,294,URL Drupal directe
+/actus/prise-en-compte-des-cultures-en-formation/,https://new.conseil-recherche-innovation.net/articles/prise-en-compte-des-cultures-en-formation/,301,Article,importé publié,295,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/295/,https://new.conseil-recherche-innovation.net/articles/prise-en-compte-des-cultures-en-formation/,301,Article,importé publié,295,URL Drupal directe
+/actus/du-dialogue-interculturel-%c3%a0-la-citoyennet%c3%a9-europ%c3%a9enne/,https://new.conseil-recherche-innovation.net/articles/du-dialogue-interculturel-a-la-citoyennete-europeenne/,301,Article,importé publié,296,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/296/,https://new.conseil-recherche-innovation.net/articles/du-dialogue-interculturel-a-la-citoyennete-europeenne/,301,Article,importé publié,296,URL Drupal directe
+/actus/emploi-et-%e2%80%9cfl%c3%a9xicurit%c3%a9%e2%80%9d-en-auvergne/,https://new.conseil-recherche-innovation.net/articles/emploi-et-flexicurite-en-auvergne/,301,Article,importé publié,297,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/297/,https://new.conseil-recherche-innovation.net/articles/emploi-et-flexicurite-en-auvergne/,301,Article,importé publié,297,URL Drupal directe
+/actus/sites-web-accessibilit%c3%a9-et-handicaps-%c3%a0-mende-loz%c3%a8re/,https://new.conseil-recherche-innovation.net/articles/sites-web-accessibilite-et-handicaps-a-mende-lozere/,301,Article,importé publié,298,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/298/,https://new.conseil-recherche-innovation.net/articles/sites-web-accessibilite-et-handicaps-a-mende-lozere/,301,Article,importé publié,298,URL Drupal directe
+/outils/%c2%ab-%c3%a9galit%c3%a9-et-diversit%c3%a9-une-%c3%a9tude-dans-les-lyc%c3%a9es-et-centres-de-formation-de-six-pays/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,299,contenu non publié — redirection vers l’archive
+/node/299/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,299,URL Drupal directe
+/actus/du-blog-%c3%a0-l%e2%80%99e-portfolio/,https://new.conseil-recherche-innovation.net/articles/du-blog-a-le-portfolio/,301,Article,importé publié,300,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/300/,https://new.conseil-recherche-innovation.net/articles/du-blog-a-le-portfolio/,301,Article,importé publié,300,URL Drupal directe
+/outils/un-reportage-sur-le-portfolio/,https://new.conseil-recherche-innovation.net/outils/un-reportage-sur-le-portfolio/,aucune,Création,importé publié,301,chemin conservé — aucune règle nécessaire
+/node/301/,https://new.conseil-recherche-innovation.net/outils/un-reportage-sur-le-portfolio/,301,Création,importé publié,301,URL Drupal directe
+/outils/nouveaux-outils-nouvelles-technologies-pour-la-formation/,https://new.conseil-recherche-innovation.net/outils/nouveaux-outils-nouvelles-technologies-pour-la-formation/,aucune,Création,importé publié,302,chemin conservé — aucune règle nécessaire
+/node/302/,https://new.conseil-recherche-innovation.net/outils/nouveaux-outils-nouvelles-technologies-pour-la-formation/,301,Création,importé publié,302,URL Drupal directe
+/outils/mieux-se-rep%c3%a9rer-dans-le-champ-de-le-learning/,https://new.conseil-recherche-innovation.net/outils/mieux-se-reperer-dans-le-champ-de-le-learning/,301,Création,importé publié,303,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/303/,https://new.conseil-recherche-innovation.net/outils/mieux-se-reperer-dans-le-champ-de-le-learning/,301,Création,importé publié,303,URL Drupal directe
+/actus/e-portfolio-int%c3%a9r%c3%aat-pour-la-personne-et-modalit%c3%a9s-de-mise-en-oeuvre/,https://new.conseil-recherche-innovation.net/articles/e-portfolio-interet-pour-la-personne-et-modalites-de-mise-en-oeuvre/,301,Article,importé publié,304,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/304/,https://new.conseil-recherche-innovation.net/articles/e-portfolio-interet-pour-la-personne-et-modalites-de-mise-en-oeuvre/,301,Article,importé publié,304,URL Drupal directe
+/outils/bertrand-schwartz-avec-les-technologies-peut-moderniser-sans-exclure/,https://new.conseil-recherche-innovation.net/outils/bertrand-schwartz-avec-les-technologies-peut-moderniser-sans-exclure/,aucune,Création,importé publié,305,chemin conservé — aucune règle nécessaire
+/node/305/,https://new.conseil-recherche-innovation.net/outils/bertrand-schwartz-avec-les-technologies-peut-moderniser-sans-exclure/,301,Création,importé publié,305,URL Drupal directe
+/outils/charte-europ%c3%a9enne-pour-linclusion-num%c3%a9rique-et-sociale/,https://new.conseil-recherche-innovation.net/outils/charte-europeenne-pour-linclusion-numerique-et-sociale/,301,Création,importé publié,306,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/306/,https://new.conseil-recherche-innovation.net/outils/charte-europeenne-pour-linclusion-numerique-et-sociale/,301,Création,importé publié,306,URL Drupal directe
+/outils/citim-un-outil-dautoformation-pour-mieux-comprendre-le-monde-du-travail/,https://new.conseil-recherche-innovation.net/outils/citim-un-outil-dautoformation-pour-mieux-comprendre-le-monde-du-travail/,aucune,Création,importé publié,307,chemin conservé — aucune règle nécessaire
+/node/307/,https://new.conseil-recherche-innovation.net/outils/citim-un-outil-dautoformation-pour-mieux-comprendre-le-monde-du-travail/,301,Création,importé publié,307,URL Drupal directe
+/actus/elearning-et-linclusion-num%c3%a9rique-et-sociale/,https://new.conseil-recherche-innovation.net/articles/elearning-et-linclusion-numerique-et-sociale/,301,Article,importé publié,308,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/308/,https://new.conseil-recherche-innovation.net/articles/elearning-et-linclusion-numerique-et-sociale/,301,Article,importé publié,308,URL Drupal directe
+/outils/petit-guide-%c3%a0-l%e2%80%99usage-des-h%c3%b4teliers-restaurateurs-et-de-leurs-webmestres/,https://new.conseil-recherche-innovation.net/outils/petit-guide-a-lusage-des-hoteliers-restaurateurs-et-de-leurs-webmestres/,301,Création,importé publié,309,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/309/,https://new.conseil-recherche-innovation.net/outils/petit-guide-a-lusage-des-hoteliers-restaurateurs-et-de-leurs-webmestres/,301,Création,importé publié,309,URL Drupal directe
+/outils/portfolio-mix/,https://new.conseil-recherche-innovation.net/outils/portfolio-mix/,aucune,Création,importé publié,310,chemin conservé — aucune règle nécessaire
+/node/310/,https://new.conseil-recherche-innovation.net/outils/portfolio-mix/,301,Création,importé publié,310,URL Drupal directe
+/outils/discriminations-et-acc%c3%a8s-aux-postes-dencadrement/,https://new.conseil-recherche-innovation.net/outils/discriminations-et-acces-aux-postes-dencadrement/,301,Création,importé publié,344,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/344/,https://new.conseil-recherche-innovation.net/outils/discriminations-et-acces-aux-postes-dencadrement/,301,Création,importé publié,344,URL Drupal directe
+/outils/guidemploi/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,345,contenu non publié — redirection vers l’archive
+/node/345/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,345,URL Drupal directe
+/articles/notre-site-fait-peau-neuve/,https://new.conseil-recherche-innovation.net/articles/notre-site-fait-peau-neuve/,aucune,Article,importé publié,346,chemin conservé — aucune règle nécessaire
+/node/346/,https://new.conseil-recherche-innovation.net/articles/notre-site-fait-peau-neuve/,301,Article,importé publié,346,URL Drupal directe
+/outils/les-mots-du-v%c3%a9lo/,https://new.conseil-recherche-innovation.net/outils/les-jeux-de-mots-du-velo/,301,Création,importé publié,347,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/outils/les-jeux-de-mots-du-v%c3%a9lo/,https://new.conseil-recherche-innovation.net/outils/les-jeux-de-mots-du-velo/,301,Création,importé publié,347,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/347/,https://new.conseil-recherche-innovation.net/outils/les-jeux-de-mots-du-velo/,301,Création,importé publié,347,URL Drupal directe
+/articles/atelier-%c2%ab-bootcamp-make-ta-machine-%c2%bb/,https://new.conseil-recherche-innovation.net/articles/atelier-bootcamp-make-ta-machine/,301,Article,importé publié,350,contenu importé — redirection vers la nouvelle URL
+/node/350/,https://new.conseil-recherche-innovation.net/articles/atelier-bootcamp-make-ta-machine/,301,Article,importé publié,350,URL Drupal directe
+/articles/d%c3%a9penses-et-performance-de-l%c3%a9ducation/,https://new.conseil-recherche-innovation.net/articles/depenses-et-performances-de-leducation/,301,Article,importé publié,351,contenu importé — redirection vers la nouvelle URL
+/articles/d%c3%a9penses-et-performances-de-l%c3%a9ducation/,https://new.conseil-recherche-innovation.net/articles/depenses-et-performances-de-leducation/,301,Article,importé publié,351,contenu importé — redirection vers la nouvelle URL
+/node/351/,https://new.conseil-recherche-innovation.net/articles/depenses-et-performances-de-leducation/,301,Article,importé publié,351,URL Drupal directe
+/projets/become/,https://new.conseil-recherche-innovation.net/projets/become/,aucune,Projet,importé publié,352,chemin conservé — aucune règle nécessaire
+/node/352/,https://new.conseil-recherche-innovation.net/projets/become/,301,Projet,importé publié,352,URL Drupal directe
+/articles/comment-les-technologies-peuvent-elles-favoriser-lint%c3%a9gration-sociale-et-la-diversit%c3%a9/,https://new.conseil-recherche-innovation.net/articles/comment-les-technologies-peuvent-elles-favoriser-lintegration-sociale-dans-le-respect-de-la/,301,Article,importé publié,353,contenu importé — redirection vers la nouvelle URL
+/articles/comment-les-technologies-peuvent-elles-favoriser-lint%c3%a9gration-sociale-dans-le-respect-de-la/,https://new.conseil-recherche-innovation.net/articles/comment-les-technologies-peuvent-elles-favoriser-lintegration-sociale-dans-le-respect-de-la/,301,Article,importé publié,353,contenu importé — redirection vers la nouvelle URL
+/node/353/,https://new.conseil-recherche-innovation.net/articles/comment-les-technologies-peuvent-elles-favoriser-lintegration-sociale-dans-le-respect-de-la/,301,Article,importé publié,353,URL Drupal directe
+/articles/cr%c3%a9ation-dun-sentier-pour-personnes-non-voyantes-par-des-jeunes-en-difficult%c3%a9/,https://new.conseil-recherche-innovation.net/articles/creation-dun-sentier-pour-personnes-non-voyantes-par-des-jeunes-en-difficulte/,301,Article,importé publié,354,contenu importé — redirection vers la nouvelle URL
+/node/354/,https://new.conseil-recherche-innovation.net/articles/creation-dun-sentier-pour-personnes-non-voyantes-par-des-jeunes-en-difficulte/,301,Article,importé publié,354,URL Drupal directe
+/articles/musique-et-handicap/,https://new.conseil-recherche-innovation.net/articles/musique-et-handicap/,aucune,Article,importé publié,355,chemin conservé — aucune règle nécessaire
+/node/355/,https://new.conseil-recherche-innovation.net/articles/musique-et-handicap/,301,Article,importé publié,355,URL Drupal directe
+/articles/en-route-vers-des-tic-accessibles-%c3%a0-tous-avec-le-programme-equal-et-le-conseil-g%c3%a9n%c3%a9ral-du/,https://new.conseil-recherche-innovation.net/articles/en-route-vers-des-tic-accessibles-a-tous-avec-le-programme-equal-et-le-conseil-general-du/,301,Article,importé publié,356,contenu importé — redirection vers la nouvelle URL
+/node/356/,https://new.conseil-recherche-innovation.net/articles/en-route-vers-des-tic-accessibles-a-tous-avec-le-programme-equal-et-le-conseil-general-du/,301,Article,importé publié,356,URL Drupal directe
+/articles/ego-egaux-une-exposition-photographique-en-ligne-sur-l%e2%80%99exclusion-par-ceux-qui-la-vive/,https://new.conseil-recherche-innovation.net/articles/ego-egaux-une-exposition-photographique-en-ligne-sur-lexclusion-par-ceux-qui-la-vive/,301,Article,importé publié,357,contenu importé — redirection vers la nouvelle URL
+/node/357/,https://new.conseil-recherche-innovation.net/articles/ego-egaux-une-exposition-photographique-en-ligne-sur-lexclusion-par-ceux-qui-la-vive/,301,Article,importé publié,357,URL Drupal directe
+/articles/l%e2%80%99accessibilit%c3%a9-de-la-ville-aux-personnes-handicap%c3%a9es-une-lutte-quotidienne/,https://new.conseil-recherche-innovation.net/articles/laccessibilite-de-la-ville-aux-personnes-handicapees-une-lutte-quotidienne/,301,Article,importé publié,358,contenu importé — redirection vers la nouvelle URL
+/node/358/,https://new.conseil-recherche-innovation.net/articles/laccessibilite-de-la-ville-aux-personnes-handicapees-une-lutte-quotidienne/,301,Article,importé publié,358,URL Drupal directe
+/articles/aid%e2%80%99auto-43-une-association-d%e2%80%99aide-%c3%a0-la-mobilit%c3%a9-des-plus-d%c3%a9munis/,https://new.conseil-recherche-innovation.net/articles/aidauto-43-une-association-daide-a-la-mobilite-des-plus-demunis/,301,Article,importé publié,359,contenu importé — redirection vers la nouvelle URL
+/node/359/,https://new.conseil-recherche-innovation.net/articles/aidauto-43-une-association-daide-a-la-mobilite-des-plus-demunis/,301,Article,importé publié,359,URL Drupal directe
+/articles/les-tests-d%e2%80%99associations-implicites/,https://new.conseil-recherche-innovation.net/articles/les-tests-dassociations-implicites/,301,Article,importé publié,360,contenu importé — redirection vers la nouvelle URL
+/node/360/,https://new.conseil-recherche-innovation.net/articles/les-tests-dassociations-implicites/,301,Article,importé publié,360,URL Drupal directe
+/articles/comment-r%c3%a9ussir-l%e2%80%99insertion-en-entreprise/,https://new.conseil-recherche-innovation.net/articles/comment-reussir-linsertion-en-entreprise/,301,Article,importé publié,361,contenu importé — redirection vers la nouvelle URL
+/node/361/,https://new.conseil-recherche-innovation.net/articles/comment-reussir-linsertion-en-entreprise/,301,Article,importé publié,361,URL Drupal directe
+/articles/le-th%c3%a9%c3%a2tre-forum-un-bon-moyen-pour-regarder-au-del%c3%a0-des-apparences/,https://new.conseil-recherche-innovation.net/articles/le-theatre-forum-un-bon-moyen-pour-regarder-au-dela-des-apparences/,301,Article,importé publié,362,contenu importé — redirection vers la nouvelle URL
+/node/362/,https://new.conseil-recherche-innovation.net/articles/le-theatre-forum-un-bon-moyen-pour-regarder-au-dela-des-apparences/,301,Article,importé publié,362,URL Drupal directe
+/articles/un-outil-utilis%c3%a9-en-illettrisme-pour-s%e2%80%99approprier-ses-acquis-l%e2%80%99atelier-de-r%c3%a9cit-d/,https://new.conseil-recherche-innovation.net/articles/un-outil-utilise-en-illettrisme-pour-sapproprier-ses-acquis-latelier-de-recit-d/,301,Article,importé publié,363,contenu importé — redirection vers la nouvelle URL
+/node/363/,https://new.conseil-recherche-innovation.net/articles/un-outil-utilise-en-illettrisme-pour-sapproprier-ses-acquis-latelier-de-recit-d/,301,Article,importé publié,363,URL Drupal directe
+/articles/guide-pour-faciliter-laccueil-des-personnes-handicap%c3%a9es-dans-les-espaces-multim%c3%a9dia/,https://new.conseil-recherche-innovation.net/articles/guide-pour-faciliter-laccueil-des-personnes-handicapees-dans-les-espaces-multimedia/,301,Article,importé publié,364,contenu importé — redirection vers la nouvelle URL
+/node/364/,https://new.conseil-recherche-innovation.net/articles/guide-pour-faciliter-laccueil-des-personnes-handicapees-dans-les-espaces-multimedia/,301,Article,importé publié,364,URL Drupal directe
+/articles/la-web-tv-de-la-formation-professionnelle-un-fond-en-vid%c3%a9o-sur-les-m%c3%a9tiers-et-la-formation/,https://new.conseil-recherche-innovation.net/articles/la-web-tv-de-la-formation-professionnelle-un-fond-en-video-sur-les-metiers-et-la-formation/,301,Article,importé publié,365,contenu importé — redirection vers la nouvelle URL
+/node/365/,https://new.conseil-recherche-innovation.net/articles/la-web-tv-de-la-formation-professionnelle-un-fond-en-video-sur-les-metiers-et-la-formation/,301,Article,importé publié,365,URL Drupal directe
+/actus/accompagner-les-stagiaires-victimes-de-violence/,https://new.conseil-recherche-innovation.net/articles/accompagner-les-stagiaires-victimes-de-violence/,301,Article,importé publié,366,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/366/,https://new.conseil-recherche-innovation.net/articles/accompagner-les-stagiaires-victimes-de-violence/,301,Article,importé publié,366,URL Drupal directe
+/articles/des-comp%c3%a9tences-pour-g%c3%a9rer-sa-vie/,https://new.conseil-recherche-innovation.net/articles/des-competences-pour-gerer-sa-vie/,301,Article,importé publié,367,contenu importé — redirection vers la nouvelle URL
+/node/367/,https://new.conseil-recherche-innovation.net/articles/des-competences-pour-gerer-sa-vie/,301,Article,importé publié,367,URL Drupal directe
+/outils/prise-en-compte-par-les-organismes-de-formation-des-femmes-victimes-de-violences/,https://new.conseil-recherche-innovation.net/outils/prise-en-compte-par-les-organismes-de-formation-des-femmes-victimes-de-violences/,aucune,Création,importé publié,368,chemin conservé — aucune règle nécessaire
+/node/368/,https://new.conseil-recherche-innovation.net/outils/prise-en-compte-par-les-organismes-de-formation-des-femmes-victimes-de-violences/,301,Création,importé publié,368,URL Drupal directe
+/articles/peut-d%c3%a9velopper-l%e2%80%99usage-du-v%c3%a9lo-au-puy-en-velay/,https://new.conseil-recherche-innovation.net/articles/peut-developper-lusage-du-velo-au-puy-en-velay/,301,Article,importé publié,369,contenu importé — redirection vers la nouvelle URL
+/articles/peut-d%c3%a9velopper-lusage-du-v%c3%a9lo-au-puy-en-velay/,https://new.conseil-recherche-innovation.net/articles/peut-developper-lusage-du-velo-au-puy-en-velay/,301,Article,importé publié,369,contenu importé — redirection vers la nouvelle URL
+/node/369/,https://new.conseil-recherche-innovation.net/articles/peut-developper-lusage-du-velo-au-puy-en-velay/,301,Article,importé publié,369,URL Drupal directe
+/outils/les-mots-du-v%c3%a9lo-0/,https://new.conseil-recherche-innovation.net/outils/les-mots-du-velo-0/,301,Création,importé publié,370,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/370/,https://new.conseil-recherche-innovation.net/outils/les-mots-du-velo-0/,301,Création,importé publié,370,URL Drupal directe
+/outils/guide-pour-une-insertion-professionnelle-des-femmes-victimes-de-violence-domestique/,https://new.conseil-recherche-innovation.net/outils/guide-pour-une-insertion-professionnelle-des-femmes-victimes-de-violence-domestique/,aucune,Création,importé publié,371,chemin conservé — aucune règle nécessaire
+/node/371/,https://new.conseil-recherche-innovation.net/outils/guide-pour-une-insertion-professionnelle-des-femmes-victimes-de-violence-domestique/,301,Création,importé publié,371,URL Drupal directe
+/articles/un-homme-sur-deux-est-une-femme/,https://new.conseil-recherche-innovation.net/articles/journees-nord-sud-a-brioude-haute-loire/,301,Article,importé publié,372,contenu importé — redirection vers la nouvelle URL
+/articles/journ%c3%a9es-nord-sud-%c3%a0-brioude-haute-loire/,https://new.conseil-recherche-innovation.net/articles/journees-nord-sud-a-brioude-haute-loire/,301,Article,importé publié,372,contenu importé — redirection vers la nouvelle URL
+/node/372/,https://new.conseil-recherche-innovation.net/articles/journees-nord-sud-a-brioude-haute-loire/,301,Article,importé publié,372,URL Drupal directe
+/projets/diversity/,https://new.conseil-recherche-innovation.net/projets/diversity/,aucune,Projet,importé publié,373,chemin conservé — aucune règle nécessaire
+/node/373/,https://new.conseil-recherche-innovation.net/projets/diversity/,301,Projet,importé publié,373,URL Drupal directe
+/projets/esedi/,https://new.conseil-recherche-innovation.net/projets/esedi/,aucune,Projet,importé publié,374,chemin conservé — aucune règle nécessaire
+/node/374/,https://new.conseil-recherche-innovation.net/projets/esedi/,301,Projet,importé publié,374,URL Drupal directe
+/articles/usages-des-nouvelles-technologies-au-service-du-maintien-%c3%a0-domicile/,https://new.conseil-recherche-innovation.net/articles/usages-des-nouvelles-technologies-au-service-du-maintien-a-domicile/,301,Article,importé publié,375,contenu importé — redirection vers la nouvelle URL
+/node/375/,https://new.conseil-recherche-innovation.net/articles/usages-des-nouvelles-technologies-au-service-du-maintien-a-domicile/,301,Article,importé publié,375,URL Drupal directe
+/projets/yes-me/,https://new.conseil-recherche-innovation.net/projets/yes-me/,aucune,Projet,importé publié,376,chemin conservé — aucune règle nécessaire
+/node/376/,https://new.conseil-recherche-innovation.net/projets/yes-me/,301,Projet,importé publié,376,URL Drupal directe
+/articles/la-motivation-pour-apprendre-lespagnol/,https://new.conseil-recherche-innovation.net/articles/motivation-pour-apprendre-lespagnol-et-techniques-didactiques/,301,Article,importé publié,377,contenu importé — redirection vers la nouvelle URL
+/articles/motivation-pour-apprendre-lespagnol-et-techniques-didactiques/,https://new.conseil-recherche-innovation.net/articles/motivation-pour-apprendre-lespagnol-et-techniques-didactiques/,aucune,Article,importé publié,377,chemin conservé — aucune règle nécessaire
+/node/377/,https://new.conseil-recherche-innovation.net/articles/motivation-pour-apprendre-lespagnol-et-techniques-didactiques/,301,Article,importé publié,377,URL Drupal directe
+/articles/le-1er-acte-desedi-%c3%a0-jaca/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-1-a-jaca/,301,Article,importé publié,378,contenu importé — redirection vers la nouvelle URL
+/articles/esedi-acte-1-%c3%a0-jaca/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-1-a-jaca/,301,Article,importé publié,378,contenu importé — redirection vers la nouvelle URL
+/node/378/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-1-a-jaca/,301,Article,importé publié,378,URL Drupal directe
+/articles/productions-de-wikim/,https://new.conseil-recherche-innovation.net/articles/productions-de-wikim/,aucune,Article,importé publié,379,chemin conservé — aucune règle nécessaire
+/node/379/,https://new.conseil-recherche-innovation.net/articles/productions-de-wikim/,301,Article,importé publié,379,URL Drupal directe
+/articles/meilleurs-voeux-pour-2012/,https://new.conseil-recherche-innovation.net/articles/meilleurs-voeux-pour-2012/,aucune,Article,importé publié,380,chemin conservé — aucune règle nécessaire
+/node/380/,https://new.conseil-recherche-innovation.net/articles/meilleurs-voeux-pour-2012/,301,Article,importé publié,380,URL Drupal directe
+/articles/apprendre-lespagnol-en-jouant-au-th%c3%a9%c3%a2tre/,https://new.conseil-recherche-innovation.net/articles/apprendre-lespagnol-en-jouant-au-theatre/,301,Article,importé publié,381,contenu importé — redirection vers la nouvelle URL
+/node/381/,https://new.conseil-recherche-innovation.net/articles/apprendre-lespagnol-en-jouant-au-theatre/,301,Article,importé publié,381,URL Drupal directe
+/articles/quels-sont-les-attentes-des-entreprises-en-mati%c3%a8re-de-comp%c3%a9tences-transversales/,https://new.conseil-recherche-innovation.net/articles/quels-sont-les-attentes-des-entreprises-en-matiere-de-competences-transversales/,301,Article,importé publié,383,contenu importé — redirection vers la nouvelle URL
+/node/383/,https://new.conseil-recherche-innovation.net/articles/quels-sont-les-attentes-des-entreprises-en-matiere-de-competences-transversales/,301,Article,importé publié,383,URL Drupal directe
+/projets/formalab/,https://new.conseil-recherche-innovation.net/projets/formalab/,aucune,Projet,importé publié,384,chemin conservé — aucune règle nécessaire
+/node/384/,https://new.conseil-recherche-innovation.net/projets/formalab/,301,Projet,importé publié,384,URL Drupal directe
+/projets/afip/,https://new.conseil-recherche-innovation.net/projets/afip/,aucune,Projet,importé publié,385,chemin conservé — aucune règle nécessaire
+/node/385/,https://new.conseil-recherche-innovation.net/projets/afip/,301,Projet,importé publié,385,URL Drupal directe
+/actus/formalab/,https://new.conseil-recherche-innovation.net/articles/le-formalab-ouvre-ses-portes/,301,Article,importé publié,386,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/le-formalab-ouvre-ses-portes/,https://new.conseil-recherche-innovation.net/articles/le-formalab-ouvre-ses-portes/,301,Article,importé publié,386,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/386/,https://new.conseil-recherche-innovation.net/articles/le-formalab-ouvre-ses-portes/,301,Article,importé publié,386,URL Drupal directe
+/actus/table-ronde-sur-les-comp%c3%a9tences-transversales/,https://new.conseil-recherche-innovation.net/articles/table-ronde-sur-les-competences-transversales/,301,Article,importé publié,387,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/387/,https://new.conseil-recherche-innovation.net/articles/table-ronde-sur-les-competences-transversales/,301,Article,importé publié,387,URL Drupal directe
+/projets/civet/,https://new.conseil-recherche-innovation.net/projets/civet/,aucune,Projet,importé publié,388,chemin conservé — aucune règle nécessaire
+/node/388/,https://new.conseil-recherche-innovation.net/projets/civet/,301,Projet,importé publié,388,URL Drupal directe
+/articles/esedi-acte-2/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-2-a-sofia/,301,Article,importé publié,389,contenu importé — redirection vers la nouvelle URL
+/articles/esedi-acte-2-%c3%a0-sofia/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-2-a-sofia/,301,Article,importé publié,389,contenu importé — redirection vers la nouvelle URL
+/node/389/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-2-a-sofia/,301,Article,importé publié,389,URL Drupal directe
+/outils/capsules-m%c3%a9tiers/,https://new.conseil-recherche-innovation.net/outils/capsules-metiers/,301,Création,importé publié,390,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/390/,https://new.conseil-recherche-innovation.net/outils/capsules-metiers/,301,Création,importé publié,390,URL Drupal directe
+/projets/su-tra/,https://new.conseil-recherche-innovation.net/projets/su-tra/,aucune,Projet,importé publié,391,chemin conservé — aucune règle nécessaire
+/node/391/,https://new.conseil-recherche-innovation.net/projets/su-tra/,301,Projet,importé publié,391,URL Drupal directe
+/projets/isimply/,https://new.conseil-recherche-innovation.net/projets/isimply/,aucune,Projet,importé publié,392,chemin conservé — aucune règle nécessaire
+/node/392/,https://new.conseil-recherche-innovation.net/projets/isimply/,301,Projet,importé publié,392,URL Drupal directe
+/articles/lapprentissage-augment%c3%a9-un-livre-blanc-publi%c3%a9-par-thot/,https://new.conseil-recherche-innovation.net/articles/lapprentissage-augmente-un-livre-blanc-publie-par-thot/,301,Article,importé publié,393,contenu importé — redirection vers la nouvelle URL
+/node/393/,https://new.conseil-recherche-innovation.net/articles/lapprentissage-augmente-un-livre-blanc-publie-par-thot/,301,Article,importé publié,393,URL Drupal directe
+/articles/ouverture-du-service-minitel-du-greta-du-velay/,https://new.conseil-recherche-innovation.net/articles/ouverture-du-service-minitel-du-greta-du-velay/,aucune,Article,importé publié,394,chemin conservé — aucune règle nécessaire
+/node/394/,https://new.conseil-recherche-innovation.net/articles/ouverture-du-service-minitel-du-greta-du-velay/,301,Article,importé publié,394,URL Drupal directe
+/actus/maitrise-de-la-langue-et-interculturalit%c3%a9/,https://new.conseil-recherche-innovation.net/articles/echange-sur-les-difficultes-de-communication-en-formation/,301,Article,importé publié,395,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/echange-sur-les-difficult%c3%a9s-de-communication-en-formation/,https://new.conseil-recherche-innovation.net/articles/echange-sur-les-difficultes-de-communication-en-formation/,301,Article,importé publié,395,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/395/,https://new.conseil-recherche-innovation.net/articles/echange-sur-les-difficultes-de-communication-en-formation/,301,Article,importé publié,395,URL Drupal directe
+/articles/esedi-acte-3/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-3-a-iasi/,301,Article,importé publié,396,contenu importé — redirection vers la nouvelle URL
+/articles/lacte-3-desedi-%c3%a0-iasi/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-3-a-iasi/,301,Article,importé publié,396,contenu importé — redirection vers la nouvelle URL
+/articles/lacte-3-desedi-%c3%a0-ia%c5%9fi/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-3-a-iasi/,301,Article,importé publié,396,contenu importé — redirection vers la nouvelle URL
+/articles/esedi-acte-3-%c3%a0-ia%c5%9fi/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-3-a-iasi/,301,Article,importé publié,396,contenu importé — redirection vers la nouvelle URL
+/node/396/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-3-a-iasi/,301,Article,importé publié,396,URL Drupal directe
+/actus/s%c3%a9minaire-europ%c3%a9en-diversity/,https://new.conseil-recherche-innovation.net/articles/seminaire-europeen-diversity/,301,Article,importé publié,397,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/397/,https://new.conseil-recherche-innovation.net/articles/seminaire-europeen-diversity/,301,Article,importé publié,397,URL Drupal directe
+/articles/yes-me-campagne-un-projet-pour-ton-avenir/,https://new.conseil-recherche-innovation.net/articles/yes-me-campagne-un-projet-pour-ton-avenir/,aucune,Article,importé publié,422,chemin conservé — aucune règle nécessaire
+/node/422/,https://new.conseil-recherche-innovation.net/articles/yes-me-campagne-un-projet-pour-ton-avenir/,301,Article,importé publié,422,URL Drupal directe
+/actus/formation-pour-g%c3%a9rer-la-diversit%c3%a9-en-entreprise/,https://new.conseil-recherche-innovation.net/articles/formation-pour-gerer-la-diversite-en-entreprise/,301,Article,importé publié,423,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/423/,https://new.conseil-recherche-innovation.net/articles/formation-pour-gerer-la-diversite-en-entreprise/,301,Article,importé publié,423,URL Drupal directe
+/actus/la-diversit%c3%a9-dans-le-secteur-de-lh%c3%b4tellerie-restauration/,https://new.conseil-recherche-innovation.net/articles/la-diversite-dans-le-secteur-de-lhotellerie-restauration/,301,Article,importé publié,424,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/424/,https://new.conseil-recherche-innovation.net/articles/la-diversite-dans-le-secteur-de-lhotellerie-restauration/,301,Article,importé publié,424,URL Drupal directe
+/actus/g%c3%a9rer-la-diversit%c3%a9-culturelle-dans-lemploi/,https://new.conseil-recherche-innovation.net/articles/gerer-la-diversite-culturelle-dans-lemploi/,301,Article,importé publié,425,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/425/,https://new.conseil-recherche-innovation.net/articles/gerer-la-diversite-culturelle-dans-lemploi/,301,Article,importé publié,425,URL Drupal directe
+/articles/sur-les-docks-sur-l%c3%a9cole/,https://new.conseil-recherche-innovation.net/articles/sur-les-docks-sur-lecole/,301,Article,importé publié,426,contenu importé — redirection vers la nouvelle URL
+/node/426/,https://new.conseil-recherche-innovation.net/articles/sur-les-docks-sur-lecole/,301,Article,importé publié,426,URL Drupal directe
+/actus/el-chorizo/,https://new.conseil-recherche-innovation.net/articles/el-chorizo/,301,Article,importé publié,427,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/427/,https://new.conseil-recherche-innovation.net/articles/el-chorizo/,301,Article,importé publié,427,URL Drupal directe
+/actus/comp%c3%a9tences-transversales/,https://new.conseil-recherche-innovation.net/articles/yes-me-a-la-mission-locale-du-velay/,301,Article,importé publié,428,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/un-parcours-dinsertion-exp%c3%a9rimental/,https://new.conseil-recherche-innovation.net/articles/yes-me-a-la-mission-locale-du-velay/,301,Article,importé publié,428,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/yes-me-%c3%a0-la-mission-locale-du-velay/,https://new.conseil-recherche-innovation.net/articles/yes-me-a-la-mission-locale-du-velay/,301,Article,importé publié,428,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/428/,https://new.conseil-recherche-innovation.net/articles/yes-me-a-la-mission-locale-du-velay/,301,Article,importé publié,428,URL Drupal directe
+/articles/esedi-acte-5/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-5-au-puy-en-velay/,301,Article,importé publié,429,contenu importé — redirection vers la nouvelle URL
+/articles/esedi-acte-5-au-puy-en-velay/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-5-au-puy-en-velay/,aucune,Article,importé publié,429,chemin conservé — aucune règle nécessaire
+/node/429/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-5-au-puy-en-velay/,301,Article,importé publié,429,URL Drupal directe
+/outils/apprendre-%c3%a0-apprendre/,https://new.conseil-recherche-innovation.net/outils/apprendre-a-apprendre/,301,Création,importé publié,430,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/430/,https://new.conseil-recherche-innovation.net/outils/apprendre-a-apprendre/,301,Création,importé publié,430,URL Drupal directe
+/actus/atelier-trashbot/,https://new.conseil-recherche-innovation.net/articles/atelier-trashbot/,301,Article,importé publié,431,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/431/,https://new.conseil-recherche-innovation.net/articles/atelier-trashbot/,301,Article,importé publié,431,URL Drupal directe
+/articles/esedi-acte-4/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-4-a-berlin/,301,Article,importé publié,432,contenu importé — redirection vers la nouvelle URL
+/articles/esedi-acte-4-%c3%a0-berlin/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-4-a-berlin/,301,Article,importé publié,432,contenu importé — redirection vers la nouvelle URL
+/node/432/,https://new.conseil-recherche-innovation.net/articles/esedi-acte-4-a-berlin/,301,Article,importé publié,432,URL Drupal directe
+/articles/ilovefs/,https://new.conseil-recherche-innovation.net/articles/ilovefs/,aucune,Article,importé publié,433,chemin conservé — aucune règle nécessaire
+/node/433/,https://new.conseil-recherche-innovation.net/articles/ilovefs/,301,Article,importé publié,433,URL Drupal directe
+/outils/utiliser-les-techniques-du-th%c3%a9%c3%a2tre-pour-enseigner-lespagnol/,https://new.conseil-recherche-innovation.net/outils/utiliser-les-techniques-du-theatre-pour-enseigner-lespagnol/,301,Création,importé publié,434,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/434/,https://new.conseil-recherche-innovation.net/outils/utiliser-les-techniques-du-theatre-pour-enseigner-lespagnol/,301,Création,importé publié,434,URL Drupal directe
+/projets/aequus/,https://new.conseil-recherche-innovation.net/projets/aequus/,aucune,Projet,importé publié,435,chemin conservé — aucune règle nécessaire
+/node/435/,https://new.conseil-recherche-innovation.net/projets/aequus/,301,Projet,importé publié,435,URL Drupal directe
+/projets/declicin/,https://new.conseil-recherche-innovation.net/projets/declicin/,aucune,Projet,importé publié,436,chemin conservé — aucune règle nécessaire
+/node/436/,https://new.conseil-recherche-innovation.net/projets/declicin/,301,Projet,importé publié,436,URL Drupal directe
+/projets/aide-%c3%a0-lorientation-professionnelle-par-la-photo/,https://new.conseil-recherche-innovation.net/projets/aide-a-lorientation-professionnelle-par-la-photo/,301,Projet,importé publié,437,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/437/,https://new.conseil-recherche-innovation.net/projets/aide-a-lorientation-professionnelle-par-la-photo/,301,Projet,importé publié,437,URL Drupal directe
+/projets/vip-vocational-training-prison/,https://new.conseil-recherche-innovation.net/projets/vip-vocational-training-prison/,aucune,Projet,importé publié,438,chemin conservé — aucune règle nécessaire
+/node/438/,https://new.conseil-recherche-innovation.net/projets/vip-vocational-training-prison/,301,Projet,importé publié,438,URL Drupal directe
+/projets/same/,https://new.conseil-recherche-innovation.net/projets/same-solutions-about-migrants-education/,301,Projet,importé publié,439,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/projets/same-solutions-about-migrants-education/,https://new.conseil-recherche-innovation.net/projets/same-solutions-about-migrants-education/,aucune,Projet,importé publié,439,chemin conservé — aucune règle nécessaire
+/node/439/,https://new.conseil-recherche-innovation.net/projets/same-solutions-about-migrants-education/,301,Projet,importé publié,439,URL Drupal directe
+/articles/la-fabrique-du-quotidien/,https://new.conseil-recherche-innovation.net/articles/ouverture-de-la-fabrique-du-quotidien/,301,Article,importé publié,440,contenu importé — redirection vers la nouvelle URL
+/articles/ouverture-de-la-fabrique-du-quotidien/,https://new.conseil-recherche-innovation.net/articles/ouverture-de-la-fabrique-du-quotidien/,aucune,Article,importé publié,440,chemin conservé — aucune règle nécessaire
+/node/440/,https://new.conseil-recherche-innovation.net/articles/ouverture-de-la-fabrique-du-quotidien/,301,Article,importé publié,440,URL Drupal directe
+/outils/pr%c3%a9venir-le-risque-de-burn-out-en-formation/,https://new.conseil-recherche-innovation.net/outils/prevenir-le-risque-de-burn-out-en-formation/,301,Création,importé publié,441,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/441/,https://new.conseil-recherche-innovation.net/outils/prevenir-le-risque-de-burn-out-en-formation/,301,Création,importé publié,441,URL Drupal directe
+/articles/parcours-dinsertion-exp%c3%a9rimental-%c3%a0-ivrea/,https://new.conseil-recherche-innovation.net/articles/parcours-dinsertion-experimental-a-ivrea/,301,Article,importé publié,442,contenu importé — redirection vers la nouvelle URL
+/node/442/,https://new.conseil-recherche-innovation.net/articles/parcours-dinsertion-experimental-a-ivrea/,301,Article,importé publié,442,URL Drupal directe
+/articles/les-cv-vid%c3%a9os-des-participants-%c3%a0-yes-me/,https://new.conseil-recherche-innovation.net/articles/les-cv-videos-des-participants-a-yes-me/,301,Article,importé publié,443,contenu importé — redirection vers la nouvelle URL
+/node/443/,https://new.conseil-recherche-innovation.net/articles/les-cv-videos-des-participants-a-yes-me/,301,Article,importé publié,443,URL Drupal directe
+/actus/noi-e-il-lavoro/,https://new.conseil-recherche-innovation.net/articles/noi-e-il-lavoro/,301,Article,importé publié,444,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/444/,https://new.conseil-recherche-innovation.net/articles/noi-e-il-lavoro/,301,Article,importé publié,444,URL Drupal directe
+/articles/choix-des-technologies-pour-les-outils-p%c3%a9dagogiques-sur-internet/,https://new.conseil-recherche-innovation.net/articles/choix-des-technologies-pour-les-outils-pedagogiques-sur-internet/,301,Article,importé publié,445,contenu importé — redirection vers la nouvelle URL
+/node/445/,https://new.conseil-recherche-innovation.net/articles/choix-des-technologies-pour-les-outils-pedagogiques-sur-internet/,301,Article,importé publié,445,URL Drupal directe
+/projets/belearning/,https://new.conseil-recherche-innovation.net/projets/belearning/,aucune,Projet,importé publié,447,chemin conservé — aucune règle nécessaire
+/node/447/,https://new.conseil-recherche-innovation.net/projets/belearning/,301,Projet,importé publié,447,URL Drupal directe
+/actus/invitation-au-barcamp-de-la-formation/,https://new.conseil-recherche-innovation.net/articles/invitation-au-barcamp-de-la-formation/,301,Article,importé publié,448,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/448/,https://new.conseil-recherche-innovation.net/articles/invitation-au-barcamp-de-la-formation/,301,Article,importé publié,448,URL Drupal directe
+/articles/linnovation-p%c3%a9dagogique-en-2013/,https://new.conseil-recherche-innovation.net/articles/linnovation-pedagogique-en-2013-et-en-carte-heuristique/,301,Article,importé publié,449,contenu importé — redirection vers la nouvelle URL
+/articles/linnovation-p%c3%a9dagogique-en-2013-et-en-carte-heuristique/,https://new.conseil-recherche-innovation.net/articles/linnovation-pedagogique-en-2013-et-en-carte-heuristique/,301,Article,importé publié,449,contenu importé — redirection vers la nouvelle URL
+/node/449/,https://new.conseil-recherche-innovation.net/articles/linnovation-pedagogique-en-2013-et-en-carte-heuristique/,301,Article,importé publié,449,URL Drupal directe
+/test-aequus/,https://new.conseil-recherche-innovation.net/articles/opportunites-de-developpement-et-lobbying/,301,Article,importé publié,450,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/aequus/test-aequus/,https://new.conseil-recherche-innovation.net/articles/opportunites-de-developpement-et-lobbying/,301,Article,importé publié,450,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/projets/aequus/test-aequus/,https://new.conseil-recherche-innovation.net/articles/opportunites-de-developpement-et-lobbying/,301,Article,importé publié,450,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/projets/aequus/opportunit%c3%a9s-de-d%c3%a9veloppement-et-lobbying/,https://new.conseil-recherche-innovation.net/articles/opportunites-de-developpement-et-lobbying/,301,Article,importé publié,450,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/450/,https://new.conseil-recherche-innovation.net/articles/opportunites-de-developpement-et-lobbying/,301,Article,importé publié,450,URL Drupal directe
+/actus/quest-ce-quun-fablab-comment-participer/,https://new.conseil-recherche-innovation.net/articles/quest-ce-quun-fablab-comment-participer/,301,Article,importé publié,451,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/451/,https://new.conseil-recherche-innovation.net/articles/quest-ce-quun-fablab-comment-participer/,301,Article,importé publié,451,URL Drupal directe
+/projets/jem/,https://new.conseil-recherche-innovation.net/projets/jem/,aucune,Projet,importé publié,452,chemin conservé — aucune règle nécessaire
+/node/452/,https://new.conseil-recherche-innovation.net/projets/jem/,301,Projet,importé publié,452,URL Drupal directe
+/projets/boost/,https://new.conseil-recherche-innovation.net/projets/boost/,aucune,Projet,importé publié,453,chemin conservé — aucune règle nécessaire
+/node/453/,https://new.conseil-recherche-innovation.net/projets/boost/,301,Projet,importé publié,453,URL Drupal directe
+/node/454/,https://new.conseil-recherche-innovation.net/outils/zoom2choose/,301,Création,importé publié,454,URL Drupal directe
+/articles/d%c3%a9veloppement-du-formalab/,https://new.conseil-recherche-innovation.net/articles/developpement-du-formalab/,301,Article,importé publié,455,contenu importé — redirection vers la nouvelle URL
+/node/455/,https://new.conseil-recherche-innovation.net/articles/developpement-du-formalab/,301,Article,importé publié,455,URL Drupal directe
+/outils/pr%c3%a9-d%c3%a9couverte-des-m%c3%a9tiers/,https://new.conseil-recherche-innovation.net/outils/guide-et-fiches-de-pre-decouverte-des-metiers/,301,Création,importé publié,456,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/outils/guide-et-fiches-de-pr%c3%a9-d%c3%a9couverte-des-m%c3%a9tiers/,https://new.conseil-recherche-innovation.net/outils/guide-et-fiches-de-pre-decouverte-des-metiers/,301,Création,importé publié,456,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/456/,https://new.conseil-recherche-innovation.net/outils/guide-et-fiches-de-pre-decouverte-des-metiers/,301,Création,importé publié,456,URL Drupal directe
+/outils/centre-de-ressources-pour-cr%c3%a9er-son-portfolio/,https://new.conseil-recherche-innovation.net/outils/centre-de-ressources-pour-creer-son-portfolio/,301,Création,importé publié,457,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/457/,https://new.conseil-recherche-innovation.net/outils/centre-de-ressources-pour-creer-son-portfolio/,301,Création,importé publié,457,URL Drupal directe
+/projets/aequus/doc/,https://new.conseil-recherche-innovation.net/articles/doc/,301,Article,importé publié,458,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/458/,https://new.conseil-recherche-innovation.net/articles/doc/,301,Article,importé publié,458,URL Drupal directe
+/projets/aequus/opportunit%c3%a9s-de-d%c3%a9veloppement-et-lobbying-0/,https://new.conseil-recherche-innovation.net/articles/opportunites-de-developpement-et-lobbying-0/,301,Article,importé publié,459,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/459/,https://new.conseil-recherche-innovation.net/articles/opportunites-de-developpement-et-lobbying-0/,301,Article,importé publié,459,URL Drupal directe
+/projets/aequus/marketing/,https://new.conseil-recherche-innovation.net/articles/marketing/,301,Article,importé publié,460,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/460/,https://new.conseil-recherche-innovation.net/articles/marketing/,301,Article,importé publié,460,URL Drupal directe
+/actus/formation-aequus/,https://new.conseil-recherche-innovation.net/articles/lentreprise-et-son-environnement/,301,Article,importé publié,461,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/lentreprise-et-son-environnement/,https://new.conseil-recherche-innovation.net/articles/lentreprise-et-son-environnement/,301,Article,importé publié,461,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/461/,https://new.conseil-recherche-innovation.net/articles/lentreprise-et-son-environnement/,301,Article,importé publié,461,URL Drupal directe
+/actus/sessions-aequus/,https://new.conseil-recherche-innovation.net/articles/connaissance-de-lentreprise-dans-son-environnement/,301,Article,importé publié,462,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/connaissance-de-lentreprise-dans-son-environnement/,https://new.conseil-recherche-innovation.net/articles/connaissance-de-lentreprise-dans-son-environnement/,301,Article,importé publié,462,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/462/,https://new.conseil-recherche-innovation.net/articles/connaissance-de-lentreprise-dans-son-environnement/,301,Article,importé publié,462,URL Drupal directe
+/actus/marketing-communication-commerce/,https://new.conseil-recherche-innovation.net/articles/marketing-communication-commerce/,301,Article,importé publié,463,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/463/,https://new.conseil-recherche-innovation.net/articles/marketing-communication-commerce/,301,Article,importé publié,463,URL Drupal directe
+/actus/marketing-communication-commerce-0/,https://new.conseil-recherche-innovation.net/articles/marketing-communication-commerce-0/,301,Article,importé publié,464,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/464/,https://new.conseil-recherche-innovation.net/articles/marketing-communication-commerce-0/,301,Article,importé publié,464,URL Drupal directe
+/articles/projet-dhorloge-arduino/,https://new.conseil-recherche-innovation.net/articles/projet-dhorloge-arduino/,aucune,Article,importé publié,465,chemin conservé — aucune règle nécessaire
+/node/465/,https://new.conseil-recherche-innovation.net/articles/projet-dhorloge-arduino/,301,Article,importé publié,465,URL Drupal directe
+/projets/voices-picture/,https://new.conseil-recherche-innovation.net/projets/voices-picture/,aucune,Projet,importé publié,466,chemin conservé — aucune règle nécessaire
+/node/466/,https://new.conseil-recherche-innovation.net/projets/voices-picture/,301,Projet,importé publié,466,URL Drupal directe
+/projets/aequus/pr%c3%a9parer-un-projet-de-marketing-utilisant-les-m%c3%a9dias-sociaux/,https://new.conseil-recherche-innovation.net/articles/preparer-un-projet-de-marketing-utilisant-les-medias-sociaux/,301,Article,importé publié,467,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/467/,https://new.conseil-recherche-innovation.net/articles/preparer-un-projet-de-marketing-utilisant-les-medias-sociaux/,301,Article,importé publié,467,URL Drupal directe
+/projets/aequus/mieux-utiliser-google/,https://new.conseil-recherche-innovation.net/articles/mieux-utiliser-google/,301,Article,importé publié,468,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/468/,https://new.conseil-recherche-innovation.net/articles/mieux-utiliser-google/,301,Article,importé publié,468,URL Drupal directe
+/projets/aequus/facebook-et-le-marketing/,https://new.conseil-recherche-innovation.net/articles/facebook-et-le-marketing/,301,Article,importé publié,469,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/469/,https://new.conseil-recherche-innovation.net/articles/facebook-et-le-marketing/,301,Article,importé publié,469,URL Drupal directe
+/projets/aequus/le-marketing-20-sur-les-r%c3%a9seaux-sociaux/,https://new.conseil-recherche-innovation.net/articles/le-marketing-20-sur-les-reseaux-sociaux/,301,Article,importé publié,470,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/470/,https://new.conseil-recherche-innovation.net/articles/le-marketing-20-sur-les-reseaux-sociaux/,301,Article,importé publié,470,URL Drupal directe
+/projets/job-club/,https://new.conseil-recherche-innovation.net/projets/job-club/,aucune,Projet,importé publié,471,chemin conservé — aucune règle nécessaire
+/node/471/,https://new.conseil-recherche-innovation.net/projets/job-club/,301,Projet,importé publié,471,URL Drupal directe
+/outils/le-guide-du-tuteur/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,472,contenu non publié — redirection vers l’archive
+/node/472/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,472,URL Drupal directe
+/actus/le-vieillissement-actif/,https://new.conseil-recherche-innovation.net/articles/un-questionnaire-pour-aborder-le-vieillissement-actif/,301,Article,importé publié,473,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/un-questionnaire-pour-mieux-connaitre-le-vieillissement-actif/,https://new.conseil-recherche-innovation.net/articles/un-questionnaire-pour-aborder-le-vieillissement-actif/,301,Article,importé publié,473,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/un-questionnaire-pour-aborder-le-vieillissement-actif/,https://new.conseil-recherche-innovation.net/articles/un-questionnaire-pour-aborder-le-vieillissement-actif/,301,Article,importé publié,473,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/473/,https://new.conseil-recherche-innovation.net/articles/un-questionnaire-pour-aborder-le-vieillissement-actif/,301,Article,importé publié,473,URL Drupal directe
+/actus/utilisation-des-r%c3%a9seaux-sociaux/,https://new.conseil-recherche-innovation.net/articles/utilisation-des-reseaux-sociaux-pour-le-marketing/,301,Article,importé publié,474,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/utilisation-des-r%c3%a9seaux-sociaux-pour-le-marketing/,https://new.conseil-recherche-innovation.net/articles/utilisation-des-reseaux-sociaux-pour-le-marketing/,301,Article,importé publié,474,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/474/,https://new.conseil-recherche-innovation.net/articles/utilisation-des-reseaux-sociaux-pour-le-marketing/,301,Article,importé publié,474,URL Drupal directe
+/actus/journ%c3%a9e-d%c3%a9change-sur-linsertion-professionnelle-des-migrants/,https://new.conseil-recherche-innovation.net/articles/journee-dechange-sur-linsertion-professionnelle-des-migrants/,301,Article,importé publié,475,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/475/,https://new.conseil-recherche-innovation.net/articles/journee-dechange-sur-linsertion-professionnelle-des-migrants/,301,Article,importé publié,475,URL Drupal directe
+/actus/logiciels-libres-et-r%c3%a9seaux-sociaux/,https://new.conseil-recherche-innovation.net/articles/logiciels-libres-et-reseaux-sociaux/,301,Article,importé publié,476,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/476/,https://new.conseil-recherche-innovation.net/articles/logiciels-libres-et-reseaux-sociaux/,301,Article,importé publié,476,URL Drupal directe
+/outils/m%c3%a9thode-belearning/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,477,contenu non publié — redirection vers l’archive
+/outils/methode-belearning/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,477,contenu non publié — redirection vers l’archive
+/node/477/,https://new.conseil-recherche-innovation.net/outils/,301,Création,brouillon,477,URL Drupal directe
+/projets/pps-fostering-active-ageing/,https://new.conseil-recherche-innovation.net/projets/pps-fostering-active-ageing/,aucune,Projet,importé publié,478,chemin conservé — aucune règle nécessaire
+/node/478/,https://new.conseil-recherche-innovation.net/projets/pps-fostering-active-ageing/,301,Projet,importé publié,478,URL Drupal directe
+/projets/jem/blog-jem/,https://new.conseil-recherche-innovation.net/articles/blog-jem/,301,Article,importé publié,480,ancien alias ou préfixe différent — 301 vers la nouvelle URL
+/node/480/,https://new.conseil-recherche-innovation.net/articles/blog-jem/,301,Article,importé publié,480,URL Drupal directe
+/actus/vieillir-en-restant-actif/,https://new.conseil-recherche-innovation.net/articles/se-former-pour-vieillir-en-restant-actif/,301,Article,importé publié,481,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/une-formation-de-facilitateurs/,https://new.conseil-recherche-innovation.net/articles/se-former-pour-vieillir-en-restant-actif/,301,Article,importé publié,481,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/actus/se-former-pour-vieillir-en-restant-actif/,https://new.conseil-recherche-innovation.net/articles/se-former-pour-vieillir-en-restant-actif/,301,Article,importé publié,481,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/481/,https://new.conseil-recherche-innovation.net/articles/se-former-pour-vieillir-en-restant-actif/,301,Article,importé publié,481,URL Drupal directe
+/projets/parlemploi/,https://new.conseil-recherche-innovation.net/projets/parlemploi/,aucune,Projet,importé publié,483,chemin conservé — aucune règle nécessaire
+/node/483/,https://new.conseil-recherche-innovation.net/projets/parlemploi/,301,Projet,importé publié,483,URL Drupal directe
+/outils/parlemploi/,https://new.conseil-recherche-innovation.net/outils/parlemploi/,aucune,Création,importé publié,484,chemin conservé — aucune règle nécessaire
+/node/484/,https://new.conseil-recherche-innovation.net/outils/parlemploi/,301,Création,importé publié,484,URL Drupal directe
+/actus/former-au-plus-pres-des-besoins/,https://new.conseil-recherche-innovation.net/articles/former-au-plus-pres-des-besoins/,301,Article,importé publié,485,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/485/,https://new.conseil-recherche-innovation.net/articles/former-au-plus-pres-des-besoins/,301,Article,importé publié,485,URL Drupal directe
+/articles/demo-de-loutil-boost/,https://new.conseil-recherche-innovation.net/articles/experimentation-boost/,301,Article,importé publié,486,contenu importé — redirection vers la nouvelle URL
+/articles/experimentation-boost/,https://new.conseil-recherche-innovation.net/articles/experimentation-boost/,aucune,Article,importé publié,486,chemin conservé — aucune règle nécessaire
+/node/486/,https://new.conseil-recherche-innovation.net/articles/experimentation-boost/,301,Article,importé publié,486,URL Drupal directe
+/actus/echange-sur-lacces-lemploi-des-primo-arrivants/,https://new.conseil-recherche-innovation.net/articles/echange-sur-lacces-lemploi-des-primo-arrivants/,301,Article,importé publié,487,actualité fusionnée dans Articles — redirection vers la nouvelle URL
+/node/487/,https://new.conseil-recherche-innovation.net/articles/echange-sur-lacces-lemploi-des-primo-arrivants/,301,Article,importé publié,487,URL Drupal directe
+/outils/ressources-pedagogiques-utilisant-la-photographie/,https://new.conseil-recherche-innovation.net/outils/ressources-pedagogiques-utilisant-la-photographie/,aucune,Création,importé publié,488,chemin conservé — aucune règle nécessaire
+/node/488/,https://new.conseil-recherche-innovation.net/outils/ressources-pedagogiques-utilisant-la-photographie/,301,Création,importé publié,488,URL Drupal directe
