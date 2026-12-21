@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.40 — 21 décembre 2026
+
+- En-tête mobile : sous 860 px, le logo est centré et agrandi (112 px de haut au maximum), le menu principal est disposé verticalement en pleine largeur avec des cibles tactiles d’au moins 44 px et le bouton d’action éventuel est centré. Le logo ne peut plus être glissé, sélectionné ni ouvert par appui long, ce qui fait disparaître l’affichage parasite de son chemin (URL de l’image).
+
 ## 1.7.39 — 21 décembre 2026
 
 - Partenaires : classement de l’annuaire par année de participation la plus récente, puis par ordre alphabétique. L’année retenue est l’année de fin la plus récente des projets liés (`2011-2013` → `2013`), stockée dans `_cri_partner_end_year`, recalculée à l’import, à l’enregistrement d’un projet et à la mise à jour du thème. Ajout du filtre « Année de participation », du badge année sur les cartes et de la ligne correspondante sur les fiches partenaires.

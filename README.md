@@ -2,13 +2,13 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI × Greta Auvergne.
 
-Version courante : **1.7.39** — voir CHANGELOG.md.
+Version courante : **1.7.40** — voir CHANGELOG.md.
 
 Le pied de page comporte une section « Navigation utile » en trois colonnes verticales : le menu ou les liens du site et « Accès rapide » à gauche, « Ailleurs sur le net... » au centre, et « Par thèmes » à droite (10 thèmes tirés aléatoirement à chaque affichage). Deux zones de widgets dans Apparence > Widgets — « Pied de page — Accès rapide » et « Pied de page — Par thèmes » — permettent de les personnaliser ; les liens suivent automatiquement les archives, les pages importées et le flux RSS. Le logo République française / Greta Auvergne, Agence 43 est affiché sur fond blanc dans le pied de page. Les articles sans image à la une reprennent automatiquement l’image à la une de leur projet lié. Les outils d’accessibilité s’ouvrent depuis un bouton flottant à l’icône fauteuil roulant, avec fermeture par Échap, bouton dédié ou clic extérieur. Un bandeau met en avant les productions pédagogiques du Greta Auvergne — Agence 43 sous « Outils et créations » sur l’accueil et en tête des résultats de recherche.
 
 ## Logo et icône
 
-Le logo complet est livré dans `assets/images/cri-logo.png` (fond transparent) et s’affiche par défaut dans l’en-tête si aucun logo personnalisé n’est choisi. La variante sans texte est déclinée en icône `assets/images/cri-icon-64.png` pour le favicon, avec les tailles 180 et 512 px ; le thème les utilise automatiquement si aucun site icon WordPress n’est défini. Le logo sert aussi d’image de partage par défaut en SEO.
+Le logo complet est livré dans `assets/images/cri-logo.png` (fond transparent) et s’affiche par défaut dans l’en-tête si aucun logo personnalisé n’est choisi. Sur mobile (largeur inférieure ou égale à 860 px), l’en-tête passe en colonne : le logo est centré et agrandi, le menu principal s’affiche verticalement avec des cibles tactiles pleine largeur, et le logo ne peut plus être glissé ni ouvert par appui long, ce qui empêche l’affichage de son chemin. La variante sans texte est déclinée en icône `assets/images/cri-icon-64.png` pour le favicon, avec les tailles 180 et 512 px ; le thème les utilise automatiquement si aucun site icon WordPress n’est défini. Le logo sert aussi d’image de partage par défaut en SEO.
 
 ## Bannière et parallaxe
 

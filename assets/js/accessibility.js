@@ -85,5 +85,10 @@
     if (!panel || panel.hidden || !widget) return;
     if (!widget.contains(event.target)) setPanelOpen(false, false);
   });
+  document.querySelectorAll('.site-branding .custom-logo-link').forEach(function (link) {
+    link.addEventListener('contextmenu', function (event) { event.preventDefault(); });
+    link.addEventListener('dragstart', function (event) { event.preventDefault(); });
+    link.addEventListener('selectstart', function (event) { event.preventDefault(); });
+  });
   applyAll();
 })();

@@ -58,13 +58,13 @@
 			if ( $cri_logo_id ) :
 				?>
 				<a class="custom-logo-link site-branding__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-					<?php echo wp_get_attachment_image( $cri_logo_id, 'full', false, array( 'class' => 'custom-logo', 'alt' => $cri_logo_alt ) ); ?>
+					<?php echo wp_get_attachment_image( $cri_logo_id, 'full', false, array( 'class' => 'custom-logo', 'alt' => $cri_logo_alt, 'draggable' => 'false' ) ); ?>
 				</a>
 			<?php elseif ( has_custom_logo() ) : ?>
 				<?php the_custom_logo(); ?>
 			<?php elseif ( file_exists( $cri_default_logo ) ) : ?>
 				<a class="custom-logo-link site-branding__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-					<img class="custom-logo" src="<?php echo esc_url( cri_default_logo_url() ); ?>" alt="<?php echo esc_attr( $cri_logo_alt ); ?>" width="<?php echo esc_attr( 186 ); ?>" height="<?php echo esc_attr( 116 ); ?>" decoding="async">
+					<img class="custom-logo" src="<?php echo esc_url( cri_default_logo_url() ); ?>" alt="<?php echo esc_attr( $cri_logo_alt ); ?>" width="<?php echo esc_attr( 186 ); ?>" height="<?php echo esc_attr( 116 ); ?>" decoding="async" draggable="false">
 				</a>
 			<?php endif; ?>
 			<div class="site-branding__text">
