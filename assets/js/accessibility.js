@@ -19,6 +19,10 @@
   var contrastButton = document.querySelector('[data-cri-contrast]');
   var linksButton = document.querySelector('[data-cri-links]');
   var motionButton = document.querySelector('[data-cri-motion]');
+  var widget = document.querySelector('[data-cri-a11y]');
+  var toggleButton = document.querySelector('.a11y-toggle');
+  var panel = document.getElementById('cri-a11y-panel');
+  var closeButton = document.querySelector('[data-cri-a11y-close]');
   function save() {
     try { window.localStorage.setItem(storageKey, JSON.stringify(state)); } catch (e) {}
   }
@@ -57,5 +61,29 @@
   if (contrastButton) contrastButton.addEventListener('click', function () { state.contrast = !state.contrast; applyAll(); save(); });
   if (linksButton) linksButton.addEventListener('click', function () { state.links = !state.links; applyAll(); save(); });
   if (motionButton) motionButton.addEventListener('click', function () { state.motion = !state.motion; applyAll(); save(); });
+  function setPanelOpen(open, returnFocus) {
+    if (!widget || !toggleButton || !panel) return;
+    panel.hidden = !open;
+    toggleButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+    widget.classList.toggle('is-open', open);
+    if (!open && returnFocus) toggleButton.focus();
+  }
+  if (toggleButton && panel) {
+    toggleButton.addEventListener('click', function () { setPanelOpen(panel.hidden, false); });
+  }
+  if (closeButton && panel) {
+    closeButton.addEventListener('click', function () { setPanelOpen(false, true); });
+  }
+  document.addEventListener('keydown', function (event) {
+    if (!panel || panel.hidden) return;
+    if (event.key === 'Escape' || event.key === 'Esc') {
+      event.preventDefault();
+      setPanelOpen(false, true);
+    }
+  });
+  document.addEventListener('click', function (event) {
+    if (!panel || panel.hidden || !widget) return;
+    if (!widget.contains(event.target)) setPanelOpen(false, false);
+  });
   applyAll();
 })();

@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.22 — 21 décembre 2026
+
+- Accessibilité : la barre supérieure est remplacée par un bouton flottant portant le pictogramme fauteuil roulant. Il ouvre un panneau accessible (taille du texte, contraste élevé, soulignement des liens, réduction des animations) avec fermeture par bouton, touche Échap ou clic extérieur.
+
 ## 1.7.21 — 21 décembre 2026
 
 - Accueil et page de recherche : ajout d’un bandeau mis en avant présentant les productions pédagogiques du Greta Auvergne — Agence 43, placé sous « Outils et créations » sur l’accueil et en tête des résultats de recherche.

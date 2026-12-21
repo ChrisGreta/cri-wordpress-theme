@@ -14,19 +14,35 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="a11y-bar" role="region" aria-label="Outils d’accessibilité">
-	<div class="wrap a11y-bar__inner">
-		<span class="a11y-bar__title">Accessibilité</span>
-		<div class="a11y-bar__group" role="group" aria-label="Taille du texte">
-			<button type="button" class="a11y-btn a11y-btn--icon" data-cri-text="down" aria-label="Réduire la taille du texte" title="Réduire la taille du texte">A−</button>
-			<output class="a11y-bar__value" data-cri-text-value aria-live="polite" aria-label="Taille du texte">100 %</output>
-			<button type="button" class="a11y-btn a11y-btn--icon" data-cri-text="up" aria-label="Agrandir la taille du texte" title="Agrandir la taille du texte">A+</button>
-			<button type="button" class="a11y-btn" data-cri-text="reset" title="Rétablir la taille du texte par défaut">Réinitialiser</button>
+<div class="a11y-widget" data-cri-a11y>
+	<button type="button" class="a11y-toggle" aria-expanded="false" aria-controls="cri-a11y-panel" aria-label="Outils d’accessibilité" title="Outils d’accessibilité">
+		<svg class="a11y-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+			<circle cx="13" cy="4.2" r="2" fill="currentColor"/>
+			<path d="M13 7v5.7h4l2.4 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+			<path d="M13 9.5h3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+			<circle cx="9.7" cy="16.4" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/>
+		</svg>
+	</button>
+	<div class="a11y-panel" id="cri-a11y-panel" role="region" aria-labelledby="cri-a11y-panel-title" hidden>
+		<div class="a11y-panel__head">
+			<p class="a11y-panel__title" id="cri-a11y-panel-title">Accessibilité</p>
+			<button type="button" class="a11y-close" data-cri-a11y-close aria-label="Fermer les outils d’accessibilité" title="Fermer"><span aria-hidden="true">×</span></button>
 		</div>
-		<span class="a11y-bar__sep" aria-hidden="true"></span>
-		<button type="button" class="a11y-btn" data-cri-contrast aria-pressed="false">Contraste élevé</button>
-		<button type="button" class="a11y-btn" data-cri-links aria-pressed="false">Souligner les liens</button>
-		<button type="button" class="a11y-btn" data-cri-motion aria-pressed="false">Réduire les animations</button>
+		<div class="a11y-panel__group" role="group" aria-labelledby="cri-a11y-size-title">
+			<p class="a11y-panel__label" id="cri-a11y-size-title">Taille du texte</p>
+			<div class="a11y-panel__row">
+				<button type="button" class="a11y-btn a11y-btn--icon" data-cri-text="down" aria-label="Réduire la taille du texte" title="Réduire la taille du texte">A−</button>
+				<output class="a11y-value" data-cri-text-value aria-live="polite" aria-label="Taille du texte">100 %</output>
+				<button type="button" class="a11y-btn a11y-btn--icon" data-cri-text="up" aria-label="Agrandir la taille du texte" title="Agrandir la taille du texte">A+</button>
+				<button type="button" class="a11y-btn a11y-btn--reset" data-cri-text="reset" title="Rétablir la taille du texte par défaut">Réinitialiser</button>
+			</div>
+		</div>
+		<div class="a11y-panel__group" role="group" aria-labelledby="cri-a11y-display-title">
+			<p class="a11y-panel__label" id="cri-a11y-display-title">Affichage</p>
+			<button type="button" class="a11y-btn a11y-btn--toggle" data-cri-contrast aria-pressed="false">Contraste élevé</button>
+			<button type="button" class="a11y-btn a11y-btn--toggle" data-cri-links aria-pressed="false">Souligner les liens</button>
+			<button type="button" class="a11y-btn a11y-btn--toggle" data-cri-motion aria-pressed="false">Réduire les animations</button>
+		</div>
 	</div>
 </div>
 <header class="site-header" role="banner">
