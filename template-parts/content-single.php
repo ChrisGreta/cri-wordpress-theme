@@ -54,13 +54,20 @@ if ( $cri_credit ) {
 }
 $cri_meta = array_filter( $cri_meta );
 ?>
+<?php $cri_has_thumb = has_post_thumbnail(); ?>
+<?php $cri_project_head = ( 'projet' === $cri_type && $cri_has_thumb ); ?>
 <article <?php post_class( 'wrap single-layout' ); ?>>
-	<header class="single-head">
-		<p class="eyebrow"><?php echo esc_html( cri_type_label( $cri_type ) ); ?></p>
-		<h1 class="single-title"><?php the_title(); ?></h1>
-		<?php if ( $cri_desc ) : ?><p class="lead"><?php echo esc_html( $cri_desc ); ?></p><?php endif; ?>
+	<header class="single-head<?php echo $cri_project_head ? ' single-head--project' : ''; ?>">
+		<div class="single-head__text">
+			<p class="eyebrow"><?php echo esc_html( cri_type_label( $cri_type ) ); ?></p>
+			<h1 class="single-title"><?php the_title(); ?></h1>
+			<?php if ( $cri_desc ) : ?><p class="lead"><?php echo esc_html( $cri_desc ); ?></p><?php endif; ?>
+		</div>
+		<?php if ( $cri_project_head ) : ?>
+			<figure class="single-head__media"><?php the_post_thumbnail( 'cri-hero' ); ?></figure>
+		<?php endif; ?>
 	</header>
-	<?php if ( has_post_thumbnail() ) : ?>
+	<?php if ( $cri_has_thumb && ! $cri_project_head ) : ?>
 		<figure class="single-media"><?php the_post_thumbnail( 'cri-hero' ); ?></figure>
 	<?php endif; ?>
 	<div class="single-grid">

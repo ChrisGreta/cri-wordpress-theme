@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.6 — 21 décembre 2026
+
+- Fiche projet : image mise en avant réduite et placée à droite du titre et du slogan, sur une grille 2/3 texte et 1/3 image.
+
 ## 1.7.5 — 21 décembre 2026
 
 - Projets : badges de statut et de période sur les cartes, avec filtres correspondants dans l’archive.
