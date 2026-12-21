@@ -120,6 +120,8 @@ html.cri-contrast .collab-profile__media{border:2px solid #000;box-shadow:none}
 .card__flag{position:absolute;top:.65rem;right:.65rem;z-index:2;display:inline-flex;padding:3px;background:var(--cri-paper);border:1px solid var(--cri-border);border-radius:4px;box-shadow:0 1px 4px rgba(60,12,24,.18);line-height:0;pointer-events:none}
 .card__flag .cri-flag{display:block;width:1.55rem;height:auto;border-radius:2px}
 .card--has-flag .card__body{padding-right:3.2rem}
+.card--partenaire .card__body{padding-top:.85rem}
+.card--partenaire .card__title{order:-1}
 .card__type{margin:0;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cri-red)}
 .card--projet .card__type{color:var(--cri-primary)}
 .card--partenaire .card__type{color:var(--cri-navy)}

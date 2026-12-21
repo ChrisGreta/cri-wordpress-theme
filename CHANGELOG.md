@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.55 — 22 décembre 2026
+
+- Cartes de partenaires : le titre passe sur la ligne du drapeau, à la même hauteur que celui-ci, et l’étiquette d’année ou de période de participation est placée juste en dessous. Le changement s’applique aux partenaires affichés sur les fiches projet comme dans l’annuaire.
+
 ## 1.7.54 — 22 décembre 2026
 
 - Fiche projet : suppression du bloc latéral « Projets ». La section « Ces projets pourraient vous intéresser également » affiche désormais quatre cartes de projets choisies aléatoirement parmi ceux qui partagent au moins un thème avec le projet consulté, à l’exclusion du projet courant.
