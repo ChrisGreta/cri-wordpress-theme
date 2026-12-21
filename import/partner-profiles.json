@@ -1,0 +1,1018 @@
+{
+  "generated": "2026-12-21",
+  "countries": {
+    "at": "Autriche",
+    "be": "Belgique",
+    "bg": "Bulgarie",
+    "by": "Biélorussie",
+    "ch": "Suisse",
+    "cy": "Chypre",
+    "cz": "Tchéquie",
+    "de": "Allemagne",
+    "dk": "Danemark",
+    "es": "Espagne",
+    "eu": "Europe",
+    "fi": "Finlande",
+    "fr": "France",
+    "gb": "Royaume-Uni",
+    "gr": "Grèce",
+    "hr": "Croatie",
+    "hu": "Hongrie",
+    "ie": "Irlande",
+    "it": "Italie",
+    "lt": "Lituanie",
+    "lu": "Luxembourg",
+    "lv": "Lettonie",
+    "nl": "Pays-Bas",
+    "no": "Norvège",
+    "pl": "Pologne",
+    "pt": "Portugal",
+    "ro": "Roumanie",
+    "se": "Suède",
+    "si": "Slovénie",
+    "tr": "Turquie",
+    "ua": "Ukraine",
+    "us": "États-Unis"
+  },
+  "partners": {
+    "1epal-k-achaias.ach.sch.gr": {
+      "country": "gr",
+      "description": "Cet établissement propose des formations en gestion, économie, informatique, électronique, mécanique et agriculture, associant enseignements théoriques, pratiques, apprentissage et programmes européens."
+    },
+    "1epal-patras.ach.sch.gr": {
+      "country": "gr",
+      "description": "Ce lycée professionnel propose des spécialités en informatique, architecture, génie électrique et mécanique, prépare aux examens nationaux et participe à Erasmus+."
+    },
+    "aformac.com": {
+      "country": "fr"
+    },
+    "ares.cb.it": {
+      "country": "it",
+      "description": "Cette organisation accompagne professionnels et entreprises par la conception, la formation, le coworking, la stratégie, le tourisme et l’organisation d’événements."
+    },
+    "up-vhs.ch": {
+      "country": "ch",
+      "description": "Cette organisation nationale, fondée en 1943, promeut la formation continue et l’éducation des adultes, propose des cours et anime des projets politiques et culturels."
+    },
+    "academyinternational.org.uk": {
+      "country": "gb"
+    },
+    "akep.eu": {
+      "country": "eu",
+      "description": "Cette organisation à but non lucratif promeut l’entrepreneuriat, les compétences professionnelles et l’employabilité, au moyen de projets, de formations et de programmes de mentorat."
+    },
+    "accionlaboral.com": {
+      "country": "es",
+      "description": "Cette organisation accompagne des publics vulnérables vers l’emploi grâce à la formation, à la prospection et au placement, et propose des formations professionnelles adaptées."
+    },
+    "achaiainstitute.wordpress.com": {
+      "country": "gr",
+      "description": "Cet institut organise des échanges de jeunes Erasmus+ axés sur l’inclusion sociale, la citoyenneté active et le dialogue interculturel."
+    },
+    "aformac.fr": {
+      "country": "fr",
+      "description": "Cette association propose des formations continues du CAP au bac+3 en commerce, numérique, santé et pédagogie, avec un accompagnement personnalisé et une aide au financement."
+    },
+    "agefos-pme-auvergne.com": {
+      "country": "fr"
+    },
+    "aniridia.it": {
+      "country": "it",
+      "description": "Cette association créée en 2003 soutient les personnes concernées par l’aniridie, en partageant des informations sur le diagnostic, les thérapies et la vie quotidienne."
+    },
+    "aniridi.no": {
+      "country": "no",
+      "description": "Cette organisation s’adresse aux personnes concernées par l’aniridie, notamment les syndromes WAGR et Gillespie, ainsi qu’à leurs familles, et relaie des ressources et des informations."
+    },
+    "aniridia.eu": {
+      "country": "eu",
+      "description": "Cette fédération soutient les personnes concernées par l’aniridie, facilite le partage d’informations et publie des recommandations européennes sur le diagnostic et les soins."
+    },
+    "hacibayram.edu.tr": {
+      "country": "tr",
+      "description": "Cette université présente ses structures administratives et académiques, ses services aux étudiants, ses coordonnées ainsi que ses actualités et événements."
+    },
+    "apid.to.it": {
+      "country": "it",
+      "description": "L’association met en avant l’entrepreneuriat féminin à travers des actualités, des événements et des portraits de femmes du monde des affaires."
+    },
+    "arbeitundleben.de": {
+      "country": "de",
+      "description": "L’organisation propose une éducation politique aux jeunes et aux adultes, encourage la participation sociale et mène des projets liés à l’inclusion professionnelle."
+    },
+    "es-es.facebook.com": {
+      "country": "es"
+    },
+    "gitanasfeministas.org": {
+      "country": "es",
+      "description": "L’association publie des communications sur les discriminations visant les Roms, mène des campagnes contre l’antitsiganisme et la lesbophobie, et dénonce les violences."
+    },
+    "albinismo.es": {
+      "country": "es",
+      "description": "L’association accompagne les personnes vivant avec l’albinisme et leurs familles, et organise des activités, des projets éducatifs et des actions de sensibilisation."
+    },
+    "asset-tec.gr": {
+      "country": "gr",
+      "description": "L’entreprise conseille les organisations, met en œuvre des projets nationaux et européens et participe à des réseaux internationaux de coopération."
+    },
+    "rc.comune.biella.it": {
+      "country": "it"
+    },
+    "activeheritage.eu": {
+      "country": "gr"
+    },
+    "foreningen-nydansker.dk": {
+      "country": "dk"
+    },
+    "cora.it": {
+      "country": "it",
+      "description": "Le site présente des cas opérationnels de recherche appliquée et donne accès à un espace réservé ainsi qu’à une page de contact."
+    },
+    "apssfp.it": {
+      "country": "it"
+    },
+    "amcv.org.pt": {
+      "country": "pt",
+      "description": "L’association mène une campagne contre les violences, propose des espaces d’information aux femmes et aux jeunes et offre une assistance par WhatsApp."
+    },
+    "ait.gr": {
+      "country": "gr"
+    },
+    "athenslifelonglearning.gr": {
+      "country": "gr",
+      "description": "L’institut développe des projets dans l’éducation, les droits humains, la transformation numérique et la durabilité, et participe à des réseaux européens."
+    },
+    "aulahispanica.com": {
+      "country": "es"
+    },
+    "avanzza.es": {
+      "country": "es"
+    },
+    "best.at": {
+      "country": "at",
+      "description": "Propose des formations professionnelles, des cours de perfectionnement et des programmes de développement personnel, ainsi que des certificats et programmes reconnus internationalement."
+    },
+    "telelernen.at": {
+      "country": "at"
+    },
+    "web.bdf.es": {
+      "country": "es"
+    },
+    "bsu.by": {
+      "country": "by"
+    },
+    "bbag-ev.de": {
+      "country": "de",
+      "description": "Cette organisation à but non lucratif propose des cours d’allemand, un accompagnement à l’intégration, des programmes éducatifs européens et des événements culturels."
+    },
+    "eurofortis.lv": {
+      "country": "lv"
+    },
+    "bucks.ac.uk": {
+      "country": "gb",
+      "description": "L’établissement propose des formations, des apprentissages et des services d’accompagnement étudiant, ainsi que des événements et activités sur ses campus."
+    },
+    "byweb.pt": {
+      "country": "pt",
+      "description": "Cette entreprise développe des logiciels en nuage pour les entreprises et propose des services d’assistance, de développement, d’administration et de gestion des stocks."
+    },
+    "p-consulting.gr": {
+      "country": "gr",
+      "description": "Cette équipe pluridisciplinaire conçoit des produits numériques et propose des services de développement web, d’identité de marque, d’apprentissage en ligne et de conseil."
+    },
+    "c3i.se": {
+      "country": "se"
+    },
+    "asceps.org": {
+      "country": "fr"
+    },
+    "cesep.be": {
+      "country": "be",
+      "description": "Cette association propose une éducation favorisant l’autonomie, l’esprit critique et la participation, ainsi que des formations en numérique, audiovisuel et intelligence artificielle."
+    },
+    "cidf43.fr": {
+      "country": "fr"
+    },
+    "justicia.gencat.cat": {
+      "country": "es",
+      "description": "Cette entreprise publique organise des formations et des emplois adaptés pour favoriser la réinsertion sociale et professionnelle des personnes incarcérées."
+    },
+    "cenfim.pt": {
+      "country": "pt",
+      "description": "Ce centre propose des formations professionnelles aux adultes, aux entreprises et aux jeunes, avec des parcours techniques et une double certification professionnelle et académique."
+    },
+    "csicy.com": {
+      "country": "cy",
+      "description": "Cette organisation développe des solutions aux enjeux sociaux, éducatifs et du marché, et mène des projets liés au bien-être et à l’innovation sociale."
+    },
+    "cetri.net": {
+      "country": "be",
+      "description": "Fournit des services de recherche et d’innovation pour aider les clients à relever leurs défis technologiques, notamment en agriculture, énergie, biotechnologies et robotique."
+    },
+    "centoform.it": {
+      "country": "it",
+      "description": "Depuis 2001, propose en Émilie-Romagne des formations pour particuliers et entreprises, notamment en apprentissage, intelligence artificielle et sécurité au travail."
+    },
+    "itc-europa.eu": {
+      "country": "eu"
+    },
+    "tcd.ie": {
+      "country": "ie"
+    },
+    "crmpa.it": {
+      "country": "it"
+    },
+    "anp.gov.ro": {
+      "country": "ro"
+    },
+    "cpj.pt": {
+      "country": "pt",
+      "description": "Développe des formations et activités éducatives favorisant la réinsertion, l’autonomie et l’expression des personnes détenues, ainsi que l’éducation des adultes en milieu local."
+    },
+    "cpiapadova.it": {
+      "country": "it",
+      "description": "Propose aux adultes et mineurs des cours d’italien et de culture italienne, ainsi qu’un enseignement de premier niveau préparant au certificat secondaire."
+    },
+    "san-viator.eus": {
+      "country": "es",
+      "description": "Présente des parcours éducatifs de la petite enfance à la formation professionnelle, ainsi que des ressources sur l’emploi et l’entrepreneuriat."
+    },
+    "centimfe.com": {
+      "country": "pt",
+      "description": "Centre d’innovation technologique à but non lucratif, accompagne la compétitivité industrielle par l’assistance technique, la recherche, le transfert technologique et la formation spécialisée."
+    },
+    "suertesvillar.org": {
+      "country": "es",
+      "description": "Présente des actualités sur une résidence, un logement et un centre de jour, ainsi que des actions éducatives destinées aux personnes ayant une déficience intellectuelle."
+    },
+    "cepcuenca.com": {
+      "country": "es"
+    },
+    "centroestero.org": {
+      "country": "it",
+      "description": "Accompagne l’internationalisation des entreprises par des formations, ateliers, rencontres commerciales et services de soutien aux PME dans leurs stratégies d’exportation."
+    },
+    "cfl.soderhamn.se": {
+      "country": "se"
+    },
+    "cciabn.ro": {
+      "country": "ro",
+      "description": "Représente les entreprises et leur offre des services de formation, d’arbitrage commercial, de conseil financier et d’information économique."
+    },
+    "citymined.org": {
+      "country": "be",
+      "description": "Ses projets explorent la solidarité et la coopération dans les quartiers urbains, ainsi que des approches expérimentales de l’engagement communautaire et de la vie durable."
+    },
+    "coldiretti.it": {
+      "country": "it"
+    },
+    "cecasbl.org": {
+      "country": "be",
+      "description": "Elle collabore à travers l’Europe à des projets financés par l’Union européenne, consacrés notamment à l’inclusion sociale, à la formation et à l’emploi."
+    },
+    "cantaldeveloppement.fr": {
+      "country": "fr"
+    },
+    "torino.confcooperative.it": {
+      "country": "it"
+    },
+    "conae.org": {
+      "country": "es"
+    },
+    "cece.es": {
+      "country": "es",
+      "description": "Son site présente Valorize, un projet Erasmus+ visant à reconnaître les compétences des migrants et à soutenir leur apprentissage, leur employabilité et leur mobilité professionnelle."
+    },
+    "consorzioprofessionali.it": {
+      "country": "it",
+      "description": "Le consortium présente ses instituts professionnels italiens, des séminaires sur leur rôle et des projets européens, dont Erasmus+ et VET Mobility."
+    },
+    "taf.lv": {
+      "country": "lv",
+      "description": "Association non gouvernementale fondée en 1998, elle réunit plus de vingt professionnels de l’éducation et des sciences et mène des projets d’inclusion et d’innovation éducative."
+    },
+    "cit.ie": {
+      "country": "ie",
+      "description": "L’établissement accompagne les étudiants grâce à des ressources, à la vie de campus, à une bibliothèque, à des clubs sportifs et à des événements."
+    },
+    "cradle4sdg.eu": {
+      "country": "eu",
+      "description": "Cette organisation d’éducation et d’innovation sociale propose des formations, de la recherche et de l’évaluation, et soutient des partenariats et la participation communautaire."
+    },
+    "mcw.gov.cy": {
+      "country": "cy"
+    },
+    "dhesolutions.co.uk": {
+      "country": "gb"
+    },
+    "deinde.pl": {
+      "country": "pl",
+      "description": "L’organisation mène des projets de recherche et de formation pour favoriser l’insertion professionnelle des adultes, notamment dans l’écologie, l’inclusion et l’enseignement professionnel."
+    },
+    "dis.strath.ac.uk": {
+      "country": "gb"
+    },
+    "diima.unisa.it": {
+      "country": "it"
+    },
+    "vhsktn.at": {
+      "country": "at",
+      "description": "Ce centre d’éducation des adultes propose des cours variés et soutient l’apprentissage tout au long de la vie, l’orientation professionnelle et les compétences numériques."
+    },
+    "dei.gr": {
+      "country": "gr",
+      "description": "L’entreprise propose des offres d’électricité, de gaz naturel et d’internet par fibre, ainsi que des outils numériques et des solutions énergétiques durables."
+    },
+    "filosofia.unina.it": {
+      "country": "it"
+    },
+    "documenta.es": {
+      "country": "es",
+      "description": "Institut européen à but non lucratif fondé en 1996, il mène des recherches sociales appliquées et des projets d’inclusion et de développement local durable."
+    },
+    "education.city.doncaster.ac.uk": {
+      "country": "gb"
+    },
+    "droitetdevoir.com": {
+      "country": "be",
+      "description": "L’association accompagne jeunes adultes et personnes immigrées vers l’insertion professionnelle par des formations, notamment numériques, et le reconditionnement de matériel informatique."
+    },
+    "dynameet.games": {
+      "country": "fr",
+      "description": "Organise des activités de cohésion d’équipe et des jeux d’évasion pour les entreprises, avec des offres personnalisables et une gestion logistique des événements."
+    },
+    "ef.duzce.edu.tr": {
+      "country": "tr"
+    },
+    "ecc.at": {
+      "country": "at"
+    },
+    "elearning-concepts.at": {
+      "country": "at"
+    },
+    "elta.gr": {
+      "country": "gr"
+    },
+    "emvio.gr": {
+      "country": "gr",
+      "description": "Cette association sans but lucratif mène des actions dans les domaines de la solidarité sociale, de la culture, de l’environnement et de la santé publique."
+    },
+    "eucnord.dk": {
+      "country": "dk",
+      "description": "Propose des formations professionnelles, notamment EUD, EUX, HHX et HTX, et intègre les 17 objectifs de développement durable à ses programmes."
+    },
+    "eastriding.gov.uk": {
+      "country": "gb",
+      "description": "Le conseil fournit des informations sur les services locaux, notamment l’aide sociale aux adultes, les possibilités d’apprentissage, le logement et les services aux familles."
+    },
+    "e2c-marseille.net": {
+      "country": "fr",
+      "description": "Accompagne les 16-25 ans sans emploi ou sans diplôme par une formation gratuite et un soutien à la recherche de stages."
+    },
+    "edexcel.org.uk": {
+      "country": "gb",
+      "description": "Propose des qualifications scolaires et professionnelles, notamment GCSE, A levels, NVQ et Functional Skills, ainsi que des ressources et formations pour les équipes éducatives."
+    },
+    "eife-l.org": {
+      "country": "eu"
+    },
+    "eef.org.uk": {
+      "country": "gb",
+      "description": "Représente les fabricants britanniques et leur propose conseils, assistance juridique, formations, accompagnement en ressources humaines et actions de représentation sectorielle."
+    },
+    "web.educastur.princast.es": {
+      "country": "es"
+    },
+    "esprominho.pt": {
+      "country": "pt",
+      "description": "Cette école de Braga propose des formations professionnelles et pour adultes, dont des cursus d’assistant en pharmacie, coiffure, marketing, mode et développement logiciel."
+    },
+    "euro-cordiale.lu": {
+      "country": "lu",
+      "description": "L’association conçoit des outils, organise des formations et mène des travaux de recherche, de diffusion et d’innovation pédagogique, avec adaptation en langues européennes."
+    },
+    "euroinformbg.com": {
+      "country": "bg",
+      "description": "Fournit les coordonnées d’Euroinform à Sofia, ainsi qu’un numéro de téléphone et des options linguistiques en bulgare et en anglais."
+    },
+    "eurocert.gr": {
+      "country": "gr",
+      "description": "Cet organisme de certification propose des certifications dans les secteurs de l’alimentation, de l’agriculture, de la santé et des services."
+    },
+    "elen.ngo": {
+      "country": "be",
+      "description": "Le réseau mène des campagnes pour les droits linguistiques et la revitalisation des langues minorisées, et publie des travaux sur leur promotion numérique."
+    },
+    "esi.es": {
+      "country": "es"
+    },
+    "kek-argo.gr": {
+      "country": "gr"
+    },
+    "evremathia.gr": {
+      "country": "gr"
+    },
+    "feceav.net": {
+      "country": "es"
+    },
+    "fete.ugt.org": {
+      "country": "es"
+    },
+    "facepa.org": {
+      "country": "es",
+      "description": "Cette fédération organise des activités d’alphabétisation des adultes, des rencontres communautaires et des projets européens, notamment autour de la formation des formateurs."
+    },
+    "femenp.com": {
+      "country": "fr"
+    },
+    "folkuniversitetet.se": {
+      "country": "se",
+      "description": "Cet organisme d’éducation des adultes, géré par cinq fondations liées à des universités, propose des cours de langues, des séjours d’études et des projets internationaux."
+    },
+    "islavici.ro": {
+      "country": "ro",
+      "description": "L’université propose des cursus de licence et de master en comptabilité, finance et informatique, ainsi que des initiatives de numérisation soutenues par l’Union européenne."
+    },
+    "cibervoluntarios.es": {
+      "country": "es",
+      "description": "Cette fondation promeut les compétences numériques par des formations gratuites et le bénévolat, et accompagne des publics confrontés aux inégalités d’accès aux technologies."
+    },
+    "euroed.ro": {
+      "country": "ro",
+      "description": "Cet établissement propose un enseignement préuniversitaire, des cours de langues et des formations professionnelles, ainsi que des initiatives éducatives et des projets européens."
+    },
+    "casadicarita.org": {
+      "country": "it",
+      "description": "L’organisme propose des formations professionnelles aux jeunes et aux adultes, des stages à l’étranger et des services destinés aux entreprises et administrations publiques."
+    },
+    "allo-tolerance.eu": {
+      "country": "eu"
+    },
+    "ffeuskadi.net": {
+      "country": "es"
+    },
+    "formatech.it": {
+      "country": "it"
+    },
+    "fase.net": {
+      "country": "es",
+      "description": "Cette organisation propose des formations en cuisine et dans d’autres secteurs, des cours en ligne ou en présentiel, ainsi que des services d’emploi et d’orientation."
+    },
+    "f-bb.de": {
+      "country": "de",
+      "description": "L’institut élabore des approches pour la formation professionnelle, l’inclusion et la transformation numérique, en coopération avec des entreprises, des établissements éducatifs et des organismes publics."
+    },
+    "uni-erlangen.de": {
+      "country": "de",
+      "description": "Université fondée en 1743, elle accueille plus de 40 000 étudiants et propose plus de 275 formations dans cinq facultés et plusieurs disciplines."
+    },
+    "fo-aarhus.dk": {
+      "country": "dk"
+    },
+    "enesad.fr": {
+      "country": "fr"
+    },
+    "cepaim.org": {
+      "country": "es",
+      "description": "Cette fondation agit pour une société inclusive, égalitaire et interculturelle, notamment par des projets d’intégration des migrants, de soutien et de lutte contre les discriminations."
+    },
+    "espacio-publico.com": {
+      "country": "es",
+      "description": "Cette fondation traite de démocratie locale et d’engagement citoyen, et défend les services publics, les espaces publics et les droits des citoyens."
+    },
+    "adeit.uv.es": {
+      "country": "es"
+    },
+    "lafec.org": {
+      "country": "es",
+      "description": "Cette fondation mène des activités de recherche, de stratégie et de communication pour contribuer à une transformation politique fondée sur la justice sociale."
+    },
+    "fundación por la europa de los ciudadanos": {
+      "country": "es"
+    },
+    "dafco.ac-reims.fr": {
+      "country": "fr"
+    },
+    "gip-fcip-auvergne.ac-clermont.fr": {
+      "country": "fr",
+      "description": "Organisme public établi en 2003, il soutient les politiques de formation et d’insertion professionnelle et accompagne des projets académiques à Clermont-Ferrand."
+    },
+    "gastroalianza.es": {
+      "country": "es",
+      "description": "Cette plateforme rassemble gastronomes, producteurs, chercheurs, chefs et consommateurs, et développe des projets de connaissances gastronomiques, d’alimentation durable et de formation culinaire."
+    },
+    "kunststoff-institut-luedenscheid.de": {
+      "country": "de",
+      "description": "Ce réseau relie plus de 400 partenaires de l’industrie des matières plastiques et propose des services de recherche, de formation, d’analyse de dommages et d’essais."
+    },
+    "generazionezero.org": {
+      "country": "it",
+      "description": "Le site présente des informations sur les financements publics, les initiatives de formation et des enjeux sociopolitiques, notamment les migrations et l’exploitation au travail."
+    },
+    "giovanimusulmani.it": {
+      "country": "it"
+    },
+    "grafia.cz": {
+      "country": "cz",
+      "description": "Cet organisme propose des formations professionnelles, des cours de tchèque, des services de marketing et d’édition, et aide les entreprises à recruter du personnel qualifié."
+    },
+    "greta.ac-clermont.fr": {
+      "country": "fr",
+      "description": "Cet organisme présente des formations recherchées, des possibilités de formation continue et des actualités liées aux carrières dans la santé, le social et l’industrie."
+    },
+    "velay.greta.fr": {
+      "country": "fr",
+      "description": "Cette agence propose des formations en audiovisuel, industrie, bâtiment, hôtellerie et action sociale, ainsi que des bilans de compétences et validations d’expérience."
+    },
+    "hello-charly.com": {
+      "country": "fr",
+      "description": "Application gratuite d’orientation, elle propose un test personnalisé et donne accès à plus de 3 000 formations et 850 descriptions de métiers."
+    },
+    "hochvier.org": {
+      "country": "de",
+      "description": "Association à but non lucratif, elle propose des activités éducatives extrascolaires aux jeunes et adultes, notamment sur la démocratie, les droits humains et l’interculturalité."
+    },
+    "ialmarche.it": {
+      "country": "it",
+      "description": "L’organisme propose des formations professionnelles gratuites ou payantes dans plusieurs villes, ainsi que des formations en sécurité et du conseil aux entreprises."
+    },
+    "icdc.se": {
+      "country": "se"
+    },
+    "portal.edu.gva.es": {
+      "country": "es",
+      "description": "Établissement scolaire, il propose des informations sur les validations de diplômes, l’emploi étudiant, les échanges Erasmus+ et des projets pédagogiques."
+    },
+    "isaacperal.net": {
+      "country": "es",
+      "description": "Établissement scolaire, il informe familles et élèves sur le calendrier, les résultats, les transports, les manuels et les admissions en formation nocturne ou à distance."
+    },
+    "politecnicocartagena.es": {
+      "country": "es",
+      "description": "Centre public d’enseignement, il propose des formations techniques dans plusieurs spécialités et collabore avec des entreprises, notamment par des programmes Erasmus+."
+    },
+    "ihk-projekt.de": {
+      "country": "de",
+      "description": "La société propose des formations professionnelles et continues, en présentiel ou en ligne, ainsi que des conseils de parcours et des projets régionaux et internationaux."
+    },
+    "new.incsmps.ro": {
+      "country": "ro",
+      "description": "Institut de recherche sur le travail, il participe à un projet étudiant les effets de la numérisation sur les inégalités professionnelles à un âge avancé."
+    },
+    "giustinofortunatonapoli.it": {
+      "country": "it"
+    },
+    "isg.pt": {
+      "country": "pt",
+      "description": "École de commerce fondée en 1978, elle propose des formations pluridisciplinaires adaptées aux besoins du marché et divers cursus de troisième cycle."
+    },
+    "issa.edu": {
+      "country": "es"
+    },
+    "e-itd.com": {
+      "country": "es",
+      "description": "Organisation engagée dans l’innovation, elle mène des recherches appliquées, conçoit des projets et organise des conférences sur les enjeux culturels, sociaux et numériques."
+    },
+    "iberika.de": {
+      "country": "de"
+    },
+    "ikasia.es": {
+      "country": "es"
+    },
+    "insitusocialclm.es": {
+      "country": "es"
+    },
+    "prisonsystems.eu": {
+      "country": "eu"
+    },
+    "inovaconsult.com": {
+      "country": "gb"
+    },
+    "iasa.kpi.ua": {
+      "country": "ua"
+    },
+    "ifi.com.es": {
+      "country": "es"
+    },
+    "integra.bg": {
+      "country": "bg"
+    },
+    "iha.help": {
+      "country": "gr"
+    },
+    "intercambio.info": {
+      "country": "gb"
+    },
+    "mk-edu.eu": {
+      "country": "eu"
+    },
+    "euronet.nl": {
+      "country": "nl"
+    },
+    "8marec.si": {
+      "country": "si"
+    },
+    "ww2.irradiare.com": {
+      "country": "pt"
+    },
+    "ifoa.it": {
+      "country": "it"
+    },
+    "irfip.it": {
+      "country": "it"
+    },
+    "ieu.edu.tr": {
+      "country": "tr"
+    },
+    "kekena.gr": {
+      "country": "gr"
+    },
+    "k3ylabs.com": {
+      "country": "fr"
+    },
+    "kaelearning.dk": {
+      "country": "dk"
+    },
+    "kek-elta.com": {
+      "country": "gr"
+    },
+    "khm.be": {
+      "country": "be"
+    },
+    "distance.ktu.lt": {
+      "country": "lt"
+    },
+    "keksbie.edu.gr": {
+      "country": "gr"
+    },
+    "kindersite.org": {
+      "country": "gb"
+    },
+    "ekami.fi": {
+      "country": "fi"
+    },
+    "kvhs-verden.de": {
+      "country": "de"
+    },
+    "alj.lu": {
+      "country": "lu"
+    },
+    "healthcare.ac.uk": {
+      "country": "gb"
+    },
+    "fu.no": {
+      "country": "no"
+    },
+    "svietimoprofsajunga.lt": {
+      "country": "lt"
+    },
+    "ynternetorg": {
+      "country": "ch"
+    },
+    "hesge.ch": {
+      "country": "ch"
+    },
+    "lalligaonline.org": {
+      "country": "es"
+    },
+    "caffelazzarelle.jimdo.com": {
+      "country": "it"
+    },
+    "en.scng.si": {
+      "country": "si"
+    },
+    "etterstad.vgs.no": {
+      "country": "no"
+    },
+    "leeantrade.fi": {
+      "country": "fi"
+    },
+    "lesvossolidarity.org": {
+      "country": "gr"
+    },
+    "lums.si": {
+      "country": "si"
+    },
+    "lu-ptuj.si": {
+      "country": "si"
+    },
+    "logicdis.gr": {
+      "country": "gr"
+    },
+    "mangfold.no": {
+      "country": "no"
+    },
+    "mscdn.edu.pl": {
+      "country": "pl"
+    },
+    "expandinghorizons.co.uk": {
+      "country": "gb"
+    },
+    "metodo estudios consultores": {
+      "country": "es"
+    },
+    "mindjumpers.com": {
+      "country": "dk"
+    },
+    "piemonte.indettaglio.it": {
+      "country": "it"
+    },
+    "ajmanresa.org": {
+      "country": "es"
+    },
+    "mugla.meb.gov.tr": {
+      "country": "tr"
+    },
+    "myknowledgemap.com": {
+      "country": "gb"
+    },
+    "metodogrupo.com": {
+      "country": "es"
+    },
+    "nea.gr": {
+      "country": "gr"
+    },
+    "nanopaint-tech.com": {
+      "country": "pt"
+    },
+    "ntua.gr": {
+      "country": "gr"
+    },
+    "newham.ac.uk": {
+      "country": "gb"
+    },
+    "nieuwland.nl": {
+      "country": "nl"
+    },
+    "noorderpoort.nl": {
+      "country": "nl"
+    },
+    "nordicdf.eu": {
+      "country": "eu"
+    },
+    "omnisumbria.it": {
+      "country": "it"
+    },
+    "hisdialresearch.org": {
+      "country": "cy"
+    },
+    "papcorp.gr": {
+      "country": "gr"
+    },
+    "pnt-grp.com": {
+      "country": "gr"
+    },
+    "europole.org": {
+      "country": "it"
+    },
+    "posta-romana.ro": {
+      "country": "ro"
+    },
+    "proandi.pt": {
+      "country": "pt"
+    },
+    "produsbn.ro": {
+      "country": "ro"
+    },
+    "provincia.napoli.it": {
+      "country": "it"
+    },
+    "rdprofilconsult.ro": {
+      "country": "ro"
+    },
+    "rkw.de": {
+      "country": "de"
+    },
+    "rkw-nrw.de": {
+      "country": "de"
+    },
+    "read-lab.eu": {
+      "country": "eu"
+    },
+    "educationandtraining.eu": {
+      "country": "eu"
+    },
+    "redtree.es": {
+      "country": "es"
+    },
+    "reshape.org": {
+      "country": "be"
+    },
+    "rwth-aachen.de": {
+      "country": "de"
+    },
+    "rosleaderpartnership.ie": {
+      "country": "ie"
+    },
+    "tiresias.org": {
+      "country": "gb"
+    },
+    "malaga.es": {
+      "country": "es"
+    },
+    "setinweb.it": {
+      "country": "it"
+    },
+    "sqlearn.gr": {
+      "country": "gr"
+    },
+    "sqlearn.com": {
+      "country": "gr"
+    },
+    "pedagogic.com": {
+      "country": "gr"
+    },
+    "szamalk.hu": {
+      "country": "hu"
+    },
+    "park.bntu.by": {
+      "country": "by"
+    },
+    "mimbg.org": {
+      "country": "bg"
+    },
+    "silsethconsulting.no": {
+      "country": "no"
+    },
+    "sinform.it": {
+      "country": "it"
+    },
+    "smallcodes.com": {
+      "country": "it"
+    },
+    "lpf.lt": {
+      "country": "lt"
+    },
+    "ssf.org.es": {
+      "country": "es"
+    },
+    "somatica-ms.com": {
+      "country": "it"
+    },
+    "somatica, materials & solutions": {
+      "country": "it"
+    },
+    "sih.lt": {
+      "country": "lt"
+    },
+    "minerva.nu": {
+      "country": "se"
+    },
+    "multiklaster.pl": {
+      "country": "pl"
+    },
+    "noesis.se": {
+      "country": "se"
+    },
+    "t-hap.com": {
+      "country": "cy"
+    },
+    "tisip.no": {
+      "country": "no"
+    },
+    "cut.ac.cy": {
+      "country": "cy"
+    },
+    "wshe.lodz.pl": {
+      "country": "pl"
+    },
+    "www-it.fmi.uni-sofia.bg": {
+      "country": "bg"
+    },
+    "blog.epitome.eu.com": {
+      "country": "gb"
+    },
+    "mrsconsultancy.com": {
+      "country": "gb"
+    },
+    "timelab.org": {
+      "country": "be"
+    },
+    "timsoft.ro": {
+      "country": "ro"
+    },
+    "tourismforall.org.uk": {
+      "country": "gb"
+    },
+    "thesigmanet.com": {
+      "country": "us"
+    },
+    "training2000.it": {
+      "country": "it"
+    },
+    "trainingvision.co.uk": {
+      "country": "gb"
+    },
+    "transform-network.net": {
+      "country": "eu"
+    },
+    "blog.transit.es": {
+      "country": "es"
+    },
+    "c-hm.com": {
+      "country": "at"
+    },
+    "ucitelji.hr": {
+      "country": "hr"
+    },
+    "lst.tfo.upm.es": {
+      "country": "es"
+    },
+    "usal.es": {
+      "country": "es"
+    },
+    "ubi.pt": {
+      "country": "pt"
+    },
+    "uminho.pt": {
+      "country": "pt"
+    },
+    "uib.es": {
+      "country": "es"
+    },
+    "ioe.ac.uk": {
+      "country": "gb"
+    },
+    "unisa.it": {
+      "country": "it"
+    },
+    "ugent.be": {
+      "country": "be"
+    },
+    "uv.es": {
+      "country": "es"
+    },
+    "hneu.edu.ua": {
+      "country": "ua"
+    },
+    "en.bntu.by": {
+      "country": "by"
+    },
+    "in.tntu.edu.ua": {
+      "country": "ua"
+    },
+    "upta.es": {
+      "country": "es"
+    },
+    "kristianstad.se": {
+      "country": "se"
+    },
+    "utena-on.lt": {
+      "country": "lt"
+    },
+    "ukkader.org.tr": {
+      "country": "tr"
+    },
+    "vhto.nl": {
+      "country": "nl"
+    },
+    "vox.no": {
+      "country": "no"
+    },
+    "vum.bg": {
+      "country": "bg"
+    },
+    "veleri.hr": {
+      "country": "hr"
+    },
+    "migration.cc": {
+      "country": "at"
+    },
+    "vhs-olching.de": {
+      "country": "de"
+    },
+    "vhs-cham.de": {
+      "country": "de"
+    },
+    "we-bridge.co.uk": {
+      "country": "gb"
+    },
+    "europewelcome.eu": {
+      "country": "eu"
+    },
+    "west-lothian.ac.uk": {
+      "country": "gb"
+    },
+    "wegre.org": {
+      "country": "gr"
+    },
+    "waes.ac.uk": {
+      "country": "gb"
+    },
+    "w4a.pt": {
+      "country": "pt"
+    },
+    "wrc-research.ie": {
+      "country": "ie"
+    },
+    "zarif.eu": {
+      "country": "eu"
+    },
+    "provincia.torino.it": {
+      "country": "it"
+    },
+    "iwd-gmbh.de": {
+      "country": "de"
+    }
+  }
+}

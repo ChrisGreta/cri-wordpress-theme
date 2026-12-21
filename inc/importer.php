@@ -829,6 +829,9 @@ function cri_import_run( $args = array() ) {
 										update_field( 'website', esc_url_raw( $url ), $part );
 								}
 						}
+						if ( function_exists( 'cri_partner_apply_profile' ) ) {
+								cri_partner_apply_profile( $part );
+						}
 						update_post_meta( $part, '_cri_import_batch', $batch );
 						$partner_ids[] = $part;
 				}
@@ -1309,6 +1312,9 @@ function cri_import_admin_page() {
 				} elseif ( 'seo' === $action ) {
 						$report = function_exists( 'cri_seo_sync_all' ) ? cri_seo_sync_all() : array();
 						$notice = '<p><strong>Métadonnées SEO générées.</strong></p><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre>';
+				} elseif ( 'partner_profiles' === $action ) {
+						$report = function_exists( 'cri_partner_apply_all_profiles' ) ? cri_partner_apply_all_profiles() : array();
+						$notice = '<p><strong>Profils des partenaires rechargés.</strong></p><p>' . esc_html( (int) ( $report['updated'] ?? 0 ) . ' fiche(s) mise(s) à jour sur ' . (int) ( $report['partners'] ?? 0 ) . ' partenaire(s) présent(s) ; ' . (int) ( $report['profiles'] ?? 0 ) . ' profils disponibles dans le thème.' ) . '</p><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre>';
 				} elseif ( 'purge_content' === $action ) {
 						$report = cri_import_purge_content();
 						$notice = '<p><strong>Contenus purgés — médias conservés.</strong></p><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre>';
@@ -1369,6 +1375,9 @@ function cri_import_admin_page() {
 		echo '<form method="post" style="margin-bottom:1em">';
 		wp_nonce_field( 'cri_import_action' );
 		echo '<input type="hidden" name="cri_action" value="seo"><button type="submit" class="button">Régénérer les métadonnées SEO</button> <span class="description">Titres, descriptions, Open Graph, X et mots-clés cibles dans les champs SEOPress. Les valeurs modifiées manuellement sont conservées.</span></form>';
+		echo '<form method="post" style="margin-bottom:1em">';
+		wp_nonce_field( 'cri_import_action' );
+		echo '<input type="hidden" name="cri_action" value="partner_profiles"><button type="submit" class="button">Recharger les profils des partenaires</button> <span class="description">Réapplique depuis import/partner-profiles.json les pays, drapeaux et présentations courtes, sans écraser une valeur déjà saisie. À utiliser après une purge ou un import, ou pour compléter les fiches existantes.</span></form>';
 		echo '<form method="post" onsubmit="return confirm(\'Supprimer tous les contenus, partenaires et termes importés, en conservant les médias et leurs correspondances ?\');" style="margin-bottom:1em">';
 		wp_nonce_field( 'cri_import_action' );
 		echo '<input type="hidden" name="cri_action" value="purge_content"><button type="submit" class="button button-link-delete">Purger les contenus (hors médias)</button> <span class="description">Supprime les posts, partenaires, termes et leurs correspondances, mais conserve les médias et la table de correspondance des attachments. À utiliser avant de relancer l’import depuis zéro.</span></form>';

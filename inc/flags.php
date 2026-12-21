@@ -31,6 +31,7 @@ function cri_normalize_country_code( $code ) {
 		$code = strtolower( trim( (string) $code ) );
 		$aliases = array(
 				'uk' => 'gb',
+				'sp' => 'es',
 				'el' => 'gr',
 				'allemagne' => 'de',
 				'espagne' => 'es',

@@ -5,9 +5,9 @@
  * @package cri-wordpress-theme
  */
 get_header();
-$cri_pays   = isset( $_GET['pays'] ) ? sanitize_title( wp_unslash( $_GET['pays'] ) ) : '';
-$cri_nature = isset( $_GET['nature'] ) ? sanitize_title( wp_unslash( $_GET['nature'] ) ) : '';
-$cri_search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
+$cri_pays   = isset( $_GET['pays'] ) && is_string( $_GET['pays'] ) ? sanitize_title( wp_unslash( $_GET['pays'] ) ) : '';
+$cri_nature = isset( $_GET['nature'] ) && is_string( $_GET['nature'] ) ? sanitize_title( wp_unslash( $_GET['nature'] ) ) : '';
+$cri_search = isset( $_GET['s'] ) && is_string( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
 $cri_paged  = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
 $cri_args   = array(
 		'post_type'      => 'partenaire',
@@ -31,40 +31,54 @@ if ( $cri_tax ) {
 		$cri_args['tax_query'] = $cri_tax;
 }
 $cri_query    = new WP_Query( $cri_args );
-$cri_pays_t   = get_terms( array( 'taxonomy' => 'pays', 'hide_empty' => true ) );
-$cri_nature_t = get_terms( array( 'taxonomy' => 'nature', 'hide_empty' => true ) );
+$cri_pays_t   = get_terms( array( 'taxonomy' => 'pays', 'hide_empty' => true, 'orderby' => 'name', 'order' => 'ASC' ) );
+$cri_nature_t = get_terms( array( 'taxonomy' => 'nature', 'hide_empty' => true, 'orderby' => 'name', 'order' => 'ASC' ) );
+$cri_has_pays = ! is_wp_error( $cri_pays_t ) && ! empty( $cri_pays_t );
+$cri_has_nature = ! is_wp_error( $cri_nature_t ) && ! empty( $cri_nature_t );
 $cri_base     = get_post_type_archive_link( 'partenaire' );
+$cri_intro    = 'Les organisations partenaires des projets du Conseil Recherche Innovation.';
+if ( $cri_has_pays && $cri_has_nature ) {
+		$cri_intro .= ' Filtrez par pays ou par nature.';
+} elseif ( $cri_has_pays ) {
+		$cri_intro .= ' Filtrez par pays ou recherchez un partenaire.';
+} else {
+		$cri_intro .= ' Recherchez un partenaire.';
+}
 ?>
 <div class="wrap page-layout">
 	<header class="page-head">
 		<p class="eyebrow">Annuaire</p>
 		<h1 class="page-title">Partenaires</h1>
-		<p class="lead">Les organisations partenaires des projets du Conseil Recherche Innovation. Filtrez par pays ou par nature.</p>
+		<p class="lead"><?php echo esc_html( $cri_intro ); ?></p>
 	</header>
 	<form class="partner-filters" role="search" aria-label="Filtrer les partenaires" method="get" action="<?php echo esc_url( $cri_base ); ?>">
-		<label for="cri-filter-pays">Pays
-			<select id="cri-filter-pays" name="pays">
-				<option value="">Tous les pays</option>
-				<?php if ( ! is_wp_error( $cri_pays_t ) ) : foreach ( $cri_pays_t as $cri_term ) : ?>
-					<option value="<?php echo esc_attr( $cri_term->slug ); ?>" <?php selected( $cri_pays, $cri_term->slug ); ?>><?php echo esc_html( $cri_term->name ); ?></option>
-				<?php endforeach; endif; ?>
-			</select>
-		</label>
-		<label for="cri-filter-nature">Nature
-			<select id="cri-filter-nature" name="nature">
-				<option value="">Toutes les natures</option>
-				<?php if ( ! is_wp_error( $cri_nature_t ) ) : foreach ( $cri_nature_t as $cri_term ) : ?>
-					<option value="<?php echo esc_attr( $cri_term->slug ); ?>" <?php selected( $cri_nature, $cri_term->slug ); ?>><?php echo esc_html( $cri_term->name ); ?></option>
-				<?php endforeach; endif; ?>
-			</select>
-		</label>
+		<?php if ( $cri_has_pays ) : ?>
+			<label for="cri-filter-pays">Pays
+				<select id="cri-filter-pays" name="pays">
+					<option value="">Tous les pays</option>
+					<?php foreach ( $cri_pays_t as $cri_term ) : ?>
+						<option value="<?php echo esc_attr( $cri_term->slug ); ?>" <?php selected( $cri_pays, $cri_term->slug ); ?>><?php echo esc_html( $cri_term->name ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+		<?php endif; ?>
+		<?php if ( $cri_has_nature ) : ?>
+			<label for="cri-filter-nature">Nature
+				<select id="cri-filter-nature" name="nature">
+					<option value="">Toutes les natures</option>
+					<?php foreach ( $cri_nature_t as $cri_term ) : ?>
+						<option value="<?php echo esc_attr( $cri_term->slug ); ?>" <?php selected( $cri_nature, $cri_term->slug ); ?>><?php echo esc_html( $cri_term->name ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+		<?php endif; ?>
 		<label for="cri-filter-search">Recherche
 			<input type="search" id="cri-filter-search" name="s" value="<?php echo esc_attr( $cri_search ); ?>" placeholder="Nom du partenaire">
 		</label>
 		<button class="btn" type="submit">Filtrer</button>
 		<?php if ( $cri_pays || $cri_nature || $cri_search ) : ?><a class="link-more" href="<?php echo esc_url( $cri_base ); ?>">Réinitialiser</a><?php endif; ?>
 	</form>
-	<p class="lead" role="status"><?php echo esc_html( $cri_query->found_posts ); ?> partenaire(s)</p>
+	<p class="lead" role="status" aria-atomic="true"><?php echo esc_html( number_format_i18n( $cri_query->found_posts ) . ' partenaire(s)' ); ?></p>
 	<?php if ( $cri_query->have_posts() ) : ?>
 		<div class="card-grid">
 			<?php while ( $cri_query->have_posts() ) : $cri_query->the_post(); ?>
@@ -79,6 +93,7 @@ $cri_base     = get_post_type_archive_link( 'partenaire' );
 						'current'   => $cri_paged,
 						'base'      => add_query_arg( array_merge( $cri_keep, array( 'paged' => '%#%' ) ), $cri_base ),
 						'format'    => '',
+						'add_args'  => false,
 						'prev_text' => '← Précédent',
 						'next_text' => 'Suivant →',
 				)

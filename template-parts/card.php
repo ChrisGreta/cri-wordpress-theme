@@ -13,20 +13,30 @@ if ( ! $cri_desc ) {
 if ( ! $cri_desc ) {
 		$cri_desc = wp_trim_words( wp_strip_all_tags( get_the_content() ), 26 );
 }
-$cri_flag = '';
+$cri_flag       = '';
+$cri_flag_label = '';
 if ( 'partenaire' === $cri_type ) {
-		$cri_pays_terms = get_the_terms( get_the_ID(), 'pays' );
-		if ( $cri_pays_terms && ! is_wp_error( $cri_pays_terms ) ) {
-				$cri_flag = cri_country_code_from_term( $cri_pays_terms[0] );
+		if ( function_exists( 'cri_partner_country_code' ) ) {
+				$cri_flag = cri_partner_country_code( get_the_ID() );
+		} else {
+				$cri_pays_terms = get_the_terms( get_the_ID(), 'pays' );
+				if ( $cri_pays_terms && ! is_wp_error( $cri_pays_terms ) ) {
+						$cri_flag = cri_country_code_from_term( $cri_pays_terms[0] );
+				}
+		}
+		if ( $cri_flag ) {
+				$cri_flag_label = function_exists( 'cri_partner_country_name' ) ? cri_partner_country_name( $cri_flag ) : strtoupper( $cri_flag );
 		}
 }
+$cri_card_classes = 'card card--' . $cri_type . ( $cri_flag ? ' card--has-flag' : '' );
 ?>
-<article <?php post_class( 'card card--' . $cri_type ); ?>>
+<article <?php post_class( $cri_card_classes ); ?>>
 	<a class="card__link" href="<?php the_permalink(); ?>">
 		<?php if ( has_post_thumbnail() ) : ?>
 			<div class="card__media"><?php the_post_thumbnail( 'cri-card', array( 'loading' => 'lazy' ) ); ?></div>
-		<?php elseif ( $cri_flag ) : ?>
-			<div class="card__media card__media--flag"><?php echo cri_flag_svg( $cri_flag, array( 'class' => 'cri-flag--card', 'label' => isset( $cri_pays_terms[0] ) ? sprintf( 'Pays : %s', $cri_pays_terms[0]->name ) : get_the_title() ) ); // phpcs:ignore ?></div>
+		<?php endif; ?>
+		<?php if ( $cri_flag ) : ?>
+			<span class="card__flag" title="<?php echo esc_attr( $cri_flag_label ); ?>"><?php echo cri_flag_svg( $cri_flag, array( 'class' => 'cri-flag--badge', 'label' => sprintf( 'Pays : %s', $cri_flag_label ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- SVG du paquet local. ?></span>
 		<?php endif; ?>
 		<div class="card__body">
 			<p class="card__type"><?php echo esc_html( cri_type_label( $cri_type ) ); ?></p>

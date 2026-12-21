@@ -1,5 +1,11 @@
 # Journal des versions — thème CRI
 
+## 1.7.1 — 21 décembre 2026
+
+- Partenaires : alimentation des pays à partir de l’ancienne liste Drupal (203 entrées avec code pays) et du ccTLD du site officiel, avec création des termes et rattachement automatique aux fiches existantes ou importées. Le sélecteur Pays n’est plus vide ; le sélecteur Nature reste masqué tant qu’aucune valeur n’existe dans la taxonomie.
+- Cartes Partenaires : petit drapeau SVG en haut à droite, rendu depuis le paquet local flag-icons déjà embarqué dans le thème, avec nom du pays accessible et marge du texte ajustée.
+- Présentations : ajout d’une description courte en français pour les partenaires dont le site a pu être lu, stockée dans description_courte sans écraser une saisie existante. Les profils sont conservés dans import/partner-profiles.json, hors de la base et donc épargnés par une purge. Ils sont appliqués à l’import, lors de la mise à jour du thème, et rechargeables à la demande par le bouton « Recharger les profils des partenaires » dans Apparence > Guide & import CRI.
+
 ## 1.7.0 — 21 décembre 2026
 
 - Archives Articles, Projets et Outils : ajout de filtres cumulables par thématique, co-financement (Projets) ou type de création (Outils), avec recherche par mot-clé, compteur de résultats, réinitialisation et conservation des filtres dans la pagination. Le rendu reprend la barre de filtres de l’annuaire des partenaires, avec des champs étiquetés et une zone de résultat annoncée aux lecteurs d’écran.

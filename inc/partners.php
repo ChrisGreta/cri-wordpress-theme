@@ -1,0 +1,250 @@
+<?php
+/**
+ * Profils des partenaires : pays, drapeau et présentation courte.
+ *
+ * Les données sont dans import/partner-profiles.json, indexées par nom d'hôte
+ * du site officiel du partenaire. Elles sont appliquées à l'import et lors
+ * d'une migration ponctuelle après mise à jour du thème, sans écraser une
+ * description ou un pays saisis à la main.
+ *
+ * @package cri-wordpress-theme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Charge les profils des partenaires depuis le paquet du thème.
+ *
+ * @return array{countries:array,partners:array}
+ */
+function cri_partner_profiles() {
+		static $profiles = null;
+		if ( null === $profiles ) {
+				$data = array();
+				$file = get_template_directory() . '/import/partner-profiles.json';
+				if ( is_readable( $file ) ) {
+						$raw = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+						if ( $raw ) {
+								$decoded = json_decode( $raw, true );
+								if ( is_array( $decoded ) ) {
+										$data = $decoded;
+								}
+						}
+				}
+				$profiles = array(
+						'countries' => isset( $data['countries'] ) && is_array( $data['countries'] ) ? $data['countries'] : array(),
+						'partners'  => isset( $data['partners'] ) && is_array( $data['partners'] ) ? $data['partners'] : array(),
+				);
+		}
+		return $profiles;
+}
+
+/**
+ * Normalise un hôte ou une URL en nom d'hôte sans www ni port.
+ *
+ * @param string $value URL ou nom d'hôte.
+ * @return string
+ */
+function cri_partner_normalize_host( $value ) {
+		$value = trim( (string) $value );
+		if ( '' === $value ) {
+				return '';
+		}
+		if ( preg_match( '#^[a-z][a-z0-9+.-]*://#i', $value ) ) {
+				$host = wp_parse_url( $value, PHP_URL_HOST );
+		} else {
+				$value = preg_replace( '#^www\.#i', '', $value );
+				$host  = strtok( $value, '/?# ' );
+		}
+		$host = strtolower( (string) $host );
+		$host = preg_replace( '/:\d+$/', '', $host );
+		return (string) preg_replace( '/^www\./', '', $host );
+}
+
+/**
+ * Nom français d'un code pays.
+ *
+ * @param string $code Code ISO.
+ * @return string
+ */
+function cri_partner_country_name( $code ) {
+		$code    = cri_normalize_country_code( $code );
+		$profiles = cri_partner_profiles();
+		if ( isset( $profiles['countries'][ $code ] ) ) {
+				return (string) $profiles['countries'][ $code ];
+		}
+		return strtoupper( $code );
+}
+
+/**
+ * Profil d'un partenaire à partir de son identifiant, de son hôte ou de son site.
+ *
+ * @param int $post_id Identifiant du partenaire.
+ * @return array
+ */
+function cri_partner_profile_for_post( $post_id ) {
+		$profiles = cri_partner_profiles();
+		$keys     = array();
+		$source   = (string) get_post_meta( $post_id, '_cri_source_key', true );
+		if ( '' !== $source ) {
+				$keys[] = strtolower( $source );
+				$keys[] = cri_partner_normalize_host( $source );
+		}
+		$site = (string) get_post_meta( $post_id, 'website', true );
+		if ( '' === $site ) {
+				$site = (string) get_post_meta( $post_id, 'site_web', true );
+		}
+		if ( '' !== $site ) {
+				$keys[] = cri_partner_normalize_host( $site );
+		}
+		foreach ( array_unique( array_filter( $keys ) ) as $key ) {
+				if ( isset( $profiles['partners'][ $key ] ) && is_array( $profiles['partners'][ $key ] ) ) {
+						return $profiles['partners'][ $key ];
+				}
+		}
+		return array();
+}
+
+/**
+ * Code pays à partir d'un hôte : profil documenté puis repli sur le ccTLD.
+ *
+ * @param string $host Nom d'hôte.
+ * @return string Code pays ou chaîne vide.
+ */
+function cri_partner_country_code_from_host( $host ) {
+		$host = cri_partner_normalize_host( $host );
+		if ( '' === $host ) {
+				return '';
+		}
+		$profiles = cri_partner_profiles();
+		if ( ! empty( $profiles['partners'][ $host ]['country'] ) ) {
+				return cri_normalize_country_code( $profiles['partners'][ $host ]['country'] );
+		}
+		$parts = explode( '.', $host );
+		$tld   = end( $parts );
+		$tld   = strtolower( (string) $tld );
+		$code  = cri_normalize_country_code( $tld );
+		$pack  = cri_flag_pack();
+		return isset( $pack[ $code ] ) ? $code : '';
+}
+
+/**
+ * Code pays d'un partenaire : terme pays prioritaire, puis profil ou site.
+ *
+ * @param int $post_id Identifiant du partenaire.
+ * @return string
+ */
+function cri_partner_country_code( $post_id ) {
+		$terms = get_the_terms( $post_id, 'pays' );
+		if ( $terms && ! is_wp_error( $terms ) ) {
+				$code = cri_country_code_from_term( $terms[0] );
+				if ( $code ) {
+						return $code;
+				}
+		}
+		$profile = cri_partner_profile_for_post( $post_id );
+		if ( ! empty( $profile['country'] ) ) {
+				return cri_normalize_country_code( $profile['country'] );
+		}
+		$site = (string) get_post_meta( $post_id, 'website', true );
+		if ( '' === $site ) {
+				$site = (string) get_post_meta( $post_id, 'site_web', true );
+		}
+		return cri_partner_country_code_from_host( cri_partner_normalize_host( $site ) );
+}
+
+/**
+ * Applique pays et présentation courte à un partenaire sans écraser l'existant.
+ *
+ * @param int $post_id Identifiant du partenaire.
+ * @return bool Vrai si une description a été ajoutée.
+ */
+function cri_partner_apply_profile( $post_id ) {
+		$post_id = (int) $post_id;
+		$profile = cri_partner_profile_for_post( $post_id );
+		if ( ! $profile ) {
+				return false;
+		}
+		$changed = false;
+		if ( ! empty( $profile['country'] ) ) {
+				$existing = wp_get_object_terms( $post_id, 'pays', array( 'fields' => 'ids' ) );
+				if ( empty( $existing ) && ! is_wp_error( $existing ) ) {
+						$code = cri_normalize_country_code( $profile['country'] );
+						$term = get_term_by( 'slug', $code, 'pays' );
+						$tid  = $term ? (int) $term->term_id : 0;
+						if ( ! $tid ) {
+								$new = wp_insert_term( cri_partner_country_name( $code ), 'pays', array( 'slug' => $code ) );
+								if ( ! is_wp_error( $new ) ) {
+										$tid = (int) $new['term_id'];
+								} else {
+										$term = get_term_by( 'slug', $code, 'pays' );
+										$tid  = $term ? (int) $term->term_id : 0;
+								}
+						}
+						if ( $tid ) {
+								$assigned = wp_set_object_terms( $post_id, array( $tid ), 'pays', false );
+								if ( ! is_wp_error( $assigned ) ) {
+										$changed = true;
+								}
+						}
+				}
+		}
+		if ( ! empty( $profile['description'] ) ) {
+				$desc = trim( wp_strip_all_tags( (string) $profile['description'] ) );
+				if ( '' !== $desc && '' === (string) get_post_meta( $post_id, 'description_courte', true ) ) {
+						update_post_meta( $post_id, 'description_courte', $desc );
+						if ( function_exists( 'update_field' ) ) {
+								update_field( 'description_courte', $desc, $post_id );
+						}
+						$changed = true;
+				}
+		}
+		return $changed;
+}
+
+/**
+ * Réapplique tous les profils aux fiches partenaires présentes.
+ *
+ * Utilisée par le bouton d'administration et par la migration après mise à jour.
+ * Les pays et descriptions déjà renseignés ne sont pas écrasés.
+ *
+ * @return array{profiles:int,partners:int,updated:int}
+ */
+function cri_partner_apply_all_profiles() {
+		$profiles = cri_partner_profiles();
+		$ids      = get_posts(
+				array(
+						'post_type'        => 'partenaire',
+						'post_status'      => 'any',
+						'numberposts'      => -1,
+						'fields'           => 'ids',
+						'no_found_rows'    => true,
+						'suppress_filters' => true,
+				)
+		);
+		$updated = 0;
+		foreach ( $ids as $id ) {
+				if ( cri_partner_apply_profile( (int) $id ) ) {
+						$updated++;
+				}
+		}
+		$version = defined( 'CRI_THEME_VERSION' ) ? CRI_THEME_VERSION : '1';
+		update_option( 'cri_partner_profiles_seeded', $version, false );
+		return array(
+				'profiles' => isset( $profiles['partners'] ) ? count( $profiles['partners'] ) : 0,
+				'partners' => count( $ids ),
+				'updated'  => $updated,
+		);
+}
+
+/**
+ * Migration ponctuelle : remplit les fiches existantes lors d'une mise à jour du thème.
+ */
+function cri_seed_partner_profiles() {
+		$version = defined( 'CRI_THEME_VERSION' ) ? CRI_THEME_VERSION : '1';
+		if ( get_option( 'cri_partner_profiles_seeded' ) === $version ) {
+				return;
+		}
+		cri_partner_apply_all_profiles();
+}
+add_action( 'init', 'cri_seed_partner_profiles', 25 );
