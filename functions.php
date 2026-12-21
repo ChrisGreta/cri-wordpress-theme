@@ -119,6 +119,9 @@ add_action(
 	function () {
 		wp_enqueue_style( 'cri-flags', get_template_directory_uri() . '/assets/css/flags.css', array(), CRI_THEME_VERSION );
 		wp_enqueue_style( 'cri-main', get_template_directory_uri() . '/assets/css/main.css', array( 'cri-flags' ), CRI_THEME_VERSION );
+		if ( is_front_page() ) {
+			wp_enqueue_script( 'cri-home-parallax', get_template_directory_uri() . '/assets/js/home-parallax.js', array(), CRI_THEME_VERSION, true );
+		}
 	}
 );
 

@@ -12,7 +12,7 @@ $cri_paged  = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page
 $cri_args   = array(
 		'post_type'      => 'partenaire',
 		'post_status'    => 'publish',
-		'posts_per_page' => 24,
+		'posts_per_page' => 12,
 		'paged'          => $cri_paged,
 		'orderby'        => 'title',
 		'order'          => 'ASC',
@@ -80,7 +80,7 @@ if ( $cri_has_pays && $cri_has_nature ) {
 	</form>
 	<p class="lead" role="status" aria-atomic="true"><?php echo esc_html( number_format_i18n( $cri_query->found_posts ) . ' partenaire(s)' ); ?></p>
 	<?php if ( $cri_query->have_posts() ) : ?>
-		<div class="card-grid">
+		<div class="card-grid card-grid--3">
 			<?php while ( $cri_query->have_posts() ) : $cri_query->the_post(); ?>
 				<?php get_template_part( 'template-parts/card', null, array( 'heading' => 'h2' ) ); ?>
 			<?php endwhile; ?>

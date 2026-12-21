@@ -1,5 +1,10 @@
 # Journal des versions — thème CRI
 
+## 1.7.15 — 21 décembre 2026
+
+- Accueil : illustration ajoutée à droite de la bannière, avec versions WebP responsives et texte alternatif, et léger parallaxe au défilement respectant `prefers-reduced-motion`.
+- Annuaire des partenaires : 12 cartes par page, présentées en grille de 3 colonnes sur ordinateur (4 rangées), 2 colonnes sur tablette et 1 colonne sur mobile.
+
 ## 1.7.14 — 21 décembre 2026
 
 - Accueil : dégradé de la bannière remplacé par un passage de l’orange CRI au bleu CRI du logo, avec voile sombre à gauche pour conserver les contrastes AA.
