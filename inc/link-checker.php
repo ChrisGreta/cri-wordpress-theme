@@ -326,6 +326,7 @@ function cri_link_checker_is_expired_domain_error( $error ) {
 		'no address associated',
 		'no such host',
 		'getaddrinfo',
+		'bad hostname',
 		'curl error 6',
 	);
 	$matched = false;

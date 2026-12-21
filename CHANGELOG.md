@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.46 — 21 décembre 2026
+
+- Vérificateur de liens : l’erreur « Bad hostname » est désormais reconnue comme un domaine introuvable ou expiré. Les liens concernés prennent le statut « Lien obsolète » et sont convertis en encart grisé sans hyperlien lors de la correction, comme les autres domaines expirés.
+
 ## 1.7.45 — 21 décembre 2026
 
 - Vérificateur de liens : ajout d’un export Excel `.xlsx` des corrections enregistrées, par type de contenu (Pages, Articles, Projets, Outils et créations, Partenaires, Collaborateurs) ou pour tous les types. La feuille « Corrections » indique le type, l’identifiant et le titre du contenu, son statut, la date, l’URL en erreur, le diagnostic initial, l’action corrective, la nouvelle URL et la source du lien. La feuille « Synthèse par type » récapitule le total des corrections, les contenus concernés, les médias Drupal récupérés, les redirections, les liens obsolètes et les autres corrections. Un export CSV de secours est produit si l’extension ZIP de PHP est indisponible.
