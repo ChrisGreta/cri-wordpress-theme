@@ -1,1 +1,71 @@
-PD9waHAKLyoqCiAqIENhcnRlIGRlIGNvbnRlbnUgZGFucyB1bmUgZ3JpbGxlLgogKgogKiBAcGFja2FnZSBjcmktd29yZHByZXNzLXRoZW1lCiAqLwokY3JpX3R5cGUgPSBnZXRfcG9zdF90eXBlKCk7CiRjcmlfaGVhZGluZyA9IGlzc2V0KCAkYXJnc1snaGVhZGluZyddICkgJiYgaW5fYXJyYXkoICRhcmdzWydoZWFkaW5nJ10sIGFycmF5KCAnaDInLCAnaDMnLCAnaDQnICksIHRydWUgKSA/ICRhcmdzWydoZWFkaW5nJ10gOiAnaDMnOwokY3JpX3Nob3dfZGVzYyA9ICEgaXNzZXQoICRhcmdzWydzaG93X2Rlc2MnXSApIHx8ICRhcmdzWydzaG93X2Rlc2MnXTsKJGNyaV9kZXNjID0gZ2V0X3Bvc3RfbWV0YSggZ2V0X3RoZV9JRCgpLCAnZGVzY3JpcHRpb25fY291cnRlJywgdHJ1ZSApOwppZiAoICEgJGNyaV9kZXNjICkgewoJCSRjcmlfZGVzYyA9IGdldF90aGVfZXhjZXJwdCgpOwp9CmlmICggISAkY3JpX2Rlc2MgKSB7CgkJJGNyaV9kZXNjID0gd3BfdHJpbV93b3Jkcyggd3Bfc3RyaXBfYWxsX3RhZ3MoIGdldF90aGVfY29udGVudCgpICksIDI2ICk7Cn0KJGNyaV9iYWRnZXMgPSBmdW5jdGlvbl9leGlzdHMoICdjcmlfY2FyZF9iYWRnZXMnICkgPyBjcmlfY2FyZF9iYWRnZXMoIGdldF90aGVfSUQoKSApIDogYXJyYXkoKTsKJGNyaV9mbGFnICAgICAgID0gJyc7CiRjcmlfZmxhZ19sYWJlbCA9ICcnOwokY3JpX2ZsYWdfaHRtbCAgPSAnJzsKaWYgKCAncGFydGVuYWlyZScgPT09ICRjcmlfdHlwZSApIHsKCQlpZiAoIGZ1bmN0aW9uX2V4aXN0cyggJ2NyaV9wYXJ0bmVyX2NvdW50cnlfY29kZScgKSApIHsKCQkJCSRjcmlfZmxhZyA9IGNyaV9wYXJ0bmVyX2NvdW50cnlfY29kZSggZ2V0X3RoZV9JRCgpICk7CgkJfSBlbHNlIHsKCQkJCSRjcmlfcGF5c190ZXJtcyA9IGdldF90aGVfdGVybXMoIGdldF90aGVfSUQoKSwgJ3BheXMnICk7CgkJCQlpZiAoICRjcmlfcGF5c190ZXJtcyAmJiAhIGlzX3dwX2Vycm9yKCAkY3JpX3BheXNfdGVybXMgKSApIHsKCQkJCQkJJGNyaV9mbGFnID0gY3JpX2NvdW50cnlfY29kZV9mcm9tX3Rlcm0oICRjcmlfcGF5c190ZXJtc1swXSApOwoJCQkJfQoJCX0KCQlpZiAoICRjcmlfZmxhZyApIHsKCQkJCSRjcmlfZmxhZ19sYWJlbCA9IGZ1bmN0aW9uX2V4aXN0cyggJ2NyaV9wYXJ0bmVyX2NvdW50cnlfbmFtZScgKSA/IGNyaV9wYXJ0bmVyX2NvdW50cnlfbmFtZSggJGNyaV9mbGFnICkgOiBzdHJ0b3VwcGVyKCAkY3JpX2ZsYWcgKTsKCQl9CgkJJGNyaV9mbGFnX2FsdCA9ICRjcmlfZmxhZ19sYWJlbCA/IHNwcmludGYoICdQYXlzIDogJXMnLCAkY3JpX2ZsYWdfbGFiZWwgKSA6ICdEcmFwZWF1IGR1IHBhcnRlbmFpcmUnOwoJCWlmICggZnVuY3Rpb25fZXhpc3RzKCAnY3JpX3BhcnRuZXJfZmxhZ19odG1sJyApICkgewoJCQkJJGNyaV9mbGFnX2h0bWwgPSBjcmlfcGFydG5lcl9mbGFnX2h0bWwoIGdldF90aGVfSUQoKSwgYXJyYXkoICdjbGFzcycgPT4gJ2NyaS1mbGFnLS1iYWRnZScsICdsYWJlbCcgPT4gJGNyaV9mbGFnX2FsdCApICk7CgkJfSBlbHNlaWYgKCAkY3JpX2ZsYWcgKSB7CgkJCQkkY3JpX2ZsYWdfaHRtbCA9IGNyaV9mbGFnX3N2ZyggJGNyaV9mbGFnLCBhcnJheSggJ2NsYXNzJyA9PiAnY3JpLWZsYWctLWJhZGdlJywgJ2xhYmVsJyA9PiAkY3JpX2ZsYWdfYWx0ICkgKTsKCQl9Cn0KJGNyaV9sb2dvX2h0bWwgPSAnJzsKaWYgKCAncGFydGVuYWlyZScgPT09ICRjcmlfdHlwZSAmJiBmdW5jdGlvbl9leGlzdHMoICdjcmlfcGFydG5lcl9sb2dvX2h0bWwnICkgKSB7CgkJJGNyaV9sb2dvX2h0bWwgPSBjcmlfcGFydG5lcl9sb2dvX2h0bWwoIGdldF90aGVfSUQoKSwgYXJyYXkoICdjbGFzcycgPT4gJ2NhcmRfX2xvZ28nICkgKTsKfQokY3JpX2NhcmRfY2xhc3NlcyA9ICdjYXJkIGNhcmQtLScgLiAkY3JpX3R5cGUgLiAoICRjcmlfZmxhZ19odG1sID8gJyBjYXJkLS1oYXMtZmxhZycgOiAnJyApIC4gKCAkY3JpX2xvZ29faHRtbCA/ICcgY2FyZC0taGFzLWxvZ28nIDogJycgKTsKPz4KPGFydGljbGUgPD9waHAgcG9zdF9jbGFzcyggJGNyaV9jYXJkX2NsYXNzZXMgKTsgPz4+Cgk8YSBjbGFzcz0iY2FyZF9fbGluayIgaHJlZj0iPD9waHAgdGhlX3Blcm1hbGluaygpOyA/PiI+CgkJPD9waHAgaWYgKCAkY3JpX2xvZ29faHRtbCApIDogPz4KCQkJPGRpdiBjbGFzcz0iY2FyZF9fbWVkaWEgY2FyZF9fbWVkaWEtLWxvZ28iPjw/cGhwIGVjaG8gJGNyaV9sb2dvX2h0bWw7IC8vIHBocGNzOmlnbm9yZSBXb3JkUHJlc3MuU2VjdXJpdHkuRXNjYXBlT3V0cHV0IC0tIExvZ28gQUNGIG91IGltYWdlIG1pc2UgZW4gYXZhbnQuID8+PC9kaXY+CgkJPD9waHAgZWxzZWlmICggaGFzX3Bvc3RfdGh1bWJuYWlsKCkgKSA6ID8+CgkJCTxkaXYgY2xhc3M9ImNhcmRfX21lZGlhIj48P3BocCB0aGVfcG9zdF90aHVtYm5haWwoICdjcmktY2FyZCcsIGFycmF5KCAnbG9hZGluZycgPT4gJ2xhenknICkgKTsgPz48L2Rpdj4KCQk8P3BocCBlbmRpZjsgPz4KCQk8P3BocCBpZiAoICRjcmlfZmxhZ19odG1sICkgOiA/PgoJCQk8c3BhbiBjbGFzcz0iY2FyZF9fZmxhZyIgdGl0bGU9Ijw/cGhwIGVjaG8gZXNjX2F0dHIoICRjcmlfZmxhZ19sYWJlbCA/ICRjcmlfZmxhZ19sYWJlbCA6ICdEcmFwZWF1IGR1IHBhcnRlbmFpcmUnICk7ID8+Ij48P3BocCBlY2hvICRjcmlfZmxhZ19odG1sOyAvLyBwaHBjczppZ25vcmUgV29yZFByZXNzLlNlY3VyaXR5LkVzY2FwZU91dHB1dCAtLSBTVkcgbG9jYWwgb3UgaW1hZ2UgZHUgY2hhbXAgQUNGLiA/Pjwvc3Bhbj4KCQk8P3BocCBlbmRpZjsgPz4KCQk8ZGl2IGNsYXNzPSJjYXJkX19ib2R5Ij4KCQkJPD9waHAgaWYgKCAncGFydGVuYWlyZScgIT09ICRjcmlfdHlwZSApIDogPz4KCQkJCTxwIGNsYXNzPSJjYXJkX190eXBlIj48P3BocCBlY2hvIGVzY19odG1sKCBjcmlfdHlwZV9sYWJlbCggJGNyaV90eXBlICkgKTsgPz48L3A+CgkJCTw/cGhwIGVuZGlmOyA/PgoJCQk8P3BocCBpZiAoICRjcmlfYmFkZ2VzICkgOiA/PgoJCQkJPHAgY2xhc3M9ImNhcmRfX21ldGEiPgoJCQkJCTw/cGhwIGZvcmVhY2ggKCAkY3JpX2JhZGdlcyBhcyAkY3JpX2JhZGdlICkgOiA/PgoJCQkJCQk8c3BhbiBjbGFzcz0iYmFkZ2UgPD9waHAgZWNobyBlc2NfYXR0ciggJGNyaV9iYWRnZVsnY2xhc3MnXSApOyA/PiI+PD9waHAgaWYgKCAhIGVtcHR5KCAkY3JpX2JhZGdlWydzciddICkgKSA6ID8+PHNwYW4gY2xhc3M9InNjcmVlbi1yZWFkZXItdGV4dCI+PD9waHAgZWNobyBlc2NfaHRtbCggJGNyaV9iYWRnZVsnc3InXSApOyA/Pjwvc3Bhbj48P3BocCBlbmRpZjsgPz48P3BocCBlY2hvIGVzY19odG1sKCAkY3JpX2JhZGdlWydsYWJlbCddICk7ID8+PC9zcGFuPgoJCQkJCTw/cGhwIGVuZGZvcmVhY2g7ID8+CgkJCQk8L3A+CgkJCTw/cGhwIGVuZGlmOyA/PgoJCQk8PD9waHAgZWNobyBlc2NfaHRtbCggJGNyaV9oZWFkaW5nICk7ID8+IGNsYXNzPSJjYXJkX190aXRsZSI+PD9waHAgdGhlX3RpdGxlKCk7ID8+PC88P3BocCBlY2hvIGVzY19odG1sKCAkY3JpX2hlYWRpbmcgKTsgPz4+CgkJCTw/cGhwIGlmICggJGNyaV9zaG93X2Rlc2MgJiYgJGNyaV9kZXNjICkgOiA/PjxwIGNsYXNzPSJjYXJkX19kZXNjIj48P3BocCBlY2hvIGVzY19odG1sKCB3cF90cmltX3dvcmRzKCAkY3JpX2Rlc2MsIDI4ICkgKTsgPz48L3A+PD9waHAgZW5kaWY7ID8+CgkJPC9kaXY+Cgk8L2E+CjwvYXJ0aWNsZT4K
+<?php
+/**
+ * Carte de contenu dans une grille.
+ *
+ * @package cri-wordpress-theme
+ */
+$cri_type = get_post_type();
+$cri_heading = isset( $args['heading'] ) && in_array( $args['heading'], array( 'h2', 'h3', 'h4' ), true ) ? $args['heading'] : 'h3';
+$cri_show_desc = ! isset( $args['show_desc'] ) || $args['show_desc'];
+$cri_desc = get_post_meta( get_the_ID(), 'description_courte', true );
+if ( ! $cri_desc ) {
+		$cri_desc = get_the_excerpt();
+}
+if ( ! $cri_desc ) {
+		$cri_desc = wp_trim_words( wp_strip_all_tags( get_the_content() ), 26 );
+}
+$cri_badges = function_exists( 'cri_card_badges' ) ? cri_card_badges( get_the_ID() ) : array();
+$cri_flag       = '';
+$cri_flag_label = '';
+$cri_flag_html  = '';
+if ( 'partenaire' === $cri_type ) {
+		if ( function_exists( 'cri_partner_country_code' ) ) {
+				$cri_flag = cri_partner_country_code( get_the_ID() );
+		} else {
+				$cri_pays_terms = get_the_terms( get_the_ID(), 'pays' );
+				if ( $cri_pays_terms && ! is_wp_error( $cri_pays_terms ) ) {
+						$cri_flag = cri_country_code_from_term( $cri_pays_terms[0] );
+				}
+		}
+		if ( $cri_flag ) {
+				$cri_flag_label = function_exists( 'cri_partner_country_name' ) ? cri_partner_country_name( $cri_flag ) : strtoupper( $cri_flag );
+		}
+		$cri_flag_alt = $cri_flag_label ? sprintf( 'Pays : %s', $cri_flag_label ) : 'Drapeau du partenaire';
+		if ( function_exists( 'cri_partner_flag_html' ) ) {
+				$cri_flag_html = cri_partner_flag_html( get_the_ID(), array( 'class' => 'cri-flag--badge', 'label' => $cri_flag_alt ) );
+		} elseif ( $cri_flag ) {
+				$cri_flag_html = cri_flag_svg( $cri_flag, array( 'class' => 'cri-flag--badge', 'label' => $cri_flag_alt ) );
+		}
+}
+$cri_logo_html = '';
+if ( 'partenaire' === $cri_type && function_exists( 'cri_partner_logo_html' ) ) {
+		$cri_logo_html = cri_partner_logo_html( get_the_ID(), array( 'class' => 'card__logo' ) );
+}
+$cri_card_classes = 'card card--' . $cri_type . ( $cri_flag_html ? ' card--has-flag' : '' ) . ( $cri_logo_html ? ' card--has-logo' : '' );
+?>
+<article <?php post_class( $cri_card_classes ); ?>>
+	<a class="card__link" href="<?php the_permalink(); ?>">
+		<?php if ( $cri_logo_html ) : ?>
+			<div class="card__media card__media--logo"><?php echo $cri_logo_html; // phpcs:ignore WordPress.Security.EscapeOutput -- Logo ACF ou image mise en avant. ?></div>
+		<?php elseif ( has_post_thumbnail() ) : ?>
+			<div class="card__media"><?php the_post_thumbnail( 'cri-card', array( 'loading' => 'lazy' ) ); ?></div>
+		<?php endif; ?>
+		<?php if ( $cri_flag_html ) : ?>
+			<span class="card__flag" title="<?php echo esc_attr( $cri_flag_label ? $cri_flag_label : 'Drapeau du partenaire' ); ?>"><?php echo $cri_flag_html; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG local ou image du champ ACF. ?></span>
+		<?php endif; ?>
+		<div class="card__body">
+			<?php if ( 'partenaire' !== $cri_type ) : ?>
+				<p class="card__type"><?php echo esc_html( cri_type_label( $cri_type ) ); ?></p>
+			<?php endif; ?>
+			<?php if ( $cri_badges ) : ?>
+				<p class="card__meta">
+					<?php foreach ( $cri_badges as $cri_badge ) : ?>
+						<span class="badge <?php echo esc_attr( $cri_badge['class'] ); ?>"><?php if ( ! empty( $cri_badge['sr'] ) ) : ?><span class="screen-reader-text"><?php echo esc_html( $cri_badge['sr'] ); ?></span><?php endif; ?><?php echo esc_html( $cri_badge['label'] ); ?></span>
+					<?php endforeach; ?>
+				</p>
+			<?php endif; ?>
+			<<?php echo esc_html( $cri_heading ); ?> class="card__title"><?php the_title(); ?></<?php echo esc_html( $cri_heading ); ?>>
+			<?php if ( $cri_show_desc && $cri_desc ) : ?><p class="card__desc"><?php echo esc_html( wp_trim_words( $cri_desc, 28 ) ); ?></p><?php endif; ?>
+		</div>
+	</a>
+</article>
