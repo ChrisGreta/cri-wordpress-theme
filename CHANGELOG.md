@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.43 — 21 décembre 2026
+
+- Vérificateur de liens : lorsqu’un lien aboutit à une erreur HTTP 404, la racine du site d’origine est testée (schéma, hôte et port, avec « / »). Si elle répond correctement, le lien est traité comme une redirection vers cette racine et remplacé automatiquement lors de la correction. Exemple : `http://www.fo-aarhus.dk/fo-aarhus/om-fo-aarhus/in-english/` est remplacé par `http://www.fo-aarhus.dk/`.
+
 ## 1.7.42 — 21 décembre 2026
 
 - Vérificateur de liens : un délai de réponse dépassé (cURL 28) n’est plus signalé comme un lien cassé. Le délai passe de 6 à 12 secondes et, en cas de temporisation, la requête est relancée une fois avec 20 secondes. Si le serveur ne répond toujours pas, le lien et le contenu prennent le statut distinct « Délai dépassé », avec un filtre et un compteur dédiés, sans compter dans les liens à vérifier. Les anciens résultats concernés sont reclassés automatiquement à la mise à jour et revérifiés en arrière-plan.

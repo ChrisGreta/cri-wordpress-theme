@@ -367,6 +367,52 @@ function cri_link_checker_is_timeout_error( $error ) {
 }
 
 /**
+ * Racine d'un site à partir d'une URL : schéma, hôte, port éventuel et « / ».
+ *
+ * @param string $url URL d'origine.
+ * @return string Racine, ou chaîne vide.
+ */
+function cri_link_checker_site_root_url( $url ) {
+	$parts = wp_parse_url( (string) $url );
+	if ( ! is_array( $parts ) || empty( $parts['scheme'] ) || empty( $parts['host'] ) ) {
+		return '';
+	}
+	$scheme = strtolower( (string) $parts['scheme'] );
+	if ( ! in_array( $scheme, array( 'http', 'https' ), true ) ) {
+		return '';
+	}
+	$root = $scheme . '://' . strtolower( (string) $parts['host'] );
+	if ( ! empty( $parts['port'] ) ) {
+		$root .= ':' . (int) $parts['port'];
+	}
+	return $root . '/';
+}
+
+/**
+ * Vérifie que la racine d'un site répond correctement, redirections comprises.
+ *
+ * @param string $root Racine à tester.
+ * @param array  $args Paramètres de requête du vérificateur.
+ * @return bool
+ */
+function cri_link_checker_root_is_reachable( $root, $args = array() ) {
+	if ( '' === (string) $root ) {
+		return false;
+	}
+	$root_args                = is_array( $args ) ? $args : array();
+	$root_args['redirection'] = 5;
+	if ( empty( $root_args['timeout'] ) ) {
+		$root_args['timeout'] = 12;
+	}
+	$response = wp_remote_get( $root, $root_args );
+	if ( is_wp_error( $response ) ) {
+		return false;
+	}
+	$code = (int) wp_remote_retrieve_response_code( $response );
+	return $code >= 200 && $code < 400;
+}
+
+/**
  * Vérifie une URL, suit les redirections et renvoie l'URL finale si elle répond.
  *
  * @param string $raw     URL d'origine.
@@ -463,6 +509,17 @@ function cri_link_checker_check_url( $raw, $post_id = 0 ) {
 				return array( 'status' => 'redirect', 'code' => $first_code, 'error' => '', 'final_url' => $final );
 			}
 			return array( 'status' => 'ok', 'code' => $code, 'error' => '', 'final_url' => '' );
+		}
+		if ( 404 === $code ) {
+			$root = cri_link_checker_site_root_url( $target );
+			if ( $root && $root !== $target && cri_link_checker_root_is_reachable( $root, $args ) ) {
+				return array(
+					'status'    => 'redirect',
+					'code'      => $first_code ? $first_code : $code,
+					'error'     => '',
+					'final_url' => $root,
+				);
+			}
 		}
 		$message = wp_remote_retrieve_response_message( $response );
 		$error   = 'HTTP ' . $code . ( $message ? ' ' . $message : '' );
