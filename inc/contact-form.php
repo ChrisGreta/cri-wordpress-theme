@@ -24,9 +24,9 @@ function cri_contact_recipient() {
 function cri_contact_address_lines() {
 	return array(
 		'CRI — Greta Auvergne',
-		'Lycée Lafayette',
-		'21 boulevard Robert Schuman',
-		'63000 Clermont-Ferrand',
+		'Agence 43',
+		'27, Boulevard du Président Bertrand',
+		'43003 Le Puy-en-Velay Cedex',
 	);
 }
 
@@ -48,6 +48,34 @@ function cri_is_contact_page( $post_id = 0 ) {
 }
 
 /**
+ * URL de la page Contact publiée, avec repli sur /contact/.
+ *
+ * @return string
+ */
+function cri_contact_page_url() {
+	$page = get_page_by_path( 'contact' );
+	if ( $page instanceof WP_Post && 'publish' === $page->post_status ) {
+		return (string) get_permalink( $page );
+	}
+	$query = new WP_Query(
+		array(
+			'post_type'        => 'page',
+			'post_status'      => 'publish',
+			'posts_per_page'   => 1,
+			'fields'           => 'ids',
+			'meta_key'         => '_cri_source_nid',
+			'meta_value'       => '76',
+			'no_found_rows'    => true,
+			'suppress_filters' => true,
+		)
+	);
+	if ( ! empty( $query->posts ) ) {
+		return (string) get_permalink( (int) $query->posts[0] );
+	}
+	return home_url( '/contact/' );
+}
+
+/**
  * Force le gabarit page-contact.php pour la page Contact importée.
  *
  * @param string $template Gabarit choisi par WordPress.
@@ -63,6 +91,25 @@ function cri_contact_template_include( $template ) {
 	return $template;
 }
 add_filter( 'template_include', 'cri_contact_template_include' );
+
+/**
+ * Redirige les anciennes adresses de la page « Venir au CRI » vers Contact.
+ *
+ * @return void
+ */
+function cri_legacy_contact_redirects() {
+	if ( is_admin() || wp_doing_ajax() ) {
+		return;
+	}
+	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+	$path = trim( (string) wp_parse_url( $uri, PHP_URL_PATH ), '/' );
+	$legacy = array( 'venir-au-cri', 'venir-au-puy', 'venir-au-puy-en-velay', 'pages/venir-au-cri', 'node/77' );
+	if ( in_array( $path, $legacy, true ) ) {
+		wp_safe_redirect( cri_contact_page_url(), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'cri_legacy_contact_redirects', 1 );
 
 /**
  * Longueur d'une chaîne en caractères lorsque mbstring est disponible.

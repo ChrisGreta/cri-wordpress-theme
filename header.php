@@ -14,6 +14,21 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main">Aller au contenu</a>
+<div class="a11y-bar" role="region" aria-label="Outils d’accessibilité">
+	<div class="wrap a11y-bar__inner">
+		<span class="a11y-bar__title">Accessibilité</span>
+		<div class="a11y-bar__group" role="group" aria-label="Taille du texte">
+			<button type="button" class="a11y-btn a11y-btn--icon" data-cri-text="down" aria-label="Réduire la taille du texte" title="Réduire la taille du texte">A−</button>
+			<output class="a11y-bar__value" data-cri-text-value aria-live="polite" aria-label="Taille du texte">100 %</output>
+			<button type="button" class="a11y-btn a11y-btn--icon" data-cri-text="up" aria-label="Agrandir la taille du texte" title="Agrandir la taille du texte">A+</button>
+			<button type="button" class="a11y-btn" data-cri-text="reset" title="Rétablir la taille du texte par défaut">Réinitialiser</button>
+		</div>
+		<span class="a11y-bar__sep" aria-hidden="true"></span>
+		<button type="button" class="a11y-btn" data-cri-contrast aria-pressed="false">Contraste élevé</button>
+		<button type="button" class="a11y-btn" data-cri-links aria-pressed="false">Souligner les liens</button>
+		<button type="button" class="a11y-btn" data-cri-motion aria-pressed="false">Réduire les animations</button>
+	</div>
+</div>
 <header class="site-header" role="banner">
 	<div class="wrap site-header__inner">
 		<?php

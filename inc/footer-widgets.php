@@ -53,10 +53,6 @@ function cri_footer_access_links() {
 	$links[] = array( 'label' => 'Nos projets', 'url' => get_post_type_archive_link( 'projet' ) ? get_post_type_archive_link( 'projet' ) : home_url( '/projets/' ) );
 	$links[] = array( 'label' => 'Partenaires', 'url' => get_post_type_archive_link( 'partenaire' ) ? get_post_type_archive_link( 'partenaire' ) : home_url( '/partenaires/' ) );
 
-	$venir = cri_footer_widget_page_url( array( 77 ), array( 'venir-au-cri' ) );
-	if ( $venir ) {
-		$links[] = array( 'label' => 'Venir au CRI', 'url' => $venir );
-	}
 
 	if ( is_user_logged_in() ) {
 		$links[] = array( 'label' => 'Déconnexion', 'url' => wp_logout_url( home_url( '/' ) ) );
@@ -82,6 +78,11 @@ function cri_footer_access_links() {
 	$contact = cri_footer_widget_page_url( array( 76 ), array( 'contact' ) );
 	if ( $contact ) {
 		$links[] = array( 'label' => 'Contact', 'url' => $contact );
+	}
+
+	$plan = cri_footer_widget_page_url( array(), array( 'plan-du-site' ) );
+	if ( $plan ) {
+		$links[] = array( 'label' => 'Plan du site', 'url' => $plan );
 	}
 
 	$inscrits = cri_footer_widget_page_url( array(), array( 'inscrit-e-s', 'inscrits' ) );
@@ -134,6 +135,8 @@ function cri_footer_themes_list_html() {
 	if ( is_wp_error( $terms ) || empty( $terms ) ) {
 		return '';
 	}
+	shuffle( $terms );
+	$terms = array_slice( $terms, 0, 10 );
 	$out = '';
 	foreach ( $terms as $term ) {
 		$link = get_term_link( $term );
@@ -286,8 +289,8 @@ function cri_register_footer_widget_areas() {
 			'description'   => 'Liens de navigation rapide affichés au-dessus des mentions du pied de page.',
 			'before_widget' => '<section id="%1$s" class="widget site-footer__widget %2$s">',
 			'after_widget'  => '</section>',
-			'before_title'  => '<h2 class="widget-title site-footer__widget-title">',
-			'after_title'   => '</h2>',
+			'before_title'  => '<h3 class="widget-title site-footer__widget-title">',
+			'after_title'   => '</h3>',
 		)
 	);
 	register_sidebar(
@@ -297,8 +300,8 @@ function cri_register_footer_widget_areas() {
 			'description'   => 'Liste des thèmes affichée dans le pied de page.',
 			'before_widget' => '<section id="%1$s" class="widget site-footer__widget %2$s">',
 			'after_widget'  => '</section>',
-			'before_title'  => '<h2 class="widget-title site-footer__widget-title">',
-			'after_title'   => '</h2>',
+			'before_title'  => '<h3 class="widget-title site-footer__widget-title">',
+			'after_title'   => '</h3>',
 		)
 	);
 }

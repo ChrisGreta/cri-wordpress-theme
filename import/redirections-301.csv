@@ -843,8 +843,8 @@ source,target,regex,code,type,hits,title,status
 /node/75,https://new.conseil-recherche-innovation.net/les-partenaires-du-cri/,0,301,url,0,Ancienne URL Drupal node/75 → nouvelle URL,enabled
 /pages/contact,https://new.conseil-recherche-innovation.net/contact/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 76),enabled
 /node/76,https://new.conseil-recherche-innovation.net/contact/,0,301,url,0,Ancienne URL Drupal node/76 → nouvelle URL,enabled
-/pages/venir-au-cri,https://new.conseil-recherche-innovation.net/venir-au-cri/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 77),enabled
-/node/77,https://new.conseil-recherche-innovation.net/venir-au-cri/,0,301,url,0,Ancienne URL Drupal node/77 → nouvelle URL,enabled
+/pages/venir-au-cri,https://new.conseil-recherche-innovation.net/contact/,0,301,url,0,Page Venir au CRI fusionnée dans la page Contact (nid 77),enabled
+/node/77,https://new.conseil-recherche-innovation.net/contact/,0,301,url,0,Ancienne URL Drupal node/77 → page Contact,enabled
 /pages/plan-du-site,https://new.conseil-recherche-innovation.net/plan-du-site/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 80),enabled
 /node/80,https://new.conseil-recherche-innovation.net/plan-du-site/,0,301,url,0,Ancienne URL Drupal node/80 → nouvelle URL,enabled
 /pages/c%c3%a9line-gibert,https://new.conseil-recherche-innovation.net/celine-gibert/,0,301,url,0,Page Drupal importée — redirection vers la nouvelle URL (nid 87),enabled
@@ -1425,3 +1425,6 @@ source,target,regex,code,type,hits,title,status
 /actus/echange-sur-lacces-lemploi-des-primo-arrivants,https://new.conseil-recherche-innovation.net/articles/echange-sur-lacces-lemploi-des-primo-arrivants/,0,301,url,0,Actualité fusionnée dans Articles — redirection vers la nouvelle URL,enabled
 /node/487,https://new.conseil-recherche-innovation.net/articles/echange-sur-lacces-lemploi-des-primo-arrivants/,0,301,url,0,Ancienne URL Drupal node/487 → nouvelle URL,enabled
 /node/488,https://new.conseil-recherche-innovation.net/outils/ressources-pedagogiques-utilisant-la-photographie/,0,301,url,0,Ancienne URL Drupal node/488 → nouvelle URL,enabled
+/venir-au-cri,https://new.conseil-recherche-innovation.net/contact/,0,301,url,0,Ancienne page Venir au CRI redirigée vers Contact,enabled
+/venir-au-puy,https://new.conseil-recherche-innovation.net/contact/,0,301,url,0,Ancienne page Venir au Puy redirigée vers Contact,enabled
+/venir-au-puy-en-velay,https://new.conseil-recherche-innovation.net/contact/,0,301,url,0,Ancienne page Venir au Puy-en-Velay redirigée vers Contact,enabled

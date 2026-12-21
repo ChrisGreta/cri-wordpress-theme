@@ -896,8 +896,8 @@ ancienne_url,nouvelle_url,code,type_contenu,statut_source,source_id,motif
 /node/75/,https://new.conseil-recherche-innovation.net/les-partenaires-du-cri/,301,Page,publiée,75,URL Drupal directe
 /pages/contact/,https://new.conseil-recherche-innovation.net/contact/,301,Page,publiée,76,page Drupal importée — redirection vers la nouvelle URL
 /node/76/,https://new.conseil-recherche-innovation.net/contact/,301,Page,publiée,76,URL Drupal directe
-/pages/venir-au-cri/,https://new.conseil-recherche-innovation.net/venir-au-cri/,301,Page,publiée,77,page Drupal importée — redirection vers la nouvelle URL
-/node/77/,https://new.conseil-recherche-innovation.net/venir-au-cri/,301,Page,publiée,77,URL Drupal directe
+/pages/venir-au-cri/,https://new.conseil-recherche-innovation.net/contact/,301,Page,brouillon,77,page Venir au CRI fusionnée dans la page Contact
+/node/77/,https://new.conseil-recherche-innovation.net/contact/,301,Page,brouillon,77,URL Drupal directe — redirigée vers Contact
 /pages/plan-du-site/,https://new.conseil-recherche-innovation.net/plan-du-site/,301,Page,publiée,80,page Drupal importée — redirection vers la nouvelle URL
 /node/80/,https://new.conseil-recherche-innovation.net/plan-du-site/,301,Page,publiée,80,URL Drupal directe
 /pages/c%c3%a9line-gibert/,https://new.conseil-recherche-innovation.net/celine-gibert/,301,Collaborateur,publiée,87,page Drupal importée — redirection vers la nouvelle URL
@@ -1595,3 +1595,6 @@ ancienne_url,nouvelle_url,code,type_contenu,statut_source,source_id,motif
 /node/487/,https://new.conseil-recherche-innovation.net/articles/echange-sur-lacces-lemploi-des-primo-arrivants/,301,Article,importé publié,487,URL Drupal directe
 /outils/ressources-pedagogiques-utilisant-la-photographie/,https://new.conseil-recherche-innovation.net/outils/ressources-pedagogiques-utilisant-la-photographie/,aucune,Création,importé publié,488,chemin conservé — aucune règle nécessaire
 /node/488/,https://new.conseil-recherche-innovation.net/outils/ressources-pedagogiques-utilisant-la-photographie/,301,Création,importé publié,488,URL Drupal directe
+/venir-au-cri/,https://new.conseil-recherche-innovation.net/contact/,301,Page,brouillon,77,ancienne page Venir au CRI redirigée vers Contact
+/venir-au-puy/,https://new.conseil-recherche-innovation.net/contact/,301,Page,brouillon,,ancienne page Venir au Puy redirigée vers Contact
+/venir-au-puy-en-velay/,https://new.conseil-recherche-innovation.net/contact/,301,Page,brouillon,,ancienne page Venir au Puy-en-Velay redirigée vers Contact

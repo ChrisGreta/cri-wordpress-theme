@@ -67,4 +67,17 @@ foreach ( $cri_sections as $cri_type => $cri_section ) :
 			</div>
 		</section>
 <?php endforeach; ?>
+<?php $cri_contact_url = function_exists( 'cri_contact_page_url' ) ? cri_contact_page_url() : home_url( '/contact/' ); ?>
+<section class="home-cta" aria-labelledby="cri-home-cta-title">
+	<div class="wrap">
+		<div class="home-cta__panel">
+			<div class="home-cta__text">
+				<p class="eyebrow">Contact</p>
+				<h2 id="cri-home-cta-title" class="home-cta__title">Un projet, une question ?</h2>
+				<p class="home-cta__lead">Écrivez à l’équipe du CRI pour échanger sur un projet, une création ou un partenariat.</p>
+			</div>
+			<a class="btn btn--accent home-cta__button" href="<?php echo esc_url( $cri_contact_url ); ?>">Contacter le CRI</a>
+		</div>
+	</div>
+</section>
 <?php get_footer(); ?>

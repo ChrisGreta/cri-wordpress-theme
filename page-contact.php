@@ -101,6 +101,50 @@ while ( have_posts() ) :
 				<?php endif; ?>
 			</section>
 		</div>
+
+		<section class="contact-access" id="venir-au-cri" aria-labelledby="cri-contact-access-title">
+			<header class="contact-access__head">
+				<p class="eyebrow">Accès</p>
+				<h2 id="cri-contact-access-title">Venir au CRI</h2>
+				<p class="contact-access__intro">Le CRI est hébergé par l’agence 43 du Greta Auvergne, au 27, boulevard du Président Bertrand, 43003 Le Puy-en-Velay Cedex.</p>
+			</header>
+			<div class="contact-access__grid">
+				<section class="access-card" aria-labelledby="cri-access-train-title">
+					<h3 id="cri-access-train-title">En train</h3>
+					<p>Gare du Puy-en-Velay, desservie par les TER Auvergne-Rhône-Alpes : liaisons directes depuis Saint-Étienne-Châteaucreux et Clermont-Ferrand, avec correspondances depuis Lyon Part-Dieu.</p>
+					<ul class="access-card__links">
+						<li><a href="https://www.sncf-connect.com/" target="_blank" rel="noopener noreferrer">Horaires et billets sur SNCF Connect<span class="screen-reader-text"> (ouvre un nouvel onglet)</span></a></li>
+					</ul>
+					<p class="access-card__note">La gare se trouve à proximité du centre-ville ; l’agence est accessible à pied ou en taxi.</p>
+				</section>
+				<section class="access-card" aria-labelledby="cri-access-plane-title">
+					<h3 id="cri-access-plane-title">En avion</h3>
+					<p><strong>Aéroport Lyon-Saint-Exupéry (LYS)</strong> : rejoindre Lyon Part-Dieu en Rhônexpress, puis TER jusqu’à Saint-Étienne-Châteaucreux et correspondance pour Le Puy-en-Velay.</p>
+					<p><strong>Aéroport Saint-Étienne Loire</strong> : rejoindre la gare de Saint-Étienne-Châteaucreux en bus (ligne 37) puis tram (T2), puis TER jusqu’au Puy-en-Velay.</p>
+					<ul class="access-card__links">
+						<li><a href="https://www.lyonaeroports.com/transport-aeroport-lyon-centre-ville" target="_blank" rel="noopener noreferrer">Accès à l’aéroport Lyon-Saint-Exupéry<span class="screen-reader-text"> (ouvre un nouvel onglet)</span></a></li>
+						<li><a href="https://saint-etienne.aeroport.fr/info-pratiques/acces/" target="_blank" rel="noopener noreferrer">Accès à l’aéroport Saint-Étienne Loire<span class="screen-reader-text"> (ouvre un nouvel onglet)</span></a></li>
+					</ul>
+				</section>
+				<section class="access-card" aria-labelledby="cri-access-car-title">
+					<h3 id="cri-access-car-title">En voiture</h3>
+					<p>Destination : <strong>27, boulevard du Président Bertrand, 43003 Le Puy-en-Velay Cedex</strong>. Depuis Lyon, Saint-Étienne ou Clermont-Ferrand, suivre Le Puy-en-Velay puis le centre-ville.</p>
+					<ul class="access-card__links">
+						<li><a href="https://waze.com/ul?q=27%20Boulevard%20du%20Pr%C3%A9sident%20Bertrand%2C%20Le%20Puy-en-Velay%2C%20France&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Ouvrir l’itinéraire dans Waze<span class="screen-reader-text"> (ouvre un nouvel onglet)</span></a></li>
+						<li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=27%20Boulevard%20du%20Pr%C3%A9sident%20Bertrand%2C%20Le%20Puy-en-Velay%2C%20France&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Ouvrir l’itinéraire dans Google Maps<span class="screen-reader-text"> (ouvre un nouvel onglet)</span></a></li>
+					</ul>
+				</section>
+			</div>
+			<div class="contact-access__sites">
+				<h3>Sites institutionnels utiles</h3>
+				<ul>
+					<li><a href="https://www.auvergnerhonealpes.fr/" target="_blank" rel="noopener noreferrer">Région Auvergne-Rhône-Alpes<span class="screen-reader-text"> (ouvre un nouvel onglet)</span></a></li>
+					<li><a href="https://www.hauteloire.fr/" target="_blank" rel="noopener noreferrer">Département de la Haute-Loire<span class="screen-reader-text"> (ouvre un nouvel onglet)</span></a></li>
+					<li><a href="https://www.lepuyenvelay.fr/" target="_blank" rel="noopener noreferrer">Ville du Puy-en-Velay<span class="screen-reader-text"> (ouvre un nouvel onglet)</span></a></li>
+					<li><a href="https://www.lepuyenvelay-tourisme.fr/" target="_blank" rel="noopener noreferrer">Office de tourisme du Puy-en-Velay<span class="screen-reader-text"> (ouvre un nouvel onglet)</span></a></li>
+				</ul>
+			</div>
+		</section>
 	</article>
 	<?php
 endwhile;

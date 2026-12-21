@@ -164,6 +164,28 @@ function cri_site_option( $key, $default = '' ) {
  *
  * @return int
  */
+/**
+ * Met à jour l’ancienne adresse par défaut du pied de page sans écraser une saisie personnalisée.
+ *
+ * @return void
+ */
+function cri_upgrade_footer_address() {
+	if ( '1' === get_option( 'cri_footer_address_version' ) ) {
+		return;
+	}
+	$address = (string) get_theme_mod( 'cri_footer_address', '' );
+	if ( '' !== $address && ( false !== strpos( $address, 'Lycée Lafayette' ) || false !== strpos( $address, 'Robert Schuman' ) ) ) {
+		set_theme_mod( 'cri_footer_address', "CRI — Greta Auvergne\nAgence 43\n27, Boulevard du Président Bertrand\n43003 Le Puy-en-Velay Cedex" );
+	}
+	update_option( 'cri_footer_address_version', '1' );
+}
+add_action( 'init', 'cri_upgrade_footer_address', 6 );
+
+/**
+ * Retourne l'identifiant de l'image du logo de l'en-tête.
+ *
+ * @return int
+ */
 function cri_header_logo_id() {
 	return absint( get_theme_mod( 'cri_header_logo', 0 ) );
 }

@@ -2,9 +2,9 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI × Greta Auvergne.
 
-Version courante : **1.7.18** — voir CHANGELOG.md.
+Version courante : **1.7.19** — voir CHANGELOG.md.
 
-Le pied de page comporte deux zones de widgets dans Apparence > Widgets : « Pied de page — Accès rapide » et « Pied de page — Par thèmes ». Elles sont préremplies avec les widgets CRI correspondants ; les liens suivent automatiquement les archives, les pages importées et le flux RSS.
+Le pied de page comporte une section « Navigation utile » en trois colonnes verticales : le menu ou les liens du site et « Accès rapide » à gauche, « Ailleurs sur le net... » au centre, et « Par thèmes » à droite (10 thèmes tirés aléatoirement à chaque affichage). Deux zones de widgets dans Apparence > Widgets — « Pied de page — Accès rapide » et « Pied de page — Par thèmes » — permettent de les personnaliser ; les liens suivent automatiquement les archives, les pages importées et le flux RSS. Le logo République française / Greta Auvergne, Agence 43 est affiché sur fond blanc dans le pied de page.
 
 ## Logo et icône
 
@@ -173,4 +173,4 @@ Pour les médias, chaque ancienne URL /sites/default/files/<ancien chemin> est e
 
 ## Accessibilité
 
-Le thème vise le niveau RGAA 4.1 AA / WCAG 2.1 AA : lien d’évitement vers le contenu principal, points de repère HTML5 nommés, un seul `h1` par page, hiérarchie de titres continue, focus visible à contraste élevé, menus et sous-menus utilisables au clavier, formulaires étiquetés, messages de résultats annoncés, cibles tactiles d’au moins 24 px et respect de `prefers-reduced-motion`, `prefers-contrast:more` et `forced-colors`. Les images importées conservent leur texte alternatif Drupal ; il reste à vérifier les contenus éditoriaux et à publier la déclaration d’accessibilité du site.
+Le thème vise le niveau RGAA 4.1 AA / WCAG 2.1 AA : lien d’évitement vers le contenu principal, points de repère HTML5 nommés, un seul `h1` par page, hiérarchie de titres continue, focus visible à contraste élevé, menus et sous-menus utilisables au clavier, formulaires étiquetés, messages de résultats annoncés, cibles tactiles d’au moins 24 px et respect de `prefers-reduced-motion`, `prefers-contrast:more` et `forced-colors`. Une barre d’accessibilité en haut de page propose aussi d’agrandir ou réduire le texte (90 % à 140 %), d’activer un contraste élevé, de souligner les liens et de réduire les animations ; les choix sont mémorisés dans le navigateur. Les images importées conservent leur texte alternatif Drupal ; il reste à vérifier les contenus éditoriaux et à publier la déclaration d’accessibilité du site.

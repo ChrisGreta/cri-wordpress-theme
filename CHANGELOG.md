@@ -1,6 +1,13 @@
 # Journal des versions — thème CRI
 
-## 1.7.18 — 21 décembre 2026
+## 1.7.19 — 21 décembre 2026
+
+- Accueil : ajout d’un appel à l’action en bas de page « Un projet, une question ? » renvoyant vers la page Contact.
+- Page Contact : coordonnées mises à jour pour le CRI — Greta Auvergne, Agence 43, 27, Boulevard du Président Bertrand, 43003 Le Puy-en-Velay Cedex ; nouvelle section « Venir au CRI » sous le formulaire avec accès en train, en avion (Lyon-Saint-Exupéry ou Saint-Étienne Loire), en voiture (itinéraires Waze et Google Maps) et liens institutionnels à jour (Région, Département, Ville, Office de tourisme).
+- Page « Venir au CRI » : contenu fusionné dans Contact, retirée de l’accès rapide, redirections 301 ajoutées vers /contact/ depuis /pages/venir-au-cri, /node/77, /venir-au-cri, /venir-au-puy et /venir-au-puy-en-velay, avec relais dans le thème.
+- Accessibilité : barre d’outils en haut de page avec taille du texte (90 % à 140 %), contraste élevé, soulignement des liens et réduction des animations ; préférences mémorisées dans le navigateur.
+- Pied de page : section « Navigation utile » organisée en trois colonnes verticales, thèmes limités à 10 avec ordre aléatoire, titres de rubriques mieux distingués et logo République française / Greta Auvergne, Agence 43 ajouté.
+- Pied de page : adresse mise à jour vers le siège du Puy-en-Velay sans écraser une adresse personnalisée.
 
 - Recherche par thème et archives filtrées : 12 cartes par page en grille de 4 colonnes sur ordinateur (4 × 3), 3 colonnes sur écran intermédiaire, 2 sur tablette et 1 sur mobile.
 
