@@ -2,7 +2,7 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI × Greta Auvergne.
 
-Version courante : **1.7.9** — voir CHANGELOG.md.
+Version courante : **1.7.10** — voir CHANGELOG.md.
 
 Le pied de page comporte deux zones de widgets dans Apparence > Widgets : « Pied de page — Accès rapide » et « Pied de page — Par thèmes ». Elles sont préremplies avec les widgets CRI correspondants ; les liens suivent automatiquement les archives, les pages importées et le flux RSS.
 
