@@ -53,21 +53,40 @@ if ( $cri_credit ) {
 		$cri_meta['Crédit'] = $cri_credit;
 }
 $cri_meta = array_filter( $cri_meta );
+$cri_article_themes = array();
+if ( 'article' === $cri_type ) {
+		$cri_theme_terms = get_the_terms( $cri_id, 'theme' );
+		if ( $cri_theme_terms && ! is_wp_error( $cri_theme_terms ) ) {
+				$cri_article_themes = $cri_theme_terms;
+		}
+}
 ?>
 <?php $cri_has_thumb = has_post_thumbnail(); ?>
-<?php $cri_project_head = ( 'projet' === $cri_type && $cri_has_thumb ); ?>
+<?php $cri_split_head = ( in_array( $cri_type, array( 'projet', 'article' ), true ) && $cri_has_thumb ); ?>
 <article <?php post_class( 'wrap single-layout' ); ?>>
-	<header class="single-head<?php echo $cri_project_head ? ' single-head--project' : ''; ?>">
+	<header class="single-head<?php echo $cri_split_head ? ' single-head--split' : ''; ?>">
 		<div class="single-head__text">
 			<p class="eyebrow"><?php echo esc_html( cri_type_label( $cri_type ) ); ?></p>
 			<h1 class="single-title"><?php the_title(); ?></h1>
 			<?php if ( $cri_desc ) : ?><p class="lead"><?php echo esc_html( $cri_desc ); ?></p><?php endif; ?>
+			<?php if ( $cri_article_themes ) : ?>
+				<div class="article-themes">
+					<p class="chip-group__label">Thèmes</p>
+					<ul class="chips">
+						<?php foreach ( $cri_article_themes as $cri_theme ) : ?>
+							<?php $cri_theme_link = get_term_link( $cri_theme ); ?>
+							<?php if ( is_wp_error( $cri_theme_link ) ) : continue; endif; ?>
+							<li class="chip"><a href="<?php echo esc_url( $cri_theme_link ); ?>"><?php echo esc_html( $cri_theme->name ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endif; ?>
 		</div>
-		<?php if ( $cri_project_head ) : ?>
+		<?php if ( $cri_split_head ) : ?>
 			<figure class="single-head__media"><?php the_post_thumbnail( 'cri-hero' ); ?></figure>
 		<?php endif; ?>
 	</header>
-	<?php if ( $cri_has_thumb && ! $cri_project_head ) : ?>
+	<?php if ( $cri_has_thumb && ! $cri_split_head ) : ?>
 		<figure class="single-media"><?php the_post_thumbnail( 'cri-hero' ); ?></figure>
 	<?php endif; ?>
 	<div class="single-grid">
@@ -195,6 +214,9 @@ $cri_meta = array_filter( $cri_meta );
 			<?php endif; ?>
 			<?php
 			foreach ( array( 'theme' => 'Thèmes', 'cofinancement' => 'Co-financement', 'type_creation' => 'Type', 'nature' => 'Nature', 'pays' => 'Pays', 'langue' => 'Langues' ) as $cri_tax => $cri_tax_label ) {
+					if ( 'article' === $cri_type && 'theme' === $cri_tax ) {
+							continue;
+					}
 					$cri_terms = get_the_terms( $cri_id, $cri_tax );
 					if ( ! $cri_terms || is_wp_error( $cri_terms ) ) {
 							continue;
