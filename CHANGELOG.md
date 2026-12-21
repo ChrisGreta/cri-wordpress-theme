@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.47 — 21 décembre 2026
+
+- Vérificateur de liens : ajout d’un tableau de bord « Liens corrigés » dans le menu d’administration. Il affiche une vue globale pour tous les contenus ou filtrée par type de contenu : nombre de liens en erreur au départ, corrections effectuées, reste à vérifier, taux de correction avec barre de progression, redirections 301/HTTPS, erreurs 404 remplacées par la racine, liens grisés (obsolètes), médias Drupal récupérés et détail par type de contenu. L’export Excel est déplacé sur cet écran uniquement ; les écrans « Vérifier Liens 🖇️ » par type renvoient vers le tableau de bord.
+
 ## 1.7.46 — 21 décembre 2026
 
 - Vérificateur de liens : l’erreur « Bad hostname » est désormais reconnue comme un domaine introuvable ou expiré. Les liens concernés prennent le statut « Lien obsolète » et sont convertis en encart grisé sans hyperlien lors de la correction, comme les autres domaines expirés.

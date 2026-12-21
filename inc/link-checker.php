@@ -112,6 +112,27 @@ function cri_link_checker_admin_css() {
 .cri-lc-target{word-break:break-all}
 .cri-lc-actions{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
 .cri-lc-admin-column{white-space:nowrap}
+.cri-lc-dashboard__lead{max-width:920px}
+.cri-lc-summary-line{margin:1rem 0;padding:.75rem 1rem;max-width:920px;background:#fff;border:1px solid #c3c4c7;border-left:4px solid #067BA8;border-radius:4px;font-size:15px}
+.cri-lc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:1rem 0;max-width:1100px}
+.cri-lc-stat{display:flex;flex-direction:column;gap:.2rem;background:#fff;border:1px solid #c3c4c7;border-left:4px solid #067BA8;border-radius:4px;padding:.8rem 1rem}
+.cri-lc-stat__label{color:#50575e;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.cri-lc-stat__value{color:#1d2327;font-size:28px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.cri-lc-stat__hint{color:#646970;font-size:12px}
+.cri-lc-stat--ok{border-left-color:#00a32a}
+.cri-lc-stat--warn{border-left-color:#dba617}
+.cri-lc-stat--gray{border-left-color:#8c8f94}
+.cri-lc-rate{display:flex;align-items:center;gap:.8rem;max-width:920px;margin:1rem 0}
+.cri-lc-rate__track{flex:1;height:16px;background:#dcdcde;border-radius:999px;overflow:hidden}
+.cri-lc-rate__bar{height:100%;background:linear-gradient(90deg,#067BA8,#00a32a);border-radius:999px}
+.cri-lc-rate__label{font-size:14px;white-space:nowrap}
+.cri-lc-dashboard h2{margin-top:1.8rem}
+.cri-lc-dashboard-table-wrap{overflow-x:auto;max-width:100%}
+.cri-lc-dashboard-table{min-width:1150px;table-layout:auto}
+.cri-lc-dashboard-table th.num,.cri-lc-dashboard-table td.num{text-align:right;white-space:nowrap}
+.cri-lc-dashboard-table td.cri-lc-rate-cell{min-width:120px}
+.cri-lc-mini-rate{display:block;height:6px;margin-top:3px;background:#dcdcde;border-radius:999px;overflow:hidden}
+.cri-lc-mini-rate span{display:block;height:100%;background:#00a32a;border-radius:999px}
 CSS;
 }
 
@@ -130,6 +151,9 @@ function cri_link_checker_is_admin_screen() {
 		return true;
 	}
 	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( 'cri-link-dashboard' === $page ) {
+		return true;
+	}
 	if ( 0 === strpos( $page, 'cri-link-checker-' ) ) {
 		$type = substr( $page, strlen( 'cri-link-checker-' ) );
 		return isset( $types[ $type ] );
@@ -169,6 +193,15 @@ function cri_link_checker_admin_menu() {
 			}
 		);
 	}
+	add_menu_page(
+		'Tableau de bord des liens',
+		'Liens corrigés',
+		'edit_posts',
+		'cri-link-dashboard',
+		'cri_link_checker_render_dashboard',
+		'dashicons-admin-links',
+		26
+	);
 }
 add_action( 'admin_menu', 'cri_link_checker_admin_menu', 20 );
 
@@ -1841,6 +1874,335 @@ function cri_link_checker_export_corrections() {
 add_action( 'admin_post_cri_link_checker_export_corrections', 'cri_link_checker_export_corrections' );
 
 /**
+ * Statistiques vides du tableau de bord des liens.
+ *
+ * @return array<string,int|float|null>
+ */
+function cri_link_checker_dashboard_empty_stats() {
+	return array(
+		'contents_total'   => 0,
+		'contents_checked' => 0,
+		'links_total'      => 0,
+		'initial_errors'   => 0,
+		'corrected'        => 0,
+		'remaining'        => 0,
+		'rate'             => null,
+		'redirect'         => 0,
+		'root'             => 0,
+		'obsolete'         => 0,
+		'media'            => 0,
+		'other'            => 0,
+		'valid'            => 0,
+		'timeout'          => 0,
+		'pending_redirect' => 0,
+		'pending_expired'  => 0,
+		'broken'           => 0,
+		'invalid'          => 0,
+	);
+}
+
+/**
+ * Agrège les statistiques des liens et corrections pour tous les types de contenu.
+ *
+ * @return array{types:array<string,string>,stats:array<string,array<string,int|float|null>>,totals:array<string,int|float|null>}
+ */
+function cri_link_checker_dashboard_data() {
+	$types = cri_link_checker_post_types();
+	$stats = array();
+	foreach ( array_keys( $types ) as $type_key ) {
+		$stats[ $type_key ] = cri_link_checker_dashboard_empty_stats();
+	}
+	$ids = get_posts(
+		array(
+			'post_type'           => array_keys( $types ),
+			'post_status'         => cri_link_checker_post_statuses(),
+			'posts_per_page'      => -1,
+			'fields'              => 'ids',
+			'orderby'             => 'ID',
+			'order'               => 'ASC',
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+			'suppress_filters'    => true,
+		)
+	);
+	foreach ( array_map( 'intval', (array) $ids ) as $post_id ) {
+		$post = get_post( $post_id );
+		if ( ! $post || ! isset( $stats[ $post->post_type ] ) ) {
+			continue;
+		}
+		$type_key = $post->post_type;
+		$stats[ $type_key ]['contents_total']++;
+		$status = (string) get_post_meta( $post_id, '_cri_link_status', true );
+		if ( '' !== $status ) {
+			$stats[ $type_key ]['contents_checked']++;
+		}
+		$result = get_post_meta( $post_id, '_cri_link_check', true );
+		if ( ! is_array( $result ) || empty( $result['links'] ) || ! is_array( $result['links'] ) ) {
+			continue;
+		}
+		foreach ( $result['links'] as $link ) {
+			if ( ! is_array( $link ) ) {
+				continue;
+			}
+			$stats[ $type_key ]['links_total']++;
+			if ( ! empty( $link['replaced'] ) ) {
+				$info = cri_link_checker_correction_info( $link );
+				$key  = $info['action_key'];
+				$stats[ $type_key ]['corrected']++;
+				$stats[ $type_key ]['initial_errors']++;
+				if ( 'redirect' === $key || 'https' === $key ) {
+					$stats[ $type_key ]['redirect']++;
+				} elseif ( 'root' === $key ) {
+					$stats[ $type_key ]['root']++;
+				} elseif ( 'obsolete' === $key ) {
+					$stats[ $type_key ]['obsolete']++;
+				} elseif ( 'media' === $key ) {
+					$stats[ $type_key ]['media']++;
+				} else {
+					$stats[ $type_key ]['other']++;
+				}
+				continue;
+			}
+			$link_status = isset( $link['status'] ) ? (string) $link['status'] : '';
+			if ( 'ok' === $link_status ) {
+				$stats[ $type_key ]['valid']++;
+			} elseif ( 'timeout' === $link_status ) {
+				$stats[ $type_key ]['timeout']++;
+			} elseif ( 'redirect' === $link_status ) {
+				$stats[ $type_key ]['pending_redirect']++;
+				$stats[ $type_key ]['initial_errors']++;
+			} elseif ( 'expired' === $link_status ) {
+				$stats[ $type_key ]['pending_expired']++;
+				$stats[ $type_key ]['initial_errors']++;
+			} elseif ( 'broken' === $link_status ) {
+				$stats[ $type_key ]['broken']++;
+				$stats[ $type_key ]['initial_errors']++;
+			} elseif ( 'invalid' === $link_status ) {
+				$stats[ $type_key ]['invalid']++;
+				$stats[ $type_key ]['initial_errors']++;
+			}
+		}
+	}
+	$sum_keys = array( 'contents_total', 'contents_checked', 'links_total', 'initial_errors', 'corrected', 'redirect', 'root', 'obsolete', 'media', 'other', 'valid', 'timeout', 'pending_redirect', 'pending_expired', 'broken', 'invalid' );
+	$totals   = cri_link_checker_dashboard_empty_stats();
+	foreach ( $stats as &$stat ) {
+		$stat['remaining'] = max( 0, (int) $stat['initial_errors'] - (int) $stat['corrected'] );
+		$stat['rate']      = (int) $stat['initial_errors'] > 0 ? round( (int) $stat['corrected'] / (int) $stat['initial_errors'] * 100, 1 ) : null;
+		foreach ( $sum_keys as $sum_key ) {
+			$totals[ $sum_key ] += (int) $stat[ $sum_key ];
+		}
+	}
+	unset( $stat );
+	$totals['remaining'] = max( 0, (int) $totals['initial_errors'] - (int) $totals['corrected'] );
+	$totals['rate']      = (int) $totals['initial_errors'] > 0 ? round( (int) $totals['corrected'] / (int) $totals['initial_errors'] * 100, 1 ) : null;
+	return array( 'types' => $types, 'stats' => $stats, 'totals' => $totals );
+}
+
+/**
+ * Met en forme un taux de correction.
+ *
+ * @param float|null $rate Taux en pourcentage.
+ * @return string
+ */
+function cri_link_checker_format_rate( $rate ) {
+	return null === $rate ? '—' : number_format_i18n( (float) $rate, 1 ) . ' %';
+}
+
+/**
+ * Affiche le tableau de bord global des corrections de liens.
+ */
+function cri_link_checker_render_dashboard() {
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		wp_die( esc_html__( 'Accès refusé.', 'cri' ), '', array( 'response' => 403 ) );
+	}
+	$types = cri_link_checker_post_types();
+	$scope = isset( $_GET['scope'] ) ? sanitize_key( wp_unslash( $_GET['scope'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( 'all' !== $scope && ! isset( $types[ $scope ] ) ) {
+		$scope = 'all';
+	}
+	$data      = cri_link_checker_dashboard_data();
+	$all_stats = $data['stats'];
+	$grand     = $data['totals'];
+	$stats     = 'all' === $scope ? $all_stats : array( $scope => $all_stats[ $scope ] );
+	$totals    = 'all' === $scope ? $grand : $all_stats[ $scope ];
+	$base_url  = admin_url( 'admin.php?page=cri-link-dashboard' );
+	$export_url = wp_nonce_url(
+		add_query_arg(
+			array(
+				'action' => 'cri_link_checker_export_corrections',
+				'scope'  => $scope,
+			),
+			admin_url( 'admin-post.php' )
+		),
+		'cri_link_checker_export_corrections'
+	);
+	$export_all_url = wp_nonce_url(
+		add_query_arg(
+			array(
+				'action' => 'cri_link_checker_export_corrections',
+				'scope'  => 'all',
+			),
+			admin_url( 'admin-post.php' )
+		),
+		'cri_link_checker_export_corrections'
+	);
+	$rate         = $totals['rate'];
+	$rate_display = cri_link_checker_format_rate( $rate );
+	$bar_width    = null === $rate ? 0 : max( 0, min( 100, (float) $rate ) );
+	$corrected_n  = (int) $totals['corrected'];
+	$remaining_n  = (int) $totals['remaining'];
+	$initial_n    = (int) $totals['initial_errors'];
+	$corrected_text = ( 0 === $corrected_n || 1 === $corrected_n ) ? 'lien corrigé' : 'liens corrigés';
+	if ( $initial_n > 0 ) {
+		$summary_text = sprintf( '%1$s %2$s sur %3$s en erreur — reste %4$s à vérifier.', number_format_i18n( $corrected_n ), $corrected_text, number_format_i18n( $initial_n ), number_format_i18n( $remaining_n ) );
+	} else {
+		$summary_text = 'Aucun lien en erreur au départ.';
+	}
+	$share = static function ( $value, $total ) {
+		if ( $total <= 0 ) {
+			return '—';
+		}
+		return number_format_i18n( round( $value / $total * 100, 1 ), 1 ) . ' % des corrections';
+	};
+	$export_label = 'all' === $scope ? 'Exporter toutes les corrections (Excel)' : 'Exporter les corrections — ' . $types[ $scope ] . ' (Excel)';
+	$pending_redirect_n    = (int) $totals['pending_redirect'];
+	$pending_redirect_text = sprintf( '%s %s en attente', number_format_i18n( $pending_redirect_n ), ( 0 === $pending_redirect_n || 1 === $pending_redirect_n ) ? 'redirection' : 'redirections' );
+	$contents_total_n      = (int) $totals['contents_total'];
+	$contents_total_text   = sprintf( 'sur %s %s', number_format_i18n( $contents_total_n ), ( 0 === $contents_total_n || 1 === $contents_total_n ) ? 'contenu' : 'contenus' );
+	?>
+	<div class="wrap cri-lc-wrap cri-lc-dashboard">
+		<h1>Tableau de bord des liens <span class="title-count">— corrections</span></h1>
+		<p class="description cri-lc-dashboard__lead">Vue globale des liens détectés en erreur et des corrections effectuées, par type de contenu ou pour tous les contenus.</p>
+
+		<nav class="cri-lc-tabs" aria-label="Filtrer par type de contenu">
+			<a class="cri-lc-tab<?php echo 'all' === $scope ? ' is-active' : ''; ?>" href="<?php echo esc_url( add_query_arg( 'scope', 'all', $base_url ) ); ?>"<?php echo 'all' === $scope ? ' aria-current="page"' : ''; ?>>Tous les contenus <span class="cri-lc-tab-count"><?php echo esc_html( number_format_i18n( (int) $grand['corrected'] ) ); ?></span></a>
+			<?php foreach ( $types as $type_key => $type_label ) : ?>
+				<a class="cri-lc-tab<?php echo $scope === $type_key ? ' is-active' : ''; ?>" href="<?php echo esc_url( add_query_arg( 'scope', $type_key, $base_url ) ); ?>"<?php echo $scope === $type_key ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $type_label ); ?> <span class="cri-lc-tab-count"><?php echo esc_html( number_format_i18n( (int) $all_stats[ $type_key ]['corrected'] ) ); ?></span></a>
+			<?php endforeach; ?>
+		</nav>
+
+		<div class="cri-lc-toolbar cri-lc-dashboard__toolbar">
+			<a class="button button-primary" href="<?php echo esc_url( $export_url ); ?>"><?php echo esc_html( $export_label ); ?></a>
+			<?php if ( 'all' !== $scope ) : ?>
+				<a class="button" href="<?php echo esc_url( $export_all_url ); ?>">Exporter tous les types (Excel)</a>
+			<?php endif; ?>
+		</div>
+
+		<p class="cri-lc-summary-line"><strong><?php echo esc_html( $summary_text ); ?></strong></p>
+
+		<div class="cri-lc-stats">
+			<div class="cri-lc-stat cri-lc-stat--warn">
+				<span class="cri-lc-stat__label">Liens en erreur au départ</span>
+				<span class="cri-lc-stat__value"><?php echo esc_html( number_format_i18n( $initial_n ) ); ?></span>
+				<span class="cri-lc-stat__hint">liens à corriger ou déjà corrigés</span>
+			</div>
+			<div class="cri-lc-stat cri-lc-stat--ok">
+				<span class="cri-lc-stat__label">Corrections effectuées</span>
+				<span class="cri-lc-stat__value"><?php echo esc_html( number_format_i18n( $corrected_n ) ); ?></span>
+				<span class="cri-lc-stat__hint"><?php echo esc_html( $rate_display ); ?> des liens en erreur</span>
+			</div>
+			<div class="cri-lc-stat cri-lc-stat--blue">
+				<span class="cri-lc-stat__label">Reste à vérifier</span>
+				<span class="cri-lc-stat__value"><?php echo esc_html( number_format_i18n( $remaining_n ) ); ?></span>
+				<span class="cri-lc-stat__hint"><?php echo esc_html( $pending_redirect_text ); ?></span>
+			</div>
+			<div class="cri-lc-stat cri-lc-stat--gray">
+				<span class="cri-lc-stat__label">Contenus analysés</span>
+				<span class="cri-lc-stat__value"><?php echo esc_html( number_format_i18n( (int) $totals['contents_checked'] ) ); ?></span>
+				<span class="cri-lc-stat__hint"><?php echo esc_html( $contents_total_text ); ?></span>
+			</div>
+		</div>
+
+		<div class="cri-lc-rate">
+			<div class="cri-lc-rate__track" role="progressbar" aria-label="Part de correction effectuée" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo esc_attr( null === $rate ? 0 : (int) round( $rate ) ); ?>"><div class="cri-lc-rate__bar" style="width:<?php echo esc_attr( $bar_width ); ?>%"></div></div>
+			<span class="cri-lc-rate__label"><strong><?php echo esc_html( $rate_display ); ?></strong> corrigé</span>
+		</div>
+
+		<h2>Répartition des corrections effectuées</h2>
+		<div class="cri-lc-stats">
+			<div class="cri-lc-stat cri-lc-stat--blue">
+				<span class="cri-lc-stat__label">Redirections 301 / HTTPS</span>
+				<span class="cri-lc-stat__value"><?php echo esc_html( number_format_i18n( (int) $totals['redirect'] ) ); ?></span>
+				<span class="cri-lc-stat__hint"><?php echo esc_html( $share( (int) $totals['redirect'], $corrected_n ) ); ?></span>
+			</div>
+			<div class="cri-lc-stat cri-lc-stat--warn">
+				<span class="cri-lc-stat__label">Erreurs 404 → racine</span>
+				<span class="cri-lc-stat__value"><?php echo esc_html( number_format_i18n( (int) $totals['root'] ) ); ?></span>
+				<span class="cri-lc-stat__hint"><?php echo esc_html( $share( (int) $totals['root'], $corrected_n ) ); ?></span>
+			</div>
+			<div class="cri-lc-stat cri-lc-stat--gray">
+				<span class="cri-lc-stat__label">Liens grisés (obsolètes)</span>
+				<span class="cri-lc-stat__value"><?php echo esc_html( number_format_i18n( (int) $totals['obsolete'] ) ); ?></span>
+				<span class="cri-lc-stat__hint"><?php echo esc_html( $share( (int) $totals['obsolete'], $corrected_n ) ); ?></span>
+			</div>
+			<div class="cri-lc-stat cri-lc-stat--ok">
+				<span class="cri-lc-stat__label">Médias Drupal récupérés</span>
+				<span class="cri-lc-stat__value"><?php echo esc_html( number_format_i18n( (int) $totals['media'] ) ); ?></span>
+				<span class="cri-lc-stat__hint"><?php echo esc_html( $share( (int) $totals['media'], $corrected_n ) ); ?></span>
+			</div>
+		</div>
+
+		<h2>Détail par type de contenu</h2>
+		<div class="cri-lc-dashboard-table-wrap">
+		<table class="wp-list-table widefat fixed striped cri-lc-dashboard-table">
+			<thead>
+				<tr>
+					<th scope="col">Type de contenu</th>
+					<th scope="col" class="num">Contenus analysés</th>
+					<th scope="col" class="num">Liens en erreur au départ</th>
+					<th scope="col" class="num">Corrections effectuées</th>
+					<th scope="col">Taux de correction</th>
+					<th scope="col" class="num">Redirections 301 / HTTPS</th>
+					<th scope="col" class="num">404 → racine</th>
+					<th scope="col" class="num">Liens grisés</th>
+					<th scope="col" class="num">Médias Drupal</th>
+					<th scope="col" class="num">Reste à vérifier</th>
+				</tr>
+			</thead>
+			<tbody>
+				<?php foreach ( $stats as $type_key => $row ) : ?>
+					<?php $row_bar = null === $row['rate'] ? 0 : max( 0, min( 100, (float) $row['rate'] ) ); ?>
+					<tr>
+						<td><strong><a href="<?php echo esc_url( add_query_arg( 'scope', $type_key, $base_url ) ); ?>"><?php echo esc_html( $types[ $type_key ] ); ?></a></strong></td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $row['contents_checked'] ) ); ?> / <?php echo esc_html( number_format_i18n( (int) $row['contents_total'] ) ); ?></td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $row['initial_errors'] ) ); ?></td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $row['corrected'] ) ); ?></td>
+						<td class="cri-lc-rate-cell">
+							<?php echo esc_html( cri_link_checker_format_rate( $row['rate'] ) ); ?>
+							<span class="cri-lc-mini-rate" aria-hidden="true"><span style="width:<?php echo esc_attr( $row_bar ); ?>%"></span></span>
+						</td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $row['redirect'] ) ); ?></td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $row['root'] ) ); ?></td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $row['obsolete'] ) ); ?></td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $row['media'] ) ); ?></td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $row['remaining'] ) ); ?></td>
+					</tr>
+				<?php endforeach; ?>
+			</tbody>
+			<?php if ( 'all' === $scope ) : ?>
+				<tfoot>
+					<tr>
+						<th scope="row">Tous les contenus</th>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $grand['contents_checked'] ) ); ?> / <?php echo esc_html( number_format_i18n( (int) $grand['contents_total'] ) ); ?></td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $grand['initial_errors'] ) ); ?></td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $grand['corrected'] ) ); ?></td>
+						<td><?php echo esc_html( cri_link_checker_format_rate( $grand['rate'] ) ); ?></td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $grand['redirect'] ) ); ?></td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $grand['root'] ) ); ?></td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $grand['obsolete'] ) ); ?></td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $grand['media'] ) ); ?></td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) $grand['remaining'] ) ); ?></td>
+					</tr>
+				</tfoot>
+			<?php endif; ?>
+		</table>
+		</div>
+		<p class="description">Le nombre de liens en erreur au départ additionne les corrections effectuées et les liens restant à vérifier (cassés, invalides, obsolètes ou redirections non encore remplacées). Les délais dépassés sont suivis séparément : <?php echo esc_html( number_format_i18n( (int) $totals['timeout'] ) ); ?> actuellement. Les liens valides et les contenus sans lien ne sont pas comptés.</p>
+	</div>
+	<?php
+}
+
+/**
  * Libellés des statuts d'analyse.
  *
  * @return array<string,string>
@@ -2078,26 +2440,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		)
 	);
 	$fixable_ids  = array_map( 'intval', (array) $fixable_ids );
-	$export_type_url = wp_nonce_url(
-		add_query_arg(
-			array(
-				'action' => 'cri_link_checker_export_corrections',
-				'scope'  => $post_type,
-			),
-			admin_url( 'admin-post.php' )
-		),
-		'cri_link_checker_export_corrections'
-	);
-	$export_all_url  = wp_nonce_url(
-		add_query_arg(
-			array(
-				'action' => 'cri_link_checker_export_corrections',
-				'scope'  => 'all',
-			),
-			admin_url( 'admin-post.php' )
-		),
-		'cri_link_checker_export_corrections'
-	);
+	$dashboard_url = add_query_arg( array( 'page' => 'cri-link-dashboard', 'scope' => $post_type ), admin_url( 'admin.php' ) );
 	$script_data  = array(
 		'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
 		'nonce'      => wp_create_nonce( 'cri_link_checker' ),
@@ -2107,7 +2450,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 	?>
 	<div class="wrap cri-lc-wrap">
 		<h1>Vérifier Liens 🖇️ <span class="title-count">— <?php echo esc_html( $label ); ?></span></h1>
-		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à vérifier sont signalés en rouge, les redirections en orange, les contenus corrigés en bleu. Le bouton « Corriger les liens » enchaîne le remplacement des liens redirigés vers une page valide et la récupération des anciens fichiers Drupal (/sites/default/files/…) présents dans le dossier copié par FTP ; le fichier est ajouté à la médiathèque puis le lien est remplacé. Après traitement, le contenu passe en « Corrigé » ; s’il reste des erreurs, il reste « À vérifier ». Les liens vers un domaine introuvable ou expiré sont convertis en encart grisé « Lien obsolète », sans href, avec explication au survol. La revérification de lot exclut les contenus sans lien, valides et déjà corrigés ; elle ne porte que sur les contenus non vérifiés, à vérifier, en délai dépassé ou en redirection. Un export Excel réunit aussi les corrections enregistrées, avec l’URL en erreur, l’action corrective et la nouvelle URL, pour le type affiché ou pour tous les types. </p>
+		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à vérifier sont signalés en rouge, les redirections en orange, les contenus corrigés en bleu. Le bouton « Corriger les liens » enchaîne le remplacement des liens redirigés vers une page valide et la récupération des anciens fichiers Drupal (/sites/default/files/…) présents dans le dossier copié par FTP ; le fichier est ajouté à la médiathèque puis le lien est remplacé. Après traitement, le contenu passe en « Corrigé » ; s’il reste des erreurs, il reste « À vérifier ». Les liens vers un domaine introuvable ou expiré sont convertis en encart grisé « Lien obsolète », sans href, avec explication au survol. La revérification de lot exclut les contenus sans lien, valides et déjà corrigés ; elle ne porte que sur les contenus non vérifiés, à vérifier, en délai dépassé ou en redirection. Le tableau de bord des liens présente la vue globale des corrections ; l’export Excel se trouve uniquement sur cet écran. </p>
 
 		<nav class="cri-lc-tabs" aria-label="Filtrer par état des liens">
 			<?php foreach ( $filters as $key => $filter_label ) : ?>
@@ -2128,8 +2471,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		<div class="cri-lc-toolbar">
 			<button type="button" class="button button-primary" data-cri-lc-fix="all"<?php echo empty( $fixable_ids ) ? ' disabled' : ''; ?>><?php echo esc_html( sprintf( 'Corriger les liens (%s)', number_format_i18n( count( $fixable_ids ) ) ) ); ?></button>
 			<button type="button" class="button" data-cri-lc-scan="all"<?php echo empty( $pending_ids ) ? ' disabled' : ''; ?>><?php echo esc_html( sprintf( 'Analyser les contenus non vérifiés (%s)', number_format_i18n( count( $pending_ids ) ) ) ); ?></button>
-			<a class="button" href="<?php echo esc_url( $export_type_url ); ?>" title="Exporter les corrections enregistrées pour <?php echo esc_attr( $label ); ?>">Exporter ce type (Excel)</a>
-			<a class="button" href="<?php echo esc_url( $export_all_url ); ?>" title="Exporter les corrections enregistrées pour tous les types de contenu">Exporter tous les types (Excel)</a>
+			<a class="button" href="<?php echo esc_url( $dashboard_url ); ?>" title="Ouvrir le tableau de bord des liens et l’export Excel">Tableau de bord des liens</a>
 			<label class="cri-lc-recheck" for="cri-lc-recheck-all"><input type="checkbox" id="cri-lc-recheck-all" data-cri-lc-recheck> Revérifier aussi les contenus déjà analysés (hors valides, corrigés et sans lien)</label>
 			<form method="get" action="<?php echo esc_url( admin_url( 'edit.php' ) ); ?>">
 				<input type="hidden" name="post_type" value="<?php echo esc_attr( $post_type ); ?>">
