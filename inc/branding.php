@@ -1,1 +1,51 @@
-PD9waHAKLyoqCiAqIElkZW50aXTDqSB2aXN1ZWxsZSA6IGxvZ28gZXQgaWPDtG5lIHBhciBkw6lmYXV0IGR1IHRow6htZS4KICoKICogQHBhY2thZ2UgY3JpLXdvcmRwcmVzcy10aGVtZQogKi8KCmRlZmluZWQoICdBQlNQQVRIJyApIHx8IGV4aXQ7CgovKioKICogVVJMIGR1IGxvZ28gY29tcGxldCBsaXZyw6kgYXZlYyBsZSB0aMOobWUuCiAqCiAqIEByZXR1cm4gc3RyaW5nCiAqLwpmdW5jdGlvbiBjcmlfZGVmYXVsdF9sb2dvX3VybCgpIHsKCXJldHVybiBnZXRfdGVtcGxhdGVfZGlyZWN0b3J5X3VyaSgpIC4gJy9hc3NldHMvaW1hZ2VzL2NyaS1sb2dvLnBuZyc7Cn0KCi8qKgogKiBVUkwgZCd1bmUgaWPDtG5lIGR1IHNpdGUgbGl2csOpZSBhdmVjIGxlIHRow6htZS4KICoKICogQHBhcmFtIGludCAkc2l6ZSBUYWlsbGUgZGVtYW5kw6llICg2NCwgMTgwIG91IDUxMikuCiAqIEByZXR1cm4gc3RyaW5nCiAqLwpmdW5jdGlvbiBjcmlfZGVmYXVsdF9pY29uX3VybCggJHNpemUgPSA2NCApIHsKCSRzaXplID0gKGludCkgJHNpemU7CgkkZmlsZSA9ICdjcmktaWNvbi02NC5wbmcnOwoJaWYgKCA1MTIgPT09ICRzaXplICkgewoJCSRmaWxlID0gJ2NyaS1pY29uLTUxMi5wbmcnOwoJfSBlbHNlaWYgKCAxODAgPT09ICRzaXplICkgewoJCSRmaWxlID0gJ2NyaS1pY29uLTE4MC5wbmcnOwoJfQoJcmV0dXJuIGdldF90ZW1wbGF0ZV9kaXJlY3RvcnlfdXJpKCkgLiAnL2Fzc2V0cy9pbWFnZXMvJyAuICRmaWxlOwp9CgovKioKICogQWpvdXRlIGxlIGZhdmljb24gZXQgbCdpY8O0bmUgQXBwbGUgcGFyIGTDqWZhdXQgc2kgYXVjdW4gc2l0ZSBpY29uIFdvcmRQcmVzcyBuJ2VzdCBkw6lmaW5pLgogKgogKiBAcmV0dXJuIHZvaWQKICovCmZ1bmN0aW9uIGNyaV9kZWZhdWx0X2Zhdmljb25fdGFncygpIHsKCWlmICggZnVuY3Rpb25fZXhpc3RzKCAnaGFzX3NpdGVfaWNvbicgKSAmJiBoYXNfc2l0ZV9pY29uKCkgKSB7CgkJcmV0dXJuOwoJfQoJJHZlcnNpb24gPSBkZWZpbmVkKCAnQ1JJX1RIRU1FX1ZFUlNJT04nICkgPyBDUklfVEhFTUVfVkVSU0lPTiA6ICcnOwoJJGljb242NCAgPSBhZGRfcXVlcnlfYXJnKCAndmVyJywgJHZlcnNpb24sIGNyaV9kZWZhdWx0X2ljb25fdXJsKCA2NCApICk7CgkkaWNvbjE4MCA9IGFkZF9xdWVyeV9hcmcoICd2ZXInLCAkdmVyc2lvbiwgY3JpX2RlZmF1bHRfaWNvbl91cmwoIDE4MCApICk7CgllY2hvICc8bGluayByZWw9Imljb24iIHR5cGU9ImltYWdlL3BuZyIgc2l6ZXM9IjY0eDY0IiBocmVmPSInIC4gZXNjX3VybCggJGljb242NCApIC4gJyI+JyAuICJcbiI7CgllY2hvICc8bGluayByZWw9ImFwcGxlLXRvdWNoLWljb24iIHNpemVzPSIxODB4MTgwIiBocmVmPSInIC4gZXNjX3VybCggJGljb24xODAgKSAuICciPicgLiAiXG4iOwp9CmFkZF9hY3Rpb24oICd3cF9oZWFkJywgJ2NyaV9kZWZhdWx0X2Zhdmljb25fdGFncycsIDUgKTsK
+<?php
+/**
+ * Identité visuelle : logo et icône par défaut du thème.
+ *
+ * @package cri-wordpress-theme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * URL du logo complet livré avec le thème.
+ *
+ * @return string
+ */
+function cri_default_logo_url() {
+	return get_template_directory_uri() . '/assets/images/cri-logo.png';
+}
+
+/**
+ * URL d'une icône du site livrée avec le thème.
+ *
+ * @param int $size Taille demandée (64, 180 ou 512).
+ * @return string
+ */
+function cri_default_icon_url( $size = 64 ) {
+	$size = (int) $size;
+	$file = 'cri-icon-64.png';
+	if ( 512 === $size ) {
+		$file = 'cri-icon-512.png';
+	} elseif ( 180 === $size ) {
+		$file = 'cri-icon-180.png';
+	}
+	return get_template_directory_uri() . '/assets/images/' . $file;
+}
+
+/**
+ * Ajoute le favicon et l'icône Apple par défaut si aucun site icon WordPress n'est défini.
+ *
+ * @return void
+ */
+function cri_default_favicon_tags() {
+	if ( function_exists( 'has_site_icon' ) && has_site_icon() ) {
+		return;
+	}
+	$version = defined( 'CRI_THEME_VERSION' ) ? CRI_THEME_VERSION : '';
+	$icon64  = add_query_arg( 'ver', $version, cri_default_icon_url( 64 ) );
+	$icon180 = add_query_arg( 'ver', $version, cri_default_icon_url( 180 ) );
+	echo '<link rel="icon" type="image/png" sizes="64x64" href="' . esc_url( $icon64 ) . '">' . "\n";
+	echo '<link rel="apple-touch-icon" sizes="180x180" href="' . esc_url( $icon180 ) . '">' . "\n";
+}
+add_action( 'wp_head', 'cri_default_favicon_tags', 5 );

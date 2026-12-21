@@ -14,9 +14,9 @@
 			<?php if ( $cri_footer_text ) : ?><p class="site-footer__text"><?php echo esc_html( $cri_footer_text ); ?></p><?php endif; ?>
 		</div>
 		<div class="site-footer__contact">
-			<?php $cri_footer_address = cri_site_option( 'cri_footer_address' ); ?>
+			<?php $cri_footer_address = cri_site_option( 'cri_footer_address', "CRI — Greta Auvergne\nLycée Lafayette\n21 boulevard Robert Schuman\n63000 Clermont-Ferrand" ); ?>
 			<?php if ( $cri_footer_address ) : ?><p class="site-footer__address"><?php echo nl2br( esc_html( $cri_footer_address ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p><?php endif; ?>
-			<?php $cri_footer_email = cri_site_option( 'cri_footer_email' ); ?>
+			<?php $cri_footer_email = cri_site_option( 'cri_footer_email', 'cri@greta-auvergne.fr' ); ?>
 			<?php if ( $cri_footer_email ) : ?><p><a href="<?php echo esc_url( 'mailto:' . $cri_footer_email ); ?>"><?php echo esc_html( $cri_footer_email ); ?></a></p><?php endif; ?>
 			<?php $cri_footer_phone = cri_site_option( 'cri_footer_phone' ); ?>
 			<?php if ( $cri_footer_phone ) : ?><p><a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $cri_footer_phone ) ); ?>"><?php echo esc_html( $cri_footer_phone ); ?></a></p><?php endif; ?>

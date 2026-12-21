@@ -1,1 +1,81 @@
-PD9waHAKLyoqCiAqIFNlY3Rpb24gUGFydGVuYWlyZXMgZW4gYmFzIGRlIGxhIHBhZ2UgZCdhY2N1ZWlsLgogKiBMYSBjYXJ0ZSBlc3QgdW4gU1ZHIHN0YXRpcXVlIGfDqW7DqXLDqSBob3JzIGxpZ25lIGF2ZWMgRDMuanMgZXQgbGVzIGRvbm7DqWVzIE5hdHVyYWwgRWFydGguCiAqCiAqIEBwYWNrYWdlIGNyaS13b3JkcHJlc3MtdGhlbWUKICovCgpkZWZpbmVkKCAnQUJTUEFUSCcgKSB8fCBleGl0OwoKJGNyaV9wYXJ0bmVyc191cmwgPSBnZXRfcG9zdF90eXBlX2FyY2hpdmVfbGluayggJ3BhcnRlbmFpcmUnICk7CiRjcmlfbWFwX2ZpbGUgICAgID0gZ2V0X3RlbXBsYXRlX2RpcmVjdG9yeSgpIC4gJy9hc3NldHMvaW1hZ2VzL2NhcnRlLXBhcnRlbmFpcmVzLnN2Zyc7CiRjcmlfY291bnRyaWVzICAgID0gYXJyYXkoCgknZXMnID0+IGFycmF5KCAnRXNwYWduZScsIDUxICksCgknaXQnID0+IGFycmF5KCAnSXRhbGllJywgMzkgKSwKCSdncicgPT4gYXJyYXkoICdHcsOoY2UnLCAyOCApLAoJJ2diJyA9PiBhcnJheSggJ1JveWF1bWUtVW5pJywgMjQgKSwKCSdmcicgPT4gYXJyYXkoICdGcmFuY2UnLCAxNiApLAoJJ2RlJyA9PiBhcnJheSggJ0FsbGVtYWduZScsIDE1ICksCgkncHQnID0+IGFycmF5KCAnUG9ydHVnYWwnLCAxNCApLAoJJ2JlJyA9PiBhcnJheSggJ0JlbGdpcXVlJywgMTAgKSwKCSdybycgPT4gYXJyYXkoICdSb3VtYW5pZScsIDkgKSwKCSdubycgPT4gYXJyYXkoICdOb3J2w6hnZScsIDcgKSwKCSdhdCcgPT4gYXJyYXkoICdBdXRyaWNoZScsIDcgKSwKCSdzZScgPT4gYXJyYXkoICdTdcOoZGUnLCA3ICksCgknY3knID0+IGFycmF5KCAnQ2h5cHJlJywgNiApLAoJJ2x0JyA9PiBhcnJheSggJ0xpdHVhbmllJywgNSApLAoJJ3RyJyA9PiBhcnJheSggJ1R1cnF1aWUnLCA1ICksCgknZGsnID0+IGFycmF5KCAnRGFuZW1hcmsnLCA1ICksCgknYmcnID0+IGFycmF5KCAnQnVsZ2FyaWUnLCA1ICksCgknc2knID0+IGFycmF5KCAnU2xvdsOpbmllJywgNCApLAoJJ2llJyA9PiBhcnJheSggJ0lybGFuZGUnLCA0ICksCgkncGwnID0+IGFycmF5KCAnUG9sb2duZScsIDQgKSwKCSdubCcgPT4gYXJyYXkoICdQYXlzLUJhcycsIDQgKSwKCSdjaCcgPT4gYXJyYXkoICdTdWlzc2UnLCA0ICksCgknYnknID0+IGFycmF5KCAnQmnDqWxvcnVzc2llJywgMyApLAoJJ3VhJyA9PiBhcnJheSggJ1VrcmFpbmUnLCAzICksCgknbHUnID0+IGFycmF5KCAnTHV4ZW1ib3VyZycsIDIgKSwKCSdmaScgPT4gYXJyYXkoICdGaW5sYW5kZScsIDIgKSwKCSdsdicgPT4gYXJyYXkoICdMZXR0b25pZScsIDIgKSwKCSdocicgPT4gYXJyYXkoICdDcm9hdGllJywgMiApLAoJJ2N6JyA9PiBhcnJheSggJ1RjaMOpcXVpZScsIDEgKSwKCSdtaycgPT4gYXJyYXkoICdNYWPDqWRvaW5lIGR1IE5vcmQnLCAxICksCgknaHUnID0+IGFycmF5KCAnSG9uZ3JpZScsIDEgKSwKCSd1cycgPT4gYXJyYXkoICfDiXRhdHMtVW5pcycsIDEgKSwKKTsKPz4KPHNlY3Rpb24gaWQ9InBhcnRlbmFpcmVzIiBjbGFzcz0ic2VjdGlvbiBob21lLXBhcnRuZXJzIiBhcmlhLWxhYmVsbGVkYnk9ImNyaS1ob21lLXBhcnRuZXJzLXRpdGxlIj4KCTxkaXYgY2xhc3M9IndyYXAiPgoJCTxkaXYgY2xhc3M9ImhvbWUtcGFydG5lcnNfX3BhbmVsIj4KCQkJPGRpdiBjbGFzcz0iaG9tZS1wYXJ0bmVyc19faW50cm8iPgoJCQkJPHAgY2xhc3M9ImV5ZWJyb3ciPlLDqXNlYXUgaW50ZXJuYXRpb25hbDwvcD4KCQkJCTxoMiBpZD0iY3JpLWhvbWUtcGFydG5lcnMtdGl0bGUiIGNsYXNzPSJzZWN0aW9uX190aXRsZSI+Tm9zIHBhcnRlbmFpcmVzIGRhbnMgbGUgbW9uZGU8L2gyPgoJCQkJPHAgY2xhc3M9ImhvbWUtcGFydG5lcnNfX2xlYWQiPkxlIHLDqXNlYXUgZHUgQ1JJIHLDqXVuaXQgMzA1IHBhcnRlbmFpcmVzIDogMjkxIGRhbnMgMzIgcGF5cyBldCAxNCDDoCBs4oCZw6ljaGVsbGUgZXVyb3DDqWVubmUuIExhIGNhcnRlIG1ldCBlbiDDqXZpZGVuY2UgbGVzIHBheXMgZOKAmWltcGxhbnRhdGlvbiBzZWxvbiBsZSBub21icmUgZGUgcGFydGVuYWlyZXMuPC9wPgoJCQkJPHVsIGNsYXNzPSJob21lLXBhcnRuZXJzX19zdGF0cyI+CgkJCQkJPGxpPjxzdHJvbmc+MzA1PC9zdHJvbmc+PHNwYW4+cGFydGVuYWlyZXM8L3NwYW4+PC9saT4KCQkJCQk8bGk+PHN0cm9uZz4zMjwvc3Ryb25nPjxzcGFuPnBheXM8L3NwYW4+PC9saT4KCQkJCQk8bGk+PHN0cm9uZz4xNDwvc3Ryb25nPjxzcGFuPsOgIGzigJnDqWNoZWxsZSBldXJvcMOpZW5uZTwvc3Bhbj48L2xpPgoJCQkJPC91bD4KCQkJCTw/cGhwIGlmICggJGNyaV9wYXJ0bmVyc191cmwgKSA6ID8+PGEgY2xhc3M9ImJ0biBidG4tLWFjY2VudCIgaHJlZj0iPD9waHAgZWNobyBlc2NfdXJsKCAkY3JpX3BhcnRuZXJzX3VybCApOyA/PiI+QW5udWFpcmUgZGVzIHBhcnRlbmFpcmVzPC9hPjw/cGhwIGVuZGlmOyA/PgoJCQk8L2Rpdj4KCQkJPGZpZ3VyZSBjbGFzcz0iaG9tZS1wYXJ0bmVyc19fbWFwIj4KCQkJCTw/cGhwCgkJCQlpZiAoIGZpbGVfZXhpc3RzKCAkY3JpX21hcF9maWxlICkgKSB7CgkJCQkJZWNobyBmaWxlX2dldF9jb250ZW50cyggJGNyaV9tYXBfZmlsZSApOyAvLyBwaHBjczppZ25vcmUgV29yZFByZXNzLlNlY3VyaXR5LkVzY2FwZU91dHB1dC5PdXRwdXROb3RFc2NhcGVkIC0tIFNWRyBzdGF0aXF1ZSBkdSB0aMOobWUuCgkJCQl9CgkJCQk/PgoJCQkJPGZpZ2NhcHRpb24gY2xhc3M9ImhvbWUtcGFydG5lcnNfX2NhcHRpb24iPkxlcyBwYXlzIHBhcnRlbmFpcmVzIHNvbnQgY2xhc3PDqXMgcGFyIG5vbWJyZSBkZSBwYXJ0ZW5haXJlcyA6IGJsZXUgY2xhaXIgKDHigJMyKSwgYmxldSAoM+KAkzkpLCBvcmFuZ2UgKDEw4oCTMjQpLCBib3JkZWF1eCAoMjUgZXQgcGx1cykuPC9maWdjYXB0aW9uPgoJCQk8L2ZpZ3VyZT4KCQk8L2Rpdj4KCQk8ZGV0YWlscyBjbGFzcz0iaG9tZS1wYXJ0bmVyc19fZGV0YWlscyI+CgkJCTxzdW1tYXJ5PlZvaXIgbGEgcsOpcGFydGl0aW9uIHBhciBwYXlzPC9zdW1tYXJ5PgoJCQk8dWwgY2xhc3M9ImhvbWUtcGFydG5lcnNfX2NvdW50cnktbGlzdCI+CgkJCQk8P3BocCBmb3JlYWNoICggJGNyaV9jb3VudHJpZXMgYXMgJGNyaV9jb2RlID0+ICRjcmlfY291bnRyeSApIDogPz4KCQkJCQk8bGk+PHNwYW4gY2xhc3M9ImhvbWUtcGFydG5lcnNfX2NvdW50cnktbmFtZSI+PD9waHAgZWNobyBlc2NfaHRtbCggJGNyaV9jb3VudHJ5WzBdICk7ID8+PC9zcGFuPjxzcGFuIGNsYXNzPSJob21lLXBhcnRuZXJzX19jb3VudHJ5LWNvdW50Ij48P3BocCBlY2hvIGVzY19odG1sKCAkY3JpX2NvdW50cnlbMV0gKTsgPz48L3NwYW4+PC9saT4KCQkJCTw/cGhwIGVuZGZvcmVhY2g7ID8+CgkJCTwvdWw+CgkJCTxwIGNsYXNzPSJob21lLXBhcnRuZXJzX19ub3RlIj4xNCBwYXJ0ZW5haXJlcyBzdXBwbMOpbWVudGFpcmVzIGludGVydmllbm5lbnQgw6AgbOKAmcOpY2hlbGxlIGV1cm9ww6llbm5lLjwvcD4KCQk8L2RldGFpbHM+Cgk8L2Rpdj4KPC9zZWN0aW9uPgo=
+<?php
+/**
+ * Section Partenaires en bas de la page d'accueil.
+ * La carte est un SVG statique généré hors ligne avec D3.js et les données Natural Earth.
+ *
+ * @package cri-wordpress-theme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$cri_partners_url = get_post_type_archive_link( 'partenaire' );
+$cri_map_file     = get_template_directory() . '/assets/images/carte-partenaires.svg';
+$cri_countries    = array(
+	'es' => array( 'Espagne', 51 ),
+	'it' => array( 'Italie', 39 ),
+	'gr' => array( 'Grèce', 28 ),
+	'gb' => array( 'Royaume-Uni', 24 ),
+	'fr' => array( 'France', 16 ),
+	'de' => array( 'Allemagne', 15 ),
+	'pt' => array( 'Portugal', 14 ),
+	'be' => array( 'Belgique', 10 ),
+	'ro' => array( 'Roumanie', 9 ),
+	'no' => array( 'Norvège', 7 ),
+	'at' => array( 'Autriche', 7 ),
+	'se' => array( 'Suède', 7 ),
+	'cy' => array( 'Chypre', 6 ),
+	'lt' => array( 'Lituanie', 5 ),
+	'tr' => array( 'Turquie', 5 ),
+	'dk' => array( 'Danemark', 5 ),
+	'bg' => array( 'Bulgarie', 5 ),
+	'si' => array( 'Slovénie', 4 ),
+	'ie' => array( 'Irlande', 4 ),
+	'pl' => array( 'Pologne', 4 ),
+	'nl' => array( 'Pays-Bas', 4 ),
+	'ch' => array( 'Suisse', 4 ),
+	'by' => array( 'Biélorussie', 3 ),
+	'ua' => array( 'Ukraine', 3 ),
+	'lu' => array( 'Luxembourg', 2 ),
+	'fi' => array( 'Finlande', 2 ),
+	'lv' => array( 'Lettonie', 2 ),
+	'hr' => array( 'Croatie', 2 ),
+	'cz' => array( 'Tchéquie', 1 ),
+	'mk' => array( 'Macédoine du Nord', 1 ),
+	'hu' => array( 'Hongrie', 1 ),
+	'us' => array( 'États-Unis', 1 ),
+);
+?>
+<section id="partenaires" class="section home-partners" aria-labelledby="cri-home-partners-title">
+	<div class="wrap">
+		<div class="home-partners__panel">
+			<div class="home-partners__intro">
+				<p class="eyebrow">Réseau international</p>
+				<h2 id="cri-home-partners-title" class="section__title">Nos partenaires dans le monde</h2>
+				<p class="home-partners__lead">Le réseau du CRI réunit 305 partenaires : 291 dans 32 pays et 14 à l’échelle européenne. La carte met en évidence les pays d’implantation selon le nombre de partenaires.</p>
+				<ul class="home-partners__stats">
+					<li><strong>305</strong><span>partenaires</span></li>
+					<li><strong>32</strong><span>pays</span></li>
+					<li><strong>14</strong><span>à l’échelle européenne</span></li>
+				</ul>
+				<?php if ( $cri_partners_url ) : ?><a class="btn btn--accent" href="<?php echo esc_url( $cri_partners_url ); ?>">Annuaire des partenaires</a><?php endif; ?>
+			</div>
+			<figure class="home-partners__map">
+				<?php
+				if ( file_exists( $cri_map_file ) ) {
+					echo file_get_contents( $cri_map_file ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG statique du thème.
+				}
+				?>
+				<figcaption class="home-partners__caption">Les pays partenaires sont classés par nombre de partenaires : bleu clair (1–2), bleu (3–9), orange (10–24), bordeaux (25 et plus).</figcaption>
+			</figure>
+		</div>
+		<details class="home-partners__details">
+			<summary>Voir la répartition par pays</summary>
+			<ul class="home-partners__country-list">
+				<?php foreach ( $cri_countries as $cri_code => $cri_country ) : ?>
+					<li><span class="home-partners__country-name"><?php echo esc_html( $cri_country[0] ); ?></span><span class="home-partners__country-count"><?php echo esc_html( $cri_country[1] ); ?></span></li>
+				<?php endforeach; ?>
+			</ul>
+			<p class="home-partners__note">14 partenaires supplémentaires interviennent à l’échelle européenne.</p>
+		</details>
+	</div>
+</section>

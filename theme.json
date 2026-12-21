@@ -1,1 +1,222 @@
-ewogICIkc2NoZW1hIjogImh0dHBzOi8vc2NoZW1hcy53cC5vcmcvdHJ1bmsvdGhlbWUuanNvbiIsCiAgInZlcnNpb24iOiAzLAogICJzZXR0aW5ncyI6IHsKICAgICJhcHBlYXJhbmNlVG9vbHMiOiB0cnVlLAogICAgImxheW91dCI6IHsKICAgICAgImNvbnRlbnRTaXplIjogIjcycmVtIiwKICAgICAgIndpZGVTaXplIjogIjgycmVtIgogICAgfSwKICAgICJjb2xvciI6IHsKICAgICAgImRlZmF1bHRQYWxldHRlIjogZmFsc2UsCiAgICAgICJwYWxldHRlcyI6IFsKICAgICAgICB7CiAgICAgICAgICAic2x1ZyI6ICJjcmkiLAogICAgICAgICAgIm5hbWUiOiAiQ1JJIOKAlCBMb2dvIDIwMjYiLAogICAgICAgICAgImNvbG9ycyI6IFsKICAgICAgICAgICAgewogICAgICAgICAgICAgICJzbHVnIjogInByaW1hcnkiLAogICAgICAgICAgICAgICJuYW1lIjogIkJsZXUgQ1JJIChsb2dvKSIsCiAgICAgICAgICAgICAgImNvbG9yIjogIiMwNjdCQTgiCiAgICAgICAgICAgIH0sCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAic2x1ZyI6ICJwcmltYXJ5LWRhcmsiLAogICAgICAgICAgICAgICJuYW1lIjogIkJsZXUgQ1JJIHByb2ZvbmQiLAogICAgICAgICAgICAgICJjb2xvciI6ICIjMDU2Mjg2IgogICAgICAgICAgICB9LAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgInNsdWciOiAibmF2eSIsCiAgICAgICAgICAgICAgIm5hbWUiOiAiQm9yZGVhdXggbnVpdCBDUkkiLAogICAgICAgICAgICAgICJjb2xvciI6ICIjNUMxMzI1IgogICAgICAgICAgICB9LAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgInNsdWciOiAibmF2eS1kZWVwIiwKICAgICAgICAgICAgICAibmFtZSI6ICJCb3JkZWF1eCBudWl0IHByb2ZvbmQiLAogICAgICAgICAgICAgICJjb2xvciI6ICIjM0MwQzE4IgogICAgICAgICAgICB9LAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgInNsdWciOiAic2t5IiwKICAgICAgICAgICAgICAibmFtZSI6ICJCbGV1IGNpZWwgQ1JJIiwKICAgICAgICAgICAgICAiY29sb3IiOiAiIzdGRDNGMiIKICAgICAgICAgICAgfSwKICAgICAgICAgICAgewogICAgICAgICAgICAgICJzbHVnIjogInNreS1zb2Z0IiwKICAgICAgICAgICAgICAibmFtZSI6ICJCbGV1IGNpZWwgdm9pbMOpIiwKICAgICAgICAgICAgICAiY29sb3IiOiAiI0UwRjRGQyIKICAgICAgICAgICAgfSwKICAgICAgICAgICAgewogICAgICAgICAgICAgICJzbHVnIjogIm9yYW5nZSIsCiAgICAgICAgICAgICAgIm5hbWUiOiAiT3JhbmdlIENSSSAobG9nbykiLAogICAgICAgICAgICAgICJjb2xvciI6ICIjRTc2NDAwIgogICAgICAgICAgICB9LAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgInNsdWciOiAib3JhbmdlLXNvZnQiLAogICAgICAgICAgICAgICJuYW1lIjogIk9yYW5nZSB2b2lsw6kiLAogICAgICAgICAgICAgICJjb2xvciI6ICIjRkNFQ0UwIgogICAgICAgICAgICB9LAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgInNsdWciOiAicmVkIiwKICAgICAgICAgICAgICAibmFtZSI6ICJCb3JkZWF1eCBDUkkgKGxvZ28pIiwKICAgICAgICAgICAgICAiY29sb3IiOiAiIzhDMTgyOSIKICAgICAgICAgICAgfSwKICAgICAgICAgICAgewogICAgICAgICAgICAgICJzbHVnIjogInJlZC1kYXJrIiwKICAgICAgICAgICAgICAibmFtZSI6ICJCb3JkZWF1eCBDUkkgcHJvZm9uZCIsCiAgICAgICAgICAgICAgImNvbG9yIjogIiM2OTEyMUYiCiAgICAgICAgICAgIH0sCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAic2x1ZyI6ICJyZWQtc29mdCIsCiAgICAgICAgICAgICAgIm5hbWUiOiAiQm9yZGVhdXggdm9pbMOpIiwKICAgICAgICAgICAgICAiY29sb3IiOiAiI0Y0RThFQSIKICAgICAgICAgICAgfSwKICAgICAgICAgICAgewogICAgICAgICAgICAgICJzbHVnIjogImFjY2VudCIsCiAgICAgICAgICAgICAgIm5hbWUiOiAiQm9yZGVhdXggQ1JJIChhY2NlbnQpIiwKICAgICAgICAgICAgICAiY29sb3IiOiAiIzhDMTgyOSIKICAgICAgICAgICAgfSwKICAgICAgICAgICAgewogICAgICAgICAgICAgICJzbHVnIjogImluayIsCiAgICAgICAgICAgICAgIm5hbWUiOiAiRW5jcmUiLAogICAgICAgICAgICAgICJjb2xvciI6ICIjMjExNjFCIgogICAgICAgICAgICB9LAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgInNsdWciOiAibXV0ZWQiLAogICAgICAgICAgICAgICJuYW1lIjogIkdyaXMgdGV4dGUiLAogICAgICAgICAgICAgICJjb2xvciI6ICIjNjY1NjVDIgogICAgICAgICAgICB9LAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgInNsdWciOiAic3VyZmFjZSIsCiAgICAgICAgICAgICAgIm5hbWUiOiAiSXZvaXJlIGNsYWlyIiwKICAgICAgICAgICAgICAiY29sb3IiOiAiI0ZBRjZGMyIKICAgICAgICAgICAgfSwKICAgICAgICAgICAgewogICAgICAgICAgICAgICJzbHVnIjogInNhbmQiLAogICAgICAgICAgICAgICJuYW1lIjogIkl2b2lyZSIsCiAgICAgICAgICAgICAgImNvbG9yIjogIiNFQkU3RTQiCiAgICAgICAgICAgIH0sCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAic2x1ZyI6ICJwYXBlciIsCiAgICAgICAgICAgICAgIm5hbWUiOiAiQmxhbmMiLAogICAgICAgICAgICAgICJjb2xvciI6ICIjRkZGRkZGIgogICAgICAgICAgICB9LAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgInNsdWciOiAiYm9yZGVyIiwKICAgICAgICAgICAgICAibmFtZSI6ICJCb3JkdXJlIiwKICAgICAgICAgICAgICAiY29sb3IiOiAiI0RDRDhENiIKICAgICAgICAgICAgfQogICAgICAgICAgXQogICAgICAgIH0KICAgICAgXQogICAgfSwKICAgICJ0eXBvZ3JhcGh5IjogewogICAgICAiZmx1aWQiOiB0cnVlLAogICAgICAiZm9udEZhbWlsaWVzIjogWwogICAgICAgIHsKICAgICAgICAgICJzbHVnIjogInNhbnMiLAogICAgICAgICAgIm5hbWUiOiAiU2Fucy1zZXJpZiBzeXN0w6htZSIsCiAgICAgICAgICAiZm9udEZhbWlseSI6ICJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sICdTZWdvZSBVSScsIFJvYm90bywgJ0hlbHZldGljYSBOZXVlJywgQXJpYWwsIHNhbnMtc2VyaWYiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAic2x1ZyI6ICJzZXJpZiIsCiAgICAgICAgICAibmFtZSI6ICJTZXJpZiDDqWRpdG9yaWFsIiwKICAgICAgICAgICJmb250RmFtaWx5IjogIidJb3dhbiBPbGQgU3R5bGUnLCAnUGFsYXRpbm8gTGlub3R5cGUnLCBQYWxhdGlubywgR2VvcmdpYSwgc2VyaWYiCiAgICAgICAgfQogICAgICBdLAogICAgICAiZm9udFNpemVzIjogWwogICAgICAgIHsKICAgICAgICAgICJzbHVnIjogInNtYWxsIiwKICAgICAgICAgICJuYW1lIjogIlBldGl0IiwKICAgICAgICAgICJzaXplIjogIjAuODc1cmVtIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgInNsdWciOiAibWVkaXVtIiwKICAgICAgICAgICJuYW1lIjogIkNvdXJhbnQiLAogICAgICAgICAgInNpemUiOiAiMS4wNjI1cmVtIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgInNsdWciOiAibGFyZ2UiLAogICAgICAgICAgIm5hbWUiOiAiQ2hhcGVhdSIsCiAgICAgICAgICAic2l6ZSI6ICJjbGFtcCgxLjEyNXJlbSwgMS4wNXJlbSArIDAuNHZ3LCAxLjMxMjVyZW0pIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgInNsdWciOiAieC1sYXJnZSIsCiAgICAgICAgICAibmFtZSI6ICJTb3VzLXRpdHJlIiwKICAgICAgICAgICJzaXplIjogImNsYW1wKDEuNXJlbSwgMS4yNXJlbSArIDEuMnZ3LCAyLjEyNXJlbSkiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAic2x1ZyI6ICJ4eC1sYXJnZSIsCiAgICAgICAgICAibmFtZSI6ICJUaXRyZSIsCiAgICAgICAgICAic2l6ZSI6ICJjbGFtcCgycmVtLCAxLjVyZW0gKyAyLjZ2dywgMy4yNXJlbSkiCiAgICAgICAgfQogICAgICBdCiAgICB9LAogICAgInNwYWNpbmciOiB7CiAgICAgICJ1bml0cyI6IFsKICAgICAgICAicHgiLAogICAgICAgICJyZW0iLAogICAgICAgICJlbSIsCiAgICAgICAgIiUiLAogICAgICAgICJ2dyIKICAgICAgXSwKICAgICAgInNwYWNpbmdTaXplcyI6IFsKICAgICAgICB7CiAgICAgICAgICAic2x1ZyI6ICIyMCIsCiAgICAgICAgICAibmFtZSI6ICIxIiwKICAgICAgICAgICJzaXplIjogIjAuNXJlbSIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJzbHVnIjogIjMwIiwKICAgICAgICAgICJuYW1lIjogIjIiLAogICAgICAgICAgInNpemUiOiAiMC44NzVyZW0iCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAic2x1ZyI6ICI0MCIsCiAgICAgICAgICAibmFtZSI6ICIzIiwKICAgICAgICAgICJzaXplIjogIjEuMjVyZW0iCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAic2x1ZyI6ICI1MCIsCiAgICAgICAgICAibmFtZSI6ICI0IiwKICAgICAgICAgICJzaXplIjogIjJyZW0iCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAic2x1ZyI6ICI2MCIsCiAgICAgICAgICAibmFtZSI6ICI1IiwKICAgICAgICAgICJzaXplIjogIjNyZW0iCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAic2x1ZyI6ICI3MCIsCiAgICAgICAgICAibmFtZSI6ICI2IiwKICAgICAgICAgICJzaXplIjogIjQuNXJlbSIKICAgICAgICB9CiAgICAgIF0KICAgIH0KICB9LAogICJzdHlsZXMiOiB7CiAgICAiY29sb3IiOiB7CiAgICAgICJiYWNrZ3JvdW5kIjogInZhcigtLXdwLS1wcmVzZXQtLWNvbG9yLS1zdXJmYWNlKSIsCiAgICAgICJ0ZXh0IjogInZhcigtLXdwLS1wcmVzZXQtLWNvbG9yLS1pbmspIgogICAgfSwKICAgICJ0eXBvZ3JhcGh5IjogewogICAgICAiZm9udEZhbWlseSI6ICJ2YXIoLS13cC0tcHJlc2V0LS1mb250LWZhbWlseS0tc2FucykiLAogICAgICAiZm9udFNpemUiOiAidmFyKC0td3AtLXByZXNldC0tZm9udC1zaXplLS1tZWRpdW0pIiwKICAgICAgImxpbmVIZWlnaHQiOiAiMS42IgogICAgfSwKICAgICJlbGVtZW50cyI6IHsKICAgICAgImxpbmsiOiB7CiAgICAgICAgImNvbG9yIjogewogICAgICAgICAgInRleHQiOiAidmFyKC0td3AtLXByZXNldC0tY29sb3ItLXByaW1hcnkpIgogICAgICAgIH0KICAgICAgfSwKICAgICAgImhlYWRpbmciOiB7CiAgICAgICAgInR5cG9ncmFwaHkiOiB7CiAgICAgICAgICAiZm9udEZhbWlseSI6ICJ2YXIoLS13cC0tcHJlc2V0LS1mb250LWZhbWlseS0tc2VyaWYpIiwKICAgICAgICAgICJsaW5lSGVpZ2h0IjogIjEuMTUiCiAgICAgICAgfSwKICAgICAgICAiY29sb3IiOiB7CiAgICAgICAgICAidGV4dCI6ICJ2YXIoLS13cC0tcHJlc2V0LS1jb2xvci0tbmF2eSkiCiAgICAgICAgfQogICAgICB9CiAgICB9CiAgfQp9Cg==
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "72rem",
+      "wideSize": "82rem"
+    },
+    "color": {
+      "defaultPalette": false,
+      "palettes": [
+        {
+          "slug": "cri",
+          "name": "CRI — Logo 2026",
+          "colors": [
+            {
+              "slug": "primary",
+              "name": "Bleu CRI (logo)",
+              "color": "#067BA8"
+            },
+            {
+              "slug": "primary-dark",
+              "name": "Bleu CRI profond",
+              "color": "#056286"
+            },
+            {
+              "slug": "navy",
+              "name": "Bordeaux nuit CRI",
+              "color": "#5C1325"
+            },
+            {
+              "slug": "navy-deep",
+              "name": "Bordeaux nuit profond",
+              "color": "#3C0C18"
+            },
+            {
+              "slug": "sky",
+              "name": "Bleu ciel CRI",
+              "color": "#7FD3F2"
+            },
+            {
+              "slug": "sky-soft",
+              "name": "Bleu ciel voilé",
+              "color": "#E0F4FC"
+            },
+            {
+              "slug": "orange",
+              "name": "Orange CRI (logo)",
+              "color": "#E76400"
+            },
+            {
+              "slug": "orange-soft",
+              "name": "Orange voilé",
+              "color": "#FCECE0"
+            },
+            {
+              "slug": "red",
+              "name": "Bordeaux CRI (logo)",
+              "color": "#8C1829"
+            },
+            {
+              "slug": "red-dark",
+              "name": "Bordeaux CRI profond",
+              "color": "#69121F"
+            },
+            {
+              "slug": "red-soft",
+              "name": "Bordeaux voilé",
+              "color": "#F4E8EA"
+            },
+            {
+              "slug": "accent",
+              "name": "Bordeaux CRI (accent)",
+              "color": "#8C1829"
+            },
+            {
+              "slug": "ink",
+              "name": "Encre",
+              "color": "#21161B"
+            },
+            {
+              "slug": "muted",
+              "name": "Gris texte",
+              "color": "#66565C"
+            },
+            {
+              "slug": "surface",
+              "name": "Ivoire clair",
+              "color": "#FAF6F3"
+            },
+            {
+              "slug": "sand",
+              "name": "Ivoire",
+              "color": "#EBE7E4"
+            },
+            {
+              "slug": "paper",
+              "name": "Blanc",
+              "color": "#FFFFFF"
+            },
+            {
+              "slug": "border",
+              "name": "Bordure",
+              "color": "#DCD8D6"
+            }
+          ]
+        }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "fontFamilies": [
+        {
+          "slug": "sans",
+          "name": "Sans-serif système",
+          "fontFamily": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+        },
+        {
+          "slug": "serif",
+          "name": "Serif éditorial",
+          "fontFamily": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "small",
+          "name": "Petit",
+          "size": "0.875rem"
+        },
+        {
+          "slug": "medium",
+          "name": "Courant",
+          "size": "1.0625rem"
+        },
+        {
+          "slug": "large",
+          "name": "Chapeau",
+          "size": "clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem)"
+        },
+        {
+          "slug": "x-large",
+          "name": "Sous-titre",
+          "size": "clamp(1.5rem, 1.25rem + 1.2vw, 2.125rem)"
+        },
+        {
+          "slug": "xx-large",
+          "name": "Titre",
+          "size": "clamp(2rem, 1.5rem + 2.6vw, 3.25rem)"
+        }
+      ]
+    },
+    "spacing": {
+      "units": [
+        "px",
+        "rem",
+        "em",
+        "%",
+        "vw"
+      ],
+      "spacingSizes": [
+        {
+          "slug": "20",
+          "name": "1",
+          "size": "0.5rem"
+        },
+        {
+          "slug": "30",
+          "name": "2",
+          "size": "0.875rem"
+        },
+        {
+          "slug": "40",
+          "name": "3",
+          "size": "1.25rem"
+        },
+        {
+          "slug": "50",
+          "name": "4",
+          "size": "2rem"
+        },
+        {
+          "slug": "60",
+          "name": "5",
+          "size": "3rem"
+        },
+        {
+          "slug": "70",
+          "name": "6",
+          "size": "4.5rem"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--surface)",
+      "text": "var(--wp--preset--color--ink)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--sans)",
+      "fontSize": "var(--wp--preset--font-size--medium)",
+      "lineHeight": "1.6"
+    },
+    "elements": {
+      "link": {
+        "color": {
+          "text": "var(--wp--preset--color--primary)"
+        }
+      },
+      "heading": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--serif)",
+          "lineHeight": "1.15"
+        },
+        "color": {
+          "text": "var(--wp--preset--color--navy)"
+        }
+      }
+    }
+  }
+}

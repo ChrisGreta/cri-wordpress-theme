@@ -1,1 +1,49 @@
-PD9waHAKLyoqCiAqIFBhZ2UgZCdhY2N1ZWlsLgogKgogKiBAcGFja2FnZSBjcmktd29yZHByZXNzLXRoZW1lCiAqLwpnZXRfaGVhZGVyKCk7CiRjcmlfcGFydG5lcnNfdXJsID0gZ2V0X3Bvc3RfdHlwZV9hcmNoaXZlX2xpbmsoICdwYXJ0ZW5haXJlJyApOwo/Pgo8c2VjdGlvbiBjbGFzcz0iaGVybyIgYXJpYS1sYWJlbGxlZGJ5PSJjcmktaGVyby10aXRsZSI+Cgk8ZGl2IGNsYXNzPSJ3cmFwIGhlcm9fX2lubmVyIj4KCQk8cCBjbGFzcz0iZXllYnJvdyI+Q29uc2VpbCBSZWNoZXJjaGUgSW5ub3ZhdGlvbjwvcD4KCQk8aDEgaWQ9ImNyaS1oZXJvLXRpdGxlIiBjbGFzcz0iaGVyb19fdGl0bGUiPjw/cGhwIGJsb2dpbmZvKCAnbmFtZScgKTsgPz48L2gxPgoJCTxwIGNsYXNzPSJoZXJvX19sZWFkIj48P3BocCBibG9naW5mbyggJ2Rlc2NyaXB0aW9uJyApOyA/PjwvcD4KCQk8ZGl2IGNsYXNzPSJoZXJvX19hY3Rpb25zIj4KCQkJPD9waHAgaWYgKCAkY3JpX3BhcnRuZXJzX3VybCApIDogPz48YSBjbGFzcz0iYnRuIGJ0bi0tYWNjZW50IiBocmVmPSI8P3BocCBlY2hvIGVzY191cmwoICRjcmlfcGFydG5lcnNfdXJsICk7ID8+Ij5Bbm51YWlyZSBkZXMgcGFydGVuYWlyZXM8L2E+PD9waHAgZW5kaWY7ID8+CgkJCTxhIGNsYXNzPSJidG4gYnRuLS1naG9zdCIgaHJlZj0iI2FydGljbGVzIj5EZXJuaWVycyBhcnRpY2xlczwvYT4KCQk8L2Rpdj4KCTwvZGl2Pgo8L3NlY3Rpb24+Cjw/cGhwCiRjcmlfc2VjdGlvbnMgPSBhcnJheSgKCQknYXJ0aWNsZScgICA9PiBhcnJheSggJ2lkJyA9PiAnYXJ0aWNsZXMnLCAnbGFiZWwnID0+ICdBcnRpY2xlcycsICdjb3VudCcgPT4gNCApLAoJCSdwcm9qZXQnICAgID0+IGFycmF5KCAnaWQnID0+ICdwcm9qZXRzJywgJ2xhYmVsJyA9PiAnUHJvamV0cycsICdjb3VudCcgPT4gNCApLAoJCSdjcmVhdGlvbicgID0+IGFycmF5KCAnaWQnID0+ICdvdXRpbHMnLCAnbGFiZWwnID0+ICdPdXRpbHMgZXQgY3LDqWF0aW9ucycsICdjb3VudCcgPT4gNCApLAopOwpmb3JlYWNoICggJGNyaV9zZWN0aW9ucyBhcyAkY3JpX3R5cGUgPT4gJGNyaV9zZWN0aW9uICkgOgoJCSRjcmlfcXVlcnkgPSBuZXcgV1BfUXVlcnkoIGFycmF5KCAncG9zdF90eXBlJyA9PiAkY3JpX3R5cGUsICdwb3N0c19wZXJfcGFnZScgPT4gJGNyaV9zZWN0aW9uWydjb3VudCddLCAncG9zdF9zdGF0dXMnID0+ICdwdWJsaXNoJywgJ2lnbm9yZV9zdGlja3lfcG9zdHMnID0+IHRydWUgKSApOwoJCWlmICggISAkY3JpX3F1ZXJ5LT5oYXZlX3Bvc3RzKCkgKSB7CgkJCQljb250aW51ZTsKCQl9CgkJPz4KCQk8c2VjdGlvbiBpZD0iPD9waHAgZWNobyBlc2NfYXR0ciggJGNyaV9zZWN0aW9uWydpZCddICk7ID8+IiBjbGFzcz0ic2VjdGlvbiIgYXJpYS1sYWJlbGxlZGJ5PSJjcmktc2VjdGlvbi08P3BocCBlY2hvIGVzY19hdHRyKCAkY3JpX3NlY3Rpb25bJ2lkJ10gKTsgPz4tdGl0bGUiPgoJCQk8ZGl2IGNsYXNzPSJ3cmFwIj4KCQkJCTxkaXYgY2xhc3M9InNlY3Rpb25fX2hlYWQiPgoJCQkJCTxoMiBpZD0iY3JpLXNlY3Rpb24tPD9waHAgZWNobyBlc2NfYXR0ciggJGNyaV9zZWN0aW9uWydpZCddICk7ID8+LXRpdGxlIiBjbGFzcz0ic2VjdGlvbl9fdGl0bGUiPjw/cGhwIGVjaG8gZXNjX2h0bWwoICRjcmlfc2VjdGlvblsnbGFiZWwnXSApOyA/PjwvaDI+CgkJCQkJPD9waHAgJGNyaV9hcmNoaXZlID0gZ2V0X3Bvc3RfdHlwZV9hcmNoaXZlX2xpbmsoICRjcmlfdHlwZSApOyA/PgoJCQkJCTw/cGhwIGlmICggJGNyaV9hcmNoaXZlICkgOiA/PjxhIGNsYXNzPSJsaW5rLW1vcmUiIGhyZWY9Ijw/cGhwIGVjaG8gZXNjX3VybCggJGNyaV9hcmNoaXZlICk7ID8+Ij5Ub3V0IHZvaXI8L2E+PD9waHAgZW5kaWY7ID8+CgkJCQk8L2Rpdj4KCQkJCTxkaXYgY2xhc3M9ImNhcmQtZ3JpZCI+CgkJCQkJPD9waHAgd2hpbGUgKCAkY3JpX3F1ZXJ5LT5oYXZlX3Bvc3RzKCkgKSA6ICRjcmlfcXVlcnktPnRoZV9wb3N0KCk7ID8+CgkJCQkJCTw/cGhwIGdldF90ZW1wbGF0ZV9wYXJ0KCAndGVtcGxhdGUtcGFydHMvY2FyZCcgKTsgPz4KCQkJCQk8P3BocCBlbmR3aGlsZTsgd3BfcmVzZXRfcG9zdGRhdGEoKTsgPz4KCQkJCTwvZGl2PgoJCQk8L2Rpdj4KCQk8L3NlY3Rpb24+Cjw/cGhwIGVuZGZvcmVhY2g7ID8+Cjw/cGhwIGdldF90ZW1wbGF0ZV9wYXJ0KCAndGVtcGxhdGUtcGFydHMvaG9tZS1wYXJ0bmVycycgKTsgPz4KPD9waHAgZ2V0X2Zvb3RlcigpOyA/Pgo=
+<?php
+/**
+ * Page d'accueil.
+ *
+ * @package cri-wordpress-theme
+ */
+get_header();
+$cri_partners_url = get_post_type_archive_link( 'partenaire' );
+?>
+<section class="hero" aria-labelledby="cri-hero-title">
+	<div class="wrap hero__inner">
+		<p class="eyebrow">Conseil Recherche Innovation</p>
+		<h1 id="cri-hero-title" class="hero__title"><?php bloginfo( 'name' ); ?></h1>
+		<p class="hero__lead"><?php bloginfo( 'description' ); ?></p>
+		<div class="hero__actions">
+			<?php if ( $cri_partners_url ) : ?><a class="btn btn--accent" href="<?php echo esc_url( $cri_partners_url ); ?>">Annuaire des partenaires</a><?php endif; ?>
+			<a class="btn btn--ghost" href="#articles">Derniers articles</a>
+		</div>
+	</div>
+</section>
+<?php
+$cri_sections = array(
+		'article'   => array( 'id' => 'articles', 'label' => 'Articles', 'count' => 4 ),
+		'projet'    => array( 'id' => 'projets', 'label' => 'Projets', 'count' => 4 ),
+		'creation'  => array( 'id' => 'outils', 'label' => 'Outils et créations', 'count' => 4 ),
+);
+foreach ( $cri_sections as $cri_type => $cri_section ) :
+		$cri_query = new WP_Query( array( 'post_type' => $cri_type, 'posts_per_page' => $cri_section['count'], 'post_status' => 'publish', 'ignore_sticky_posts' => true ) );
+		if ( ! $cri_query->have_posts() ) {
+				continue;
+		}
+		?>
+		<section id="<?php echo esc_attr( $cri_section['id'] ); ?>" class="section" aria-labelledby="cri-section-<?php echo esc_attr( $cri_section['id'] ); ?>-title">
+			<div class="wrap">
+				<div class="section__head">
+					<h2 id="cri-section-<?php echo esc_attr( $cri_section['id'] ); ?>-title" class="section__title"><?php echo esc_html( $cri_section['label'] ); ?></h2>
+					<?php $cri_archive = get_post_type_archive_link( $cri_type ); ?>
+					<?php if ( $cri_archive ) : ?><a class="link-more" href="<?php echo esc_url( $cri_archive ); ?>">Tout voir</a><?php endif; ?>
+				</div>
+				<div class="card-grid">
+					<?php while ( $cri_query->have_posts() ) : $cri_query->the_post(); ?>
+						<?php get_template_part( 'template-parts/card' ); ?>
+					<?php endwhile; wp_reset_postdata(); ?>
+				</div>
+			</div>
+		</section>
+<?php endforeach; ?>
+<?php get_template_part( 'template-parts/home-partners' ); ?>
+<?php get_footer(); ?>

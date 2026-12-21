@@ -1,1 +1,664 @@
-PD9waHAKLyoqCiAqIEludMOpZ3JhdGlvbiBTRU9QcmVzcyBldCBlbnJpY2hpc3NlbWVudCBkZXMgbcOpdGFkb25uw6llcyBTRU8uCiAqCiAqIExlcyB2YWxldXJzIHNvbnQgw6ljcml0ZXMgZGFucyBsZXMgY2zDqXMgbmF0aXZlcyBkZSBTRU9QcmVzcy4gRWxsZXMgcmVzdGVudAogKiDDqWRpdGFibGVzIGRhbnMgbGUgcGx1Z2luIGV0IG5lIHNvbnQgamFtYWlzIMOpY3Jhc8OpZXMgYXByw6hzIHVuZSBtb2RpZmljYXRpb24KICogbWFudWVsbGUuCiAqCiAqIEBwYWNrYWdlIGNyaS13b3JkcHJlc3MtdGhlbWUKICovCgpkZWZpbmVkKCAnQUJTUEFUSCcgKSB8fCBleGl0OwoKLyoqCiAqIEluZGlxdWUgc2kgU0VPUHJlc3MgZXN0IGFjdGlmLgogKgogKiBAcmV0dXJuIGJvb2wKICovCmZ1bmN0aW9uIGNyaV9zZW9fc2VvcHJlc3NfYWN0aXZlKCkgewoJcmV0dXJuIGRlZmluZWQoICdTRU9QUkVTU19WRVJTSU9OJyApIHx8IGZ1bmN0aW9uX2V4aXN0cyggJ3Nlb3ByZXNzX2dldF9zZXJ2aWNlJyApOwp9CgovKioKICogTWFycXVlIGNvdXJ0ZSB1dGlsaXPDqWUgZGFucyBsZXMgdGl0cmVzIFNFTy4KICoKICogQHJldHVybiBzdHJpbmcKICovCmZ1bmN0aW9uIGNyaV9zZW9fYnJhbmQoKSB7CgkkYnJhbmQgPSBhcHBseV9maWx0ZXJzKCAnY3JpX3Nlb19icmFuZCcsICdDUkknICk7CgkkYnJhbmQgPSB0cmltKCB3cF9zdHJpcF9hbGxfdGFncyggKHN0cmluZykgJGJyYW5kICkgKTsKCXJldHVybiAnJyAhPT0gJGJyYW5kID8gJGJyYW5kIDogJ0NSSSc7Cn0KCi8qKgogKiBMb25ndWV1ciBkJ3VuZSBjaGHDrm5lIFVURi04LgogKgogKiBAcGFyYW0gc3RyaW5nICR0ZXh0IFRleHRlLgogKiBAcmV0dXJuIGludAogKi8KZnVuY3Rpb24gY3JpX3Nlb19zdHJsZW4oICR0ZXh0ICkgewoJcmV0dXJuIGZ1bmN0aW9uX2V4aXN0cyggJ21iX3N0cmxlbicgKSA/IG1iX3N0cmxlbiggKHN0cmluZykgJHRleHQsICdVVEYtOCcgKSA6IHN0cmxlbiggKHN0cmluZykgJHRleHQgKTsKfQoKLyoqCiAqIENvdXBlIHByb3ByZW1lbnQgdW4gdGV4dGUgw6AgdW5lIGxvbmd1ZXVyIGRvbm7DqWUuCiAqCiAqIEBwYXJhbSBzdHJpbmcgJHRleHQgVGV4dGUuCiAqIEBwYXJhbSBpbnQgICAgJG1heCAgTG9uZ3VldXIgbWF4aW1hbGUsIHBvaW50cyBkZSBzdXNwZW5zaW9uIGNvbXByaXMuCiAqIEByZXR1cm4gc3RyaW5nCiAqLwpmdW5jdGlvbiBjcmlfc2VvX3RydW5jYXRlKCAkdGV4dCwgJG1heCA9IDE2MCApIHsKCSR0ZXh0ID0gdHJpbSggKHN0cmluZykgcHJlZ19yZXBsYWNlKCAnL1xzKy91JywgJyAnLCAoc3RyaW5nKSAkdGV4dCApICk7CglpZiAoICcnID09PSAkdGV4dCApIHsKCQlyZXR1cm4gJyc7Cgl9CglpZiAoIGNyaV9zZW9fc3RybGVuKCAkdGV4dCApIDw9ICRtYXggKSB7CgkJcmV0dXJuICR0ZXh0OwoJfQoJJHNsaWNlID0gZnVuY3Rpb25fZXhpc3RzKCAnbWJfc3Vic3RyJyApID8gbWJfc3Vic3RyKCAkdGV4dCwgMCwgJG1heCAtIDEsICdVVEYtOCcgKSA6IHN1YnN0ciggJHRleHQsIDAsICRtYXggLSAxICk7Cgkkc3BhY2UgPSBmdW5jdGlvbl9leGlzdHMoICdtYl9zdHJycG9zJyApID8gbWJfc3RycnBvcyggJHNsaWNlLCAnICcsIDAsICdVVEYtOCcgKSA6IHN0cnJwb3MoICRzbGljZSwgJyAnICk7CglpZiAoIGZhbHNlICE9PSAkc3BhY2UgJiYgJHNwYWNlID4gKGludCkgZmxvb3IoICggJG1heCAtIDEgKSAqIDAuNiApICkgewoJCSRzbGljZSA9IGZ1bmN0aW9uX2V4aXN0cyggJ21iX3N1YnN0cicgKSA/IG1iX3N1YnN0ciggJHNsaWNlLCAwLCAkc3BhY2UsICdVVEYtOCcgKSA6IHN1YnN0ciggJHNsaWNlLCAwLCAkc3BhY2UgKTsKCX0KCSRzbGljZSA9IHJ0cmltKCAkc2xpY2UsICIgXHRcblxyXDBceDBCLiw7OiE/LSAiICk7Cgkkc2xpY2UgPSBwcmVnX3JlcGxhY2UoICcvW+KAk+KAlF0rJC91JywgJycsICRzbGljZSApOwoJcmV0dXJuICRzbGljZSAuICfigKYnOwp9CgovKioKICogVHJhbnNmb3JtZSBkdSBIVE1MIG91IHVuIGV4dHJhaXQgZW4gdGV4dGUgc2ltcGxlLgogKgogKiBAcGFyYW0gbWl4ZWQgJHRleHQgVGV4dGUgb3UgSFRNTC4KICogQHBhcmFtIGludCAgICRtYXggIExvbmd1ZXVyIG1heGltYWxlIMOpdmVudHVlbGxlLgogKiBAcmV0dXJuIHN0cmluZwogKi8KZnVuY3Rpb24gY3JpX3Nlb19wbGFpbl90ZXh0KCAkdGV4dCwgJG1heCA9IDAgKSB7CgkkdGV4dCA9IChzdHJpbmcpICR0ZXh0OwoJaWYgKCBmdW5jdGlvbl9leGlzdHMoICdzdHJpcF9zaG9ydGNvZGVzJyApICkgewoJCSR0ZXh0ID0gc3RyaXBfc2hvcnRjb2RlcyggJHRleHQgKTsKCX0KCSR0ZXh0ID0gcHJlZ19yZXBsYWNlKCAnIzwoc2NyaXB0fHN0eWxlKVtePl0qPi4qPzwvXDE+I2lzJywgJyAnLCAkdGV4dCApOwoJJHRleHQgPSB3cF9zdHJpcF9hbGxfdGFncyggKHN0cmluZykgJHRleHQgKTsKCSR0ZXh0ID0gaHRtbF9lbnRpdHlfZGVjb2RlKCAkdGV4dCwgRU5UX1FVT1RFUyB8IEVOVF9IVE1MNSwgJ1VURi04JyApOwoJJHRleHQgPSB0cmltKCAoc3RyaW5nKSBwcmVnX3JlcGxhY2UoICcvXHMrL3UnLCAnICcsICR0ZXh0ICkgKTsKCXJldHVybiAkbWF4ID4gMCA/IGNyaV9zZW9fdHJ1bmNhdGUoICR0ZXh0LCAkbWF4ICkgOiAkdGV4dDsKfQoKLyoqCiAqIFF1YWxpZmljYXRpZiBkZSB0eXBlIHBvdXIgdW4gdGl0cmUgU0VPLgogKgogKiBAcGFyYW0gc3RyaW5nICR0eXBlIFR5cGUgZGUgY29udGVudS4KICogQHJldHVybiBzdHJpbmcKICovCmZ1bmN0aW9uIGNyaV9zZW9fdHlwZV9xdWFsaWZpZXIoICR0eXBlICkgewoJJGxhYmVscyA9IGFycmF5KAoJCSdwcm9qZXQnICAgICA9PiAnUHJvamV0JywKCQknY3JlYXRpb24nICAgPT4gJ091dGlsJywKCQknYXJ0aWNsZScgICAgPT4gJ0FydGljbGUnLAoJCSdwYXJ0ZW5haXJlJyA9PiAnUGFydGVuYWlyZScsCgkpOwoJcmV0dXJuIGlzc2V0KCAkbGFiZWxzWyAkdHlwZSBdICkgPyAkbGFiZWxzWyAkdHlwZSBdIDogJyc7Cn0KCi8qKgogKiBDb25zdHJ1aXQgdW4gdGl0cmUgU0VPIGxpc2libGUsIHNhbnMgZMOpcGFzc2VyIGxlcyBsb25ndWV1cnMgdXN1ZWxsZXMuCiAqCiAqIEBwYXJhbSBzdHJpbmcgJHRpdGxlIFRpdHJlIMOpZGl0b3JpYWwuCiAqIEBwYXJhbSBzdHJpbmcgJHR5cGUgIFR5cGUgZGUgY29udGVudS4KICogQHJldHVybiBzdHJpbmcKICovCmZ1bmN0aW9uIGNyaV9zZW9fYnVpbGRfdGl0bGUoICR0aXRsZSwgJHR5cGUgPSAnJyApIHsKCSR0aXRsZSA9IGNyaV9zZW9fcGxhaW5fdGV4dCggJHRpdGxlICk7CgkkYnJhbmQgPSBjcmlfc2VvX2JyYW5kKCk7CglpZiAoICcnID09PSAkdGl0bGUgKSB7CgkJcmV0dXJuICRicmFuZDsKCX0KCSRxdWFsaWZpZXIgID0gY3JpX3Nlb190eXBlX3F1YWxpZmllciggJHR5cGUgKTsKCSRjYW5kaWRhdGVzID0gYXJyYXkoKTsKCWlmICggJycgIT09ICRxdWFsaWZpZXIgKSB7CgkJJGNhbmRpZGF0ZXNbXSA9ICR0aXRsZSAuICcg4oCUICcgLiAkcXVhbGlmaWVyIC4gJyB8ICcgLiAkYnJhbmQ7Cgl9CgkkY2FuZGlkYXRlc1tdID0gJHRpdGxlIC4gJyB8ICcgLiAkYnJhbmQ7CgkkY2FuZGlkYXRlc1tdID0gJHRpdGxlOwoJJGxpbWl0cyAgICAgICA9IGFycmF5KCA2NSwgNzAsIDEwMDAgKTsKCWZvcmVhY2ggKCAkY2FuZGlkYXRlcyBhcyAkaW5kZXggPT4gJGNhbmRpZGF0ZSApIHsKCQlpZiAoIGNyaV9zZW9fc3RybGVuKCAkY2FuZGlkYXRlICkgPD0gJGxpbWl0c1sgbWluKCAkaW5kZXgsIDIgKSBdICkgewoJCQlyZXR1cm4gJGNhbmRpZGF0ZTsKCQl9Cgl9CglyZXR1cm4gJHRpdGxlOwp9CgovKioKICogUGhyYXNlIGRlIGNvbnRleHRlIGFqb3V0w6llIMOgIHVuZSBkZXNjcmlwdGlvbiBsb3JzcXVlIGxhIHBsYWNlIGxlIHBlcm1ldC4KICoKICogQHBhcmFtIHN0cmluZyAkdHlwZSBUeXBlIGRlIGNvbnRlbnUuCiAqIEByZXR1cm4gc3RyaW5nCiAqLwpmdW5jdGlvbiBjcmlfc2VvX2Rlc2NyaXB0aW9uX3N1ZmZpeCggJHR5cGUgKSB7Cgkkc3VmZml4ZXMgPSBhcnJheSgKCQkncHJvamV0JyAgICAgPT4gJ1Byb2pldCBkdSBDUkkuJywKCQknY3JlYXRpb24nICAgPT4gJ1Jlc3NvdXJjZSBldCBvdXRpbCBkdSBDUkkuJywKCQknYXJ0aWNsZScgICAgPT4gJ0FydGljbGUgZHUgQ1JJLicsCgkJJ3BhcnRlbmFpcmUnID0+ICdQYXJ0ZW5haXJlIGR1IENSSS4nLAoJKTsKCXJldHVybiBpc3NldCggJHN1ZmZpeGVzWyAkdHlwZSBdICkgPyAkc3VmZml4ZXNbICR0eXBlIF0gOiAnJzsKfQoKLyoqCiAqIENvbnN0cnVpdCB1bmUgbWV0YSBkZXNjcmlwdGlvbiDDoCBwYXJ0aXIgZCd1biBleHRyYWl0IG91IGQndW4gY29udGVudS4KICoKICogQHBhcmFtIHN0cmluZyAkc291cmNlIFNvdXJjZSB0ZXh0dWVsbGUgb3UgSFRNTC4KICogQHBhcmFtIHN0cmluZyAkdHlwZSAgIFR5cGUgZGUgY29udGVudS4KICogQHJldHVybiBzdHJpbmcKICovCmZ1bmN0aW9uIGNyaV9zZW9fYnVpbGRfZGVzY3JpcHRpb24oICRzb3VyY2UsICR0eXBlID0gJycgKSB7CgkkdGV4dCA9IGNyaV9zZW9fcGxhaW5fdGV4dCggJHNvdXJjZSApOwoJaWYgKCAnJyA9PT0gJHRleHQgKSB7CgkJcmV0dXJuICcnOwoJfQoJJHN1ZmZpeCA9IGNyaV9zZW9fZGVzY3JpcHRpb25fc3VmZml4KCAkdHlwZSApOwoJaWYgKCAnJyAhPT0gJHN1ZmZpeCApIHsKCQkkam9pbmVkID0gcHJlZ19tYXRjaCggJy9bLiE/4oCmXSQvdScsICR0ZXh0ICkgPyAkdGV4dCAuICcgJyAuICRzdWZmaXggOiAkdGV4dCAuICcuICcgLiAkc3VmZml4OwoJCWlmICggY3JpX3Nlb19zdHJsZW4oICRqb2luZWQgKSA8PSAxNjAgKSB7CgkJCSR0ZXh0ID0gJGpvaW5lZDsKCQl9Cgl9CglyZXR1cm4gY3JpX3Nlb190cnVuY2F0ZSggJHRleHQsIDE2MCApOwp9CgovKioKICogRGVzY3JpcHRpb24gZGUgcmVwbGkgbG9yc3F1J3VuIGNvbnRlbnUgZXN0IHRyw6hzIGNvdXJ0IG91IHNhbnMgdGV4dGUuCiAqCiAqIEBwYXJhbSBzdHJpbmcgJHRpdGxlIFRpdHJlLgogKiBAcGFyYW0gc3RyaW5nICR0eXBlICBUeXBlIGRlIGNvbnRlbnUuCiAqIEByZXR1cm4gc3RyaW5nCiAqLwpmdW5jdGlvbiBjcmlfc2VvX2ZhbGxiYWNrX2Rlc2NyaXB0aW9uKCAkdGl0bGUsICR0eXBlID0gJycgKSB7CgkkdGl0bGUgPSBjcmlfc2VvX3BsYWluX3RleHQoICR0aXRsZSApOwoJc3dpdGNoICggJHR5cGUgKSB7CgkJY2FzZSAncHJvamV0JzoKCQkJcmV0dXJuIGNyaV9zZW9fdHJ1bmNhdGUoIHNwcmludGYoICclcyA6IG9iamVjdGlmcywgcGFydGVuYWlyZXMgZXQgcmVzc291cmNlcyBkdSBwcm9qZXQgcG9ydMOpIHBhciBsZSBDUkkuJywgJHRpdGxlICksIDE2MCApOwoJCWNhc2UgJ2NyZWF0aW9uJzoKCQkJcmV0dXJuIGNyaV9zZW9fdHJ1bmNhdGUoIHNwcmludGYoICclcyA6IG3DqXRob2RlLCBndWlkZSBvdSByZXNzb3VyY2UgY3LDqcOpZSBwYXIgbGUgQ1JJIHBvdXIgbGEgZm9ybWF0aW9uIGV0IGzigJlpbm5vdmF0aW9uLicsICR0aXRsZSApLCAxNjAgKTsKCQljYXNlICdhcnRpY2xlJzoKCQkJcmV0dXJuIGNyaV9zZW9fdHJ1bmNhdGUoIHNwcmludGYoICclcyA6IGFydGljbGUgZXQgcmVzc291cmNlcyBkdSBDUkkgc3VyIGxhIGZvcm1hdGlvbiwgbGUgbnVtw6lyaXF1ZSBldCBs4oCZaW5ub3ZhdGlvbi4nLCAkdGl0bGUgKSwgMTYwICk7CgkJY2FzZSAncGFydGVuYWlyZSc6CgkJCXJldHVybiBjcmlfc2VvX3RydW5jYXRlKCBzcHJpbnRmKCAnJXMgOiBwYXJ0ZW5haXJlIGR1IENSSSwgY29vcmRvbm7DqWVzLCBzaXRlIHdlYiBldCBwcm9qZXRzIGFzc29jacOpcy4nLCAkdGl0bGUgKSwgMTYwICk7CgkJZGVmYXVsdDoKCQkJcmV0dXJuIGNyaV9zZW9fdHJ1bmNhdGUoIHNwcmludGYoICclcyA6IGluZm9ybWF0aW9ucyBldCByZXNzb3VyY2VzIGR1IENvbnNlaWwsIFJlY2hlcmNoZSwgSW5ub3ZhdGlvbiAoQ1JJKS4nLCAkdGl0bGUgKSwgMTYwICk7Cgl9Cn0KCi8qKgogKiBNZXRhIGRlc2NyaXB0aW9uIGNhbGN1bMOpZSBwb3VyIHVuIGNvbnRlbnUuCiAqCiAqIFByaW9yaXTDqSA6IGV4dHJhaXQgV29yZFByZXNzIChkZXNjcmlwdGlvbiBjb3VydGUgaW1wb3J0w6llKSwgY29udGVudSwgSFRNTAogKiBEcnVwYWwgZCdvcmlnaW5lLCBwdWlzIHBocmFzZSBkZSByZXBsaSBwYXIgdHlwZS4KICoKICogQHBhcmFtIGludCAkcG9zdF9pZCBJZGVudGlmaWFudC4KICogQHJldHVybiBzdHJpbmcKICovCmZ1bmN0aW9uIGNyaV9zZW9fcG9zdF9kZXNjcmlwdGlvbiggJHBvc3RfaWQgKSB7CgkkcG9zdCA9IGdldF9wb3N0KCAkcG9zdF9pZCApOwoJaWYgKCAhICRwb3N0ICkgewoJCXJldHVybiAnJzsKCX0KCSRzb3VyY2UgPSAoc3RyaW5nKSBnZXRfcG9zdF9maWVsZCggJ3Bvc3RfZXhjZXJwdCcsICRwb3N0X2lkICk7CglpZiAoICcnID09PSB0cmltKCAkc291cmNlICkgKSB7CgkJJHNvdXJjZSA9IChzdHJpbmcpIGdldF9wb3N0X2ZpZWxkKCAncG9zdF9jb250ZW50JywgJHBvc3RfaWQgKTsKCX0KCWlmICggJycgPT09IHRyaW0oIGNyaV9zZW9fcGxhaW5fdGV4dCggJHNvdXJjZSApICkgKSB7CgkJJG9yaWdpbmFsID0gZ2V0X3Bvc3RfbWV0YSggJHBvc3RfaWQsICdfY3JpX29yaWdpbmFsX2h0bWwnLCB0cnVlICk7CgkJaWYgKCBpc19zdHJpbmcoICRvcmlnaW5hbCApICkgewoJCQkkc291cmNlID0gJG9yaWdpbmFsOwoJCX0KCX0KCSRidWlsdCA9IGNyaV9zZW9fYnVpbGRfZGVzY3JpcHRpb24oICRzb3VyY2UsICRwb3N0LT5wb3N0X3R5cGUgKTsKCWlmICggJycgIT09ICRidWlsdCApIHsKCQlyZXR1cm4gJGJ1aWx0OwoJfQoJcmV0dXJuIGNyaV9zZW9fZmFsbGJhY2tfZGVzY3JpcHRpb24oICRwb3N0LT5wb3N0X3RpdGxlLCAkcG9zdC0+cG9zdF90eXBlICk7Cn0KCi8qKgogKiBNb3RzLWNsw6lzIGRlIHRyYXZhaWwgcG91ciBsJ2FuYWx5c2UgZGUgY29udGVudSBTRU9QcmVzcy4KICoKICogQHBhcmFtIGludCAkcG9zdF9pZCBJZGVudGlmaWFudC4KICogQHJldHVybiBzdHJpbmcKICovCmZ1bmN0aW9uIGNyaV9zZW9fcG9zdF9rZXl3b3JkcyggJHBvc3RfaWQgKSB7CgkkcG9zdCA9IGdldF9wb3N0KCAkcG9zdF9pZCApOwoJaWYgKCAhICRwb3N0ICkgewoJCXJldHVybiAnJzsKCX0KCSR3b3JkcyAgICAgID0gYXJyYXkoIGNyaV9zZW9fcGxhaW5fdGV4dCggJHBvc3QtPnBvc3RfdGl0bGUgKSApOwoJJHRheG9ub21pZXMgPSAncGFydGVuYWlyZScgPT09ICRwb3N0LT5wb3N0X3R5cGUgPyBhcnJheSggJ25hdHVyZScsICdwYXlzJyApIDogYXJyYXkoICd0aGVtZScgKTsKCWZvcmVhY2ggKCAkdGF4b25vbWllcyBhcyAkdGF4b25vbXkgKSB7CgkJJHRlcm1zID0gZ2V0X3RoZV90ZXJtcyggJHBvc3RfaWQsICR0YXhvbm9teSApOwoJCWlmICggaXNfYXJyYXkoICR0ZXJtcyApICkgewoJCQlmb3JlYWNoICggJHRlcm1zIGFzICR0ZXJtICkgewoJCQkJJHdvcmRzW10gPSBjcmlfc2VvX3BsYWluX3RleHQoICR0ZXJtLT5uYW1lICk7CgkJCX0KCQl9Cgl9Cgkkd29yZHMgPSBhcnJheV92YWx1ZXMoIGFycmF5X3VuaXF1ZSggYXJyYXlfZmlsdGVyKCAkd29yZHMgKSApICk7CglyZXR1cm4gaW1wbG9kZSggJywgJywgYXJyYXlfc2xpY2UoICR3b3JkcywgMCwgNCApICk7Cn0KCi8qKgogKiBJbWFnZSBkZSBwYXJ0YWdlIHBhciBkw6lmYXV0IDogbG9nbyBwZXJzb25uYWxpc8OpIG91IGljw7RuZSBkdSBzaXRlLgogKgogKiBAcmV0dXJuIHN0cmluZwogKi8KZnVuY3Rpb24gY3JpX3Nlb19kZWZhdWx0X2ltYWdlX3VybCgpIHsKCSRjYW5kaWRhdGVzID0gYXJyYXkoIChpbnQpIGdldF90aGVtZV9tb2QoICdjdXN0b21fbG9nbycgKSwgKGludCkgY3JpX2hlYWRlcl9sb2dvX2lkKCksIChpbnQpIGdldF9vcHRpb24oICdzaXRlX2ljb24nICkgKTsKCWZvcmVhY2ggKCAkY2FuZGlkYXRlcyBhcyAkYXR0YWNobWVudF9pZCApIHsKCQlpZiAoICRhdHRhY2htZW50X2lkICkgewoJCQkkaW1hZ2UgPSB3cF9nZXRfYXR0YWNobWVudF9pbWFnZV9zcmMoICRhdHRhY2htZW50X2lkLCAnZnVsbCcgKTsKCQkJaWYgKCBpc19hcnJheSggJGltYWdlICkgJiYgISBlbXB0eSggJGltYWdlWzBdICkgKSB7CgkJCQlyZXR1cm4gKHN0cmluZykgYXBwbHlfZmlsdGVycyggJ2NyaV9zZW9fZGVmYXVsdF9pbWFnZV91cmwnLCAkaW1hZ2VbMF0gKTsKCQkJfQoJCX0KCX0KCSRkZWZhdWx0X2xvZ28gPSBnZXRfdGVtcGxhdGVfZGlyZWN0b3J5KCkgLiAnL2Fzc2V0cy9pbWFnZXMvY3JpLWxvZ28ucG5nJzsKCWlmICggZmlsZV9leGlzdHMoICRkZWZhdWx0X2xvZ28gKSApIHsKCQlyZXR1cm4gKHN0cmluZykgYXBwbHlfZmlsdGVycyggJ2NyaV9zZW9fZGVmYXVsdF9pbWFnZV91cmwnLCBjcmlfZGVmYXVsdF9sb2dvX3VybCgpICk7Cgl9CglyZXR1cm4gKHN0cmluZykgYXBwbHlfZmlsdGVycyggJ2NyaV9zZW9fZGVmYXVsdF9pbWFnZV91cmwnLCAnJyApOwp9CgovKioKICogSW1hZ2UgZGUgcGFydGFnZSBkJ3VuIGNvbnRlbnUgOiBpbWFnZSBtaXNlIGVuIGF2YW50LgogKgogKiBAcGFyYW0gaW50ICRwb3N0X2lkIElkZW50aWZpYW50LgogKiBAcmV0dXJuIGFycmF5CiAqLwpmdW5jdGlvbiBjcmlfc2VvX3Bvc3RfaW1hZ2UoICRwb3N0X2lkICkgewoJJGF0dGFjaG1lbnRfaWQgPSAoaW50KSBnZXRfcG9zdF90aHVtYm5haWxfaWQoICRwb3N0X2lkICk7CglpZiAoICEgJGF0dGFjaG1lbnRfaWQgKSB7CgkJcmV0dXJuIGFycmF5KCk7Cgl9CgkkaW1hZ2UgPSB3cF9nZXRfYXR0YWNobWVudF9pbWFnZV9zcmMoICRhdHRhY2htZW50X2lkLCAnZnVsbCcgKTsKCWlmICggISBpc19hcnJheSggJGltYWdlICkgfHwgZW1wdHkoICRpbWFnZVswXSApICkgewoJCXJldHVybiBhcnJheSgpOwoJfQoJcmV0dXJuIGFycmF5KAoJCSdpZCcgICAgID0+ICRhdHRhY2htZW50X2lkLAoJCSd1cmwnICAgID0+IChzdHJpbmcpICRpbWFnZVswXSwKCQknd2lkdGgnICA9PiBpc3NldCggJGltYWdlWzFdICkgPyAoc3RyaW5nKSAkaW1hZ2VbMV0gOiAnJywKCQknaGVpZ2h0JyA9PiBpc3NldCggJGltYWdlWzJdICkgPyAoc3RyaW5nKSAkaW1hZ2VbMl0gOiAnJywKCSk7Cn0KCi8qKgogKiBDaGFtcHMgU0VPIGfDqW7DqXLDqXMgcG91ciB1biBjb250ZW51LgogKgogKiBAcGFyYW0gaW50ICRwb3N0X2lkIElkZW50aWZpYW50LgogKiBAcmV0dXJuIGFycmF5CiAqLwpmdW5jdGlvbiBjcmlfc2VvX3Bvc3RfZmllbGRzKCAkcG9zdF9pZCApIHsKCSRwb3N0ID0gZ2V0X3Bvc3QoICRwb3N0X2lkICk7CglpZiAoICEgJHBvc3QgfHwgJ2F0dGFjaG1lbnQnID09PSAkcG9zdC0+cG9zdF90eXBlICkgewoJCXJldHVybiBhcnJheSgpOwoJfQoJJHRpdGxlICAgID0gY3JpX3Nlb19idWlsZF90aXRsZSggJHBvc3QtPnBvc3RfdGl0bGUsICRwb3N0LT5wb3N0X3R5cGUgKTsKCSRkZXNjICAgICA9IGNyaV9zZW9fcG9zdF9kZXNjcmlwdGlvbiggJHBvc3RfaWQgKTsKCSRrZXl3b3JkcyA9IGNyaV9zZW9fcG9zdF9rZXl3b3JkcyggJHBvc3RfaWQgKTsKCSRmaWVsZHMgICA9IGFycmF5KAoJCSdfc2VvcHJlc3NfdGl0bGVzX3RpdGxlJyAgICAgICAgICA9PiAkdGl0bGUsCgkJJ19zZW9wcmVzc190aXRsZXNfZGVzYycgICAgICAgICAgID0+ICRkZXNjLAoJCSdfc2VvcHJlc3Nfc29jaWFsX2ZiX3RpdGxlJyAgICAgICA9PiAkdGl0bGUsCgkJJ19zZW9wcmVzc19zb2NpYWxfZmJfZGVzYycgICAgICAgID0+ICRkZXNjLAoJCSdfc2VvcHJlc3Nfc29jaWFsX3R3aXR0ZXJfdGl0bGUnICA9PiAkdGl0bGUsCgkJJ19zZW9wcmVzc19zb2NpYWxfdHdpdHRlcl9kZXNjJyAgID0+ICRkZXNjLAoJKTsKCWlmICggJycgIT09ICRrZXl3b3JkcyApIHsKCQkkZmllbGRzWydfc2VvcHJlc3NfYW5hbHlzaXNfdGFyZ2V0X2t3J10gPSAka2V5d29yZHM7Cgl9CgkkaW1hZ2UgPSBjcmlfc2VvX3Bvc3RfaW1hZ2UoICRwb3N0X2lkICk7CglpZiAoICRpbWFnZSApIHsKCQkkZmllbGRzWydfc2VvcHJlc3Nfc29jaWFsX2ZiX2ltZyddICAgICAgICAgICAgICAgICAgPSAkaW1hZ2VbJ3VybCddOwoJCSRmaWVsZHNbJ19zZW9wcmVzc19zb2NpYWxfZmJfaW1nX2F0dGFjaG1lbnRfaWQnXSAgICA9IChzdHJpbmcpICRpbWFnZVsnaWQnXTsKCQkkZmllbGRzWydfc2VvcHJlc3Nfc29jaWFsX2ZiX2ltZ193aWR0aCddICAgICAgICAgICAgPSAkaW1hZ2VbJ3dpZHRoJ107CgkJJGZpZWxkc1snX3Nlb3ByZXNzX3NvY2lhbF9mYl9pbWdfaGVpZ2h0J10gICAgICAgICAgID0gJGltYWdlWydoZWlnaHQnXTsKCQkkZmllbGRzWydfc2VvcHJlc3Nfc29jaWFsX3R3aXR0ZXJfaW1nJ10gICAgICAgICAgICAgPSAkaW1hZ2VbJ3VybCddOwoJCSRmaWVsZHNbJ19zZW9wcmVzc19zb2NpYWxfdHdpdHRlcl9pbWdfYXR0YWNobWVudF9pZCddID0gKHN0cmluZykgJGltYWdlWydpZCddOwoJCSRmaWVsZHNbJ19zZW9wcmVzc19zb2NpYWxfdHdpdHRlcl9pbWdfd2lkdGgnXSAgICAgICA9ICRpbWFnZVsnd2lkdGgnXTsKCQkkZmllbGRzWydfc2VvcHJlc3Nfc29jaWFsX3R3aXR0ZXJfaW1nX2hlaWdodCddICAgICAgPSAkaW1hZ2VbJ2hlaWdodCddOwoJfQoJcmV0dXJuIChhcnJheSkgYXBwbHlfZmlsdGVycyggJ2NyaV9zZW9fcG9zdF9maWVsZHMnLCAkZmllbGRzLCAkcG9zdF9pZCApOwp9CgovKioKICogQXBwbGlxdWUgZGVzIGNoYW1wcyBnw6luw6lyw6lzIHNhbnMgw6ljcmFzZXIgdW5lIHNhaXNpZSBtYW51ZWxsZS4KICoKICogVW4gaW5zdGFudGFuw6kgX2NyaV9zZW9fZ2VuZXJhdGVkIG3DqW1vcmlzZSBjZSBxdWUgbGUgdGjDqG1lIGEgw6ljcml0LiBVbmUgdmFsZXVyCiAqIGRpZmbDqXJlbnRlIGRlIGNldCBpbnN0YW50YW7DqSBlc3QgY29uc2lkw6lyw6llIGNvbW1lIG1vZGlmacOpZSBwYXIgdW4gw6lkaXRldXIgZXQKICogY29uc2VydsOpZS4KICoKICogQHBhcmFtIGludCAgICRvYmplY3RfaWQgSWRlbnRpZmlhbnQgZHUgY29udGVudSBvdSBkdSB0ZXJtZS4KICogQHBhcmFtIGFycmF5ICRmaWVsZHMgICAgTm91dmVhdXggY2hhbXBzIGfDqW7DqXLDqXMuCiAqIEBwYXJhbSBhcnJheSAkcHJldmlvdXMgIEluc3RhbnRhbsOpIHByw6ljw6lkZW50LgogKiBAcGFyYW0gYm9vbCAgJGlzX3Rlcm0gICBUcnVlIHBvdXIgdW4gdGVybWUuCiAqIEByZXR1cm4gYXJyYXkKICovCmZ1bmN0aW9uIGNyaV9zZW9fYXBwbHlfZmllbGRzKCAkb2JqZWN0X2lkLCAkZmllbGRzLCAkcHJldmlvdXMsICRpc190ZXJtID0gZmFsc2UgKSB7CgkkZ2V0ICAgID0gJGlzX3Rlcm0gPyAnZ2V0X3Rlcm1fbWV0YScgOiAnZ2V0X3Bvc3RfbWV0YSc7CgkkdXBkYXRlID0gJGlzX3Rlcm0gPyAndXBkYXRlX3Rlcm1fbWV0YScgOiAndXBkYXRlX3Bvc3RfbWV0YSc7CgkkZGVsZXRlID0gJGlzX3Rlcm0gPyAnZGVsZXRlX3Rlcm1fbWV0YScgOiAnZGVsZXRlX3Bvc3RfbWV0YSc7CgkkZmllbGRzID0gaXNfYXJyYXkoICRmaWVsZHMgKSA/ICRmaWVsZHMgOiBhcnJheSgpOwoJJHByZXZpb3VzID0gaXNfYXJyYXkoICRwcmV2aW91cyApID8gJHByZXZpb3VzIDogYXJyYXkoKTsKCSRrZXlzICAgPSBhcnJheV92YWx1ZXMoIGFycmF5X3VuaXF1ZSggYXJyYXlfbWVyZ2UoIGFycmF5X2tleXMoICRmaWVsZHMgKSwgYXJyYXlfa2V5cyggJHByZXZpb3VzICkgKSApICk7CgkkcmVzdWx0ID0gYXJyYXkoCgkJJ3VwZGF0ZWQnICAgPT4gMCwKCQkna2VwdCcgICAgICA9PiAwLAoJCSd1bmNoYW5nZWQnID0+IDAsCgkJJ2dlbmVyYXRlZCcgPT4gYXJyYXkoKSwKCSk7Cglmb3JlYWNoICggJGtleXMgYXMgJGtleSApIHsKCQkkbmV3ICAgICA9IGFycmF5X2tleV9leGlzdHMoICRrZXksICRmaWVsZHMgKSA/IChzdHJpbmcpICRmaWVsZHNbICRrZXkgXSA6ICcnOwoJCSRjdXJyZW50ID0gKHN0cmluZykgJGdldCggJG9iamVjdF9pZCwgJGtleSwgdHJ1ZSApOwoJCSRvbGQgICAgID0gYXJyYXlfa2V5X2V4aXN0cyggJGtleSwgJHByZXZpb3VzICkgPyAoc3RyaW5nKSAkcHJldmlvdXNbICRrZXkgXSA6IG51bGw7CgkJJGlzX2F1dG8gPSAoIG51bGwgPT09ICRvbGQgJiYgJycgPT09ICRjdXJyZW50ICkgfHwgKCBudWxsICE9PSAkb2xkICYmICRjdXJyZW50ID09PSAkb2xkICk7CgkJaWYgKCAhICRpc19hdXRvICkgewoJCQkkcmVzdWx0WydrZXB0J10rKzsKCQkJY29udGludWU7CgkJfQoJCWlmICggJycgPT09ICRuZXcgKSB7CgkJCWlmICggJycgIT09ICRjdXJyZW50ICkgewoJCQkJJGRlbGV0ZSggJG9iamVjdF9pZCwgJGtleSApOwoJCQkJJHJlc3VsdFsndXBkYXRlZCddKys7CgkJCX0gZWxzZSB7CgkJCQkkcmVzdWx0Wyd1bmNoYW5nZWQnXSsrOwoJCQl9CgkJCWNvbnRpbnVlOwoJCX0KCQlpZiAoICRjdXJyZW50ID09PSAkbmV3ICkgewoJCQkkcmVzdWx0WydnZW5lcmF0ZWQnXVsgJGtleSBdID0gJG5ldzsKCQkJJHJlc3VsdFsndW5jaGFuZ2VkJ10rKzsKCQkJY29udGludWU7CgkJfQoJCSR1cGRhdGUoICRvYmplY3RfaWQsICRrZXksICRuZXcgKTsKCQkkcmVzdWx0WydnZW5lcmF0ZWQnXVsgJGtleSBdID0gJG5ldzsKCQkkcmVzdWx0Wyd1cGRhdGVkJ10rKzsKCX0KCXJldHVybiAkcmVzdWx0Owp9CgovKioKICogR8OpbsOocmUgb3UgbWV0IMOgIGpvdXIgbGVzIG3DqXRhZG9ubsOpZXMgU0VPIGQndW4gY29udGVudS4KICoKICogQHBhcmFtIGludCAkcG9zdF9pZCBJZGVudGlmaWFudC4KICogQHJldHVybiBhcnJheQogKi8KZnVuY3Rpb24gY3JpX3Nlb19zeW5jX3Bvc3QoICRwb3N0X2lkICkgewoJJHBvc3RfaWQgPSAoaW50KSAkcG9zdF9pZDsKCWlmICggISAkcG9zdF9pZCB8fCAhIGdldF9wb3N0KCAkcG9zdF9pZCApIHx8ICdhdHRhY2htZW50JyA9PT0gZ2V0X3Bvc3RfdHlwZSggJHBvc3RfaWQgKSApIHsKCQlyZXR1cm4gYXJyYXkoICd1cGRhdGVkJyA9PiAwLCAna2VwdCcgPT4gMCwgJ3VuY2hhbmdlZCcgPT4gMCApOwoJfQoJJHByZXZpb3VzID0gZ2V0X3Bvc3RfbWV0YSggJHBvc3RfaWQsICdfY3JpX3Nlb19nZW5lcmF0ZWQnLCB0cnVlICk7CgkkcmVzdWx0ICAgPSBjcmlfc2VvX2FwcGx5X2ZpZWxkcyggJHBvc3RfaWQsIGNyaV9zZW9fcG9zdF9maWVsZHMoICRwb3N0X2lkICksICRwcmV2aW91cywgZmFsc2UgKTsKCWlmICggISBlbXB0eSggJHJlc3VsdFsnZ2VuZXJhdGVkJ10gKSApIHsKCQl1cGRhdGVfcG9zdF9tZXRhKCAkcG9zdF9pZCwgJ19jcmlfc2VvX2dlbmVyYXRlZCcsICRyZXN1bHRbJ2dlbmVyYXRlZCddICk7Cgl9IGVsc2UgewoJCWRlbGV0ZV9wb3N0X21ldGEoICRwb3N0X2lkLCAnX2NyaV9zZW9fZ2VuZXJhdGVkJyApOwoJfQoJdW5zZXQoICRyZXN1bHRbJ2dlbmVyYXRlZCddICk7Cglkb19hY3Rpb24oICdjcmlfc2VvX3Bvc3Rfc3luY2VkJywgJHBvc3RfaWQsICRyZXN1bHQgKTsKCXJldHVybiAkcmVzdWx0Owp9CgovKioKICogQ2hhbXBzIFNFTyBnw6luw6lyw6lzIHBvdXIgdW5lIHRheG9ub21pZS4KICoKICogQHBhcmFtIFdQX1Rlcm0gJHRlcm0gICAgIFRlcm1lLgogKiBAcGFyYW0gc3RyaW5nICAkdGF4b25vbXkgVGF4b25vbWllLgogKiBAcmV0dXJuIGFycmF5CiAqLwpmdW5jdGlvbiBjcmlfc2VvX3Rlcm1fZmllbGRzKCAkdGVybSwgJHRheG9ub215ICkgewoJJG5hbWUgID0gY3JpX3Nlb19wbGFpbl90ZXh0KCAkdGVybS0+bmFtZSApOwoJJGJyYW5kID0gY3JpX3Nlb19icmFuZCgpOwoJJGxhYmVscyA9IGFycmF5KAoJCSd0aGVtZScgICAgICAgICA9PiAnVGjDqG1lJywKCQknY29maW5hbmNlbWVudCcgPT4gJ0NvZmluYW5jZW1lbnQnLAoJCSd0eXBlX2NyZWF0aW9uJyA9PiAnVHlwZSBkZSBjcsOpYXRpb24nLAoJCSdwYXlzJyAgICAgICAgICA9PiAnUGF5cycsCgkJJ25hdHVyZScgICAgICAgID0+ICdOYXR1cmUnLAoJKTsKCSR0ZW1wbGF0ZXMgPSBhcnJheSgKCQkndGhlbWUnICAgICAgICAgPT4gJ0TDqWNvdXZyZXogbGVzIGFydGljbGVzLCBwcm9qZXRzIGV0IHJlc3NvdXJjZXMgZHUgQ1JJIGF1dG91ciBkdSB0aMOobWUgwqsgJXMgwrsuJywKCQknY29maW5hbmNlbWVudCcgPT4gJ1Byb2pldHMgZXQgcmVzc291cmNlcyBkdSBDUkkgYsOpbsOpZmljaWFudCBk4oCZdW4gY29maW5hbmNlbWVudCDCqyAlcyDCuy4nLAoJCSd0eXBlX2NyZWF0aW9uJyA9PiAnT3V0aWxzIGV0IGNyw6lhdGlvbnMgZHUgQ1JJIGRlIHR5cGUgwqsgJXMgwrsgOiBtw6l0aG9kZXMsIGd1aWRlcyBldCByZXNzb3VyY2VzIHBvdXIgbGEgZm9ybWF0aW9uLicsCgkJJ3BheXMnICAgICAgICAgID0+ICdQYXJ0ZW5haXJlcyBkdSBDUkkgc2l0dcOpcyBlbiDCqyAlcyDCuyA6IGNvb3Jkb25uw6llcywgc2l0ZXMgd2ViIGV0IHByb2pldHMgYXNzb2Npw6lzLicsCgkJJ25hdHVyZScgICAgICAgID0+ICdQYXJ0ZW5haXJlcyBkdSBDUkkgZGUgbmF0dXJlIMKrICVzIMK7IDogY29vcmRvbm7DqWVzLCBzaXRlcyB3ZWIgZXQgcHJvamV0cyBhc3NvY2nDqXMuJywKCSk7CgkkbGFiZWwgICA9IGlzc2V0KCAkbGFiZWxzWyAkdGF4b25vbXkgXSApID8gJGxhYmVsc1sgJHRheG9ub215IF0gOiAnVGF4b25vbWllJzsKCSR0aXRsZSAgID0gJG5hbWUgLiAnIOKAlCAnIC4gJGxhYmVsIC4gJyB8ICcgLiAkYnJhbmQ7CglpZiAoIGNyaV9zZW9fc3RybGVuKCAkdGl0bGUgKSA+IDY1ICkgewoJCSR0aXRsZSA9ICRuYW1lIC4gJyB8ICcgLiAkYnJhbmQ7Cgl9CglpZiAoIGNyaV9zZW9fc3RybGVuKCAkdGl0bGUgKSA+IDcwICkgewoJCSR0aXRsZSA9ICRuYW1lOwoJfQoJJHRlbXBsYXRlID0gaXNzZXQoICR0ZW1wbGF0ZXNbICR0YXhvbm9teSBdICkgPyAkdGVtcGxhdGVzWyAkdGF4b25vbXkgXSA6ICdDb250ZW51cyBkdSBDUkkgYXNzb2Npw6lzIMOgIMKrICVzIMK7Lic7CgkkZmllbGRzICAgPSBhcnJheSgKCQknX3Nlb3ByZXNzX3RpdGxlc190aXRsZScgICAgICAgICAgPT4gJHRpdGxlLAoJCSdfc2VvcHJlc3NfdGl0bGVzX2Rlc2MnICAgICAgICAgICA9PiBjcmlfc2VvX3RydW5jYXRlKCBzcHJpbnRmKCAkdGVtcGxhdGUsICRuYW1lICksIDE2MCApLAoJCSdfc2VvcHJlc3NfYW5hbHlzaXNfdGFyZ2V0X2t3JyAgICA9PiAkbmFtZSwKCSk7CglyZXR1cm4gKGFycmF5KSBhcHBseV9maWx0ZXJzKCAnY3JpX3Nlb190ZXJtX2ZpZWxkcycsICRmaWVsZHMsICR0ZXJtLCAkdGF4b25vbXkgKTsKfQoKLyoqCiAqIEfDqW7DqHJlIG91IG1ldCDDoCBqb3VyIGxlcyBtw6l0YWRvbm7DqWVzIFNFTyBkJ3VuIHRlcm1lLgogKgogKiBAcGFyYW0gaW50ICAgICR0ZXJtX2lkICBJZGVudGlmaWFudC4KICogQHBhcmFtIHN0cmluZyAkdGF4b25vbXkgVGF4b25vbWllLgogKiBAcmV0dXJuIGFycmF5CiAqLwpmdW5jdGlvbiBjcmlfc2VvX3N5bmNfdGVybSggJHRlcm1faWQsICR0YXhvbm9teSApIHsKCSR0ZXJtID0gZ2V0X3Rlcm0oIChpbnQpICR0ZXJtX2lkLCAkdGF4b25vbXkgKTsKCWlmICggISAkdGVybSB8fCBpc193cF9lcnJvciggJHRlcm0gKSApIHsKCQlyZXR1cm4gYXJyYXkoICd1cGRhdGVkJyA9PiAwLCAna2VwdCcgPT4gMCwgJ3VuY2hhbmdlZCcgPT4gMCApOwoJfQoJJHByZXZpb3VzID0gZ2V0X3Rlcm1fbWV0YSggJHRlcm0tPnRlcm1faWQsICdfY3JpX3Nlb19nZW5lcmF0ZWQnLCB0cnVlICk7CgkkcmVzdWx0ICAgPSBjcmlfc2VvX2FwcGx5X2ZpZWxkcyggJHRlcm0tPnRlcm1faWQsIGNyaV9zZW9fdGVybV9maWVsZHMoICR0ZXJtLCAkdGF4b25vbXkgKSwgJHByZXZpb3VzLCB0cnVlICk7CglpZiAoICEgZW1wdHkoICRyZXN1bHRbJ2dlbmVyYXRlZCddICkgKSB7CgkJdXBkYXRlX3Rlcm1fbWV0YSggJHRlcm0tPnRlcm1faWQsICdfY3JpX3Nlb19nZW5lcmF0ZWQnLCAkcmVzdWx0WydnZW5lcmF0ZWQnXSApOwoJfSBlbHNlIHsKCQlkZWxldGVfdGVybV9tZXRhKCAkdGVybS0+dGVybV9pZCwgJ19jcmlfc2VvX2dlbmVyYXRlZCcgKTsKCX0KCXVuc2V0KCAkcmVzdWx0WydnZW5lcmF0ZWQnXSApOwoJcmV0dXJuICRyZXN1bHQ7Cn0KCi8qKgogKiBTeW5jaHJvbmlzZSBsZXMgdGVybWluYWlzb25zIFNFTyBkZXMgdGF4b25vbWllcyDDqWRpdG9yaWFsZXMuCiAqCiAqIEByZXR1cm4gYXJyYXkKICovCmZ1bmN0aW9uIGNyaV9zZW9fc3luY190ZXJtcygpIHsKCSRyZXBvcnQgPSBhcnJheSggJ3Rlcm1zJyA9PiAwLCAndXBkYXRlZCcgPT4gMCwgJ2tlcHQnID0+IDAsICd1bmNoYW5nZWQnID0+IDAgKTsKCWZvcmVhY2ggKCBhcnJheSggJ3RoZW1lJywgJ2NvZmluYW5jZW1lbnQnLCAndHlwZV9jcmVhdGlvbicsICdwYXlzJywgJ25hdHVyZScgKSBhcyAkdGF4b25vbXkgKSB7CgkJaWYgKCAhIHRheG9ub215X2V4aXN0cyggJHRheG9ub215ICkgKSB7CgkJCWNvbnRpbnVlOwoJCX0KCQkkdGVybXMgPSBnZXRfdGVybXMoIGFycmF5KCAndGF4b25vbXknID0+ICR0YXhvbm9teSwgJ2hpZGVfZW1wdHknID0+IGZhbHNlICkgKTsKCQlpZiAoIGlzX3dwX2Vycm9yKCAkdGVybXMgKSApIHsKCQkJY29udGludWU7CgkJfQoJCWZvcmVhY2ggKCAkdGVybXMgYXMgJHRlcm0gKSB7CgkJCSRyZXN1bHQgPSBjcmlfc2VvX3N5bmNfdGVybSggJHRlcm0tPnRlcm1faWQsICR0YXhvbm9teSApOwoJCQkkcmVwb3J0Wyd0ZXJtcyddKys7CgkJCSRyZXBvcnRbJ3VwZGF0ZWQnXSArPSAkcmVzdWx0Wyd1cGRhdGVkJ107CgkJCSRyZXBvcnRbJ2tlcHQnXSArPSAkcmVzdWx0WydrZXB0J107CgkJCSRyZXBvcnRbJ3VuY2hhbmdlZCddICs9ICRyZXN1bHRbJ3VuY2hhbmdlZCddOwoJCX0KCX0KCXJldHVybiAkcmVwb3J0Owp9CgovKioKICogU3luY2hyb25pc2UgbGVzIG3DqXRhZG9ubsOpZXMgU0VPIGRlIHRvdXMgbGVzIGNvbnRlbnVzIGV0IHBhcnRlbmFpcmVzIGltcG9ydMOpcy4KICoKICogQHBhcmFtIHN0cmluZyAkYmF0Y2ggTG90IGQnaW1wb3J0LgogKiBAcmV0dXJuIGFycmF5CiAqLwpmdW5jdGlvbiBjcmlfc2VvX3N5bmNfYWxsKCAkYmF0Y2ggPSAnZHJ1cGFsNycgKSB7CglnbG9iYWwgJHdwZGI7CgkkYmF0Y2ggPSBwcmVnX3JlcGxhY2UoICcvW15hLXpBLVowLTlfLV0vJywgJycsIChzdHJpbmcpICRiYXRjaCApOwoJJGJhdGNoID0gJGJhdGNoID8gJGJhdGNoIDogJ2RydXBhbDcnOwoJJHRhYmxlID0gZnVuY3Rpb25fZXhpc3RzKCAnY3JpX2ltcG9ydF90YWJsZScgKSA/IGNyaV9pbXBvcnRfdGFibGUoKSA6ICR3cGRiLT5wcmVmaXggLiAnY3JpX2ltcG9ydF9tYXAnOwoJJGlkcyAgID0gYXJyYXkoKTsKCWlmICggJHdwZGItPmdldF92YXIoICR3cGRiLT5wcmVwYXJlKCAnU0hPVyBUQUJMRVMgTElLRSAlcycsICR0YWJsZSApICkgPT09ICR0YWJsZSApIHsKCQkkaWRzID0gJHdwZGItPmdldF9jb2woICR3cGRiLT5wcmVwYXJlKCAiU0VMRUNUIERJU1RJTkNUIHRhcmdldF9pZCBGUk9NICR0YWJsZSBXSEVSRSBiYXRjaD0lcyBBTkQgb2JqZWN0X3R5cGUgSU4gKCdwb3N0JywncGFydG5lcicpIEFORCB0YXJnZXRfaWQ+MCIsICRiYXRjaCApICk7Cgl9CgkkcmVwb3J0ID0gYXJyYXkoCgkJJ2JhdGNoJyAgICAgICAgICAgID0+ICRiYXRjaCwKCQknc2VvcHJlc3NfYWN0aXZlJyAgPT4gY3JpX3Nlb19zZW9wcmVzc19hY3RpdmUoKSwKCQkncG9zdHMnICAgICAgICAgICAgPT4gMCwKCQkndXBkYXRlZCcgICAgICAgICAgPT4gMCwKCQkna2VwdCcgICAgICAgICAgICAgPT4gMCwKCQkndW5jaGFuZ2VkJyAgICAgICAgPT4gMCwKCQkndGVybXMnICAgICAgICAgICAgPT4gMCwKCQkndGVybV91cGRhdGVkJyAgICAgPT4gMCwKCQkndGVybV9rZXB0JyAgICAgICAgPT4gMCwKCQkndGVybV91bmNoYW5nZWQnICAgPT4gMCwKCSk7Cglmb3JlYWNoICggKGFycmF5KSAkaWRzIGFzICRwb3N0X2lkICkgewoJCSRyZXN1bHQgPSBjcmlfc2VvX3N5bmNfcG9zdCggKGludCkgJHBvc3RfaWQgKTsKCQkkcmVwb3J0Wydwb3N0cyddKys7CgkJJHJlcG9ydFsndXBkYXRlZCddICs9ICRyZXN1bHRbJ3VwZGF0ZWQnXTsKCQkkcmVwb3J0WydrZXB0J10gKz0gJHJlc3VsdFsna2VwdCddOwoJCSRyZXBvcnRbJ3VuY2hhbmdlZCddICs9ICRyZXN1bHRbJ3VuY2hhbmdlZCddOwoJfQoJJHRlcm1zICAgICAgICAgICAgICAgICAgPSBjcmlfc2VvX3N5bmNfdGVybXMoKTsKCSRyZXBvcnRbJ3Rlcm1zJ10gICAgICAgID0gJHRlcm1zWyd0ZXJtcyddOwoJJHJlcG9ydFsndGVybV91cGRhdGVkJ10gPSAkdGVybXNbJ3VwZGF0ZWQnXTsKCSRyZXBvcnRbJ3Rlcm1fa2VwdCddICAgID0gJHRlcm1zWydrZXB0J107CgkkcmVwb3J0Wyd0ZXJtX3VuY2hhbmdlZCddID0gJHRlcm1zWyd1bmNoYW5nZWQnXTsKCSRyZXBvcnRbJ3RpbWUnXSAgICAgICAgID0gY3VycmVudF90aW1lKCAnbXlzcWwnICk7Cgl1cGRhdGVfb3B0aW9uKCAnY3JpX3Nlb19sYXN0X3N5bmMnLCAkcmVwb3J0ICk7CglyZXR1cm4gJHJlcG9ydDsKfQoKLyoqCiAqIFRpdHJlIFNFTyBkZSBsYSBwYWdlIGQnYWNjdWVpbC4KICoKICogQHJldHVybiBzdHJpbmcKICovCmZ1bmN0aW9uIGNyaV9zZW9faG9tZV90aXRsZSgpIHsKCXJldHVybiAoc3RyaW5nKSBhcHBseV9maWx0ZXJzKCAnY3JpX3Nlb19ob21lX3RpdGxlJywgJ0NSSSDigJQgQ29uc2VpbCwgUmVjaGVyY2hlLCBJbm5vdmF0aW9uJyApOwp9CgovKioKICogRGVzY3JpcHRpb24gcmVwcmlzZSBkZSBsJ2FuY2llbiBzaXRlIHBvdXIgbGEgcGFnZSBkJ2FjY3VlaWwuCiAqCiAqIEByZXR1cm4gc3RyaW5nCiAqLwpmdW5jdGlvbiBjcmlfc2VvX2hvbWVfZGVzY3JpcHRpb24oKSB7CglyZXR1cm4gKHN0cmluZykgYXBwbHlfZmlsdGVycygKCQknY3JpX3Nlb19ob21lX2Rlc2NyaXB0aW9uJywKCQknTGUgQ1JJIChDb25zZWlsLCBSZWNoZXJjaGUsIElubm92YXRpb24pIGVzdCBsZSBsYWJvcmF0b2lyZSBww6lkYWdvZ2lxdWUgZHUgR3JldGEgZHUgVmVsYXkgc3DDqWNpYWxpc8OpIGVuIGluZ8OpbmllcmllIGRlIGZvcm1hdGlvbi4nCgkpOwp9CgovKioKICogQ29tcGzDqHRlIGxlcyB2YWxldXJzIGQnYWNjdWVpbCBkZSBTRU9QcmVzcyBzaSBlbGxlcyBzb250IHZpZGVzLgogKgogKiBAcGFyYW0gc3RyaW5nICR0aXRsZSAgIFRpdHJlLgogKiBAcGFyYW0gYXJyYXkgICRjb250ZXh0IENvbnRleHRlIFNFT1ByZXNzLgogKiBAcmV0dXJuIHN0cmluZwogKi8KZnVuY3Rpb24gY3JpX3Nlb19maWx0ZXJfaG9tZV90aXRsZSggJHRpdGxlLCAkY29udGV4dCA9IGFycmF5KCkgKSB7CglpZiAoICcnID09PSB0cmltKCAoc3RyaW5nKSAkdGl0bGUgKSAmJiAoIGlzX2Zyb250X3BhZ2UoKSB8fCBpc19ob21lKCkgKSApIHsKCQlyZXR1cm4gY3JpX3Nlb19ob21lX3RpdGxlKCk7Cgl9CglyZXR1cm4gJHRpdGxlOwp9CmFkZF9maWx0ZXIoICdzZW9wcmVzc190aXRsZXNfdGl0bGUnLCAnY3JpX3Nlb19maWx0ZXJfaG9tZV90aXRsZScsIDEwLCAyICk7CgovKioKICogQ29tcGzDqHRlIGxhIGRlc2NyaXB0aW9uIGQnYWNjdWVpbCBkZSBTRU9QcmVzcyBzaSBlbGxlIGVzdCB2aWRlLgogKgogKiBAcGFyYW0gc3RyaW5nICRkZXNjcmlwdGlvbiBEZXNjcmlwdGlvbi4KICogQHBhcmFtIGFycmF5ICAkY29udGV4dCAgICAgQ29udGV4dGUgU0VPUHJlc3MuCiAqIEByZXR1cm4gc3RyaW5nCiAqLwpmdW5jdGlvbiBjcmlfc2VvX2ZpbHRlcl9ob21lX2Rlc2NyaXB0aW9uKCAkZGVzY3JpcHRpb24sICRjb250ZXh0ID0gYXJyYXkoKSApIHsKCWlmICggJycgPT09IHRyaW0oIChzdHJpbmcpICRkZXNjcmlwdGlvbiApICYmICggaXNfZnJvbnRfcGFnZSgpIHx8IGlzX2hvbWUoKSApICkgewoJCXJldHVybiBjcmlfc2VvX2hvbWVfZGVzY3JpcHRpb24oKTsKCX0KCXJldHVybiAkZGVzY3JpcHRpb247Cn0KYWRkX2ZpbHRlciggJ3Nlb3ByZXNzX3RpdGxlc19kZXNjJywgJ2NyaV9zZW9fZmlsdGVyX2hvbWVfZGVzY3JpcHRpb24nLCAxMCwgMiApOwoKLyoqCiAqIEltYWdlIHNvY2lhbGUgcGFyIGTDqWZhdXQgc2kgYXVjdW5lIGltYWdlIG4nZXN0IGZvdXJuaWUuCiAqCiAqIEBwYXJhbSBzdHJpbmcgJHVybCBVUkwgZGUgbCdpbWFnZS4KICogQHJldHVybiBzdHJpbmcKICovCmZ1bmN0aW9uIGNyaV9zZW9fZmlsdGVyX2RlZmF1bHRfc29jaWFsX2ltYWdlKCAkdXJsICkgewoJaWYgKCAnJyAhPT0gdHJpbSggKHN0cmluZykgJHVybCApICkgewoJCXJldHVybiAkdXJsOwoJfQoJcmV0dXJuIGNyaV9zZW9fZGVmYXVsdF9pbWFnZV91cmwoKTsKfQphZGRfZmlsdGVyKCAnc2VvcHJlc3Nfc29jaWFsX29nX3RodW1iJywgJ2NyaV9zZW9fZmlsdGVyX2RlZmF1bHRfc29jaWFsX2ltYWdlJywgMTAsIDEgKTsKCi8qKgogKiBCYWxpc2VzIFNFTyBkZSByZXBsaSBsb3JzcXVlIFNFT1ByZXNzIG4nZXN0IHBhcyBlbmNvcmUgYWN0aWYuCiAqLwpmdW5jdGlvbiBjcmlfc2VvX2ZhbGxiYWNrX2hlYWQoKSB7CglpZiAoIGNyaV9zZW9fc2VvcHJlc3NfYWN0aXZlKCkgKSB7CgkJcmV0dXJuOwoJfQoJJHRpdGxlID0gJyc7CgkkZGVzYyAgPSAnJzsKCSRpbWFnZSA9ICcnOwoJaWYgKCBpc19mcm9udF9wYWdlKCkgfHwgaXNfaG9tZSgpICkgewoJCSR0aXRsZSA9IGNyaV9zZW9faG9tZV90aXRsZSgpOwoJCSRkZXNjICA9IGNyaV9zZW9faG9tZV9kZXNjcmlwdGlvbigpOwoJCSRpbWFnZSA9IGNyaV9zZW9fZGVmYXVsdF9pbWFnZV91cmwoKTsKCX0gZWxzZWlmICggaXNfc2luZ3VsYXIoKSApIHsKCQkkcG9zdF9pZCA9IChpbnQpIGdldF9xdWVyaWVkX29iamVjdF9pZCgpOwoJCSR0aXRsZSAgID0gKHN0cmluZykgZ2V0X3Bvc3RfbWV0YSggJHBvc3RfaWQsICdfc2VvcHJlc3NfdGl0bGVzX3RpdGxlJywgdHJ1ZSApOwoJCSRkZXNjICAgID0gKHN0cmluZykgZ2V0X3Bvc3RfbWV0YSggJHBvc3RfaWQsICdfc2VvcHJlc3NfdGl0bGVzX2Rlc2MnLCB0cnVlICk7CgkJJGltYWdlICAgPSAoc3RyaW5nKSBnZXRfcG9zdF9tZXRhKCAkcG9zdF9pZCwgJ19zZW9wcmVzc19zb2NpYWxfZmJfaW1nJywgdHJ1ZSApOwoJfSBlbHNlaWYgKCBpc190YXgoKSB8fCBpc19jYXRlZ29yeSgpIHx8IGlzX3RhZygpICkgewoJCSR0ZXJtID0gZ2V0X3F1ZXJpZWRfb2JqZWN0KCk7CgkJaWYgKCAkdGVybSBpbnN0YW5jZW9mIFdQX1Rlcm0gKSB7CgkJCSR0aXRsZSA9IChzdHJpbmcpIGdldF90ZXJtX21ldGEoICR0ZXJtLT50ZXJtX2lkLCAnX3Nlb3ByZXNzX3RpdGxlc190aXRsZScsIHRydWUgKTsKCQkJJGRlc2MgID0gKHN0cmluZykgZ2V0X3Rlcm1fbWV0YSggJHRlcm0tPnRlcm1faWQsICdfc2VvcHJlc3NfdGl0bGVzX2Rlc2MnLCB0cnVlICk7CgkJfQoJfQoJaWYgKCAnJyA9PT0gJGltYWdlICkgewoJCSRpbWFnZSA9IGNyaV9zZW9fZGVmYXVsdF9pbWFnZV91cmwoKTsKCX0KCWlmICggJycgIT09ICRkZXNjICkgewoJCWVjaG8gJzxtZXRhIG5hbWU9ImRlc2NyaXB0aW9uIiBjb250ZW50PSInIC4gZXNjX2F0dHIoICRkZXNjICkgLiAnIiAvPicgLiAiXG4iOwoJfQoJaWYgKCAnJyAhPT0gJHRpdGxlICkgewoJCWVjaG8gJzxtZXRhIHByb3BlcnR5PSJvZzp0aXRsZSIgY29udGVudD0iJyAuIGVzY19hdHRyKCAkdGl0bGUgKSAuICciIC8+JyAuICJcbiI7CgkJZWNobyAnPG1ldGEgbmFtZT0idHdpdHRlcjp0aXRsZSIgY29udGVudD0iJyAuIGVzY19hdHRyKCAkdGl0bGUgKSAuICciIC8+JyAuICJcbiI7Cgl9CglpZiAoICcnICE9PSAkZGVzYyApIHsKCQllY2hvICc8bWV0YSBwcm9wZXJ0eT0ib2c6ZGVzY3JpcHRpb24iIGNvbnRlbnQ9IicgLiBlc2NfYXR0ciggJGRlc2MgKSAuICciIC8+JyAuICJcbiI7CgkJZWNobyAnPG1ldGEgbmFtZT0idHdpdHRlcjpkZXNjcmlwdGlvbiIgY29udGVudD0iJyAuIGVzY19hdHRyKCAkZGVzYyApIC4gJyIgLz4nIC4gIlxuIjsKCX0KCWlmICggJycgIT09ICRpbWFnZSApIHsKCQllY2hvICc8bWV0YSBwcm9wZXJ0eT0ib2c6aW1hZ2UiIGNvbnRlbnQ9IicgLiBlc2NfdXJsKCAkaW1hZ2UgKSAuICciIC8+JyAuICJcbiI7CgkJZWNobyAnPG1ldGEgbmFtZT0idHdpdHRlcjppbWFnZSIgY29udGVudD0iJyAuIGVzY191cmwoICRpbWFnZSApIC4gJyIgLz4nIC4gIlxuIjsKCQllY2hvICc8bWV0YSBuYW1lPSJ0d2l0dGVyOmNhcmQiIGNvbnRlbnQ9InN1bW1hcnlfbGFyZ2VfaW1hZ2UiIC8+JyAuICJcbiI7Cgl9CglpZiAoIGlzX3Npbmd1bGFyKCkgKSB7CgkJZWNobyAnPG1ldGEgcHJvcGVydHk9Im9nOnR5cGUiIGNvbnRlbnQ9ImFydGljbGUiIC8+JyAuICJcbiI7Cgl9IGVsc2VpZiAoICcnICE9PSAkdGl0bGUgKSB7CgkJZWNobyAnPG1ldGEgcHJvcGVydHk9Im9nOnR5cGUiIGNvbnRlbnQ9IndlYnNpdGUiIC8+JyAuICJcbiI7Cgl9CgllY2hvICc8bWV0YSBwcm9wZXJ0eT0ib2c6c2l0ZV9uYW1lIiBjb250ZW50PSInIC4gZXNjX2F0dHIoIGdldF9ibG9naW5mbyggJ25hbWUnICkgKSAuICciIC8+JyAuICJcbiI7Cn0KYWRkX2FjdGlvbiggJ3dwX2hlYWQnLCAnY3JpX3Nlb19mYWxsYmFja19oZWFkJywgMzAgKTsK
+<?php
+/**
+ * Intégration SEOPress et enrichissement des métadonnées SEO.
+ *
+ * Les valeurs sont écrites dans les clés natives de SEOPress. Elles restent
+ * éditables dans le plugin et ne sont jamais écrasées après une modification
+ * manuelle.
+ *
+ * @package cri-wordpress-theme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Indique si SEOPress est actif.
+ *
+ * @return bool
+ */
+function cri_seo_seopress_active() {
+	return defined( 'SEOPRESS_VERSION' ) || function_exists( 'seopress_get_service' );
+}
+
+/**
+ * Marque courte utilisée dans les titres SEO.
+ *
+ * @return string
+ */
+function cri_seo_brand() {
+	$brand = apply_filters( 'cri_seo_brand', 'CRI' );
+	$brand = trim( wp_strip_all_tags( (string) $brand ) );
+	return '' !== $brand ? $brand : 'CRI';
+}
+
+/**
+ * Longueur d'une chaîne UTF-8.
+ *
+ * @param string $text Texte.
+ * @return int
+ */
+function cri_seo_strlen( $text ) {
+	return function_exists( 'mb_strlen' ) ? mb_strlen( (string) $text, 'UTF-8' ) : strlen( (string) $text );
+}
+
+/**
+ * Coupe proprement un texte à une longueur donnée.
+ *
+ * @param string $text Texte.
+ * @param int    $max  Longueur maximale, points de suspension compris.
+ * @return string
+ */
+function cri_seo_truncate( $text, $max = 160 ) {
+	$text = trim( (string) preg_replace( '/\s+/u', ' ', (string) $text ) );
+	if ( '' === $text ) {
+		return '';
+	}
+	if ( cri_seo_strlen( $text ) <= $max ) {
+		return $text;
+	}
+	$slice = function_exists( 'mb_substr' ) ? mb_substr( $text, 0, $max - 1, 'UTF-8' ) : substr( $text, 0, $max - 1 );
+	$space = function_exists( 'mb_strrpos' ) ? mb_strrpos( $slice, ' ', 0, 'UTF-8' ) : strrpos( $slice, ' ' );
+	if ( false !== $space && $space > (int) floor( ( $max - 1 ) * 0.6 ) ) {
+		$slice = function_exists( 'mb_substr' ) ? mb_substr( $slice, 0, $space, 'UTF-8' ) : substr( $slice, 0, $space );
+	}
+	$slice = rtrim( $slice, " \t\n\r\0\x0B.,;:!?- " );
+	$slice = preg_replace( '/[–—]+$/u', '', $slice );
+	return $slice . '…';
+}
+
+/**
+ * Transforme du HTML ou un extrait en texte simple.
+ *
+ * @param mixed $text Texte ou HTML.
+ * @param int   $max  Longueur maximale éventuelle.
+ * @return string
+ */
+function cri_seo_plain_text( $text, $max = 0 ) {
+	$text = (string) $text;
+	if ( function_exists( 'strip_shortcodes' ) ) {
+		$text = strip_shortcodes( $text );
+	}
+	$text = preg_replace( '#<(script|style)[^>]*>.*?</\1>#is', ' ', $text );
+	$text = wp_strip_all_tags( (string) $text );
+	$text = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$text = trim( (string) preg_replace( '/\s+/u', ' ', $text ) );
+	return $max > 0 ? cri_seo_truncate( $text, $max ) : $text;
+}
+
+/**
+ * Qualificatif de type pour un titre SEO.
+ *
+ * @param string $type Type de contenu.
+ * @return string
+ */
+function cri_seo_type_qualifier( $type ) {
+	$labels = array(
+		'projet'     => 'Projet',
+		'creation'   => 'Outil',
+		'article'    => 'Article',
+		'partenaire' => 'Partenaire',
+	);
+	return isset( $labels[ $type ] ) ? $labels[ $type ] : '';
+}
+
+/**
+ * Construit un titre SEO lisible, sans dépasser les longueurs usuelles.
+ *
+ * @param string $title Titre éditorial.
+ * @param string $type  Type de contenu.
+ * @return string
+ */
+function cri_seo_build_title( $title, $type = '' ) {
+	$title = cri_seo_plain_text( $title );
+	$brand = cri_seo_brand();
+	if ( '' === $title ) {
+		return $brand;
+	}
+	$qualifier  = cri_seo_type_qualifier( $type );
+	$candidates = array();
+	if ( '' !== $qualifier ) {
+		$candidates[] = $title . ' — ' . $qualifier . ' | ' . $brand;
+	}
+	$candidates[] = $title . ' | ' . $brand;
+	$candidates[] = $title;
+	$limits       = array( 65, 70, 1000 );
+	foreach ( $candidates as $index => $candidate ) {
+		if ( cri_seo_strlen( $candidate ) <= $limits[ min( $index, 2 ) ] ) {
+			return $candidate;
+		}
+	}
+	return $title;
+}
+
+/**
+ * Phrase de contexte ajoutée à une description lorsque la place le permet.
+ *
+ * @param string $type Type de contenu.
+ * @return string
+ */
+function cri_seo_description_suffix( $type ) {
+	$suffixes = array(
+		'projet'     => 'Projet du CRI.',
+		'creation'   => 'Ressource et outil du CRI.',
+		'article'    => 'Article du CRI.',
+		'partenaire' => 'Partenaire du CRI.',
+	);
+	return isset( $suffixes[ $type ] ) ? $suffixes[ $type ] : '';
+}
+
+/**
+ * Construit une meta description à partir d'un extrait ou d'un contenu.
+ *
+ * @param string $source Source textuelle ou HTML.
+ * @param string $type   Type de contenu.
+ * @return string
+ */
+function cri_seo_build_description( $source, $type = '' ) {
+	$text = cri_seo_plain_text( $source );
+	if ( '' === $text ) {
+		return '';
+	}
+	$suffix = cri_seo_description_suffix( $type );
+	if ( '' !== $suffix ) {
+		$joined = preg_match( '/[.!?…]$/u', $text ) ? $text . ' ' . $suffix : $text . '. ' . $suffix;
+		if ( cri_seo_strlen( $joined ) <= 160 ) {
+			$text = $joined;
+		}
+	}
+	return cri_seo_truncate( $text, 160 );
+}
+
+/**
+ * Description de repli lorsqu'un contenu est très court ou sans texte.
+ *
+ * @param string $title Titre.
+ * @param string $type  Type de contenu.
+ * @return string
+ */
+function cri_seo_fallback_description( $title, $type = '' ) {
+	$title = cri_seo_plain_text( $title );
+	switch ( $type ) {
+		case 'projet':
+			return cri_seo_truncate( sprintf( '%s : objectifs, partenaires et ressources du projet porté par le CRI.', $title ), 160 );
+		case 'creation':
+			return cri_seo_truncate( sprintf( '%s : méthode, guide ou ressource créée par le CRI pour la formation et l’innovation.', $title ), 160 );
+		case 'article':
+			return cri_seo_truncate( sprintf( '%s : article et ressources du CRI sur la formation, le numérique et l’innovation.', $title ), 160 );
+		case 'partenaire':
+			return cri_seo_truncate( sprintf( '%s : partenaire du CRI, coordonnées, site web et projets associés.', $title ), 160 );
+		default:
+			return cri_seo_truncate( sprintf( '%s : informations et ressources du Conseil, Recherche, Innovation (CRI).', $title ), 160 );
+	}
+}
+
+/**
+ * Meta description calculée pour un contenu.
+ *
+ * Priorité : extrait WordPress (description courte importée), contenu, HTML
+ * Drupal d'origine, puis phrase de repli par type.
+ *
+ * @param int $post_id Identifiant.
+ * @return string
+ */
+function cri_seo_post_description( $post_id ) {
+	$post = get_post( $post_id );
+	if ( ! $post ) {
+		return '';
+	}
+	$source = (string) get_post_field( 'post_excerpt', $post_id );
+	if ( '' === trim( $source ) ) {
+		$source = (string) get_post_field( 'post_content', $post_id );
+	}
+	if ( '' === trim( cri_seo_plain_text( $source ) ) ) {
+		$original = get_post_meta( $post_id, '_cri_original_html', true );
+		if ( is_string( $original ) ) {
+			$source = $original;
+		}
+	}
+	$built = cri_seo_build_description( $source, $post->post_type );
+	if ( '' !== $built ) {
+		return $built;
+	}
+	return cri_seo_fallback_description( $post->post_title, $post->post_type );
+}
+
+/**
+ * Mots-clés de travail pour l'analyse de contenu SEOPress.
+ *
+ * @param int $post_id Identifiant.
+ * @return string
+ */
+function cri_seo_post_keywords( $post_id ) {
+	$post = get_post( $post_id );
+	if ( ! $post ) {
+		return '';
+	}
+	$words      = array( cri_seo_plain_text( $post->post_title ) );
+	$taxonomies = 'partenaire' === $post->post_type ? array( 'nature', 'pays' ) : array( 'theme' );
+	foreach ( $taxonomies as $taxonomy ) {
+		$terms = get_the_terms( $post_id, $taxonomy );
+		if ( is_array( $terms ) ) {
+			foreach ( $terms as $term ) {
+				$words[] = cri_seo_plain_text( $term->name );
+			}
+		}
+	}
+	$words = array_values( array_unique( array_filter( $words ) ) );
+	return implode( ', ', array_slice( $words, 0, 4 ) );
+}
+
+/**
+ * Image de partage par défaut : logo personnalisé ou icône du site.
+ *
+ * @return string
+ */
+function cri_seo_default_image_url() {
+	$candidates = array( (int) get_theme_mod( 'custom_logo' ), (int) cri_header_logo_id(), (int) get_option( 'site_icon' ) );
+	foreach ( $candidates as $attachment_id ) {
+		if ( $attachment_id ) {
+			$image = wp_get_attachment_image_src( $attachment_id, 'full' );
+			if ( is_array( $image ) && ! empty( $image[0] ) ) {
+				return (string) apply_filters( 'cri_seo_default_image_url', $image[0] );
+			}
+		}
+	}
+	$default_logo = get_template_directory() . '/assets/images/cri-logo.png';
+	if ( file_exists( $default_logo ) ) {
+		return (string) apply_filters( 'cri_seo_default_image_url', cri_default_logo_url() );
+	}
+	return (string) apply_filters( 'cri_seo_default_image_url', '' );
+}
+
+/**
+ * Image de partage d'un contenu : image mise en avant.
+ *
+ * @param int $post_id Identifiant.
+ * @return array
+ */
+function cri_seo_post_image( $post_id ) {
+	$attachment_id = (int) get_post_thumbnail_id( $post_id );
+	if ( ! $attachment_id ) {
+		return array();
+	}
+	$image = wp_get_attachment_image_src( $attachment_id, 'full' );
+	if ( ! is_array( $image ) || empty( $image[0] ) ) {
+		return array();
+	}
+	return array(
+		'id'     => $attachment_id,
+		'url'    => (string) $image[0],
+		'width'  => isset( $image[1] ) ? (string) $image[1] : '',
+		'height' => isset( $image[2] ) ? (string) $image[2] : '',
+	);
+}
+
+/**
+ * Champs SEO générés pour un contenu.
+ *
+ * @param int $post_id Identifiant.
+ * @return array
+ */
+function cri_seo_post_fields( $post_id ) {
+	$post = get_post( $post_id );
+	if ( ! $post || 'attachment' === $post->post_type ) {
+		return array();
+	}
+	$title    = cri_seo_build_title( $post->post_title, $post->post_type );
+	$desc     = cri_seo_post_description( $post_id );
+	$keywords = cri_seo_post_keywords( $post_id );
+	$fields   = array(
+		'_seopress_titles_title'          => $title,
+		'_seopress_titles_desc'           => $desc,
+		'_seopress_social_fb_title'       => $title,
+		'_seopress_social_fb_desc'        => $desc,
+		'_seopress_social_twitter_title'  => $title,
+		'_seopress_social_twitter_desc'   => $desc,
+	);
+	if ( '' !== $keywords ) {
+		$fields['_seopress_analysis_target_kw'] = $keywords;
+	}
+	$image = cri_seo_post_image( $post_id );
+	if ( $image ) {
+		$fields['_seopress_social_fb_img']                  = $image['url'];
+		$fields['_seopress_social_fb_img_attachment_id']    = (string) $image['id'];
+		$fields['_seopress_social_fb_img_width']            = $image['width'];
+		$fields['_seopress_social_fb_img_height']           = $image['height'];
+		$fields['_seopress_social_twitter_img']             = $image['url'];
+		$fields['_seopress_social_twitter_img_attachment_id'] = (string) $image['id'];
+		$fields['_seopress_social_twitter_img_width']       = $image['width'];
+		$fields['_seopress_social_twitter_img_height']      = $image['height'];
+	}
+	return (array) apply_filters( 'cri_seo_post_fields', $fields, $post_id );
+}
+
+/**
+ * Applique des champs générés sans écraser une saisie manuelle.
+ *
+ * Un instantané _cri_seo_generated mémorise ce que le thème a écrit. Une valeur
+ * différente de cet instantané est considérée comme modifiée par un éditeur et
+ * conservée.
+ *
+ * @param int   $object_id Identifiant du contenu ou du terme.
+ * @param array $fields    Nouveaux champs générés.
+ * @param array $previous  Instantané précédent.
+ * @param bool  $is_term   True pour un terme.
+ * @return array
+ */
+function cri_seo_apply_fields( $object_id, $fields, $previous, $is_term = false ) {
+	$get    = $is_term ? 'get_term_meta' : 'get_post_meta';
+	$update = $is_term ? 'update_term_meta' : 'update_post_meta';
+	$delete = $is_term ? 'delete_term_meta' : 'delete_post_meta';
+	$fields = is_array( $fields ) ? $fields : array();
+	$previous = is_array( $previous ) ? $previous : array();
+	$keys   = array_values( array_unique( array_merge( array_keys( $fields ), array_keys( $previous ) ) ) );
+	$result = array(
+		'updated'   => 0,
+		'kept'      => 0,
+		'unchanged' => 0,
+		'generated' => array(),
+	);
+	foreach ( $keys as $key ) {
+		$new     = array_key_exists( $key, $fields ) ? (string) $fields[ $key ] : '';
+		$current = (string) $get( $object_id, $key, true );
+		$old     = array_key_exists( $key, $previous ) ? (string) $previous[ $key ] : null;
+		$is_auto = ( null === $old && '' === $current ) || ( null !== $old && $current === $old );
+		if ( ! $is_auto ) {
+			$result['kept']++;
+			continue;
+		}
+		if ( '' === $new ) {
+			if ( '' !== $current ) {
+				$delete( $object_id, $key );
+				$result['updated']++;
+			} else {
+				$result['unchanged']++;
+			}
+			continue;
+		}
+		if ( $current === $new ) {
+			$result['generated'][ $key ] = $new;
+			$result['unchanged']++;
+			continue;
+		}
+		$update( $object_id, $key, $new );
+		$result['generated'][ $key ] = $new;
+		$result['updated']++;
+	}
+	return $result;
+}
+
+/**
+ * Génère ou met à jour les métadonnées SEO d'un contenu.
+ *
+ * @param int $post_id Identifiant.
+ * @return array
+ */
+function cri_seo_sync_post( $post_id ) {
+	$post_id = (int) $post_id;
+	if ( ! $post_id || ! get_post( $post_id ) || 'attachment' === get_post_type( $post_id ) ) {
+		return array( 'updated' => 0, 'kept' => 0, 'unchanged' => 0 );
+	}
+	$previous = get_post_meta( $post_id, '_cri_seo_generated', true );
+	$result   = cri_seo_apply_fields( $post_id, cri_seo_post_fields( $post_id ), $previous, false );
+	if ( ! empty( $result['generated'] ) ) {
+		update_post_meta( $post_id, '_cri_seo_generated', $result['generated'] );
+	} else {
+		delete_post_meta( $post_id, '_cri_seo_generated' );
+	}
+	unset( $result['generated'] );
+	do_action( 'cri_seo_post_synced', $post_id, $result );
+	return $result;
+}
+
+/**
+ * Champs SEO générés pour une taxonomie.
+ *
+ * @param WP_Term $term     Terme.
+ * @param string  $taxonomy Taxonomie.
+ * @return array
+ */
+function cri_seo_term_fields( $term, $taxonomy ) {
+	$name  = cri_seo_plain_text( $term->name );
+	$brand = cri_seo_brand();
+	$labels = array(
+		'theme'         => 'Thème',
+		'cofinancement' => 'Cofinancement',
+		'type_creation' => 'Type de création',
+		'pays'          => 'Pays',
+		'nature'        => 'Nature',
+	);
+	$templates = array(
+		'theme'         => 'Découvrez les articles, projets et ressources du CRI autour du thème « %s ».',
+		'cofinancement' => 'Projets et ressources du CRI bénéficiant d’un cofinancement « %s ».',
+		'type_creation' => 'Outils et créations du CRI de type « %s » : méthodes, guides et ressources pour la formation.',
+		'pays'          => 'Partenaires du CRI situés en « %s » : coordonnées, sites web et projets associés.',
+		'nature'        => 'Partenaires du CRI de nature « %s » : coordonnées, sites web et projets associés.',
+	);
+	$label   = isset( $labels[ $taxonomy ] ) ? $labels[ $taxonomy ] : 'Taxonomie';
+	$title   = $name . ' — ' . $label . ' | ' . $brand;
+	if ( cri_seo_strlen( $title ) > 65 ) {
+		$title = $name . ' | ' . $brand;
+	}
+	if ( cri_seo_strlen( $title ) > 70 ) {
+		$title = $name;
+	}
+	$template = isset( $templates[ $taxonomy ] ) ? $templates[ $taxonomy ] : 'Contenus du CRI associés à « %s ».';
+	$fields   = array(
+		'_seopress_titles_title'          => $title,
+		'_seopress_titles_desc'           => cri_seo_truncate( sprintf( $template, $name ), 160 ),
+		'_seopress_analysis_target_kw'    => $name,
+	);
+	return (array) apply_filters( 'cri_seo_term_fields', $fields, $term, $taxonomy );
+}
+
+/**
+ * Génère ou met à jour les métadonnées SEO d'un terme.
+ *
+ * @param int    $term_id  Identifiant.
+ * @param string $taxonomy Taxonomie.
+ * @return array
+ */
+function cri_seo_sync_term( $term_id, $taxonomy ) {
+	$term = get_term( (int) $term_id, $taxonomy );
+	if ( ! $term || is_wp_error( $term ) ) {
+		return array( 'updated' => 0, 'kept' => 0, 'unchanged' => 0 );
+	}
+	$previous = get_term_meta( $term->term_id, '_cri_seo_generated', true );
+	$result   = cri_seo_apply_fields( $term->term_id, cri_seo_term_fields( $term, $taxonomy ), $previous, true );
+	if ( ! empty( $result['generated'] ) ) {
+		update_term_meta( $term->term_id, '_cri_seo_generated', $result['generated'] );
+	} else {
+		delete_term_meta( $term->term_id, '_cri_seo_generated' );
+	}
+	unset( $result['generated'] );
+	return $result;
+}
+
+/**
+ * Synchronise les terminaisons SEO des taxonomies éditoriales.
+ *
+ * @return array
+ */
+function cri_seo_sync_terms() {
+	$report = array( 'terms' => 0, 'updated' => 0, 'kept' => 0, 'unchanged' => 0 );
+	foreach ( array( 'theme', 'cofinancement', 'type_creation', 'pays', 'nature' ) as $taxonomy ) {
+		if ( ! taxonomy_exists( $taxonomy ) ) {
+			continue;
+		}
+		$terms = get_terms( array( 'taxonomy' => $taxonomy, 'hide_empty' => false ) );
+		if ( is_wp_error( $terms ) ) {
+			continue;
+		}
+		foreach ( $terms as $term ) {
+			$result = cri_seo_sync_term( $term->term_id, $taxonomy );
+			$report['terms']++;
+			$report['updated'] += $result['updated'];
+			$report['kept'] += $result['kept'];
+			$report['unchanged'] += $result['unchanged'];
+		}
+	}
+	return $report;
+}
+
+/**
+ * Synchronise les métadonnées SEO de tous les contenus et partenaires importés.
+ *
+ * @param string $batch Lot d'import.
+ * @return array
+ */
+function cri_seo_sync_all( $batch = 'drupal7' ) {
+	global $wpdb;
+	$batch = preg_replace( '/[^a-zA-Z0-9_-]/', '', (string) $batch );
+	$batch = $batch ? $batch : 'drupal7';
+	$table = function_exists( 'cri_import_table' ) ? cri_import_table() : $wpdb->prefix . 'cri_import_map';
+	$ids   = array();
+	if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table ) {
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT target_id FROM $table WHERE batch=%s AND object_type IN ('post','partner') AND target_id>0", $batch ) );
+	}
+	$report = array(
+		'batch'            => $batch,
+		'seopress_active'  => cri_seo_seopress_active(),
+		'posts'            => 0,
+		'updated'          => 0,
+		'kept'             => 0,
+		'unchanged'        => 0,
+		'terms'            => 0,
+		'term_updated'     => 0,
+		'term_kept'        => 0,
+		'term_unchanged'   => 0,
+	);
+	foreach ( (array) $ids as $post_id ) {
+		$result = cri_seo_sync_post( (int) $post_id );
+		$report['posts']++;
+		$report['updated'] += $result['updated'];
+		$report['kept'] += $result['kept'];
+		$report['unchanged'] += $result['unchanged'];
+	}
+	$terms                  = cri_seo_sync_terms();
+	$report['terms']        = $terms['terms'];
+	$report['term_updated'] = $terms['updated'];
+	$report['term_kept']    = $terms['kept'];
+	$report['term_unchanged'] = $terms['unchanged'];
+	$report['time']         = current_time( 'mysql' );
+	update_option( 'cri_seo_last_sync', $report );
+	return $report;
+}
+
+/**
+ * Titre SEO de la page d'accueil.
+ *
+ * @return string
+ */
+function cri_seo_home_title() {
+	return (string) apply_filters( 'cri_seo_home_title', 'CRI — Conseil, Recherche, Innovation' );
+}
+
+/**
+ * Description reprise de l'ancien site pour la page d'accueil.
+ *
+ * @return string
+ */
+function cri_seo_home_description() {
+	return (string) apply_filters(
+		'cri_seo_home_description',
+		'Le CRI (Conseil, Recherche, Innovation) est le laboratoire pédagogique du Greta du Velay spécialisé en ingénierie de formation.'
+	);
+}
+
+/**
+ * Complète les valeurs d'accueil de SEOPress si elles sont vides.
+ *
+ * @param string $title   Titre.
+ * @param array  $context Contexte SEOPress.
+ * @return string
+ */
+function cri_seo_filter_home_title( $title, $context = array() ) {
+	if ( '' === trim( (string) $title ) && ( is_front_page() || is_home() ) ) {
+		return cri_seo_home_title();
+	}
+	return $title;
+}
+add_filter( 'seopress_titles_title', 'cri_seo_filter_home_title', 10, 2 );
+
+/**
+ * Complète la description d'accueil de SEOPress si elle est vide.
+ *
+ * @param string $description Description.
+ * @param array  $context     Contexte SEOPress.
+ * @return string
+ */
+function cri_seo_filter_home_description( $description, $context = array() ) {
+	if ( '' === trim( (string) $description ) && ( is_front_page() || is_home() ) ) {
+		return cri_seo_home_description();
+	}
+	return $description;
+}
+add_filter( 'seopress_titles_desc', 'cri_seo_filter_home_description', 10, 2 );
+
+/**
+ * Image sociale par défaut si aucune image n'est fournie.
+ *
+ * @param string $url URL de l'image.
+ * @return string
+ */
+function cri_seo_filter_default_social_image( $url ) {
+	if ( '' !== trim( (string) $url ) ) {
+		return $url;
+	}
+	return cri_seo_default_image_url();
+}
+add_filter( 'seopress_social_og_thumb', 'cri_seo_filter_default_social_image', 10, 1 );
+
+/**
+ * Balises SEO de repli lorsque SEOPress n'est pas encore actif.
+ */
+function cri_seo_fallback_head() {
+	if ( cri_seo_seopress_active() ) {
+		return;
+	}
+	$title = '';
+	$desc  = '';
+	$image = '';
+	if ( is_front_page() || is_home() ) {
+		$title = cri_seo_home_title();
+		$desc  = cri_seo_home_description();
+		$image = cri_seo_default_image_url();
+	} elseif ( is_singular() ) {
+		$post_id = (int) get_queried_object_id();
+		$title   = (string) get_post_meta( $post_id, '_seopress_titles_title', true );
+		$desc    = (string) get_post_meta( $post_id, '_seopress_titles_desc', true );
+		$image   = (string) get_post_meta( $post_id, '_seopress_social_fb_img', true );
+	} elseif ( is_tax() || is_category() || is_tag() ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term ) {
+			$title = (string) get_term_meta( $term->term_id, '_seopress_titles_title', true );
+			$desc  = (string) get_term_meta( $term->term_id, '_seopress_titles_desc', true );
+		}
+	}
+	if ( '' === $image ) {
+		$image = cri_seo_default_image_url();
+	}
+	if ( '' !== $desc ) {
+		echo '<meta name="description" content="' . esc_attr( $desc ) . '" />' . "\n";
+	}
+	if ( '' !== $title ) {
+		echo '<meta property="og:title" content="' . esc_attr( $title ) . '" />' . "\n";
+		echo '<meta name="twitter:title" content="' . esc_attr( $title ) . '" />' . "\n";
+	}
+	if ( '' !== $desc ) {
+		echo '<meta property="og:description" content="' . esc_attr( $desc ) . '" />' . "\n";
+		echo '<meta name="twitter:description" content="' . esc_attr( $desc ) . '" />' . "\n";
+	}
+	if ( '' !== $image ) {
+		echo '<meta property="og:image" content="' . esc_url( $image ) . '" />' . "\n";
+		echo '<meta name="twitter:image" content="' . esc_url( $image ) . '" />' . "\n";
+		echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
+	}
+	if ( is_singular() ) {
+		echo '<meta property="og:type" content="article" />' . "\n";
+	} elseif ( '' !== $title ) {
+		echo '<meta property="og:type" content="website" />' . "\n";
+	}
+	echo '<meta property="og:site_name" content="' . esc_attr( get_bloginfo( 'name' ) ) . '" />' . "\n";
+}
+add_action( 'wp_head', 'cri_seo_fallback_head', 30 );

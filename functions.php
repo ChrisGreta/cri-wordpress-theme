@@ -1,1 +1,363 @@
-PD9waHAKLyoqCiAqIENSSSDigJQgZm9uY3Rpb25zIGR1IHRow6htZSBjbGFzc2lxdWUgQ29uc2VpbCBSZWNoZXJjaGUgSW5ub3ZhdGlvbi4KICoKICogQHBhY2thZ2UgY3JpLXdvcmRwcmVzcy10aGVtZQogKi8KCmRlZmluZWQoICdBQlNQQVRIJyApIHx8IGV4aXQ7CgpkZWZpbmUoICdDUklfVEhFTUVfVkVSU0lPTicsIHdwX2dldF90aGVtZSgpLT5nZXQoICdWZXJzaW9uJyApICk7CgpyZXF1aXJlX29uY2UgZ2V0X3RlbXBsYXRlX2RpcmVjdG9yeSgpIC4gJy9pbmMvZmxhZ3MucGhwJzsKcmVxdWlyZV9vbmNlIGdldF90ZW1wbGF0ZV9kaXJlY3RvcnkoKSAuICcvaW5jL3Bvc3QtdHlwZXMucGhwJzsKcmVxdWlyZV9vbmNlIGdldF90ZW1wbGF0ZV9kaXJlY3RvcnkoKSAuICcvaW5jL3BhcnRuZXJzLnBocCc7CnJlcXVpcmVfb25jZSBnZXRfdGVtcGxhdGVfZGlyZWN0b3J5KCkgLiAnL2luYy9hY2YtZmllbGRzLnBocCc7CnJlcXVpcmVfb25jZSBnZXRfdGVtcGxhdGVfZGlyZWN0b3J5KCkgLiAnL2luYy90aGVtZS1vcHRpb25zLnBocCc7CnJlcXVpcmVfb25jZSBnZXRfdGVtcGxhdGVfZGlyZWN0b3J5KCkgLiAnL2luYy9icmFuZGluZy5waHAnOwpyZXF1aXJlX29uY2UgZ2V0X3RlbXBsYXRlX2RpcmVjdG9yeSgpIC4gJy9pbmMvZm9vdGVyLXdpZGdldHMucGhwJzsKcmVxdWlyZV9vbmNlIGdldF90ZW1wbGF0ZV9kaXJlY3RvcnkoKSAuICcvaW5jL3NpdGUtcGFnZXMucGhwJzsKcmVxdWlyZV9vbmNlIGdldF90ZW1wbGF0ZV9kaXJlY3RvcnkoKSAuICcvaW5jL21lZGlhLWxpYnJhcnkucGhwJzsKcmVxdWlyZV9vbmNlIGdldF90ZW1wbGF0ZV9kaXJlY3RvcnkoKSAuICcvaW5jL3Nlby5waHAnOwpyZXF1aXJlX29uY2UgZ2V0X3RlbXBsYXRlX2RpcmVjdG9yeSgpIC4gJy9pbmMvcmVzdC5waHAnOwpyZXF1aXJlX29uY2UgZ2V0X3RlbXBsYXRlX2RpcmVjdG9yeSgpIC4gJy9pbmMvaW1wb3J0ZXIucGhwJzsKcmVxdWlyZV9vbmNlIGdldF90ZW1wbGF0ZV9kaXJlY3RvcnkoKSAuICcvaW5jL2VkaXRvci5waHAnOwoKYWRkX2FjdGlvbigKCSdhZnRlcl9zZXR1cF90aGVtZScsCglmdW5jdGlvbiAoKSB7CgkJYWRkX3RoZW1lX3N1cHBvcnQoICd0aXRsZS10YWcnICk7CgkJYWRkX3RoZW1lX3N1cHBvcnQoICdwb3N0LXRodW1ibmFpbHMnICk7CgkJYWRkX3RoZW1lX3N1cHBvcnQoICdjdXN0b20tbG9nbycsIGFycmF5KCAnaGVpZ2h0JyA9PiA5NiwgJ3dpZHRoJyA9PiAzMjAsICdmbGV4LWhlaWdodCcgPT4gdHJ1ZSwgJ2ZsZXgtd2lkdGgnID0+IHRydWUgKSApOwoJCWFkZF90aGVtZV9zdXBwb3J0KCAncmVzcG9uc2l2ZS1lbWJlZHMnICk7CgkJYWRkX3RoZW1lX3N1cHBvcnQoICdhdXRvbWF0aWMtZmVlZC1saW5rcycgKTsKCQlhZGRfdGhlbWVfc3VwcG9ydCgKCQkJJ2h0bWw1JywKCQkJYXJyYXkoICdzZWFyY2gtZm9ybScsICdnYWxsZXJ5JywgJ2NhcHRpb24nLCAnc3R5bGUnLCAnc2NyaXB0JyApCgkJKTsKCQlhZGRfaW1hZ2Vfc2l6ZSggJ2NyaS1jYXJkJywgNzIwLCA0ODAsIHRydWUgKTsKCQlhZGRfaW1hZ2Vfc2l6ZSggJ2NyaS1oZXJvJywgMTYwMCwgOTAwLCB0cnVlICk7CgkJcmVnaXN0ZXJfbmF2X21lbnVzKAoJCQlhcnJheSgKCQkJCSdwcmltYXJ5JyAgPT4gJ01lbnUgcHJpbmNpcGFsIChlbi10w6p0ZSknLAoJCQkJJ2Zvb3RlcicgICA9PiAnTWVudSBwaWVkIGRlIHBhZ2UnLAoJCQkJJ2FpbGxldXJzJyA9PiAnQWlsbGV1cnMgc3VyIGxlIG5ldC4uLiAocGllZCBkZSBwYWdlKScsCgkJCSkKCQkpOwoJfQopOwoKLyoqCiAqIENyw6llIHVuZSBzZXVsZSBmb2lzIGxlcyBtZW51cyBwYXIgZMOpZmF1dCwgc2FucyDDqWNyYXNlciBjZXV4IGRlIGzigJl1dGlsaXNhdGV1ci4KICovCmZ1bmN0aW9uIGNyaV9zZWVkX2RlZmF1bHRfbWVudXMoKSB7CglpZiAoIGdldF9vcHRpb24oICdjcmlfZGVmYXVsdF9tZW51c19zZWVkZWQnICkgfHwgISBmdW5jdGlvbl9leGlzdHMoICd3cF9jcmVhdGVfbmF2X21lbnUnICkgKSB7CgkJcmV0dXJuOwoJfQoJJGxvY2F0aW9ucyA9IGdldF9uYXZfbWVudV9sb2NhdGlvbnMoKTsKCSRhc3NpZ24gICAgPSBmYWxzZTsKCSRtZW51cyAgICAgPSBhcnJheSgKCQknTWVudSBwcmluY2lwYWwnID0+IGFycmF5KAoJCQknbG9jYXRpb24nID0+ICdwcmltYXJ5JywKCQkJJ2l0ZW1zJyAgICA9PiBhcnJheSgKCQkJCWFycmF5KCAnQWNjdWVpbCcsIGhvbWVfdXJsKCAnLycgKSApLAoJCQkJYXJyYXkoICdBcnRpY2xlcycsIGdldF9wb3N0X3R5cGVfYXJjaGl2ZV9saW5rKCAnYXJ0aWNsZScgKSA/IGdldF9wb3N0X3R5cGVfYXJjaGl2ZV9saW5rKCAnYXJ0aWNsZScgKSA6IGhvbWVfdXJsKCAnL2FydGljbGVzLycgKSApLAoJCQkJYXJyYXkoICdQcm9qZXRzJywgZ2V0X3Bvc3RfdHlwZV9hcmNoaXZlX2xpbmsoICdwcm9qZXQnICkgPyBnZXRfcG9zdF90eXBlX2FyY2hpdmVfbGluayggJ3Byb2pldCcgKSA6IGhvbWVfdXJsKCAnL3Byb2pldHMvJyApICksCgkJCQlhcnJheSggJ091dGlscyBldCBjcsOpYXRpb25zJywgZ2V0X3Bvc3RfdHlwZV9hcmNoaXZlX2xpbmsoICdjcmVhdGlvbicgKSA/IGdldF9wb3N0X3R5cGVfYXJjaGl2ZV9saW5rKCAnY3JlYXRpb24nICkgOiBob21lX3VybCggJy9vdXRpbHMvJyApICksCgkJCQlhcnJheSggJ1BhcnRlbmFpcmVzJywgZ2V0X3Bvc3RfdHlwZV9hcmNoaXZlX2xpbmsoICdwYXJ0ZW5haXJlJyApID8gZ2V0X3Bvc3RfdHlwZV9hcmNoaXZlX2xpbmsoICdwYXJ0ZW5haXJlJyApIDogaG9tZV91cmwoICcvcGFydGVuYWlyZXMvJyApICksCgkJCSksCgkJKSwKCQknQWlsbGV1cnMgc3VyIGxlIG5ldC4uLicgPT4gYXJyYXkoCgkJCSdsb2NhdGlvbicgPT4gJ2FpbGxldXJzJywKCQkJJ2l0ZW1zJyAgICA9PiBhcnJheSgKCQkJCWFycmF5KCAnUGFybGVtcGxvaScsICdodHRwOi8vcGFybGVtcGxvaS52ZWxheS5ncmV0YS5mci8nICksCgkJCQlhcnJheSggJ0Zvcm1hTGFiJywgJ2h0dHA6Ly9mb3JtYWxhYi5mcicgKSwKCQkJCWFycmF5KCAnUG9ydGZvbGlvTWl4JywgJ2h0dHA6Ly9wb3J0Zm9saW9taXgubWUvJyApLAoJCQkJYXJyYXkoICdUdXRldXIgZW4gZW50cmVwcmlzZScsICdodHRwOi8vdHV0ZXVyLWVuLWVudHJlcHJpc2UudmVsYXkuZ3JldGEuZnInICksCgkJCQlhcnJheSggJ0NvbXDDqXRlbmNlcyBjbMOpcycsICdodHRwOi8vY29tcGV0ZW5jZXNjbGVzLmV1LycgKSwKCQkJCWFycmF5KCAiVGVycidFbSBWaWUiLCAnaHR0cDovL3d3dy50ZXJyZW12aWUubmV0LycgKSwKCQkJKSwKCQkpLAoJKTsKCWZvcmVhY2ggKCAkbWVudXMgYXMgJG5hbWUgPT4gJGNvbmZpZyApIHsKCQkkbWVudSA9IHdwX2dldF9uYXZfbWVudV9vYmplY3QoICRuYW1lICk7CgkJaWYgKCAkbWVudSApIHsKCQkJJG1lbnVfaWQgPSAoaW50KSAkbWVudS0+dGVybV9pZDsKCQl9IGVsc2UgewoJCQkkbWVudV9pZCA9IHdwX2NyZWF0ZV9uYXZfbWVudSggJG5hbWUgKTsKCQkJaWYgKCBpc193cF9lcnJvciggJG1lbnVfaWQgKSApIHsKCQkJCWNvbnRpbnVlOwoJCQl9CgkJCWZvcmVhY2ggKCAkY29uZmlnWydpdGVtcyddIGFzICRpdGVtICkgewoJCQkJd3BfdXBkYXRlX25hdl9tZW51X2l0ZW0oCgkJCQkJJG1lbnVfaWQsCgkJCQkJMCwKCQkJCQlhcnJheSgKCQkJCQkJJ21lbnUtaXRlbS10aXRsZScgID0+ICRpdGVtWzBdLAoJCQkJCQknbWVudS1pdGVtLXVybCcgICAgPT4gJGl0ZW1bMV0sCgkJCQkJCSdtZW51LWl0ZW0tc3RhdHVzJyA9PiAncHVibGlzaCcsCgkJCQkJCSdtZW51LWl0ZW0tdHlwZScgICA9PiAnY3VzdG9tJywKCQkJCQkpCgkJCQkpOwoJCQl9CgkJfQoJCWlmICggZW1wdHkoICRsb2NhdGlvbnNbICRjb25maWdbJ2xvY2F0aW9uJ10gXSApICkgewoJCQkkbG9jYXRpb25zWyAkY29uZmlnWydsb2NhdGlvbiddIF0gPSAkbWVudV9pZDsKCQkJJGFzc2lnbiAgICAgICAgICAgICAgICAgICAgICAgICAgID0gdHJ1ZTsKCQl9Cgl9CglpZiAoICRhc3NpZ24gKSB7CgkJc2V0X3RoZW1lX21vZCggJ25hdl9tZW51X2xvY2F0aW9ucycsICRsb2NhdGlvbnMgKTsKCX0KCXVwZGF0ZV9vcHRpb24oICdjcmlfZGVmYXVsdF9tZW51c19zZWVkZWQnLCAxICk7Cn0KYWRkX2FjdGlvbiggJ2luaXQnLCAnY3JpX3NlZWRfZGVmYXVsdF9tZW51cycsIDMwICk7CgphZGRfYWN0aW9uKAoJJ3dwX2VucXVldWVfc2NyaXB0cycsCglmdW5jdGlvbiAoKSB7CgkJd3BfZW5xdWV1ZV9zdHlsZSggJ2NyaS1mbGFncycsIGdldF90ZW1wbGF0ZV9kaXJlY3RvcnlfdXJpKCkgLiAnL2Fzc2V0cy9jc3MvZmxhZ3MuY3NzJywgYXJyYXkoKSwgQ1JJX1RIRU1FX1ZFUlNJT04gKTsKCQl3cF9lbnF1ZXVlX3N0eWxlKCAnY3JpLW1haW4nLCBnZXRfdGVtcGxhdGVfZGlyZWN0b3J5X3VyaSgpIC4gJy9hc3NldHMvY3NzL21haW4uY3NzJywgYXJyYXkoICdjcmktZmxhZ3MnICksIENSSV9USEVNRV9WRVJTSU9OICk7Cgl9Cik7CgovKioKICogTGl0IHVuIGNoYW1wIHBlcnNvbm5hbGlzw6kgZHUgdGjDqG1lIChBQ0Ygb3UgbcOpdGEgc2ltcGxlKS4KICoKICogQHBhcmFtIHN0cmluZyAgICRrZXkgICAgIE5vbSBkdSBjaGFtcC4KICogQHBhcmFtIGludHxudWxsICRwb3N0X2lkIElkZW50aWZpYW50IGR1IGNvbnRlbnUuCiAqIEByZXR1cm4gbWl4ZWQKICovCmZ1bmN0aW9uIGNyaV9maWVsZCggJGtleSwgJHBvc3RfaWQgPSBudWxsICkgewoJJHBvc3RfaWQgPSAkcG9zdF9pZCA/ICRwb3N0X2lkIDogZ2V0X3RoZV9JRCgpOwoJJHZhbHVlICAgPSBnZXRfcG9zdF9tZXRhKCAkcG9zdF9pZCwgJGtleSwgdHJ1ZSApOwoJaWYgKCAnJyA9PT0gJHZhbHVlIHx8IG51bGwgPT09ICR2YWx1ZSApIHsKCQkkdmFsdWUgPSBnZXRfcG9zdF9tZXRhKCAkcG9zdF9pZCwgJ18nIC4gJGtleSwgdHJ1ZSApOwoJfQoJcmV0dXJuICR2YWx1ZTsKfQoKLyoqCiAqIExpYmVsbMOpIGZyYW7Dp2FpcyBkJ3VuIHR5cGUgZGUgY29udGVudS4KICoKICogQHBhcmFtIHN0cmluZ3xudWxsICR0eXBlIFR5cGUgV29yZFByZXNzLgogKiBAcmV0dXJuIHN0cmluZwogKi8KZnVuY3Rpb24gY3JpX3R5cGVfbGFiZWwoICR0eXBlID0gbnVsbCApIHsKCSR0eXBlICAgPSAkdHlwZSA/ICR0eXBlIDogZ2V0X3Bvc3RfdHlwZSgpOwoJJGxhYmVscyA9IGFycmF5KAoJCSdwcm9qZXQnICAgICA9PiAnUHJvamV0JywKCQknY3JlYXRpb24nICAgPT4gJ0Nyw6lhdGlvbicsCgkJJ2FydGljbGUnICAgID0+ICdBcnRpY2xlJywKCQkncGFydGVuYWlyZScgPT4gJ1BhcnRlbmFpcmUnLAoJCSdjb2xsYWJvcmF0ZXVyJyA9PiAnQ29sbGFib3JhdGV1cicsCgkJJ3BhZ2UnICAgICAgID0+ICdQYWdlJywKCSk7CglyZXR1cm4gaXNzZXQoICRsYWJlbHNbICR0eXBlIF0gKSA/ICRsYWJlbHNbICR0eXBlIF0gOiAnQ29udGVudSc7Cn0KCi8qKgogKiBMaWJlbGzDqSBsaXNpYmxlIGQndW4gc3RhdHV0IGRlIHByb2pldC4KICoKICogQHBhcmFtIHN0cmluZyAkc3RhdHV0IFN0YXR1dCBBQ0YuCiAqIEByZXR1cm4gc3RyaW5nCiAqLwpmdW5jdGlvbiBjcmlfcHJvamVjdF9zdGF0dXRfbGFiZWwoICRzdGF0dXQgKSB7CgkkbGFiZWxzID0gYXJyYXkoCgkJJ2VuX2NvdXJzJyA9PiAnRW4gY291cnMnLAoJCSd0ZXJtaW5lJyAgPT4gJ1Rlcm1pbsOpJywKCSk7CglyZXR1cm4gaXNzZXQoICRsYWJlbHNbICRzdGF0dXQgXSApID8gJGxhYmVsc1sgJHN0YXR1dCBdIDogKHN0cmluZykgJHN0YXR1dDsKfQoKLyoqCiAqIE5vcm1hbGlzZSBsJ2FmZmljaGFnZSBkJ3VuZSBww6lyaW9kZSBkZSBwcm9qZXQuCiAqCiAqIEBwYXJhbSBzdHJpbmcgJHBlcmlvZGUgUMOpcmlvZGUgc2Fpc2llLgogKiBAcmV0dXJuIHN0cmluZwogKi8KZnVuY3Rpb24gY3JpX3Byb2plY3RfcGVyaW9kX2xhYmVsKCAkcGVyaW9kZSApIHsKCSRwZXJpb2RlID0gdHJpbSggKHN0cmluZykgJHBlcmlvZGUgKTsKCWlmICggJycgPT09ICRwZXJpb2RlICkgewoJCXJldHVybiAnJzsKCX0KCXJldHVybiBwcmVnX3JlcGxhY2UoICcvXHMqWy3igJPigJRdXHMqL3UnLCAnLScsICRwZXJpb2RlICk7Cn0KCi8qKgogKiBBbm7DqWVzIGRlIGTDqWJ1dCBkZXMgcHJvamV0cyBwdWJsacOpcywgZGUgbGEgcGx1cyByw6ljZW50ZSDDoCBsYSBwbHVzIGFuY2llbm5lLgogKgogKiBAcmV0dXJuIGFycmF5IEFubsOpZSA9PiBhbm7DqWUuCiAqLwpmdW5jdGlvbiBjcmlfcHJvamVjdF95ZWFycygpIHsKCXN0YXRpYyAkeWVhcnMgPSBudWxsOwoJaWYgKCBudWxsICE9PSAkeWVhcnMgKSB7CgkJcmV0dXJuICR5ZWFyczsKCX0KCWdsb2JhbCAkd3BkYjsKCSR2YWx1ZXMgPSAkd3BkYi0+Z2V0X2NvbCggIlNFTEVDVCBESVNUSU5DVCBwbS5tZXRhX3ZhbHVlIEZST00geyR3cGRiLT5wb3N0bWV0YX0gcG0gSU5ORVIgSk9JTiB7JHdwZGItPnBvc3RzfSBwIE9OIHAuSUQgPSBwbS5wb3N0X2lkIFdIRVJFIHAucG9zdF90eXBlID0gJ3Byb2pldCcgQU5EIHAucG9zdF9zdGF0dXMgPSAncHVibGlzaCcgQU5EIHBtLm1ldGFfa2V5ID0gJ3BlcmlvZGUnIEFORCBwbS5tZXRhX3ZhbHVlIDw+ICcnIiApOwoJJHllYXJzICA9IGFycmF5KCk7Cglmb3JlYWNoICggKGFycmF5KSAkdmFsdWVzIGFzICR2YWx1ZSApIHsKCQlpZiAoIHByZWdfbWF0Y2goICcvXlxzKihcZHs0fSkvJywgKHN0cmluZykgJHZhbHVlLCAkbWF0Y2ggKSApIHsKCQkJJHllYXJzWyAkbWF0Y2hbMV0gXSA9ICRtYXRjaFsxXTsKCQl9Cgl9CglrcnNvcnQoICR5ZWFycywgU09SVF9OVU1FUklDICk7CglyZXR1cm4gJHllYXJzOwp9CgovKioKICogw4l0aXF1ZXR0ZXMgYWZmaWNow6llcyBzdXIgbGVzIGNhcnRlcyBkZSBjb250ZW51LCBxdWVsIHF1ZSBzb2l0IGxlIGNvbnRleHRlLgogKgogKiBAcGFyYW0gaW50fG51bGwgJHBvc3RfaWQgSWRlbnRpZmlhbnQgZHUgY29udGVudS4KICogQHJldHVybiBhcnJheSBMaXN0ZSBkZSBiYWRnZXMgOiBsYWJlbCwgY2xhc3MsIHNyLgogKi8KZnVuY3Rpb24gY3JpX2NhcmRfYmFkZ2VzKCAkcG9zdF9pZCA9IG51bGwgKSB7CgkkcG9zdF9pZCA9ICRwb3N0X2lkID8gKGludCkgJHBvc3RfaWQgOiAoaW50KSBnZXRfdGhlX0lEKCk7CgkkdHlwZSAgICA9IGdldF9wb3N0X3R5cGUoICRwb3N0X2lkICk7CgkkYmFkZ2VzICA9IGFycmF5KCk7CgoJaWYgKCAncHJvamV0JyA9PT0gJHR5cGUgKSB7CgkJJHN0YXR1dCA9IChzdHJpbmcpIGdldF9wb3N0X21ldGEoICRwb3N0X2lkLCAnc3RhdHV0JywgdHJ1ZSApOwoJCWlmICggJHN0YXR1dCApIHsKCQkJJGJhZGdlc1tdID0gYXJyYXkoCgkJCQknbGFiZWwnID0+IGZ1bmN0aW9uX2V4aXN0cyggJ2NyaV9wcm9qZWN0X3N0YXR1dF9sYWJlbCcgKSA/IGNyaV9wcm9qZWN0X3N0YXR1dF9sYWJlbCggJHN0YXR1dCApIDogJHN0YXR1dCwKCQkJCSdjbGFzcycgPT4gJ2JhZGdlLS1zdGF0dXQgYmFkZ2UtLXN0YXR1dC0nIC4gc2FuaXRpemVfaHRtbF9jbGFzcyggJHN0YXR1dCApLAoJCQkJJ3NyJyAgICA9PiAnU3RhdHV0IDogJywKCQkJKTsKCQl9CgkJJHBlcmlvZGUgPSAoc3RyaW5nKSBnZXRfcG9zdF9tZXRhKCAkcG9zdF9pZCwgJ3BlcmlvZGUnLCB0cnVlICk7CgkJaWYgKCAkcGVyaW9kZSApIHsKCQkJJGJhZGdlc1tdID0gYXJyYXkoCgkJCQknbGFiZWwnID0+IGZ1bmN0aW9uX2V4aXN0cyggJ2NyaV9wcm9qZWN0X3BlcmlvZF9sYWJlbCcgKSA/IGNyaV9wcm9qZWN0X3BlcmlvZF9sYWJlbCggJHBlcmlvZGUgKSA6ICRwZXJpb2RlLAoJCQkJJ2NsYXNzJyA9PiAnYmFkZ2UtLXBlcmlvZGUnLAoJCQkJJ3NyJyAgICA9PiAnUMOpcmlvZGUgOiAnLAoJCQkpOwoJCX0KCX0gZWxzZWlmICggJ2FydGljbGUnID09PSAkdHlwZSApIHsKCQkkYW5uZWUgPSBnZXRfdGhlX2RhdGUoICdZJywgJHBvc3RfaWQgKTsKCQlpZiAoICRhbm5lZSApIHsKCQkJJGJhZGdlc1tdID0gYXJyYXkoCgkJCQknbGFiZWwnID0+ICRhbm5lZSwKCQkJCSdjbGFzcycgPT4gJ2JhZGdlLS1kYXRlJywKCQkJCSdzcicgICAgPT4gJ0FubsOpZSA6ICcsCgkJCSk7CgkJfQoJfSBlbHNlaWYgKCAnY3JlYXRpb24nID09PSAkdHlwZSApIHsKCQkkdHlwZXMgPSBnZXRfdGhlX3Rlcm1zKCAkcG9zdF9pZCwgJ3R5cGVfY3JlYXRpb24nICk7CgkJaWYgKCAkdHlwZXMgJiYgISBpc193cF9lcnJvciggJHR5cGVzICkgKSB7CgkJCSR0eXBlX3Rlcm0gPSByZXNldCggJHR5cGVzICk7CgkJCWlmICggJHR5cGVfdGVybSApIHsKCQkJCSRiYWRnZXNbXSA9IGFycmF5KAoJCQkJCSdsYWJlbCcgPT4gJHR5cGVfdGVybS0+bmFtZSwKCQkJCQknY2xhc3MnID0+ICdiYWRnZS0tdHlwZScsCgkJCQkJJ3NyJyAgICA9PiAnVHlwZSA6ICcsCgkJCQkpOwoJCQl9CgkJfQoJfSBlbHNlaWYgKCAncGFydGVuYWlyZScgPT09ICR0eXBlICkgewoJCSRjb2RlID0gZnVuY3Rpb25fZXhpc3RzKCAnY3JpX3BhcnRuZXJfY291bnRyeV9jb2RlJyApID8gY3JpX3BhcnRuZXJfY291bnRyeV9jb2RlKCAkcG9zdF9pZCApIDogJyc7CgkJaWYgKCAkY29kZSApIHsKCQkJJHBheXMgPSBmdW5jdGlvbl9leGlzdHMoICdjcmlfcGFydG5lcl9jb3VudHJ5X25hbWUnICkgPyBjcmlfcGFydG5lcl9jb3VudHJ5X25hbWUoICRjb2RlICkgOiBzdHJ0b3VwcGVyKCAkY29kZSApOwoJCQlpZiAoICRwYXlzICkgewoJCQkJJGJhZGdlc1tdID0gYXJyYXkoCgkJCQkJJ2xhYmVsJyA9PiAkcGF5cywKCQkJCQknY2xhc3MnID0+ICdiYWRnZS0tcGF5cycsCgkJCQkJJ3NyJyAgICA9PiAnUGF5cyA6ICcsCgkJCQkpOwoJCQl9CgkJfQoJCSRuYXR1cmVzID0gZ2V0X3RoZV90ZXJtcyggJHBvc3RfaWQsICduYXR1cmUnICk7CgkJaWYgKCAkbmF0dXJlcyAmJiAhIGlzX3dwX2Vycm9yKCAkbmF0dXJlcyApICkgewoJCQkkbmF0dXJlX3Rlcm0gPSByZXNldCggJG5hdHVyZXMgKTsKCQkJaWYgKCAkbmF0dXJlX3Rlcm0gKSB7CgkJCQkkYmFkZ2VzW10gPSBhcnJheSgKCQkJCQknbGFiZWwnID0+ICRuYXR1cmVfdGVybS0+bmFtZSwKCQkJCQknY2xhc3MnID0+ICdiYWRnZS0tbmF0dXJlJywKCQkJCQknc3InICAgID0+ICdOYXR1cmUgOiAnLAoJCQkJKTsKCQkJfQoJCX0KCX0KCglpZiAoIGluX2FycmF5KCAkdHlwZSwgYXJyYXkoICdhcnRpY2xlJywgJ3Byb2pldCcsICdjcmVhdGlvbicgKSwgdHJ1ZSApICkgewoJCSR0aGVtZXMgPSBnZXRfdGhlX3Rlcm1zKCAkcG9zdF9pZCwgJ3RoZW1lJyApOwoJCWlmICggJHRoZW1lcyAmJiAhIGlzX3dwX2Vycm9yKCAkdGhlbWVzICkgKSB7CgkJCSRsaW1pdCA9ICdwcm9qZXQnID09PSAkdHlwZSA/IDIgOiAzOwoJCQkkc2hvd24gPSAwOwoJCQkkZXh0cmEgPSAwOwoJCQlmb3JlYWNoICggJHRoZW1lcyBhcyAkdGhlbWVfdGVybSApIHsKCQkJCWlmICggJHNob3duIDwgJGxpbWl0ICkgewoJCQkJCSRiYWRnZXNbXSA9IGFycmF5KAoJCQkJCQknbGFiZWwnID0+ICR0aGVtZV90ZXJtLT5uYW1lLAoJCQkJCQknY2xhc3MnID0+ICdiYWRnZS0tdGhlbWUnLAoJCQkJCQknc3InICAgID0+ICdUaMOobWUgOiAnLAoJCQkJCSk7CgkJCQkJJHNob3duKys7CgkJCQl9IGVsc2UgewoJCQkJCSRleHRyYSsrOwoJCQkJfQoJCQl9CgkJCWlmICggJGV4dHJhID4gMCApIHsKCQkJCSRiYWRnZXNbXSA9IGFycmF5KAoJCQkJCSdsYWJlbCcgPT4gJysnIC4gJGV4dHJhLAoJCQkJCSdjbGFzcycgPT4gJ2JhZGdlLS1tb3JlJywKCQkJCQknc3InICAgID0+ICdBdXRyZXMgdGjDqG1lcyA6ICcsCgkJCQkpOwoJCQl9CgkJfQoJfQoKCWlmICggJ3Byb2pldCcgPT09ICR0eXBlICkgewoJCSRjb2ZpbmFuY2VtZW50cyA9IGdldF90aGVfdGVybXMoICRwb3N0X2lkLCAnY29maW5hbmNlbWVudCcgKTsKCQlpZiAoICRjb2ZpbmFuY2VtZW50cyAmJiAhIGlzX3dwX2Vycm9yKCAkY29maW5hbmNlbWVudHMgKSApIHsKCQkJJGNvZl90ZXJtID0gcmVzZXQoICRjb2ZpbmFuY2VtZW50cyApOwoJCQlpZiAoICRjb2ZfdGVybSApIHsKCQkJCSRiYWRnZXNbXSA9IGFycmF5KAoJCQkJCSdsYWJlbCcgPT4gJGNvZl90ZXJtLT5uYW1lLAoJCQkJCSdjbGFzcycgPT4gJ2JhZGdlLS1jb2ZpbmFuY2VtZW50JywKCQkJCQknc3InICAgID0+ICdDby1maW5hbmNlbWVudCA6ICcsCgkJCQkpOwoJCQl9CgkJfQoJfQoKCXJldHVybiBhcHBseV9maWx0ZXJzKCAnY3JpX2NhcmRfYmFkZ2VzJywgJGJhZGdlcywgJHBvc3RfaWQsICR0eXBlICk7Cn0KCi8qKgogKiBBcmNoaXZlcyBkZXMgdHlwZXMgZGUgY29udGVudSA6IHRyaSBwYXIgZGF0ZSBkw6ljcm9pc3NhbnRlLgogKi8KYWRkX2FjdGlvbigKCSdwcmVfZ2V0X3Bvc3RzJywKCWZ1bmN0aW9uICggJHF1ZXJ5ICkgewoJCWlmICggaXNfYWRtaW4oKSB8fCAhICRxdWVyeS0+aXNfbWFpbl9xdWVyeSgpICkgewoJCQlyZXR1cm47CgkJfQoJCWlmICggJHF1ZXJ5LT5pc19wb3N0X3R5cGVfYXJjaGl2ZSggYXJyYXkoICdwcm9qZXQnLCAnY3JlYXRpb24nLCAnYXJ0aWNsZScgKSApIHx8ICRxdWVyeS0+aXNfdGF4KCBhcnJheSggJ3RoZW1lJywgJ2NvZmluYW5jZW1lbnQnLCAndHlwZV9jcmVhdGlvbicgKSApICkgewoJCQkkcXVlcnktPnNldCggJ29yZGVyYnknLCAnZGF0ZScgKTsKCQkJJHF1ZXJ5LT5zZXQoICdvcmRlcicsICdERVNDJyApOwoJCX0KCX0KKTsKCi8qKgogKiBNYXNxdWUgbGUgdHlwZSBkJ2FydGljbGUgbmF0aWYgZGUgV29yZFByZXNzLCBpbnV0aWxpc8OpIHBhciBsZSB0aMOobWUuCiAqIExlIG1lbnUgQXJ0aWNsZXMgcG9pbnRlIHZlcnMgbGUgdHlwZSBkZSBjb250ZW51IHBlcnNvbm5hbGlzw6kgYXJ0aWNsZS4KICovCmFkZF9hY3Rpb24oCgknYWRtaW5fbWVudScsCglmdW5jdGlvbiAoKSB7CgkJcmVtb3ZlX21lbnVfcGFnZSggJ2VkaXQucGhwJyApOwoJfSwKCTk5OQopOwoKYWRkX2FjdGlvbigKCSdhZG1pbl9iYXJfbWVudScsCglmdW5jdGlvbiAoICR3cF9hZG1pbl9iYXIgKSB7CgkJJHdwX2FkbWluX2Jhci0+cmVtb3ZlX25vZGUoICduZXctcG9zdCcgKTsKCX0sCgk5OTkKKTsK
+<?php
+/**
+ * CRI — fonctions du thème classique Conseil Recherche Innovation.
+ *
+ * @package cri-wordpress-theme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'CRI_THEME_VERSION', wp_get_theme()->get( 'Version' ) );
+
+require_once get_template_directory() . '/inc/flags.php';
+require_once get_template_directory() . '/inc/post-types.php';
+require_once get_template_directory() . '/inc/partners.php';
+require_once get_template_directory() . '/inc/acf-fields.php';
+require_once get_template_directory() . '/inc/theme-options.php';
+require_once get_template_directory() . '/inc/branding.php';
+require_once get_template_directory() . '/inc/contact-form.php';
+require_once get_template_directory() . '/inc/footer-widgets.php';
+require_once get_template_directory() . '/inc/site-pages.php';
+require_once get_template_directory() . '/inc/media-library.php';
+require_once get_template_directory() . '/inc/seo.php';
+require_once get_template_directory() . '/inc/rest.php';
+require_once get_template_directory() . '/inc/importer.php';
+require_once get_template_directory() . '/inc/editor.php';
+
+add_action(
+	'after_setup_theme',
+	function () {
+		add_theme_support( 'title-tag' );
+		add_theme_support( 'post-thumbnails' );
+		add_theme_support( 'custom-logo', array( 'height' => 96, 'width' => 320, 'flex-height' => true, 'flex-width' => true ) );
+		add_theme_support( 'responsive-embeds' );
+		add_theme_support( 'automatic-feed-links' );
+		add_theme_support(
+			'html5',
+			array( 'search-form', 'gallery', 'caption', 'style', 'script' )
+		);
+		add_image_size( 'cri-card', 720, 480, true );
+		add_image_size( 'cri-hero', 1600, 900, true );
+		register_nav_menus(
+			array(
+				'primary'  => 'Menu principal (en-tête)',
+				'footer'   => 'Menu pied de page',
+				'ailleurs' => 'Ailleurs sur le net... (pied de page)',
+			)
+		);
+	}
+);
+
+/**
+ * Crée une seule fois les menus par défaut, sans écraser ceux de l’utilisateur.
+ */
+function cri_seed_default_menus() {
+	if ( get_option( 'cri_default_menus_seeded' ) || ! function_exists( 'wp_create_nav_menu' ) ) {
+		return;
+	}
+	$locations = get_nav_menu_locations();
+	$assign    = false;
+	$menus     = array(
+		'Menu principal' => array(
+			'location' => 'primary',
+			'items'    => array(
+				array( 'Accueil', home_url( '/' ) ),
+				array( 'Articles', get_post_type_archive_link( 'article' ) ? get_post_type_archive_link( 'article' ) : home_url( '/articles/' ) ),
+				array( 'Projets', get_post_type_archive_link( 'projet' ) ? get_post_type_archive_link( 'projet' ) : home_url( '/projets/' ) ),
+				array( 'Outils et créations', get_post_type_archive_link( 'creation' ) ? get_post_type_archive_link( 'creation' ) : home_url( '/outils/' ) ),
+				array( 'Partenaires', get_post_type_archive_link( 'partenaire' ) ? get_post_type_archive_link( 'partenaire' ) : home_url( '/partenaires/' ) ),
+			),
+		),
+		'Ailleurs sur le net...' => array(
+			'location' => 'ailleurs',
+			'items'    => array(
+				array( 'Parlemploi', 'http://parlemploi.velay.greta.fr/' ),
+				array( 'FormaLab', 'http://formalab.fr' ),
+				array( 'PortfolioMix', 'http://portfoliomix.me/' ),
+				array( 'Tuteur en entreprise', 'http://tuteur-en-entreprise.velay.greta.fr' ),
+				array( 'Compétences clés', 'http://competencescles.eu/' ),
+				array( "Terr'Em Vie", 'http://www.terremvie.net/' ),
+			),
+		),
+	);
+	foreach ( $menus as $name => $config ) {
+		$menu = wp_get_nav_menu_object( $name );
+		if ( $menu ) {
+			$menu_id = (int) $menu->term_id;
+		} else {
+			$menu_id = wp_create_nav_menu( $name );
+			if ( is_wp_error( $menu_id ) ) {
+				continue;
+			}
+			foreach ( $config['items'] as $item ) {
+				wp_update_nav_menu_item(
+					$menu_id,
+					0,
+					array(
+						'menu-item-title'  => $item[0],
+						'menu-item-url'    => $item[1],
+						'menu-item-status' => 'publish',
+						'menu-item-type'   => 'custom',
+					)
+				);
+			}
+		}
+		if ( empty( $locations[ $config['location'] ] ) ) {
+			$locations[ $config['location'] ] = $menu_id;
+			$assign                           = true;
+		}
+	}
+	if ( $assign ) {
+		set_theme_mod( 'nav_menu_locations', $locations );
+	}
+	update_option( 'cri_default_menus_seeded', 1 );
+}
+add_action( 'init', 'cri_seed_default_menus', 30 );
+
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		wp_enqueue_style( 'cri-flags', get_template_directory_uri() . '/assets/css/flags.css', array(), CRI_THEME_VERSION );
+		wp_enqueue_style( 'cri-main', get_template_directory_uri() . '/assets/css/main.css', array( 'cri-flags' ), CRI_THEME_VERSION );
+	}
+);
+
+/**
+ * Lit un champ personnalisé du thème (ACF ou méta simple).
+ *
+ * @param string   $key     Nom du champ.
+ * @param int|null $post_id Identifiant du contenu.
+ * @return mixed
+ */
+function cri_field( $key, $post_id = null ) {
+	$post_id = $post_id ? $post_id : get_the_ID();
+	$value   = get_post_meta( $post_id, $key, true );
+	if ( '' === $value || null === $value ) {
+		$value = get_post_meta( $post_id, '_' . $key, true );
+	}
+	return $value;
+}
+
+/**
+ * Libellé français d'un type de contenu.
+ *
+ * @param string|null $type Type WordPress.
+ * @return string
+ */
+function cri_type_label( $type = null ) {
+	$type   = $type ? $type : get_post_type();
+	$labels = array(
+		'projet'     => 'Projet',
+		'creation'   => 'Création',
+		'article'    => 'Article',
+		'partenaire' => 'Partenaire',
+		'collaborateur' => 'Collaborateur',
+		'page'       => 'Page',
+	);
+	return isset( $labels[ $type ] ) ? $labels[ $type ] : 'Contenu';
+}
+
+/**
+ * Libellé lisible d'un statut de projet.
+ *
+ * @param string $statut Statut ACF.
+ * @return string
+ */
+function cri_project_statut_label( $statut ) {
+	$labels = array(
+		'en_cours' => 'En cours',
+		'termine'  => 'Terminé',
+	);
+	return isset( $labels[ $statut ] ) ? $labels[ $statut ] : (string) $statut;
+}
+
+/**
+ * Normalise l'affichage d'une période de projet.
+ *
+ * @param string $periode Période saisie.
+ * @return string
+ */
+function cri_project_period_label( $periode ) {
+	$periode = trim( (string) $periode );
+	if ( '' === $periode ) {
+		return '';
+	}
+	return preg_replace( '/\s*[-–—]\s*/u', '-', $periode );
+}
+
+/**
+ * Années de début des projets publiés, de la plus récente à la plus ancienne.
+ *
+ * @return array Année => année.
+ */
+function cri_project_years() {
+	static $years = null;
+	if ( null !== $years ) {
+		return $years;
+	}
+	global $wpdb;
+	$values = $wpdb->get_col( "SELECT DISTINCT pm.meta_value FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE p.post_type = 'projet' AND p.post_status = 'publish' AND pm.meta_key = 'periode' AND pm.meta_value <> ''" );
+	$years  = array();
+	foreach ( (array) $values as $value ) {
+		if ( preg_match( '/^\s*(\d{4})/', (string) $value, $match ) ) {
+			$years[ $match[1] ] = $match[1];
+		}
+	}
+	krsort( $years, SORT_NUMERIC );
+	return $years;
+}
+
+/**
+ * Étiquettes affichées sur les cartes de contenu, quel que soit le contexte.
+ *
+ * @param int|null $post_id Identifiant du contenu.
+ * @return array Liste de badges : label, class, sr.
+ */
+function cri_card_badges( $post_id = null ) {
+	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+	$type    = get_post_type( $post_id );
+	$badges  = array();
+
+	if ( 'projet' === $type ) {
+		$statut = (string) get_post_meta( $post_id, 'statut', true );
+		if ( $statut ) {
+			$badges[] = array(
+				'label' => function_exists( 'cri_project_statut_label' ) ? cri_project_statut_label( $statut ) : $statut,
+				'class' => 'badge--statut badge--statut-' . sanitize_html_class( $statut ),
+				'sr'    => 'Statut : ',
+			);
+		}
+		$periode = (string) get_post_meta( $post_id, 'periode', true );
+		if ( $periode ) {
+			$badges[] = array(
+				'label' => function_exists( 'cri_project_period_label' ) ? cri_project_period_label( $periode ) : $periode,
+				'class' => 'badge--periode',
+				'sr'    => 'Période : ',
+			);
+		}
+	} elseif ( 'article' === $type ) {
+		$annee = get_the_date( 'Y', $post_id );
+		if ( $annee ) {
+			$badges[] = array(
+				'label' => $annee,
+				'class' => 'badge--date',
+				'sr'    => 'Année : ',
+			);
+		}
+	} elseif ( 'creation' === $type ) {
+		$types = get_the_terms( $post_id, 'type_creation' );
+		if ( $types && ! is_wp_error( $types ) ) {
+			$type_term = reset( $types );
+			if ( $type_term ) {
+				$badges[] = array(
+					'label' => $type_term->name,
+					'class' => 'badge--type',
+					'sr'    => 'Type : ',
+				);
+			}
+		}
+	} elseif ( 'partenaire' === $type ) {
+		$code = function_exists( 'cri_partner_country_code' ) ? cri_partner_country_code( $post_id ) : '';
+		if ( $code ) {
+			$pays = function_exists( 'cri_partner_country_name' ) ? cri_partner_country_name( $code ) : strtoupper( $code );
+			if ( $pays ) {
+				$badges[] = array(
+					'label' => $pays,
+					'class' => 'badge--pays',
+					'sr'    => 'Pays : ',
+				);
+			}
+		}
+		$natures = get_the_terms( $post_id, 'nature' );
+		if ( $natures && ! is_wp_error( $natures ) ) {
+			$nature_term = reset( $natures );
+			if ( $nature_term ) {
+				$badges[] = array(
+					'label' => $nature_term->name,
+					'class' => 'badge--nature',
+					'sr'    => 'Nature : ',
+				);
+			}
+		}
+	}
+
+	if ( in_array( $type, array( 'article', 'projet', 'creation' ), true ) ) {
+		$themes = get_the_terms( $post_id, 'theme' );
+		if ( $themes && ! is_wp_error( $themes ) ) {
+			$limit = 'projet' === $type ? 2 : 3;
+			$shown = 0;
+			$extra = 0;
+			foreach ( $themes as $theme_term ) {
+				if ( $shown < $limit ) {
+					$badges[] = array(
+						'label' => $theme_term->name,
+						'class' => 'badge--theme',
+						'sr'    => 'Thème : ',
+					);
+					$shown++;
+				} else {
+					$extra++;
+				}
+			}
+			if ( $extra > 0 ) {
+				$badges[] = array(
+					'label' => '+' . $extra,
+					'class' => 'badge--more',
+					'sr'    => 'Autres thèmes : ',
+				);
+			}
+		}
+	}
+
+	if ( 'projet' === $type ) {
+		$cofinancements = get_the_terms( $post_id, 'cofinancement' );
+		if ( $cofinancements && ! is_wp_error( $cofinancements ) ) {
+			$cof_term = reset( $cofinancements );
+			if ( $cof_term ) {
+				$badges[] = array(
+					'label' => $cof_term->name,
+					'class' => 'badge--cofinancement',
+					'sr'    => 'Co-financement : ',
+				);
+			}
+		}
+	}
+
+	return apply_filters( 'cri_card_badges', $badges, $post_id, $type );
+}
+
+/**
+ * Archives des types de contenu : tri par date décroissante.
+ */
+add_action(
+	'pre_get_posts',
+	function ( $query ) {
+		if ( is_admin() || ! $query->is_main_query() ) {
+			return;
+		}
+		if ( $query->is_post_type_archive( array( 'projet', 'creation', 'article' ) ) || $query->is_tax( array( 'theme', 'cofinancement', 'type_creation' ) ) ) {
+			$query->set( 'orderby', 'date' );
+			$query->set( 'order', 'DESC' );
+		}
+	}
+);
+
+/**
+ * Masque le type d'article natif de WordPress, inutilisé par le thème.
+ * Le menu Articles pointe vers le type de contenu personnalisé article.
+ */
+add_action(
+	'admin_menu',
+	function () {
+		remove_menu_page( 'edit.php' );
+	},
+	999
+);
+
+add_action(
+	'admin_bar_menu',
+	function ( $wp_admin_bar ) {
+		$wp_admin_bar->remove_node( 'new-post' );
+	},
+	999
+);
