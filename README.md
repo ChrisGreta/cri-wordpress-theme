@@ -2,7 +2,7 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI.
 
-Version courante : **1.0.0** — voir CHANGELOG.md.
+Version courante : **1.1.0** — voir CHANGELOG.md.
 
 ## Prérequis
 
@@ -66,6 +66,8 @@ Accès : Apparence > Guide & import CRI (ou Outils). Le guide affiche ce README 
 2. Déposer le dossier des médias à la racine du site : /home/dstj2742/new.conseil-recherche-innovation.net/cri-import-media/ en conservant l'arborescence public/... (ex. public/projets/logos/logo.png). Le dossier est protégé par .htaccess et à supprimer après import.
 3. Cliquer « Lancer l'import » ou exécuter wp cri-import run.
 
+La carte import/cri-media-map.json recense 627 fichiers publics et aequus : chaque entrée donne l'ancien nom (éventuellement mojibake), l'ancien chemin relatif, le fid, le type MIME, la taille et le nouveau chemin ASCII sans accent, espace ni parenthèse. L'importeur retrouve le fichier source sous son nom correct, sous sa variante mojibake ou sous une variante Unicode, puis le copie dans wp-content/uploads/cri-import/ avec le nom assaini. Les collisions sont résolues par suffixe de fid (ex. logo-714.png). Les liens src et href internes vers /sites/default/files/ sont réécrits vers les nouveaux attachments.
+
 L'import lit le paquet normalisé import/cri-content.json (34 nœuds du dump nettoyé). Chaque objet créé porte la méta _cri_import_batch (défaut drupal7) et une ligne de la table wp_cri_import_map (nid → post_id, fid → attachment_id, terme → term_id). Relancer met à jour au lieu de dupliquer. Le HTML d'origine est conservé dans _cri_original_html.
 
 Annulation : wp cri-import rollback --batch=drupal7 ou le bouton « Annuler l'import » supprime posts, médias et termes créés par le lot. Faire une sauvegarde de la base avant tout import.
@@ -77,7 +79,9 @@ Commandes WP-CLI :
 - wp cri-import media [--source=/chemin] [--all] [--dry-run]
 - wp cri-import rollback --batch=drupal7
 
-Limites connues du dump : 23 logos et 26 documents référencés par des fid absents de file_managed ne peuvent pas être rapprochés automatiquement ; seuls les fichiers présents dans le dossier média et référencés par un uri public:// sont importés. Les 33 partenaires distincts cités dans 7 projets sont créés et reliés aux projets ; pays et nature restent à renseigner.
+Par défaut l'import média parcourt les 627 entrées de la carte. L'option --all ajoute les fichiers supplémentaires trouvés sur le disque et les nettoie à la volée. Si une version antérieure du thème a déjà importé des médias sous leurs anciens noms, utiliser « Annuler l’import » puis relancer l'import pour appliquer les nouveaux chemins.
+
+Limites connues du dump : 23 logos et 26 documents référencés par des fid absents de file_managed ne peuvent pas être rapprochés automatiquement ; les fichiers de la carte absents du dossier média sont signalés dans le rapport et ignorés. Les 33 partenaires distincts cités dans 7 projets sont créés et reliés aux projets ; pays et nature restent à renseigner.
 
 ## Structure
 
@@ -86,8 +90,18 @@ Limites connues du dump : 23 logos et 26 documents référencés par des fid abs
 - archive.php, archive-projet.php, archive-creation.php, archive-actualite.php, archive-article.php, archive-partenaire.php, search.php, 404.php
 - template-parts/card.php, template-parts/content-single.php
 - inc/post-types.php, inc/acf-fields.php, inc/rest.php, inc/flags.php, inc/flags-pack.php, inc/importer.php
-- import/cri-content.json, assets/css/main.css, assets/css/flags.css
+- import/cri-content.json, import/cri-media-map.json, import/redirections-301.csv, import/plan-redirections-301.csv
+- assets/css/main.css, assets/css/flags.css
 
 ## Redirections 301
 
-Le dossier import/ contient deux fichiers : plan-redirections-301.csv (audit de toutes les anciennes URL, avec le motif de chaque règle) et redirections-301.csv (228 règles prêtes à importer dans le plugin Redirection, format source,target,regex,code,type,hits,title,status). Les cibles pointent vers https://new.conseil-recherche-innovation.net ; les sources sont des chemins relatifs. Les contenus absents du dump sont dirigés vers l’archive de leur type, les brouillons vers l’archive et les termes vers leur nouvelle URL de taxonomie.
+Le dossier import/ contient deux fichiers versionnés avec le thème :
+
+- redirections-301.csv — 855 règles prêtes à importer dans le plugin Redirection (format source,target,regex,code,type,hits,title,status) : 228 règles de contenus et taxonomies, plus 627 règles de médias Drupal.
+- plan-redirections-301.csv — audit complet de 887 lignes (ancienne URL, nouvelle URL, code, type de contenu, statut de la source, identifiant, motif).
+
+Depuis WordPress, ouvrir Apparence > Guide & import CRI puis cliquer « Télécharger les redirections 301 (CSV) » (ou « Télécharger l’audit complet (CSV) »). Les téléchargements passent par admin-post.php, exigent la capacité manage_options et un nonce. Le même CSV reste accessible dans le dépôt GitHub.
+
+Les cibles pointent vers https://new.conseil-recherche-innovation.net ; les sources sont des chemins relatifs. Les contenus absents du dump sont dirigés vers l’archive de leur type, les brouillons vers l’archive et les termes vers leur nouvelle URL de taxonomie.
+
+Pour les médias, chaque ancienne URL /sites/default/files/<ancien chemin> est encodée (espaces en %20, accents UTF-8 en hexadécimal minuscule, parenthèses conservées), par exemple /sites/default/files/public/In%20Diversity%20Lettre%20n%c2%b02%20Nov.%202011%20(FR).pdf, et redirigée vers /wp-content/uploads/cri-import/<nouveau chemin ASCII>. Le plan doit être mis à jour et commité à chaque évolution du thème ou de l’import. Si Search Console signale des variantes d’encodage ou des paramètres de requête non couverts, ajouter les règles regex correspondantes.

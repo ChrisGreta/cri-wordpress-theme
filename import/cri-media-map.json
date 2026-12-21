@@ -1,0 +1,5024 @@
+{
+ "generated": "2026-12-21",
+ "source": "Drupal 7 file_managed (public://)",
+ "note": "Chemins relatifs au dossier cri-import-media et à wp-content/uploads/cri-import. Noms de fichiers assainis en ASCII.",
+ "count": 627,
+ "files": [
+  {
+   "fid": "366",
+   "filename": "logo diese.png",
+   "old_rel": "public/projets/logos/logo diese.png",
+   "mime": "image/png",
+   "size": 30950,
+   "new_rel": "public/projets/logos/logo-diese.png"
+  },
+  {
+   "fid": "375",
+   "filename": "el4ei.png",
+   "old_rel": "public/projets/logos/el4ei.png",
+   "mime": "image/png",
+   "size": 21014,
+   "new_rel": "public/projets/logos/el4ei.png"
+  },
+  {
+   "fid": "376",
+   "filename": "logo-wikim.jpg",
+   "old_rel": "public/projets/logos/logo-wikim.jpg",
+   "mime": "image/jpeg",
+   "size": 14578,
+   "new_rel": "public/projets/logos/logo-wikim.jpg"
+  },
+  {
+   "fid": "377",
+   "filename": "Logo TalkingBikes.png",
+   "old_rel": "public/projets/logos/Logo TalkingBikes.png",
+   "mime": "image/png",
+   "size": 23288,
+   "new_rel": "public/projets/logos/logo-talkingbikes.png"
+  },
+  {
+   "fid": "378",
+   "filename": "alltall.png",
+   "old_rel": "public/projets/logos/alltall.png",
+   "mime": "image/png",
+   "size": 38565,
+   "new_rel": "public/projets/logos/alltall.png"
+  },
+  {
+   "fid": "379",
+   "filename": "Logo Makno.png",
+   "old_rel": "public/projets/logos/Logo Makno.png",
+   "mime": "image/png",
+   "size": 56978,
+   "new_rel": "public/projets/logos/logo-makno.png"
+  },
+  {
+   "fid": "381",
+   "filename": "logo eee.png",
+   "old_rel": "public/projets/logos/logo eee.png",
+   "mime": "image/png",
+   "size": 49884,
+   "new_rel": "public/projets/logos/logo-eee.png"
+  },
+  {
+   "fid": "384",
+   "filename": "Logo Happy Tourist.png",
+   "old_rel": "public/projets/logos/Logo Happy Tourist.png",
+   "mime": "image/png",
+   "size": 37900,
+   "new_rel": "public/projets/logos/logo-happy-tourist.png"
+  },
+  {
+   "fid": "385",
+   "filename": "logo elara.png",
+   "old_rel": "public/projets/logos/logo elara.png",
+   "mime": "image/png",
+   "size": 19829,
+   "new_rel": "public/projets/logos/logo-elara.png"
+  },
+  {
+   "fid": "386",
+   "filename": "logo-ca-me.png",
+   "old_rel": "public/projets/logos/logo-ca-me.png",
+   "mime": "image/png",
+   "size": 46023,
+   "new_rel": "public/projets/logos/logo-ca-me.png"
+  },
+  {
+   "fid": "387",
+   "filename": "arboldef.png",
+   "old_rel": "public/projets/logos/arboldef.png",
+   "mime": "image/png",
+   "size": 26960,
+   "new_rel": "public/projets/logos/arboldef.png"
+  },
+  {
+   "fid": "388",
+   "filename": "Logo Epicea.png",
+   "old_rel": "public/projets/logos/Logo Epicea.png",
+   "mime": "image/png",
+   "size": 28731,
+   "new_rel": "public/projets/logos/logo-epicea.png"
+  },
+  {
+   "fid": "389",
+   "filename": "Logo Inflow.jpg",
+   "old_rel": "public/projets/logos/Logo Inflow.jpg",
+   "mime": "image/jpeg",
+   "size": 12863,
+   "new_rel": "public/projets/logos/logo-inflow.jpg"
+  },
+  {
+   "fid": "390",
+   "filename": "e_-_Quality.jpg",
+   "old_rel": "public/projets/logos/e_-_Quality.jpg",
+   "mime": "image/jpeg",
+   "size": 9517,
+   "new_rel": "public/projets/logos/e-quality.jpg"
+  },
+  {
+   "fid": "391",
+   "filename": "Epitome logo HR.jpg",
+   "old_rel": "public/projets/logos/Epitome logo HR.jpg",
+   "mime": "image/jpeg",
+   "size": 11207,
+   "new_rel": "public/projets/logos/epitome-logo-hr.jpg"
+  },
+  {
+   "fid": "394",
+   "filename": "Logo NeWorkers.png",
+   "old_rel": "public/projets/logos/Logo NeWorkers.png",
+   "mime": "image/png",
+   "size": 32648,
+   "new_rel": "public/projets/logos/logo-neworkers.png"
+  },
+  {
+   "fid": "395",
+   "filename": "Logo 2A2.png",
+   "old_rel": "public/projets/logos/Logo 2A2.png",
+   "mime": "image/png",
+   "size": 45768,
+   "new_rel": "public/projets/logos/logo-2a2.png"
+  },
+  {
+   "fid": "396",
+   "filename": "Logo OfficeInterActors.png",
+   "old_rel": "public/projets/logos/Logo OfficeInterActors.png",
+   "mime": "image/png",
+   "size": 30924,
+   "new_rel": "public/projets/logos/logo-officeinteractors.png"
+  },
+  {
+   "fid": "397",
+   "filename": "logo_m2m_color.png",
+   "old_rel": "public/projets/logos/logo_m2m_color.png",
+   "mime": "image/png",
+   "size": 34087,
+   "new_rel": "public/projets/logos/logo-m2m-color.png"
+  },
+  {
+   "fid": "398",
+   "filename": "Logo ELF.png",
+   "old_rel": "public/projets/logos/Logo ELF.png",
+   "mime": "image/png",
+   "size": 19218,
+   "new_rel": "public/projets/logos/logo-elf.png"
+  },
+  {
+   "fid": "399",
+   "filename": "Logo AITO.png",
+   "old_rel": "public/projets/logos/Logo AITO.png",
+   "mime": "image/png",
+   "size": 51319,
+   "new_rel": "public/projets/logos/logo-aito.png"
+  },
+  {
+   "fid": "400",
+   "filename": "diogene1.jpg",
+   "old_rel": "public/projets/logos/diogene1.jpg",
+   "mime": "image/jpeg",
+   "size": 8258,
+   "new_rel": "public/projets/logos/diogene1.jpg"
+  },
+  {
+   "fid": "401",
+   "filename": "Logo TerrEmVie.png",
+   "old_rel": "public/projets/logos/Logo TerrEmVie.png",
+   "mime": "image/png",
+   "size": 38276,
+   "new_rel": "public/projets/logos/logo-terremvie.png"
+  },
+  {
+   "fid": "441",
+   "filename": "Capture d’écran 2011-01-10 à 16.48.02_0.PNG",
+   "old_rel": "public/actus/Capture d’écran 2011-01-10 à 16.48.02_0.PNG",
+   "mime": "image/png",
+   "size": 379623,
+   "new_rel": "public/actus/capture-d-ecran-2011-01-10-a-16-48-02-0.png"
+  },
+  {
+   "fid": "445",
+   "filename": "ca-me-key-sentences.png",
+   "old_rel": "public/inventions/screenshots/ca-me-key-sentences_0.png",
+   "mime": "image/png",
+   "size": 44846,
+   "new_rel": "public/inventions/screenshots/ca-me-key-sentences-0.png"
+  },
+  {
+   "fid": "447",
+   "filename": "DiagnostiCompetences.png",
+   "old_rel": "public/inventions/screenshots/DiagnostiCompetences_0.png",
+   "mime": "image/png",
+   "size": 69331,
+   "new_rel": "public/inventions/screenshots/diagnosticompetences-0.png"
+  },
+  {
+   "fid": "464",
+   "filename": "996_12_12_12.png",
+   "old_rel": "public/pages/996_12_12_12.png",
+   "mime": "image/png",
+   "size": 146,
+   "new_rel": "public/pages/996-12-12-12.png"
+  },
+  {
+   "fid": "465",
+   "filename": "video bingol.png",
+   "old_rel": "public/inventions/screenshots/video bingol.png",
+   "mime": "image/png",
+   "size": 241478,
+   "new_rel": "public/inventions/screenshots/video-bingol.png"
+  },
+  {
+   "fid": "466",
+   "filename": "DiagnostiCompetences.png",
+   "old_rel": "public/inventions/screenshots/DiagnostiCompetences.png",
+   "mime": "image/png",
+   "size": 69331,
+   "new_rel": "public/inventions/screenshots/diagnosticompetences.png"
+  },
+  {
+   "fid": "470",
+   "filename": "video bingol.png",
+   "old_rel": "public/inventions/screenshots/video bingol_0.png",
+   "mime": "image/png",
+   "size": 241478,
+   "new_rel": "public/inventions/screenshots/video-bingol-0.png"
+  },
+  {
+   "fid": "471",
+   "filename": "site diagnosticompetences.png",
+   "old_rel": "public/inventions/screenshots/site diagnosticompetences.png",
+   "mime": "image/png",
+   "size": 242182,
+   "new_rel": "public/inventions/screenshots/site-diagnosticompetences.png"
+  },
+  {
+   "fid": "475",
+   "filename": "video bingol.png",
+   "old_rel": "public/inventions/screenshots/video bingol_1.png",
+   "mime": "image/png",
+   "size": 241478,
+   "new_rel": "public/inventions/screenshots/video-bingol-1.png"
+  },
+  {
+   "fid": "476",
+   "filename": "logo OK jpg.jpg",
+   "old_rel": "public/projets/logos/logo OK jpg.jpg",
+   "mime": "image/jpeg",
+   "size": 25349,
+   "new_rel": "public/projets/logos/logo-ok-jpg.jpg"
+  },
+  {
+   "fid": "478",
+   "filename": "ca-me-key-sentences.png",
+   "old_rel": "public/inventions/screenshots/ca-me-key-sentences.png",
+   "mime": "image/png",
+   "size": 31268,
+   "new_rel": "public/inventions/screenshots/ca-me-key-sentences.png"
+  },
+  {
+   "fid": "479",
+   "filename": "video came.png",
+   "old_rel": "public/inventions/screenshots/video came.png",
+   "mime": "image/png",
+   "size": 253150,
+   "new_rel": "public/inventions/screenshots/video-came.png"
+  },
+  {
+   "fid": "480",
+   "filename": "LOGO_LIPAW_OK.jpg",
+   "old_rel": "public/projets/logos/LOGO_LIPAW_OK.jpg",
+   "mime": "image/jpeg",
+   "size": 22010,
+   "new_rel": "public/projets/logos/logo-lipaw-ok.jpg"
+  },
+  {
+   "fid": "487",
+   "filename": "CA-ME-Module-de-sensibilisation.pdf",
+   "old_rel": "public/inventions/CA-ME-Module-de-sensibilisation.pdf",
+   "mime": "application/pdf",
+   "size": 341291,
+   "new_rel": "public/inventions/ca-me-module-de-sensibilisation.pdf"
+  },
+  {
+   "fid": "488",
+   "filename": "CA-ME-Module-dapplication-à-la-restauration.pdf",
+   "old_rel": "public/inventions/CA-ME-Module-dapplication-à-la-restauration.pdf",
+   "mime": "application/pdf",
+   "size": 338326,
+   "new_rel": "public/inventions/ca-me-module-dapplication-a-la-restauration.pdf"
+  },
+  {
+   "fid": "489",
+   "filename": "CA-ME-Module-sanitaire-et-social.pdf",
+   "old_rel": "public/inventions/CA-ME-Module-sanitaire-et-social.pdf",
+   "mime": "application/pdf",
+   "size": 425878,
+   "new_rel": "public/inventions/ca-me-module-sanitaire-et-social.pdf"
+  },
+  {
+   "fid": "490",
+   "filename": "guides came.png",
+   "old_rel": "public/inventions/screenshots/guides came.png",
+   "mime": "image/png",
+   "size": 67764,
+   "new_rel": "public/inventions/screenshots/guides-came.png"
+  },
+  {
+   "fid": "492",
+   "filename": "996_12_12_12_bright.png",
+   "old_rel": "public/theme/996_12_12_12_bright.png",
+   "mime": "image/png",
+   "size": 1128,
+   "new_rel": "public/theme/996-12-12-12-bright.png"
+  },
+  {
+   "fid": "493",
+   "filename": "logo-re.png",
+   "old_rel": "public/actus/logos/logo-re.png",
+   "mime": "image/png",
+   "size": 23063,
+   "new_rel": "public/actus/logos/logo-re.png"
+  },
+  {
+   "fid": "494",
+   "filename": "Lipaw-affiche-26-av-7-mai-20103-424x600.jpg",
+   "old_rel": "public/actus/logos/Lipaw-affiche-26-av-7-mai-20103-424x600.jpg",
+   "mime": "image/jpeg",
+   "size": 83116,
+   "new_rel": "public/actus/logos/lipaw-affiche-26-av-7-mai-20103-424x600.jpg"
+  },
+  {
+   "fid": "495",
+   "filename": "logo-re.png",
+   "old_rel": "public/actus/logos/logo-re_0.png",
+   "mime": "image/png",
+   "size": 23063,
+   "new_rel": "public/actus/logos/logo-re-0.png"
+  },
+  {
+   "fid": "499",
+   "filename": "site diagnosticompetences.png",
+   "old_rel": "public/inventions/screenshots/site diagnosticompetences_1.png",
+   "mime": "image/png",
+   "size": 265377,
+   "new_rel": "public/inventions/screenshots/site-diagnosticompetences-1.png"
+  },
+  {
+   "fid": "503",
+   "filename": "video bingol.png",
+   "old_rel": "public/inventions/screenshots/video bingol_2.png",
+   "mime": "image/png",
+   "size": 241478,
+   "new_rel": "public/inventions/screenshots/video-bingol-2.png"
+  },
+  {
+   "fid": "506",
+   "filename": "ca-me-key-sentences.png",
+   "old_rel": "public/inventions/screenshots/ca-me-key-sentences_1.png",
+   "mime": "image/png",
+   "size": 31268,
+   "new_rel": "public/inventions/screenshots/ca-me-key-sentences-1.png"
+  },
+  {
+   "fid": "508",
+   "filename": "video came.png",
+   "old_rel": "public/inventions/screenshots/video came_0.png",
+   "mime": "image/png",
+   "size": 253150,
+   "new_rel": "public/inventions/screenshots/video-came-0.png"
+  },
+  {
+   "fid": "510",
+   "filename": "guides came.png",
+   "old_rel": "public/inventions/screenshots/guides came_0.png",
+   "mime": "image/png",
+   "size": 67764,
+   "new_rel": "public/inventions/screenshots/guides-came-0.png"
+  },
+  {
+   "fid": "511",
+   "filename": "alphabet-eu.png",
+   "old_rel": "public/inventions/screenshots/alphabet-eu.png",
+   "mime": "image/png",
+   "size": 135607,
+   "new_rel": "public/inventions/screenshots/alphabet-eu.png"
+  },
+  {
+   "fid": "512",
+   "filename": "aulacamon.png",
+   "old_rel": "public/articles/logos/aulacamon.png",
+   "mime": "image/png",
+   "size": 135446,
+   "new_rel": "public/articles/logos/aulacamon.png"
+  },
+  {
+   "fid": "513",
+   "filename": "Spider DiagnostiCompetences.png",
+   "old_rel": "public/inventions/screenshots/Spider DiagnostiCompetences.png",
+   "mime": "image/png",
+   "size": 69331,
+   "new_rel": "public/inventions/screenshots/spider-diagnosticompetences.png"
+  },
+  {
+   "fid": "515",
+   "filename": "carnets de geographes.png",
+   "old_rel": "public/articles/logos/carnets de geographes.png",
+   "mime": "image/png",
+   "size": 28987,
+   "new_rel": "public/articles/logos/carnets-de-geographes.png"
+  },
+  {
+   "fid": "517",
+   "filename": "5plusforum.jpg",
+   "old_rel": "public/articles/logos/5plusforum.jpg",
+   "mime": "image/jpeg",
+   "size": 77544,
+   "new_rel": "public/articles/logos/5plusforum.jpg"
+  },
+  {
+   "fid": "519",
+   "filename": "guide rural creatif.png",
+   "old_rel": "public/inventions/screenshots/guide rural creatif.png",
+   "mime": "image/png",
+   "size": 152228,
+   "new_rel": "public/inventions/screenshots/guide-rural-creatif.png"
+  },
+  {
+   "fid": "520",
+   "filename": "site epil.png",
+   "old_rel": "public/inventions/screenshots/site epil.png",
+   "mime": "image/png",
+   "size": 187366,
+   "new_rel": "public/inventions/screenshots/site-epil.png"
+  },
+  {
+   "fid": "521",
+   "filename": "guide tuteur diese.png",
+   "old_rel": "public/inventions/screenshots/guide tuteur diese.png",
+   "mime": "image/png",
+   "size": 93570,
+   "new_rel": "public/inventions/screenshots/guide-tuteur-diese.png"
+  },
+  {
+   "fid": "522",
+   "filename": "couverture guide tuteur.PNG",
+   "old_rel": "public/inventions/screenshots/couverture guide tuteur.PNG",
+   "mime": "image/png",
+   "size": 445641,
+   "new_rel": "public/inventions/screenshots/couverture-guide-tuteur.png"
+  },
+  {
+   "fid": "524",
+   "filename": "presentation eportfolio.png",
+   "old_rel": "public/inventions/screenshots/presentation eportfolio.png",
+   "mime": "image/png",
+   "size": 95631,
+   "new_rel": "public/inventions/screenshots/presentation-eportfolio.png"
+  },
+  {
+   "fid": "525",
+   "filename": "valoriser apprentissage informel.png",
+   "old_rel": "public/inventions/screenshots/valoriser apprentissage informel.png",
+   "mime": "image/png",
+   "size": 140591,
+   "new_rel": "public/inventions/screenshots/valoriser-apprentissage-informel.png"
+  },
+  {
+   "fid": "526",
+   "filename": "Les_besoins_de_formation_des_travailleurs_seniors.pdf",
+   "old_rel": "public/inventions/Les_besoins_de_formation_des_travailleurs_seniors.pdf",
+   "mime": "application/pdf",
+   "size": 418761,
+   "new_rel": "public/inventions/les-besoins-de-formation-des-travailleurs-seniors.pdf"
+  },
+  {
+   "fid": "527",
+   "filename": "rapport credit seniors.png",
+   "old_rel": "public/inventions/screenshots/rapport credit seniors.png",
+   "mime": "image/png",
+   "size": 69256,
+   "new_rel": "public/inventions/screenshots/rapport-credit-seniors.png"
+  },
+  {
+   "fid": "530",
+   "filename": "Manifeste eQuality - Vers un modèle d'éducation aux médias, de la consommation à la production d'information.pdf",
+   "old_rel": "public/inventions/Manifeste eQuality - Vers un modèle d'éducation aux médias, de la consommation à la production d'information.pdf",
+   "mime": "application/pdf",
+   "size": 277892,
+   "new_rel": "public/inventions/manifeste-equality-vers-un-modele-d-education-aux-medias-de-la-consommation-a-la-production-d-information.pdf"
+  },
+  {
+   "fid": "531",
+   "filename": "e-Quality Guide Book - french.pdf",
+   "old_rel": "public/inventions/e-Quality Guide Book - french.pdf",
+   "mime": "application/pdf",
+   "size": 1031784,
+   "new_rel": "public/inventions/e-quality-guide-book-french.pdf"
+  },
+  {
+   "fid": "533",
+   "filename": "guide equality.PNG",
+   "old_rel": "public/inventions/screenshots/guide equality_0.PNG",
+   "mime": "image/png",
+   "size": 152989,
+   "new_rel": "public/inventions/screenshots/guide-equality-0.png"
+  },
+  {
+   "fid": "534",
+   "filename": "rapport sms diese.png",
+   "old_rel": "public/inventions/screenshots/rapport sms diese.png",
+   "mime": "image/png",
+   "size": 40534,
+   "new_rel": "public/inventions/screenshots/rapport-sms-diese.png"
+  },
+  {
+   "fid": "535",
+   "filename": "Etude-Telephone-Mobile-Insertion.pdf",
+   "old_rel": "public/inventions/Etude-Telephone-Mobile-Insertion.pdf",
+   "mime": "application/pdf",
+   "size": 494210,
+   "new_rel": "public/inventions/etude-telephone-mobile-insertion.pdf"
+  },
+  {
+   "fid": "536",
+   "filename": "Présenter l'e-portfolio.pdf",
+   "old_rel": "public/inventions/Présenter l'e-portfolio.pdf",
+   "mime": "application/pdf",
+   "size": 833444,
+   "new_rel": "public/inventions/presenter-l-e-portfolio.pdf"
+  },
+  {
+   "fid": "537",
+   "filename": "rapport apprentissage informel.png",
+   "old_rel": "public/inventions/screenshots/rapport apprentissage informel.png",
+   "mime": "image/png",
+   "size": 64807,
+   "new_rel": "public/inventions/screenshots/rapport-apprentissage-informel.png"
+  },
+  {
+   "fid": "538",
+   "filename": "Apprentissage-Informel-rapport-bibliographique-Resume.pdf",
+   "old_rel": "public/inventions/Apprentissage-Informel-rapport-bibliographique-Resume.pdf",
+   "mime": "application/pdf",
+   "size": 592961,
+   "new_rel": "public/inventions/apprentissage-informel-rapport-bibliographique-resume.pdf"
+  },
+  {
+   "fid": "539",
+   "filename": "etude diese.png",
+   "old_rel": "public/inventions/screenshots/etude diese.png",
+   "mime": "image/png",
+   "size": 50654,
+   "new_rel": "public/inventions/screenshots/etude-diese.png"
+  },
+  {
+   "fid": "540",
+   "filename": "UtilisationTICprofessionnelsInsertion-18fev2005.pdf",
+   "old_rel": "public/inventions/UtilisationTICprofessionnelsInsertion-18fev2005.pdf",
+   "mime": "application/pdf",
+   "size": 407986,
+   "new_rel": "public/inventions/utilisationticprofessionnelsinsertion-18fev2005.pdf"
+  },
+  {
+   "fid": "541",
+   "filename": "conference dialogue interculturel.jpg",
+   "old_rel": "public/actus/logos/conference dialogue interculturel.jpg",
+   "mime": "image/jpeg",
+   "size": 211278,
+   "new_rel": "public/actus/logos/conference-dialogue-interculturel.jpg"
+  },
+  {
+   "fid": "542",
+   "filename": "innoverensemble.gif",
+   "old_rel": "public/actus/logos/innoverensemble.gif",
+   "mime": "image/gif",
+   "size": 13930,
+   "new_rel": "public/actus/logos/innoverensemble.gif"
+  },
+  {
+   "fid": "543",
+   "filename": "egalite-et-diversite-en-classe.pdf",
+   "old_rel": "public/inventions/egalite-et-diversite-en-classe.pdf",
+   "mime": "application/pdf",
+   "size": 1084688,
+   "new_rel": "public/inventions/egalite-et-diversite-en-classe.pdf"
+  },
+  {
+   "fid": "544",
+   "filename": "diversite en classe.png",
+   "old_rel": "public/inventions/screenshots/diversite en classe.png",
+   "mime": "image/png",
+   "size": 42500,
+   "new_rel": "public/inventions/screenshots/diversite-en-classe.png"
+  },
+  {
+   "fid": "545",
+   "filename": "reportage eportfolio.png",
+   "old_rel": "public/inventions/screenshots/reportage eportfolio.png",
+   "mime": "image/png",
+   "size": 250496,
+   "new_rel": "public/inventions/screenshots/reportage-eportfolio.png"
+  },
+  {
+   "fid": "546",
+   "filename": "guide neworkers.png",
+   "old_rel": "public/inventions/screenshots/guide neworkers.png",
+   "mime": "image/png",
+   "size": 61462,
+   "new_rel": "public/inventions/screenshots/guide-neworkers.png"
+  },
+  {
+   "fid": "547",
+   "filename": "Nouveaux outils et nouvelles technologie - Guide a l'usage des PME.pdf",
+   "old_rel": "public/inventions/Nouveaux outils et nouvelles technologie - Guide a l'usage des PME.pdf",
+   "mime": "application/pdf",
+   "size": 779676,
+   "new_rel": "public/inventions/nouveaux-outils-et-nouvelles-technologie-guide-a-l-usage-des-pme.pdf"
+  },
+  {
+   "fid": "548",
+   "filename": "guide eee.png",
+   "old_rel": "public/inventions/screenshots/guide eee.png",
+   "mime": "image/png",
+   "size": 77623,
+   "new_rel": "public/inventions/screenshots/guide-eee.png"
+  },
+  {
+   "fid": "549",
+   "filename": "Guide de bonnes pratiques à l'usage des acteurs du e-learning.pdf",
+   "old_rel": "public/inventions/Guide de bonnes pratiques à l'usage des acteurs du e-learning.pdf",
+   "mime": "application/pdf",
+   "size": 386370,
+   "new_rel": "public/inventions/guide-de-bonnes-pratiques-a-l-usage-des-acteurs-du-e-learning.pdf"
+  },
+  {
+   "fid": "550",
+   "filename": "b schwartz.png",
+   "old_rel": "public/inventions/screenshots/b schwartz.png",
+   "mime": "image/png",
+   "size": 49514,
+   "new_rel": "public/inventions/screenshots/b-schwartz.png"
+  },
+  {
+   "fid": "551",
+   "filename": "charte inclusion numérique et sociale.png",
+   "old_rel": "public/inventions/screenshots/charte inclusion numérique et sociale.png",
+   "mime": "image/png",
+   "size": 248636,
+   "new_rel": "public/inventions/screenshots/charte-inclusion-numerique-et-sociale.png"
+  },
+  {
+   "fid": "552",
+   "filename": "citim.png",
+   "old_rel": "public/inventions/screenshots/citim.png",
+   "mime": "image/png",
+   "size": 167631,
+   "new_rel": "public/inventions/screenshots/citim.png"
+  },
+  {
+   "fid": "554",
+   "filename": "Petit guide a l'usage des hoteliers-restaurateurs et de leurs webmestres.pdf",
+   "old_rel": "public/inventions/Petit guide a l'usage des hoteliers-restaurateurs et de leurs webmestres.pdf",
+   "mime": "application/pdf",
+   "size": 1482498,
+   "new_rel": "public/inventions/petit-guide-a-l-usage-des-hoteliers-restaurateurs-et-de-leurs-webmestres.pdf"
+  },
+  {
+   "fid": "555",
+   "filename": "guide webmestres.png",
+   "old_rel": "public/inventions/screenshots/guide webmestres_0.png",
+   "mime": "image/png",
+   "size": 39372,
+   "new_rel": "public/inventions/screenshots/guide-webmestres-0.png"
+  },
+  {
+   "fid": "557",
+   "filename": "portfoliomix.png",
+   "old_rel": "public/inventions/screenshots/portfoliomix_0.png",
+   "mime": "image/png",
+   "size": 216854,
+   "new_rel": "public/inventions/screenshots/portfoliomix-0.png"
+  },
+  {
+   "fid": "558",
+   "filename": "video m2m.png",
+   "old_rel": "public/inventions/screenshots/video m2m.png",
+   "mime": "image/png",
+   "size": 765301,
+   "new_rel": "public/inventions/screenshots/video-m2m.png"
+  },
+  {
+   "fid": "559",
+   "filename": "Guid'emploi.jpg",
+   "old_rel": "public/inventions/screenshots/Guid'emploi.jpg",
+   "mime": "image/jpeg",
+   "size": 74963,
+   "new_rel": "public/inventions/screenshots/guid-emploi.jpg"
+  },
+  {
+   "fid": "560",
+   "filename": "carto-interactive.png",
+   "old_rel": "public/pages/carto-interactive.png",
+   "mime": "image/png",
+   "size": 28118,
+   "new_rel": "public/pages/carto-interactive.png"
+  },
+  {
+   "fid": "561",
+   "filename": "partenaires-cri-greta-small.png",
+   "old_rel": "public/pages/partenaires-cri-greta-small.png",
+   "mime": "image/png",
+   "size": 30572,
+   "new_rel": "public/pages/partenaires-cri-greta-small.png"
+  },
+  {
+   "fid": "564",
+   "filename": "Poster Learners Greta du Velay.jpg",
+   "old_rel": "public/inventions/screenshots/Poster Learners Greta du Velay.jpg",
+   "mime": "image/jpeg",
+   "size": 51701,
+   "new_rel": "public/inventions/screenshots/poster-learners-greta-du-velay.jpg"
+  },
+  {
+   "fid": "565",
+   "filename": "drupal7.png",
+   "old_rel": "public/articles/logos/drupal7.png",
+   "mime": "image/png",
+   "size": 35172,
+   "new_rel": "public/articles/logos/drupal7.png"
+  },
+  {
+   "fid": "569",
+   "filename": "lepuy.jpg",
+   "old_rel": "public/pages/lepuy.jpg",
+   "mime": "image/jpeg",
+   "size": 34950,
+   "new_rel": "public/pages/lepuy.jpg"
+  },
+  {
+   "fid": "570",
+   "filename": "Les mots du vélo.jpg",
+   "old_rel": "public/inventions/Les mots du vélo.jpg",
+   "mime": "image/jpeg",
+   "size": 335903,
+   "new_rel": "public/inventions/les-mots-du-velo.jpg"
+  },
+  {
+   "fid": "572",
+   "filename": "fablab-nantes.jpg",
+   "old_rel": "public/articles/logos/fablab-nantes_0.jpg",
+   "mime": "image/jpeg",
+   "size": 257220,
+   "new_rel": "public/articles/logos/fablab-nantes-0.jpg"
+  },
+  {
+   "fid": "573",
+   "filename": "us-schools-vs-international3-small.jpg",
+   "old_rel": "public/articles/logos/us-schools-vs-international3-small.jpg",
+   "mime": "image/jpeg",
+   "size": 87772,
+   "new_rel": "public/articles/logos/us-schools-vs-international3-small.jpg"
+  },
+  {
+   "fid": "576",
+   "filename": "us-schools-vs-international3.jpg",
+   "old_rel": "public/articles/us-schools-vs-international3.jpg",
+   "mime": "image/jpeg",
+   "size": 420194,
+   "new_rel": "public/articles/us-schools-vs-international3.jpg"
+  },
+  {
+   "fid": "578",
+   "filename": "bridge-it.png",
+   "old_rel": "public/articles/logos/bridge-it.png",
+   "mime": "image/png",
+   "size": 69169,
+   "new_rel": "public/articles/logos/bridge-it.png"
+  },
+  {
+   "fid": "579",
+   "filename": "bridge-it2.png",
+   "old_rel": "public/articles/logos/bridge-it2.png",
+   "mime": "image/png",
+   "size": 73905,
+   "new_rel": "public/articles/logos/bridge-it2.png"
+  },
+  {
+   "fid": "582",
+   "filename": "logo credit.png",
+   "old_rel": "public/projets/logos/logo credit.png",
+   "mime": "image/png",
+   "size": 31526,
+   "new_rel": "public/projets/logos/logo-credit.png"
+  },
+  {
+   "fid": "583",
+   "filename": "arton116.gif",
+   "old_rel": "public/articles/logos/arton116.gif",
+   "mime": "image/gif",
+   "size": 7027,
+   "new_rel": "public/articles/logos/arton116.gif"
+  },
+  {
+   "fid": "584",
+   "filename": "Capitalisation_insertion.emploi.net_.pdf",
+   "old_rel": "public/articles/Capitalisation_insertion.emploi.net_.pdf",
+   "mime": "application/pdf",
+   "size": 5941173,
+   "new_rel": "public/articles/capitalisation-insertion-emploi-net.pdf"
+  },
+  {
+   "fid": "585",
+   "filename": "arton92.jpg",
+   "old_rel": "public/articles/logos/arton92.jpg",
+   "mime": "image/jpeg",
+   "size": 51903,
+   "new_rel": "public/articles/logos/arton92.jpg"
+  },
+  {
+   "fid": "586",
+   "filename": "a3-Guide bonnes pratiques-v9-17 mars 05-1.pdf",
+   "old_rel": "public/articles/a3-Guide bonnes pratiques-v9-17 mars 05-1.pdf",
+   "mime": "application/pdf",
+   "size": 273633,
+   "new_rel": "public/articles/a3-guide-bonnes-pratiques-v9-17-mars-05-1.pdf"
+  },
+  {
+   "fid": "587",
+   "filename": "guide-epn-handicap-creatif.png",
+   "old_rel": "public/articles/logos/guide-epn-handicap-creatif.png",
+   "mime": "image/png",
+   "size": 67944,
+   "new_rel": "public/articles/logos/guide-epn-handicap-creatif.png"
+  },
+  {
+   "fid": "588",
+   "filename": "web-tv-afpa.png",
+   "old_rel": "public/articles/logos/web-tv-afpa.png",
+   "mime": "image/png",
+   "size": 461448,
+   "new_rel": "public/articles/logos/web-tv-afpa.png"
+  },
+  {
+   "fid": "590",
+   "filename": "LIMA.jpg",
+   "old_rel": "public/articles/logos/LIMA.jpg",
+   "mime": "image/jpeg",
+   "size": 414161,
+   "new_rel": "public/articles/logos/lima.jpg"
+  },
+  {
+   "fid": "591",
+   "filename": "LIMA - Toolkit.pdf",
+   "old_rel": "public/articles/LIMA - Toolkit.pdf",
+   "mime": "application/pdf",
+   "size": 4482875,
+   "new_rel": "public/articles/lima-toolkit.pdf"
+  },
+  {
+   "fid": "593",
+   "filename": "Violence.png",
+   "old_rel": "public/inventions/screenshots/Violence.png",
+   "mime": "image/png",
+   "size": 292972,
+   "new_rel": "public/inventions/screenshots/violence.png"
+  },
+  {
+   "fid": "594",
+   "filename": "Questionnaire violences faites aux femmes.pdf",
+   "old_rel": "public/inventions/Questionnaire violences faites aux femmes.pdf",
+   "mime": "application/pdf",
+   "size": 1583584,
+   "new_rel": "public/inventions/questionnaire-violences-faites-aux-femmes.pdf"
+  },
+  {
+   "fid": "595",
+   "filename": "route-partagee-pays-bas.jpg",
+   "old_rel": "public/articles/logos/route-partagee-pays-bas.jpg",
+   "mime": "image/jpeg",
+   "size": 2373648,
+   "new_rel": "public/articles/logos/route-partagee-pays-bas.jpg"
+  },
+  {
+   "fid": "598",
+   "filename": "Les mots du vélo.png",
+   "old_rel": "public/inventions/screenshots/Les mots du vélo.png",
+   "mime": "image/png",
+   "size": 1227593,
+   "new_rel": "public/inventions/screenshots/les-mots-du-velo.png"
+  },
+  {
+   "fid": "600",
+   "filename": "Les mots du vélo.pdf",
+   "old_rel": "public/inventions/Les mots du vélo_0.pdf",
+   "mime": "application/pdf",
+   "size": 602970,
+   "new_rel": "public/inventions/les-mots-du-velo-0.pdf"
+  },
+  {
+   "fid": "603",
+   "filename": "Garde Guide Lipaw.jpg",
+   "old_rel": "public/inventions/screenshots/Garde Guide Lipaw_0.jpg",
+   "mime": "image/jpeg",
+   "size": 219291,
+   "new_rel": "public/inventions/screenshots/garde-guide-lipaw-0.jpg"
+  },
+  {
+   "fid": "605",
+   "filename": "LIPAW Guide web.pdf",
+   "old_rel": "public/inventions/LIPAW Guide web_1.pdf",
+   "mime": "application/pdf",
+   "size": 1432818,
+   "new_rel": "public/inventions/lipaw-guide-web-1.pdf"
+  },
+  {
+   "fid": "609",
+   "filename": "Journee-nord-sud-femmes.jpg",
+   "old_rel": "public/articles/logos/Journee-nord-sud-femmes.jpg",
+   "mime": "image/jpeg",
+   "size": 549203,
+   "new_rel": "public/articles/logos/journee-nord-sud-femmes.jpg"
+  },
+  {
+   "fid": "611",
+   "filename": "esedi logo.jpg",
+   "old_rel": "public/projets/logos/esedi logo.jpg",
+   "mime": "image/jpeg",
+   "size": 25582,
+   "new_rel": "public/projets/logos/esedi-logo.jpg"
+  },
+  {
+   "fid": "613",
+   "filename": "in-diversity.png",
+   "old_rel": "public/projets/logos/in-diversity.png",
+   "mime": "image/png",
+   "size": 64059,
+   "new_rel": "public/projets/logos/in-diversity.png"
+  },
+  {
+   "fid": "614",
+   "filename": "Guide du Tuteur-CRI-Greta du Velay.pdf",
+   "old_rel": "public/inventions/Guide du Tuteur-CRI-Greta du Velay.pdf",
+   "mime": "application/pdf",
+   "size": 631253,
+   "new_rel": "public/inventions/guide-du-tuteur-cri-greta-du-velay.pdf"
+  },
+  {
+   "fid": "615",
+   "filename": "reseau-rural.png",
+   "old_rel": "public/articles/logos/reseau-rural.png",
+   "mime": "image/png",
+   "size": 108958,
+   "new_rel": "public/articles/logos/reseau-rural.png"
+  },
+  {
+   "fid": "617",
+   "filename": "Yes-Me Press release.pdf",
+   "old_rel": "public/projets/Yes-Me Press release.pdf",
+   "mime": "application/pdf",
+   "size": 499100,
+   "new_rel": "public/projets/yes-me-press-release.pdf"
+  },
+  {
+   "fid": "619",
+   "filename": "Esedi - Cuestionario docentes ES A4 printing.pdf",
+   "old_rel": "public/articles/Esedi - Cuestionario docentes ES A4 printing.pdf",
+   "mime": "application/pdf",
+   "size": 351498,
+   "new_rel": "public/articles/esedi-cuestionario-docentes-es-a4-printing.pdf"
+  },
+  {
+   "fid": "620",
+   "filename": "Esedi - Questionnaire students FR A4 printing.pdf",
+   "old_rel": "public/articles/Esedi - Questionnaire students FR A4 printing.pdf",
+   "mime": "application/pdf",
+   "size": 266162,
+   "new_rel": "public/articles/esedi-questionnaire-students-fr-a4-printing.pdf"
+  },
+  {
+   "fid": "621",
+   "filename": "ESEDI Analysis Bulgaria.pdf",
+   "old_rel": "public/articles/ESEDI Analysis Bulgaria.pdf",
+   "mime": "application/pdf",
+   "size": 105487,
+   "new_rel": "public/articles/esedi-analysis-bulgaria.pdf"
+  },
+  {
+   "fid": "622",
+   "filename": "ESEDI Analysis Germany.pdf",
+   "old_rel": "public/articles/ESEDI Analysis Germany.pdf",
+   "mime": "application/pdf",
+   "size": 104595,
+   "new_rel": "public/articles/esedi-analysis-germany.pdf"
+  },
+  {
+   "fid": "623",
+   "filename": "ESEDI Analysis Romania.pdf",
+   "old_rel": "public/articles/ESEDI Analysis Romania.pdf",
+   "mime": "application/pdf",
+   "size": 568581,
+   "new_rel": "public/articles/esedi-analysis-romania.pdf"
+  },
+  {
+   "fid": "624",
+   "filename": "ESEDI Analysis Spain.pdf",
+   "old_rel": "public/articles/ESEDI Analysis Spain.pdf",
+   "mime": "application/pdf",
+   "size": 219843,
+   "new_rel": "public/articles/esedi-analysis-spain.pdf"
+  },
+  {
+   "fid": "625",
+   "filename": "ESEDI Analysis France.pdf",
+   "old_rel": "public/articles/ESEDI Analysis France.pdf",
+   "mime": "application/pdf",
+   "size": 680402,
+   "new_rel": "public/articles/esedi-analysis-france.pdf"
+  },
+  {
+   "fid": "626",
+   "filename": "teatro12.jpg",
+   "old_rel": "public/articles/logos/teatro12.jpg",
+   "mime": "image/jpeg",
+   "size": 272097,
+   "new_rel": "public/articles/logos/teatro12.jpg"
+  },
+  {
+   "fid": "627",
+   "filename": "teatro3.jpg",
+   "old_rel": "public/articles/logos/teatro3.jpg",
+   "mime": "image/jpeg",
+   "size": 270993,
+   "new_rel": "public/articles/logos/teatro3.jpg"
+  },
+  {
+   "fid": "628",
+   "filename": "P1040755-.jpg",
+   "old_rel": "public/articles/logos/P1040755-.jpg",
+   "mime": "image/jpeg",
+   "size": 85946,
+   "new_rel": "public/articles/logos/p1040755.jpg"
+  },
+  {
+   "fid": "632",
+   "filename": "Presse Espagne.png",
+   "old_rel": "public/articles/Presse Espagne.png",
+   "mime": "image/png",
+   "size": 158000,
+   "new_rel": "public/articles/presse-espagne.png"
+  },
+  {
+   "fid": "634",
+   "filename": "Wikim - Guide méthodologique de parrainage.pdf",
+   "old_rel": "public/articles/Wikim - Guide méthodologique de parrainage.pdf",
+   "mime": "application/pdf",
+   "size": 7385593,
+   "new_rel": "public/articles/wikim-guide-methodologique-de-parrainage.pdf"
+  },
+  {
+   "fid": "635",
+   "filename": "Wikim - Module formation communication interculturelle.pdf",
+   "old_rel": "public/articles/Wikim - Module formation communication interculturelle.pdf",
+   "mime": "application/pdf",
+   "size": 677188,
+   "new_rel": "public/articles/wikim-module-formation-communication-interculturelle.pdf"
+  },
+  {
+   "fid": "636",
+   "filename": "Wikim - Analyse des besoins.pdf",
+   "old_rel": "public/articles/Wikim - Analyse des besoins.pdf",
+   "mime": "application/pdf",
+   "size": 397183,
+   "new_rel": "public/articles/wikim-analyse-des-besoins.pdf"
+  },
+  {
+   "fid": "637",
+   "filename": "Wikim - Guide de l'utilisateur.pdf",
+   "old_rel": "public/articles/Wikim - Guide de l'utilisateur.pdf",
+   "mime": "application/pdf",
+   "size": 1367593,
+   "new_rel": "public/articles/wikim-guide-de-l-utilisateur.pdf"
+  },
+  {
+   "fid": "638",
+   "filename": "Wikim - Rapport d'évaluation.pdf",
+   "old_rel": "public/articles/Wikim - Rapport d'évaluation.pdf",
+   "mime": "application/pdf",
+   "size": 306342,
+   "new_rel": "public/articles/wikim-rapport-d-evaluation.pdf"
+  },
+  {
+   "fid": "639",
+   "filename": "Memoire TICE Laure VAN RANST 2009.pdf",
+   "old_rel": "public/articles/Memoire TICE Laure VAN RANST 2009.pdf",
+   "mime": "application/pdf",
+   "size": 784610,
+   "new_rel": "public/articles/memoire-tice-laure-van-ranst-2009.pdf"
+  },
+  {
+   "fid": "640",
+   "filename": "DSCN3876.jpeg",
+   "old_rel": "public/articles/logos/DSCN3876.jpeg",
+   "mime": "image/jpeg",
+   "size": 1655319,
+   "new_rel": "public/articles/logos/dscn3876.jpeg"
+  },
+  {
+   "fid": "641",
+   "filename": "P1040723.JPG",
+   "old_rel": "public/articles/P1040723.JPG",
+   "mime": "image/jpeg",
+   "size": 1318163,
+   "new_rel": "public/articles/p1040723.jpg"
+  },
+  {
+   "fid": "642",
+   "filename": "large_P1040723.JPG",
+   "old_rel": "public/articles/large_P1040723.JPG",
+   "mime": "image/jpeg",
+   "size": 39123,
+   "new_rel": "public/articles/large-p1040723.jpg"
+  },
+  {
+   "fid": "643",
+   "filename": "voeux2012.jpg",
+   "old_rel": "public/articles/voeux2012.jpg",
+   "mime": "image/jpeg",
+   "size": 654481,
+   "new_rel": "public/articles/voeux2012.jpg"
+  },
+  {
+   "fid": "644",
+   "filename": "voeux2012_0.jpg",
+   "old_rel": "public/articles/voeux2012_0.jpg",
+   "mime": "image/jpeg",
+   "size": 82760,
+   "new_rel": "public/articles/voeux2012-0.jpg"
+  },
+  {
+   "fid": "645",
+   "filename": "P1030381.JPG",
+   "old_rel": "public/articles/logos/P1030381.JPG",
+   "mime": "image/jpeg",
+   "size": 3863039,
+   "new_rel": "public/articles/logos/p1030381.jpg"
+  },
+  {
+   "fid": "646",
+   "filename": "Entrevist_Radio_Jaca-44.mp3",
+   "old_rel": "public/articles/Entrevist_Radio_Jaca-44.mp3",
+   "mime": "audio/mpeg",
+   "size": 7994444,
+   "new_rel": "public/articles/entrevist-radio-jaca-44.mp3"
+  },
+  {
+   "fid": "648",
+   "filename": "Logo afip.png",
+   "old_rel": "public/projets/logos/Logo afip.png",
+   "mime": "image/png",
+   "size": 13055,
+   "new_rel": "public/projets/logos/logo-afip.png"
+  },
+  {
+   "fid": "649",
+   "filename": "Logo FormaLab.png",
+   "old_rel": "public/projets/logos/Logo FormaLab.png",
+   "mime": "image/png",
+   "size": 23278,
+   "new_rel": "public/projets/logos/logo-formalab.png"
+  },
+  {
+   "fid": "650",
+   "filename": "FEI.jpg",
+   "old_rel": "public/FEI.jpg",
+   "mime": "image/jpeg",
+   "size": 4486,
+   "new_rel": "public/fei.jpg"
+  },
+  {
+   "fid": "651",
+   "filename": "Questionnaire entreprise Compétences transversales.pdf",
+   "old_rel": "public/articles/Questionnaire entreprise Compétences transversales.pdf",
+   "mime": "application/pdf",
+   "size": 80691,
+   "new_rel": "public/articles/questionnaire-entreprise-competences-transversales.pdf"
+  },
+  {
+   "fid": "652",
+   "filename": "Logo yesme.jpg",
+   "old_rel": "public/projets/logos/Logo yesme.jpg",
+   "mime": "image/jpeg",
+   "size": 14217,
+   "new_rel": "public/projets/logos/logo-yesme.jpg"
+  },
+  {
+   "fid": "653",
+   "filename": "BeCome.jpg",
+   "old_rel": "public/projets/logos/BeCome_0.jpg",
+   "mime": "image/jpeg",
+   "size": 15537,
+   "new_rel": "public/projets/logos/become-0.jpg"
+  },
+  {
+   "fid": "655",
+   "filename": "Inauguration FormaLab.png",
+   "old_rel": "public/actus/logos/Inauguration FormaLab.png",
+   "mime": "image/png",
+   "size": 42533,
+   "new_rel": "public/actus/logos/inauguration-formalab.png"
+  },
+  {
+   "fid": "656",
+   "filename": "Invitation 5 avril.pdf",
+   "old_rel": "public/actus/Invitation 5 avril.pdf",
+   "mime": "application/pdf",
+   "size": 85688,
+   "new_rel": "public/actus/invitation-5-avril.pdf"
+  },
+  {
+   "fid": "658",
+   "filename": "Invitation inauguration du FormaLab - Greta du Velay.pdf",
+   "old_rel": "public/actus/Invitation inauguration du FormaLab - Greta du Velay.pdf",
+   "mime": "application/pdf",
+   "size": 674868,
+   "new_rel": "public/actus/invitation-inauguration-du-formalab-greta-du-velay.pdf"
+  },
+  {
+   "fid": "659",
+   "filename": "Logo Civet.jpg",
+   "old_rel": "public/projets/logos/Logo Civet.jpg",
+   "mime": "image/jpeg",
+   "size": 9783,
+   "new_rel": "public/projets/logos/logo-civet.jpg"
+  },
+  {
+   "fid": "660",
+   "filename": "Capture d’écran 2012-04-29 à 16.45.24.PNG",
+   "old_rel": "public/articles/logos/Capture d’écran 2012-04-29 à 16.45.24.PNG",
+   "mime": "image/png",
+   "size": 574018,
+   "new_rel": "public/articles/logos/capture-d-ecran-2012-04-29-a-16-45-24.png"
+  },
+  {
+   "fid": "661",
+   "filename": "Capture d’écran 2012-06-07 à 13.38.20.PNG",
+   "old_rel": "public/inventions/screenshots/Capture d’écran 2012-06-07 à 13.38.20.PNG",
+   "mime": "image/png",
+   "size": 413949,
+   "new_rel": "public/inventions/screenshots/capture-d-ecran-2012-06-07-a-13-38-20.png"
+  },
+  {
+   "fid": "662",
+   "filename": "Capture d’écran 2012-06-07 à 13.49.08.PNG",
+   "old_rel": "public/inventions/screenshots/Capture d’écran 2012-06-07 à 13.49.08.PNG",
+   "mime": "image/png",
+   "size": 286515,
+   "new_rel": "public/inventions/screenshots/capture-d-ecran-2012-06-07-a-13-49-08.png"
+  },
+  {
+   "fid": "663",
+   "filename": "Capture d’écran 2012-06-07 à 13.49.40.PNG",
+   "old_rel": "public/inventions/screenshots/Capture d’écran 2012-06-07 à 13.49.40.PNG",
+   "mime": "image/png",
+   "size": 332238,
+   "new_rel": "public/inventions/screenshots/capture-d-ecran-2012-06-07-a-13-49-40.png"
+  },
+  {
+   "fid": "664",
+   "filename": "logo_sutra.jpg",
+   "old_rel": "public/projets/logos/logo_sutra.jpg",
+   "mime": "image/jpeg",
+   "size": 6136,
+   "new_rel": "public/projets/logos/logo-sutra.jpg"
+  },
+  {
+   "fid": "666",
+   "filename": "logo_iSIMPLY.jpg",
+   "old_rel": "public/projets/logos/logo_iSIMPLY.jpg",
+   "mime": "image/jpeg",
+   "size": 10390,
+   "new_rel": "public/projets/logos/logo-isimply.jpg"
+  },
+  {
+   "fid": "668",
+   "filename": "livre thot.PNG",
+   "old_rel": "public/articles/logos/livre thot_0.PNG",
+   "mime": "image/png",
+   "size": 754526,
+   "new_rel": "public/articles/logos/livre-thot-0.png"
+  },
+  {
+   "fid": "669",
+   "filename": "3615GRETA.png",
+   "old_rel": "public/actus/3615GRETA.png",
+   "mime": "image/png",
+   "size": 131481,
+   "new_rel": "public/actus/3615greta.png"
+  },
+  {
+   "fid": "670",
+   "filename": "3615GRETA.png",
+   "old_rel": "public/articles/logos/3615GRETA.png",
+   "mime": "image/png",
+   "size": 131481,
+   "new_rel": "public/articles/logos/3615greta.png"
+  },
+  {
+   "fid": "672",
+   "filename": "esedi acte 3.PNG",
+   "old_rel": "public/articles/logos/esedi acte 3_0.PNG",
+   "mime": "image/png",
+   "size": 736711,
+   "new_rel": "public/articles/logos/esedi-acte-3-0.png"
+  },
+  {
+   "fid": "673",
+   "filename": "in-diversity.png",
+   "old_rel": "public/actus/logos/in-diversity.png",
+   "mime": "image/png",
+   "size": 31562,
+   "new_rel": "public/actus/logos/in-diversity.png"
+  },
+  {
+   "fid": "674",
+   "filename": "Campagne.jpg",
+   "old_rel": "public/articles/logos/Campagne.jpg",
+   "mime": "image/jpeg",
+   "size": 97980,
+   "new_rel": "public/articles/logos/campagne.jpg"
+  },
+  {
+   "fid": "675",
+   "filename": "Yes-me Carte Electricien.pdf",
+   "old_rel": "public/articles/Yes-me Carte Electricien.pdf",
+   "mime": "application/pdf",
+   "size": 95485,
+   "new_rel": "public/articles/yes-me-carte-electricien.pdf"
+  },
+  {
+   "fid": "676",
+   "filename": "Yes-me Affiche électricien.pdf",
+   "old_rel": "public/articles/Yes-me Affiche électricien.pdf",
+   "mime": "application/pdf",
+   "size": 382483,
+   "new_rel": "public/articles/yes-me-affiche-electricien.pdf"
+  },
+  {
+   "fid": "677",
+   "filename": "Yes-me Carte cuisinière.pdf",
+   "old_rel": "public/articles/Yes-me Carte cuisinière.pdf",
+   "mime": "application/pdf",
+   "size": 189957,
+   "new_rel": "public/articles/yes-me-carte-cuisiniere.pdf"
+  },
+  {
+   "fid": "678",
+   "filename": "Yes-me Affiche cuisinière.pdf",
+   "old_rel": "public/articles/Yes-me Affiche cuisinière.pdf",
+   "mime": "application/pdf",
+   "size": 437355,
+   "new_rel": "public/articles/yes-me-affiche-cuisiniere.pdf"
+  },
+  {
+   "fid": "679",
+   "filename": "Guide d'accompagnement de Cartesia.pdf",
+   "old_rel": "public/articles/Guide d'accompagnement de Cartesia.pdf",
+   "mime": "application/pdf",
+   "size": 1569409,
+   "new_rel": "public/articles/guide-d-accompagnement-de-cartesia.pdf"
+  },
+  {
+   "fid": "680",
+   "filename": "Infographie Cartesia (FR).jpeg",
+   "old_rel": "public/articles/Infographie Cartesia (FR).jpeg",
+   "mime": "image/jpeg",
+   "size": 72847,
+   "new_rel": "public/articles/infographie-cartesia-fr.jpeg"
+  },
+  {
+   "fid": "681",
+   "filename": "Exemple d'utilisation de Cartesia.pdf",
+   "old_rel": "public/articles/Exemple d'utilisation de Cartesia.pdf",
+   "mime": "application/pdf",
+   "size": 155563,
+   "new_rel": "public/articles/exemple-d-utilisation-de-cartesia.pdf"
+  },
+  {
+   "fid": "683",
+   "filename": "electricien.PNG",
+   "old_rel": "public/articles/logos/electricien.PNG",
+   "mime": "image/png",
+   "size": 299295,
+   "new_rel": "public/articles/logos/electricien.png"
+  },
+  {
+   "fid": "684",
+   "filename": "Pilot e-learning In Diversity.png",
+   "old_rel": "public/actus/logos/Pilot e-learning In Diversity.png",
+   "mime": "image/png",
+   "size": 57921,
+   "new_rel": "public/actus/logos/pilot-e-learning-in-diversity.png"
+  },
+  {
+   "fid": "685",
+   "filename": "Guide gestion de la diversité.pdf",
+   "old_rel": "public/Guide gestion de la diversité.pdf",
+   "mime": "application/pdf",
+   "size": 1280756,
+   "new_rel": "public/guide-gestion-de-la-diversite.pdf"
+  },
+  {
+   "fid": "686",
+   "filename": "Newsletter_FR.pdf",
+   "old_rel": "public/Newsletter_FR.pdf",
+   "mime": "application/pdf",
+   "size": 169660,
+   "new_rel": "public/newsletter-fr.pdf"
+  },
+  {
+   "fid": "687",
+   "filename": "In Diversity Lettre n°2 Nov. 2011 (FR).pdf",
+   "old_rel": "public/In Diversity Lettre n°2 Nov. 2011 (FR).pdf",
+   "mime": "application/pdf",
+   "size": 812533,
+   "new_rel": "public/in-diversity-lettre-n2-nov-2011-fr.pdf"
+  },
+  {
+   "fid": "688",
+   "filename": "IN-DIVERSITY - 3rd newsletter FR.pdf",
+   "old_rel": "public/IN-DIVERSITY - 3rd newsletter FR.pdf",
+   "mime": "application/pdf",
+   "size": 821288,
+   "new_rel": "public/in-diversity-3rd-newsletter-fr.pdf"
+  },
+  {
+   "fid": "689",
+   "filename": "IN-DIVERSITY - 4th newsletter-FR.pdf",
+   "old_rel": "public/IN-DIVERSITY - 4th newsletter-FR.pdf",
+   "mime": "application/pdf",
+   "size": 804519,
+   "new_rel": "public/in-diversity-4th-newsletter-fr.pdf"
+  },
+  {
+   "fid": "690",
+   "filename": "Méca de l'X.jpg",
+   "old_rel": "public/articles/logos/Méca de l'X.jpg",
+   "mime": "image/jpeg",
+   "size": 41877,
+   "new_rel": "public/articles/logos/meca-de-l-x.jpg"
+  },
+  {
+   "fid": "693",
+   "filename": "Affiche Esedi théatre france.jpg",
+   "old_rel": "public/actus/logos/Affiche Esedi théatre france.jpg",
+   "mime": "image/jpeg",
+   "size": 1729314,
+   "new_rel": "public/actus/logos/affiche-esedi-theatre-france.jpg"
+  },
+  {
+   "fid": "694",
+   "filename": "Image Yes-Me.jpg",
+   "old_rel": "public/actus/logos/Image Yes-Me.jpg",
+   "mime": "image/jpeg",
+   "size": 60851,
+   "new_rel": "public/actus/logos/image-yes-me.jpg"
+  },
+  {
+   "fid": "696",
+   "filename": "esedi-acte-4.png",
+   "old_rel": "public/articles/logos/esedi-acte-4.png",
+   "mime": "image/png",
+   "size": 624651,
+   "new_rel": "public/articles/logos/esedi-acte-4.png"
+  },
+  {
+   "fid": "697",
+   "filename": "aaa.png",
+   "old_rel": "public/inventions/screenshots/aaa.png",
+   "mime": "image/png",
+   "size": 172562,
+   "new_rel": "public/inventions/screenshots/aaa.png"
+  },
+  {
+   "fid": "698",
+   "filename": "Image article Trashbot - lég.jpg",
+   "old_rel": "public/actus/logos/Image article Trashbot - lég.jpg",
+   "mime": "image/jpeg",
+   "size": 88265,
+   "new_rel": "public/actus/logos/image-article-trashbot-leg.jpg"
+  },
+  {
+   "fid": "699",
+   "filename": "Image - red.jpg",
+   "old_rel": "public/articles/logos/Image - red.jpg",
+   "mime": "image/jpeg",
+   "size": 232746,
+   "new_rel": "public/articles/logos/image-red.jpg"
+  },
+  {
+   "fid": "701",
+   "filename": "Script Acte 1 (Espagne).pdf",
+   "old_rel": "public/articles/Script Acte 1 (Espagne).pdf",
+   "mime": "application/pdf",
+   "size": 887887,
+   "new_rel": "public/articles/script-acte-1-espagne.pdf"
+  },
+  {
+   "fid": "702",
+   "filename": "Script Acte 2 Bulgarie.pdf",
+   "old_rel": "public/articles/Script Acte 2 Bulgarie.pdf",
+   "mime": "application/pdf",
+   "size": 1153724,
+   "new_rel": "public/articles/script-acte-2-bulgarie.pdf"
+  },
+  {
+   "fid": "703",
+   "filename": "Script Acte 3 (Roumanie).pdf",
+   "old_rel": "public/articles/Script Acte 3 (Roumanie).pdf",
+   "mime": "application/pdf",
+   "size": 640175,
+   "new_rel": "public/articles/script-acte-3-roumanie.pdf"
+  },
+  {
+   "fid": "704",
+   "filename": "Script Acte 4 (Allemagne).pdf",
+   "old_rel": "public/articles/Script Acte 4 (Allemagne).pdf",
+   "mime": "application/pdf",
+   "size": 454900,
+   "new_rel": "public/articles/script-acte-4-allemagne.pdf"
+  },
+  {
+   "fid": "705",
+   "filename": "Script Acte 5 (France).pdf",
+   "old_rel": "public/articles/Script Acte 5 (France).pdf",
+   "mime": "application/pdf",
+   "size": 626420,
+   "new_rel": "public/articles/script-acte-5-france.pdf"
+  },
+  {
+   "fid": "706",
+   "filename": "Esedi manuel.jpg",
+   "old_rel": "public/inventions/screenshots/Esedi manuel.jpg",
+   "mime": "image/jpeg",
+   "size": 87891,
+   "new_rel": "public/inventions/screenshots/esedi-manuel.jpg"
+  },
+  {
+   "fid": "707",
+   "filename": "Techniques théâtrales pour enseigner l'espagnol.pdf",
+   "old_rel": "public/inventions/Techniques théâtrales pour enseigner l'espagnol.pdf",
+   "mime": "application/pdf",
+   "size": 4778440,
+   "new_rel": "public/inventions/techniques-theatrales-pour-enseigner-l-espagnol.pdf"
+  },
+  {
+   "fid": "708",
+   "filename": "Scripts Esedi.pdf",
+   "old_rel": "public/inventions/Scripts Esedi.pdf",
+   "mime": "application/pdf",
+   "size": 2210607,
+   "new_rel": "public/inventions/scripts-esedi.pdf"
+  },
+  {
+   "fid": "709",
+   "filename": "Aequus_europa.png",
+   "old_rel": "public/projets/logos/Aequus_europa.png",
+   "mime": "image/png",
+   "size": 30373,
+   "new_rel": "public/projets/logos/aequus-europa.png"
+  },
+  {
+   "fid": "710",
+   "filename": "declinaison_module_formation_ecoa.GIF",
+   "old_rel": "public/declinaison_module_formation_ecoa.GIF",
+   "mime": "image/gif",
+   "size": 21983,
+   "new_rel": "public/declinaison-module-formation-ecoa.gif"
+  },
+  {
+   "fid": "711",
+   "filename": "logo declicin.png",
+   "old_rel": "public/projets/logos/logo declicin.png",
+   "mime": "image/png",
+   "size": 19902,
+   "new_rel": "public/projets/logos/logo-declicin.png"
+  },
+  {
+   "fid": "712",
+   "filename": "Z2C_logo.png",
+   "old_rel": "public/projets/logos/Z2C_logo.png",
+   "mime": "image/png",
+   "size": 10822,
+   "new_rel": "public/projets/logos/z2c-logo.png"
+  },
+  {
+   "fid": "713",
+   "filename": "Logo-VIP.png",
+   "old_rel": "public/projets/logos/Logo-VIP.png",
+   "mime": "image/png",
+   "size": 70211,
+   "new_rel": "public/projets/logos/logo-vip.png"
+  },
+  {
+   "fid": "714",
+   "filename": "Logo.png",
+   "old_rel": "public/projets/logos/Logo.png",
+   "mime": "image/png",
+   "size": 23809,
+   "new_rel": "public/projets/logos/logo-714.png"
+  },
+  {
+   "fid": "715",
+   "filename": "Gérer le stress en formation.pdf",
+   "old_rel": "public/Gérer le stress en formation.pdf",
+   "mime": "application/pdf",
+   "size": 160524,
+   "new_rel": "public/gerer-le-stress-en-formation.pdf"
+  },
+  {
+   "fid": "716",
+   "filename": "diderot-d-alembert-cloutier-planche-III-lr.png",
+   "old_rel": "public/articles/logos/diderot-d-alembert-cloutier-planche-III-lr.png",
+   "mime": "image/png",
+   "size": 67974,
+   "new_rel": "public/articles/logos/diderot-d-alembert-cloutier-planche-iii-lr.png"
+  },
+  {
+   "fid": "717",
+   "filename": "SUTRA - Prévenir le risque de burn-out en formation.pdf",
+   "old_rel": "public/inventions/SUTRA - Prévenir le risque de burn-out en formation.pdf",
+   "mime": "application/pdf",
+   "size": 235804,
+   "new_rel": "public/inventions/sutra-prevenir-le-risque-de-burn-out-en-formation.pdf"
+  },
+  {
+   "fid": "718",
+   "filename": "Burnout.jpg",
+   "old_rel": "public/inventions/screenshots/Burnout.jpg",
+   "mime": "image/jpeg",
+   "size": 98738,
+   "new_rel": "public/inventions/screenshots/burnout.jpg"
+  },
+  {
+   "fid": "719",
+   "filename": "YES-ME rapport d'expérimentation Juillet 2013.pdf",
+   "old_rel": "public/articles/YES-ME rapport d'expérimentation Juillet 2013.pdf",
+   "mime": "application/pdf",
+   "size": 200346,
+   "new_rel": "public/articles/yes-me-rapport-d-experimentation-juillet-2013.pdf"
+  },
+  {
+   "fid": "720",
+   "filename": "YES-ME rapport d'expérimentation Septembre 2013.pdf",
+   "old_rel": "public/articles/YES-ME rapport d'expérimentation Septembre 2013.pdf",
+   "mime": "application/pdf",
+   "size": 361531,
+   "new_rel": "public/articles/yes-me-rapport-d-experimentation-septembre-2013.pdf"
+  },
+  {
+   "fid": "721",
+   "filename": "YES-ME rapport d'expérimentation Mai 2013 (En anglais).pdf",
+   "old_rel": "public/articles/YES-ME rapport d'expérimentation Mai 2013 (En anglais).pdf",
+   "mime": "application/pdf",
+   "size": 483448,
+   "new_rel": "public/articles/yes-me-rapport-d-experimentation-mai-2013-en-anglais.pdf"
+  },
+  {
+   "fid": "722",
+   "filename": "YES-ME rapport d'expérimentation Juin 2013 (En anglais).pdf",
+   "old_rel": "public/articles/YES-ME rapport d'expérimentation Juin 2013 (En anglais).pdf",
+   "mime": "application/pdf",
+   "size": 487044,
+   "new_rel": "public/articles/yes-me-rapport-d-experimentation-juin-2013-en-anglais.pdf"
+  },
+  {
+   "fid": "723",
+   "filename": "Catalogue de l'expérimentation YES-ME.pdf",
+   "old_rel": "public/Catalogue de l'expérimentation YES-ME.pdf",
+   "mime": "application/pdf",
+   "size": 335342,
+   "new_rel": "public/catalogue-de-l-experimentation-yes-me.pdf"
+  },
+  {
+   "fid": "724",
+   "filename": "YES-ME Protocol of experimentation.pdf",
+   "old_rel": "public/YES-ME Protocol of experimentation.pdf",
+   "mime": "application/pdf",
+   "size": 3946868,
+   "new_rel": "public/yes-me-protocol-of-experimentation.pdf"
+  },
+  {
+   "fid": "727",
+   "filename": "manifesto_noieilalvoro.jpg",
+   "old_rel": "public/actus/logos/manifesto_noieilalvoro_0.jpg",
+   "mime": "image/jpeg",
+   "size": 269224,
+   "new_rel": "public/actus/logos/manifesto-noieilalvoro-0.jpg"
+  },
+  {
+   "fid": "728",
+   "filename": "Invitation Noi e il lavoro.pdf",
+   "old_rel": "public/actus/Invitation Noi e il lavoro_0.pdf",
+   "mime": "application/pdf",
+   "size": 165567,
+   "new_rel": "public/actus/invitation-noi-e-il-lavoro-0.pdf"
+  },
+  {
+   "fid": "729",
+   "filename": "Libretto Sala Noi e il lavoro.pdf",
+   "old_rel": "public/Libretto Sala Noi e il lavoro.pdf",
+   "mime": "application/pdf",
+   "size": 1421009,
+   "new_rel": "public/libretto-sala-noi-e-il-lavoro.pdf"
+  },
+  {
+   "fid": "730",
+   "filename": "logo esofel.png",
+   "old_rel": "public/projets/logos/logo esofel.png",
+   "mime": "image/png",
+   "size": 19818,
+   "new_rel": "public/projets/logos/logo-esofel.png"
+  },
+  {
+   "fid": "731",
+   "filename": "YES-ME - Description des compétences transversales et personnelles nécessaires pour l'emploi.pdf",
+   "old_rel": "public/articles/YES-ME - Description des compétences transversales et personnelles nécessaires pour l'emploi.pdf",
+   "mime": "application/pdf",
+   "size": 379525,
+   "new_rel": "public/articles/yes-me-description-des-competences-transversales-et-personnelles-necessaires-pour-l-emploi.pdf"
+  },
+  {
+   "fid": "732",
+   "filename": "logo auvergne.png",
+   "old_rel": "public/actus/logos/logo auvergne.png",
+   "mime": "image/png",
+   "size": 62360,
+   "new_rel": "public/actus/logos/logo-auvergne.png"
+  },
+  {
+   "fid": "733",
+   "filename": "carte-barcamp-auvergne.jpg",
+   "old_rel": "public/actus/carte-barcamp-auvergne.jpg",
+   "mime": "image/jpeg",
+   "size": 127186,
+   "new_rel": "public/actus/carte-barcamp-auvergne.jpg"
+  },
+  {
+   "fid": "734",
+   "filename": "logo.png",
+   "old_rel": "public/projets/logos/logo.png",
+   "mime": "image/png",
+   "size": 38208,
+   "new_rel": "public/projets/logos/logo-734.png"
+  },
+  {
+   "fid": "736",
+   "filename": "L'innovation pédagogique en 10 points.jpg",
+   "old_rel": "public/articles/L'innovation pédagogique en 10 points.jpg",
+   "mime": "image/jpeg",
+   "size": 532232,
+   "new_rel": "public/articles/l-innovation-pedagogique-en-10-points.jpg"
+  },
+  {
+   "fid": "737",
+   "filename": "innovation pédagogique.jpg",
+   "old_rel": "public/articles/logos/innovation pédagogique.jpg",
+   "mime": "image/jpeg",
+   "size": 390287,
+   "new_rel": "public/articles/logos/innovation-pedagogique.jpg"
+  },
+  {
+   "fid": "739",
+   "filename": "logo article cri.jpg",
+   "old_rel": "public/actus/logos/logo article cri.jpg",
+   "mime": "image/jpeg",
+   "size": 189976,
+   "new_rel": "public/actus/logos/logo-article-cri.jpg"
+  },
+  {
+   "fid": "740",
+   "filename": "Logo JEM no-subtitle.png",
+   "old_rel": "public/projets/logos/Logo JEM no-subtitle.png",
+   "mime": "image/png",
+   "size": 40100,
+   "new_rel": "public/projets/logos/logo-jem-no-subtitle.png"
+  },
+  {
+   "fid": "741",
+   "filename": "BOOST_logo.png",
+   "old_rel": "public/projets/logos/BOOST_logo.png",
+   "mime": "image/png",
+   "size": 34722,
+   "new_rel": "public/projets/logos/boost-logo.png"
+  },
+  {
+   "fid": "742",
+   "filename": "Image Zoom2Choose.jpg",
+   "old_rel": "public/inventions/screenshots/Image Zoom2Choose.jpg",
+   "mime": "image/jpeg",
+   "size": 241334,
+   "new_rel": "public/inventions/screenshots/image-zoom2choose.jpg"
+  },
+  {
+   "fid": "743",
+   "filename": "Guide Zoom2choose.pdf",
+   "old_rel": "public/inventions/Guide Zoom2choose.pdf",
+   "mime": "application/pdf",
+   "size": 1318476,
+   "new_rel": "public/inventions/guide-zoom2choose.pdf"
+  },
+  {
+   "fid": "745",
+   "filename": "Session belearning - copie.png",
+   "old_rel": "public/Session belearning - copie.png",
+   "mime": "image/png",
+   "size": 1084954,
+   "new_rel": "public/session-belearning-copie-745.png"
+  },
+  {
+   "fid": "746",
+   "filename": "Session belearning copie.png",
+   "old_rel": "public/Session belearning copie.png",
+   "mime": "image/png",
+   "size": 295682,
+   "new_rel": "public/session-belearning-copie-746.png"
+  },
+  {
+   "fid": "747",
+   "filename": "Session Belearning0.png",
+   "old_rel": "public/articles/logos/Session Belearning0.png",
+   "mime": "image/png",
+   "size": 514389,
+   "new_rel": "public/articles/logos/session-belearning0.png"
+  },
+  {
+   "fid": "748",
+   "filename": "modemploi.png",
+   "old_rel": "public/inventions/screenshots/modemploi.png",
+   "mime": "image/png",
+   "size": 205462,
+   "new_rel": "public/inventions/screenshots/modemploi.png"
+  },
+  {
+   "fid": "750",
+   "filename": "guide-modemploi-fiche-decouverte-metier.pdf",
+   "old_rel": "public/inventions/guide-modemploi-fiche-decouverte-metier.pdf",
+   "mime": "application/pdf",
+   "size": 329643,
+   "new_rel": "public/inventions/guide-modemploi-fiche-decouverte-metier.pdf"
+  },
+  {
+   "fid": "751",
+   "filename": "guide-modemploi-fiche-vetement-homme.pdf",
+   "old_rel": "public/inventions/guide-modemploi-fiche-vetement-homme.pdf",
+   "mime": "application/pdf",
+   "size": 3136066,
+   "new_rel": "public/inventions/guide-modemploi-fiche-vetement-homme.pdf"
+  },
+  {
+   "fid": "752",
+   "filename": "guide-modemploi-fiche-vetement-femme.pdf",
+   "old_rel": "public/inventions/guide-modemploi-fiche-vetement-femme.pdf",
+   "mime": "application/pdf",
+   "size": 4128613,
+   "new_rel": "public/inventions/guide-modemploi-fiche-vetement-femme.pdf"
+  },
+  {
+   "fid": "753",
+   "filename": "guide-modemploi-fiche-positionnement.pdf",
+   "old_rel": "public/inventions/guide-modemploi-fiche-positionnement.pdf",
+   "mime": "application/pdf",
+   "size": 332788,
+   "new_rel": "public/inventions/guide-modemploi-fiche-positionnement.pdf"
+  },
+  {
+   "fid": "754",
+   "filename": "guide-modemploi-ressources.pdf",
+   "old_rel": "public/inventions/guide-modemploi-ressources.pdf",
+   "mime": "application/pdf",
+   "size": 62780,
+   "new_rel": "public/inventions/guide-modemploi-ressources.pdf"
+  },
+  {
+   "fid": "755",
+   "filename": "Mod'emploi, pré-découverte des métiers.pdf",
+   "old_rel": "public/inventions/Mod'emploi, pré-découverte des métiers.pdf",
+   "mime": "application/pdf",
+   "size": 1674424,
+   "new_rel": "public/inventions/mod-emploi-pre-decouverte-des-metiers.pdf"
+  },
+  {
+   "fid": "756",
+   "filename": "iportfolio.fr_.PNG",
+   "old_rel": "public/inventions/screenshots/iportfolio.fr_.PNG",
+   "mime": "image/png",
+   "size": 272643,
+   "new_rel": "public/inventions/screenshots/iportfolio-fr.png"
+  },
+  {
+   "fid": "757",
+   "filename": "zoom2choose.PNG",
+   "old_rel": "public/inventions/zoom2choose.PNG",
+   "mime": "image/png",
+   "size": 441241,
+   "new_rel": "public/inventions/zoom2choose.png"
+  },
+  {
+   "fid": "758",
+   "filename": "Aequus - Opportunités de développement TPE-PME (Lobbying).pdf",
+   "old_rel": "aequus/Aequus - Opportunités de développement TPE-PME (Lobbying).pdf",
+   "mime": "application/pdf",
+   "size": 218925,
+   "new_rel": "aequus/aequus-opportunites-de-developpement-tpe-pme-lobbying.pdf"
+  },
+  {
+   "fid": "759",
+   "filename": "Aequus - Opportunités de développement TPE-PME (Lobbying).pdf",
+   "old_rel": "aequus/Aequus - Opportunités de développement TPE-PME (Lobbying)_0.pdf",
+   "mime": "application/pdf",
+   "size": 218925,
+   "new_rel": "aequus/aequus-opportunites-de-developpement-tpe-pme-lobbying-0.pdf"
+  },
+  {
+   "fid": "760",
+   "filename": "Utilisation des médias sociaux pour le marketing.pdf",
+   "old_rel": "aequus/Utilisation des médias sociaux pour le marketing.pdf",
+   "mime": "application/pdf",
+   "size": 198941,
+   "new_rel": "aequus/utilisation-des-medias-sociaux-pour-le-marketing.pdf"
+  },
+  {
+   "fid": "761",
+   "filename": "Plaquette Aequus.pdf",
+   "old_rel": "public/projets/Plaquette Aequus.pdf",
+   "mime": "application/pdf",
+   "size": 282892,
+   "new_rel": "public/projets/plaquette-aequus.pdf"
+  },
+  {
+   "fid": "762",
+   "filename": "Image aequus article 1.png",
+   "old_rel": "public/actus/logos/Image aequus article 1.png",
+   "mime": "image/png",
+   "size": 767917,
+   "new_rel": "public/actus/logos/image-aequus-article-1.png"
+  },
+  {
+   "fid": "763",
+   "filename": "Image Article 3.png",
+   "old_rel": "public/actus/logos/Image Article 3.png",
+   "mime": "image/png",
+   "size": 98605,
+   "new_rel": "public/actus/logos/image-article-3.png"
+  },
+  {
+   "fid": "764",
+   "filename": "Image article 2.png",
+   "old_rel": "public/actus/logos/Image article 2.png",
+   "mime": "image/png",
+   "size": 92924,
+   "new_rel": "public/actus/logos/image-article-2.png"
+  },
+  {
+   "fid": "765",
+   "filename": "image article 4.png",
+   "old_rel": "public/actus/logos/image article 4.png",
+   "mime": "image/png",
+   "size": 121876,
+   "new_rel": "public/actus/logos/image-article-4.png"
+  },
+  {
+   "fid": "766",
+   "filename": "Identifier les acteurs.pdf",
+   "old_rel": "aequus/Identifier les acteurs.pdf",
+   "mime": "application/pdf",
+   "size": 49048,
+   "new_rel": "aequus/identifier-les-acteurs.pdf"
+  },
+  {
+   "fid": "767",
+   "filename": "Promouvoir le projet.pdf",
+   "old_rel": "aequus/Promouvoir le projet.pdf",
+   "mime": "application/pdf",
+   "size": 43521,
+   "new_rel": "aequus/promouvoir-le-projet.pdf"
+  },
+  {
+   "fid": "768",
+   "filename": "Délimiter le projet.pdf",
+   "old_rel": "aequus/Délimiter le projet.pdf",
+   "mime": "application/pdf",
+   "size": 64112,
+   "new_rel": "aequus/delimiter-le-projet.pdf"
+  },
+  {
+   "fid": "769",
+   "filename": "Audit des pratiques.pdf",
+   "old_rel": "aequus/Audit des pratiques.pdf",
+   "mime": "application/pdf",
+   "size": 64506,
+   "new_rel": "aequus/audit-des-pratiques.pdf"
+  },
+  {
+   "fid": "770",
+   "filename": "Rassembler autour du projet.pdf",
+   "old_rel": "aequus/Rassembler autour du projet.pdf",
+   "mime": "application/pdf",
+   "size": 53282,
+   "new_rel": "aequus/rassembler-autour-du-projet.pdf"
+  },
+  {
+   "fid": "771",
+   "filename": "Communiquer et mettre en place une équipe.pdf",
+   "old_rel": "aequus/Communiquer et mettre en place une équipe.pdf",
+   "mime": "application/pdf",
+   "size": 50433,
+   "new_rel": "aequus/communiquer-et-mettre-en-place-une-equipe.pdf"
+  },
+  {
+   "fid": "772",
+   "filename": "Best_Practice_Guide Marketing on Facebook.pdf",
+   "old_rel": "aequus/Best_Practice_Guide Marketing on Facebook.pdf",
+   "mime": "application/pdf",
+   "size": 3604306,
+   "new_rel": "aequus/best-practice-guide-marketing-on-facebook.pdf"
+  },
+  {
+   "fid": "773",
+   "filename": "Plan stratégique des médias sociaux.jpg",
+   "old_rel": "public/Plan stratégique des médias sociaux.jpg",
+   "mime": "image/jpeg",
+   "size": 149826,
+   "new_rel": "public/plan-strategique-des-medias-sociaux.jpg"
+  },
+  {
+   "fid": "774",
+   "filename": "Building your business with Facebook media kit.pdf",
+   "old_rel": "aequus/Building your business with Facebook media kit.pdf",
+   "mime": "application/pdf",
+   "size": 2070687,
+   "new_rel": "aequus/building-your-business-with-facebook-media-kit.pdf"
+  },
+  {
+   "fid": "775",
+   "filename": "le-guide-du-tuteur.png",
+   "old_rel": "public/inventions/screenshots/le-guide-du-tuteur.png",
+   "mime": "image/png",
+   "size": 107098,
+   "new_rel": "public/inventions/screenshots/le-guide-du-tuteur.png"
+  },
+  {
+   "fid": "777",
+   "filename": "Lettre JobCLub+ n°1 (FR).pdf",
+   "old_rel": "public/projets/Lettre JobCLub+ n°1 (FR).pdf",
+   "mime": "application/pdf",
+   "size": 570397,
+   "new_rel": "public/projets/lettre-jobclub-n1-fr.pdf"
+  },
+  {
+   "fid": "778",
+   "filename": "VIP_logo_final.png",
+   "old_rel": "public/projets/logos/VIP_logo_final.png",
+   "mime": "image/png",
+   "size": 63959,
+   "new_rel": "public/projets/logos/vip-logo-final.png"
+  },
+  {
+   "fid": "779",
+   "filename": "YES-ME - Description des compétences transversales et personnelles nécessaires pour l'emploi  Web.pdf",
+   "old_rel": "public/projets/YES-ME - Description des compétences transversales et personnelles nécessaires pour l'emploi  Web.pdf",
+   "mime": "application/pdf",
+   "size": 376852,
+   "new_rel": "public/projets/yes-me-description-des-competences-transversales-et-personnelles-necessaires-pour-l-emploi-web.pdf"
+  },
+  {
+   "fid": "780",
+   "filename": "YES-ME Protocole d'expérimentation avec annexes en Anglais.pdf",
+   "old_rel": "public/projets/YES-ME Protocole d'expérimentation avec annexes en Anglais.pdf",
+   "mime": "application/pdf",
+   "size": 5934172,
+   "new_rel": "public/projets/yes-me-protocole-d-experimentation-avec-annexes-en-anglais.pdf"
+  },
+  {
+   "fid": "781",
+   "filename": "Catalogue de l'expérimentation YES-ME.pdf",
+   "old_rel": "public/projets/Catalogue de l'expérimentation YES-ME.pdf",
+   "mime": "application/pdf",
+   "size": 225685,
+   "new_rel": "public/projets/catalogue-de-l-experimentation-yes-me.pdf"
+  },
+  {
+   "fid": "782",
+   "filename": "YES-ME Bonnes pratiques pour le développement des compétences transversales.pdf",
+   "old_rel": "public/projets/YES-ME Bonnes pratiques pour le développement des compétences transversales.pdf",
+   "mime": "application/pdf",
+   "size": 333321,
+   "new_rel": "public/projets/yes-me-bonnes-pratiques-pour-le-developpement-des-competences-transversales.pdf"
+  },
+  {
+   "fid": "783",
+   "filename": "YES-ME Guidelines - Final manual of project.pdf",
+   "old_rel": "public/projets/YES-ME Guidelines - Final manual of project.pdf",
+   "mime": "application/pdf",
+   "size": 1963215,
+   "new_rel": "public/projets/yes-me-guidelines-final-manual-of-project.pdf"
+  },
+  {
+   "fid": "784",
+   "filename": "JC+_LOGO.jpg",
+   "old_rel": "public/projets/logos/JC+_LOGO.jpg",
+   "mime": "image/jpeg",
+   "size": 6408,
+   "new_rel": "public/projets/logos/jc-logo.jpg"
+  },
+  {
+   "fid": "785",
+   "filename": "Guide pedagogique-Annexe 2-photos pleine page.pdf",
+   "old_rel": "public/inventions/Guide pedagogique-Annexe 2-photos pleine page.pdf",
+   "mime": "application/pdf",
+   "size": 17374992,
+   "new_rel": "public/inventions/guide-pedagogique-annexe-2-photos-pleine-page.pdf"
+  },
+  {
+   "fid": "786",
+   "filename": "VIP Activity - A day at San Lorenzo beach.pdf",
+   "old_rel": "public/VIP Activity - A day at San Lorenzo beach.pdf",
+   "mime": "application/pdf",
+   "size": 1026076,
+   "new_rel": "public/vip-activity-a-day-at-san-lorenzo-beach.pdf"
+  },
+  {
+   "fid": "787",
+   "filename": "VIP Activity - A sunday afternoon in Europe.pdf",
+   "old_rel": "public/VIP Activity - A sunday afternoon in Europe.pdf",
+   "mime": "application/pdf",
+   "size": 795107,
+   "new_rel": "public/vip-activity-a-sunday-afternoon-in-europe.pdf"
+  },
+  {
+   "fid": "788",
+   "filename": "VIP Activity - Describing a photo n°1.pdf",
+   "old_rel": "public/VIP Activity - Describing a photo n°1.pdf",
+   "mime": "application/pdf",
+   "size": 373948,
+   "new_rel": "public/vip-activity-describing-a-photo-n1.pdf"
+  },
+  {
+   "fid": "789",
+   "filename": "VIP Activity - Describing a photo n°2.pdf",
+   "old_rel": "public/VIP Activity - Describing a photo n°2.pdf",
+   "mime": "application/pdf",
+   "size": 1096362,
+   "new_rel": "public/vip-activity-describing-a-photo-n2.pdf"
+  },
+  {
+   "fid": "790",
+   "filename": "VIP Activity - Food.pdf",
+   "old_rel": "public/VIP Activity - Food.pdf",
+   "mime": "application/pdf",
+   "size": 170007,
+   "new_rel": "public/vip-activity-food.pdf"
+  },
+  {
+   "fid": "791",
+   "filename": "VIP activity - Colour Hunting.pdf",
+   "old_rel": "public/VIP activity - Colour Hunting.pdf",
+   "mime": "application/pdf",
+   "size": 1508262,
+   "new_rel": "public/vip-activity-colour-hunting.pdf"
+  },
+  {
+   "fid": "792",
+   "filename": "VIP activity - La photo mystérieuse.pdf",
+   "old_rel": "public/VIP activity - La photo mystérieuse.pdf",
+   "mime": "application/pdf",
+   "size": 708265,
+   "new_rel": "public/vip-activity-la-photo-mysterieuse.pdf"
+  },
+  {
+   "fid": "793",
+   "filename": "VIP activity - Show and tell.pdf",
+   "old_rel": "public/VIP activity - Show and tell.pdf",
+   "mime": "application/pdf",
+   "size": 364187,
+   "new_rel": "public/vip-activity-show-and-tell.pdf"
+  },
+  {
+   "fid": "794",
+   "filename": "VIP activity - What's the story.pdf",
+   "old_rel": "public/VIP activity - What's the story.pdf",
+   "mime": "application/pdf",
+   "size": 1256288,
+   "new_rel": "public/vip-activity-what-s-the-story.pdf"
+  },
+  {
+   "fid": "795",
+   "filename": "VIP activité - Cherchez les détails.pdf",
+   "old_rel": "public/VIP activité - Cherchez les détails.pdf",
+   "mime": "application/pdf",
+   "size": 717308,
+   "new_rel": "public/vip-activite-cherchez-les-details.pdf"
+  },
+  {
+   "fid": "796",
+   "filename": "VIP activité - Chez moi, c'est chez toi.pdf",
+   "old_rel": "public/VIP activité - Chez moi, c'est chez toi.pdf",
+   "mime": "application/pdf",
+   "size": 359638,
+   "new_rel": "public/vip-activite-chez-moi-c-est-chez-toi.pdf"
+  },
+  {
+   "fid": "797",
+   "filename": "VIP activity - On the beach.pdf",
+   "old_rel": "public/VIP activity - On the beach.pdf",
+   "mime": "application/pdf",
+   "size": 1128338,
+   "new_rel": "public/vip-activity-on-the-beach.pdf"
+  },
+  {
+   "fid": "798",
+   "filename": "VIP activity - Creating a picture cube.pdf",
+   "old_rel": "public/VIP activity - Creating a picture cube.pdf",
+   "mime": "application/pdf",
+   "size": 383702,
+   "new_rel": "public/vip-activity-creating-a-picture-cube.pdf"
+  },
+  {
+   "fid": "799",
+   "filename": "VIP activity - Colours in everyday life.pdf",
+   "old_rel": "public/VIP activity - Colours in everyday life.pdf",
+   "mime": "application/pdf",
+   "size": 1242198,
+   "new_rel": "public/vip-activity-colours-in-everyday-life.pdf"
+  },
+  {
+   "fid": "800",
+   "filename": "10 pictures by French learners.pdf",
+   "old_rel": "public/10 pictures by French learners.pdf",
+   "mime": "application/pdf",
+   "size": 624248,
+   "new_rel": "public/10-pictures-by-french-learners.pdf"
+  },
+  {
+   "fid": "801",
+   "filename": "10 pictures-Germany.pdf",
+   "old_rel": "public/10 pictures-Germany.pdf",
+   "mime": "application/pdf",
+   "size": 1099242,
+   "new_rel": "public/10-pictures-germany.pdf"
+  },
+  {
+   "fid": "802",
+   "filename": "10 pictures-Latvia.pdf",
+   "old_rel": "public/10 pictures-Latvia.pdf",
+   "mime": "application/pdf",
+   "size": 1395410,
+   "new_rel": "public/10-pictures-latvia.pdf"
+  },
+  {
+   "fid": "803",
+   "filename": "10 pictures-Spain.pdf",
+   "old_rel": "public/10 pictures-Spain.pdf",
+   "mime": "application/pdf",
+   "size": 1605191,
+   "new_rel": "public/10-pictures-spain.pdf"
+  },
+  {
+   "fid": "804",
+   "filename": "JEM Newsletter 1.pdf",
+   "old_rel": "public/projets/JEM Newsletter 1.pdf",
+   "mime": "application/pdf",
+   "size": 322610,
+   "new_rel": "public/projets/jem-newsletter-1.pdf"
+  },
+  {
+   "fid": "805",
+   "filename": "Fiche présentation Greta formation iSimply.pdf",
+   "old_rel": "public/Fiche présentation Greta formation iSimply.pdf",
+   "mime": "application/pdf",
+   "size": 231602,
+   "new_rel": "public/fiche-presentation-greta-formation-isimply.pdf"
+  },
+  {
+   "fid": "806",
+   "filename": "Programme Journée Insertion des migrants 03-06-14.pdf",
+   "old_rel": "public/actus/Programme Journée Insertion des migrants 03-06-14.pdf",
+   "mime": "application/pdf",
+   "size": 147706,
+   "new_rel": "public/actus/programme-journee-insertion-des-migrants-03-06-14.pdf"
+  },
+  {
+   "fid": "807",
+   "filename": "JEM Newsletter 2.pdf",
+   "old_rel": "public/projets/JEM Newsletter 2.pdf",
+   "mime": "application/pdf",
+   "size": 267019,
+   "new_rel": "public/projets/jem-newsletter-2.pdf"
+  },
+  {
+   "fid": "808",
+   "filename": "BeLearning2.png",
+   "old_rel": "public/inventions/screenshots/BeLearning2.png",
+   "mime": "image/png",
+   "size": 59572,
+   "new_rel": "public/inventions/screenshots/belearning2.png"
+  },
+  {
+   "fid": "810",
+   "filename": "Méthode BeLearning.pdf",
+   "old_rel": "public/inventions/Méthode BeLearning.pdf",
+   "mime": "application/pdf",
+   "size": 3013239,
+   "new_rel": "public/inventions/methode-belearning.pdf"
+  },
+  {
+   "fid": "811",
+   "filename": "10x10cm_PPSupport.png",
+   "old_rel": "public/projets/logos/10x10cm_PPSupport.png",
+   "mime": "image/png",
+   "size": 27703,
+   "new_rel": "public/projets/logos/10x10cm-ppsupport.png"
+  },
+  {
+   "fid": "812",
+   "filename": "Seminar.png",
+   "old_rel": "public/actus/logos/Seminar.png",
+   "mime": "image/png",
+   "size": 96605,
+   "new_rel": "public/actus/logos/seminar.png"
+  },
+  {
+   "fid": "813",
+   "filename": "lettre_job_club_ndeg2_fr.pdf",
+   "old_rel": "public/projets/lettre_job_club_ndeg2_fr.pdf",
+   "mime": "application/pdf",
+   "size": 141872,
+   "new_rel": "public/projets/lettre-job-club-ndeg2-fr.pdf"
+  },
+  {
+   "fid": "816",
+   "filename": "parlemploi-big_-_copie.jpg",
+   "old_rel": "public/projets/logos/parlemploi-big_-_copie.jpg",
+   "mime": "image/jpeg",
+   "size": 6584,
+   "new_rel": "public/projets/logos/parlemploi-big-copie.jpg"
+  },
+  {
+   "fid": "818",
+   "filename": "capture_decran_2015-08-21_a_13.02.40.jpg",
+   "old_rel": "public/inventions/screenshots/capture_decran_2015-08-21_a_13.02.40.jpg",
+   "mime": "image/jpeg",
+   "size": 279190,
+   "new_rel": "public/inventions/screenshots/capture-decran-2015-08-21-a-13-02-40.jpg"
+  },
+  {
+   "fid": "819",
+   "filename": "annonce_boost.jpg",
+   "old_rel": "public/actus/logos/annonce_boost.jpg",
+   "mime": "image/jpeg",
+   "size": 386991,
+   "new_rel": "public/actus/logos/annonce-boost.jpg"
+  },
+  {
+   "fid": "820",
+   "filename": "guide_de_lutilisateur_boost.pdf",
+   "old_rel": "public/guide_de_lutilisateur_boost.pdf",
+   "mime": "application/pdf",
+   "size": 938152,
+   "new_rel": "public/guide-de-lutilisateur-boost.pdf"
+  },
+  {
+   "fid": "821",
+   "filename": "questions_my_world.pdf",
+   "old_rel": "public/questions_my_world.pdf",
+   "mime": "application/pdf",
+   "size": 65238,
+   "new_rel": "public/questions-my-world.pdf"
+  },
+  {
+   "fid": "822",
+   "filename": "activite_my_world_realise_par_le_groupe_dolching.pdf",
+   "old_rel": "public/activite_my_world_realise_par_le_groupe_dolching.pdf",
+   "mime": "application/pdf",
+   "size": 3965197,
+   "new_rel": "public/activite-my-world-realise-par-le-groupe-dolching.pdf"
+  },
+  {
+   "fid": "823",
+   "filename": "activites_et_jeux_avec_des_visages_ronds.pdf",
+   "old_rel": "public/activites_et_jeux_avec_des_visages_ronds.pdf",
+   "mime": "application/pdf",
+   "size": 4722298,
+   "new_rel": "public/activites-et-jeux-avec-des-visages-ronds.pdf"
+  },
+  {
+   "fid": "824",
+   "filename": "visages_ronds_-_tableau.pdf",
+   "old_rel": "public/visages_ronds_-_tableau.pdf",
+   "mime": "application/pdf",
+   "size": 153081,
+   "new_rel": "public/visages-ronds-tableau.pdf"
+  },
+  {
+   "fid": "825",
+   "filename": "fiche_dactivite_expressions_du_visage.pdf",
+   "old_rel": "public/fiche_dactivite_expressions_du_visage.pdf",
+   "mime": "application/pdf",
+   "size": 440174,
+   "new_rel": "public/fiche-dactivite-expressions-du-visage.pdf"
+  },
+  {
+   "fid": "826",
+   "filename": "feuilles_des_expressions.pdf",
+   "old_rel": "public/feuilles_des_expressions.pdf",
+   "mime": "application/pdf",
+   "size": 153081,
+   "new_rel": "public/feuilles-des-expressions.pdf"
+  },
+  {
+   "fid": "827",
+   "filename": "seasons.pdf",
+   "old_rel": "public/seasons.pdf",
+   "mime": "application/pdf",
+   "size": 128315,
+   "new_rel": "public/seasons.pdf"
+  },
+  {
+   "fid": "828",
+   "filename": "les_saisons.pdf",
+   "old_rel": "public/les_saisons.pdf",
+   "mime": "application/pdf",
+   "size": 153422,
+   "new_rel": "public/les-saisons.pdf"
+  },
+  {
+   "fid": "829",
+   "filename": "activite_vip_-_les_saisons.pdf",
+   "old_rel": "public/activite_vip_-_les_saisons.pdf",
+   "mime": "application/pdf",
+   "size": 153422,
+   "new_rel": "public/activite-vip-les-saisons.pdf"
+  },
+  {
+   "fid": "830",
+   "filename": "vip_activity_-_seasons.pdf",
+   "old_rel": "public/vip_activity_-_seasons.pdf",
+   "mime": "application/pdf",
+   "size": 128315,
+   "new_rel": "public/vip-activity-seasons.pdf"
+  },
+  {
+   "fid": "831",
+   "filename": "vip_fiche_dactivite_fruits_et_legumes.pdf",
+   "old_rel": "public/vip_fiche_dactivite_fruits_et_legumes.pdf",
+   "mime": "application/pdf",
+   "size": 660657,
+   "new_rel": "public/vip-fiche-dactivite-fruits-et-legumes.pdf"
+  },
+  {
+   "fid": "832",
+   "filename": "vip_-_images_de_fruits_et_legumes.pdf",
+   "old_rel": "public/vip_-_images_de_fruits_et_legumes.pdf",
+   "mime": "application/pdf",
+   "size": 761564,
+   "new_rel": "public/vip-images-de-fruits-et-legumes.pdf"
+  },
+  {
+   "fid": "833",
+   "filename": "vip_-_dominos_fruits_et_legumes.pdf",
+   "old_rel": "public/vip_-_dominos_fruits_et_legumes.pdf",
+   "mime": "application/pdf",
+   "size": 282460,
+   "new_rel": "public/vip-dominos-fruits-et-legumes.pdf"
+  },
+  {
+   "fid": "834",
+   "filename": "vip_fruits_and_vegetables_dominos.pdf",
+   "old_rel": "public/vip_fruits_and_vegetables_dominos.pdf",
+   "mime": "application/pdf",
+   "size": 283870,
+   "new_rel": "public/vip-fruits-and-vegetables-dominos.pdf"
+  },
+  {
+   "fid": "835",
+   "filename": "vip_-_activite_fruits_et_legumes_solution.pdf",
+   "old_rel": "public/vip_-_activite_fruits_et_legumes_solution.pdf",
+   "mime": "application/pdf",
+   "size": 573924,
+   "new_rel": "public/vip-activite-fruits-et-legumes-solution.pdf"
+  },
+  {
+   "fid": "836",
+   "filename": "vip_-_presentation_support_going_shopping.pdf",
+   "old_rel": "public/vip_-_presentation_support_going_shopping.pdf",
+   "mime": "application/pdf",
+   "size": 833066,
+   "new_rel": "public/vip-presentation-support-going-shopping.pdf"
+  },
+  {
+   "fid": "837",
+   "filename": "vip_support_de_discussion_la_maison.pdf",
+   "old_rel": "public/vip_support_de_discussion_la_maison.pdf",
+   "mime": "application/pdf",
+   "size": 671601,
+   "new_rel": "public/vip-support-de-discussion-la-maison.pdf"
+  },
+  {
+   "fid": "838",
+   "filename": "vip_activite_house_and_garden.pdf",
+   "old_rel": "public/vip_activite_house_and_garden.pdf",
+   "mime": "application/pdf",
+   "size": 108420,
+   "new_rel": "public/vip-activite-house-and-garden.pdf"
+  },
+  {
+   "fid": "839",
+   "filename": "vip_support_dactivite_hands.pdf",
+   "old_rel": "public/vip_support_dactivite_hands.pdf",
+   "mime": "application/pdf",
+   "size": 938680,
+   "new_rel": "public/vip-support-dactivite-hands.pdf"
+  },
+  {
+   "fid": "840",
+   "filename": "vip_support_dactivite_las_manos.pdf",
+   "old_rel": "public/vip_support_dactivite_las_manos.pdf",
+   "mime": "application/pdf",
+   "size": 962358,
+   "new_rel": "public/vip-support-dactivite-las-manos.pdf"
+  },
+  {
+   "fid": "841",
+   "filename": "vip_support_dactivite_first_impressions.pdf",
+   "old_rel": "public/vip_support_dactivite_first_impressions.pdf",
+   "mime": "application/pdf",
+   "size": 257649,
+   "new_rel": "public/vip-support-dactivite-first-impressions.pdf"
+  },
+  {
+   "fid": "842",
+   "filename": "vip_fiche_dactivite_imagine.pdf",
+   "old_rel": "public/vip_fiche_dactivite_imagine.pdf",
+   "mime": "application/pdf",
+   "size": 80327,
+   "new_rel": "public/vip-fiche-dactivite-imagine.pdf"
+  },
+  {
+   "fid": "843",
+   "filename": "vip_support_dactivite_imagine_en.pdf",
+   "old_rel": "public/vip_support_dactivite_imagine_en.pdf",
+   "mime": "application/pdf",
+   "size": 1743457,
+   "new_rel": "public/vip-support-dactivite-imagine-en.pdf"
+  },
+  {
+   "fid": "844",
+   "filename": "vip_support_dactivite_imagine_fr.pdf",
+   "old_rel": "public/vip_support_dactivite_imagine_fr.pdf",
+   "mime": "application/pdf",
+   "size": 1731015,
+   "new_rel": "public/vip-support-dactivite-imagine-fr.pdf"
+  },
+  {
+   "fid": "845",
+   "filename": "vip_fiche_dactivite_lieux_et_monuments.pdf",
+   "old_rel": "public/vip_fiche_dactivite_lieux_et_monuments.pdf",
+   "mime": "application/pdf",
+   "size": 921053,
+   "new_rel": "public/vip-fiche-dactivite-lieux-et-monuments.pdf"
+  },
+  {
+   "fid": "846",
+   "filename": "vip_solutions_lieux_et_monuments.pdf",
+   "old_rel": "public/vip_solutions_lieux_et_monuments.pdf",
+   "mime": "application/pdf",
+   "size": 615420,
+   "new_rel": "public/vip-solutions-lieux-et-monuments.pdf"
+  },
+  {
+   "fid": "847",
+   "filename": "vip_mots_croises_villes_et_pays_deurope.pdf",
+   "old_rel": "public/vip_mots_croises_villes_et_pays_deurope.pdf",
+   "mime": "application/pdf",
+   "size": 1677226,
+   "new_rel": "public/vip-mots-croises-villes-et-pays-deurope.pdf"
+  },
+  {
+   "fid": "848",
+   "filename": "vip_support_dactivite_market_vs_department_store.pdf",
+   "old_rel": "public/vip_support_dactivite_market_vs_department_store.pdf",
+   "mime": "application/pdf",
+   "size": 1912419,
+   "new_rel": "public/vip-support-dactivite-market-vs-department-store.pdf"
+  },
+  {
+   "fid": "849",
+   "filename": "vip_support_dactivite_market_vs_supermarket.pdf",
+   "old_rel": "public/vip_support_dactivite_market_vs_supermarket.pdf",
+   "mime": "application/pdf",
+   "size": 2801005,
+   "new_rel": "public/vip-support-dactivite-market-vs-supermarket.pdf"
+  },
+  {
+   "fid": "850",
+   "filename": "vip_fiche_dactivite_places.pdf",
+   "old_rel": "public/vip_fiche_dactivite_places.pdf",
+   "mime": "application/pdf",
+   "size": 1225073,
+   "new_rel": "public/vip-fiche-dactivite-places.pdf"
+  },
+  {
+   "fid": "851",
+   "filename": "vip_fiche_de_solutions_places.pdf",
+   "old_rel": "public/vip_fiche_de_solutions_places.pdf",
+   "mime": "application/pdf",
+   "size": 880887,
+   "new_rel": "public/vip-fiche-de-solutions-places.pdf"
+  },
+  {
+   "fid": "852",
+   "filename": "vip_crosswordeuropean_places_and_countries.pdf",
+   "old_rel": "public/vip_crosswordeuropean_places_and_countries.pdf",
+   "mime": "application/pdf",
+   "size": 203515,
+   "new_rel": "public/vip-crosswordeuropean-places-and-countries.pdf"
+  },
+  {
+   "fid": "853",
+   "filename": "vip_support_dactivite_basic_questions_and_answers.pdf",
+   "old_rel": "public/vip_support_dactivite_basic_questions_and_answers.pdf",
+   "mime": "application/pdf",
+   "size": 258024,
+   "new_rel": "public/vip-support-dactivite-basic-questions-and-answers.pdf"
+  },
+  {
+   "fid": "854",
+   "filename": "jem_newsletter_3.pdf",
+   "old_rel": "public/projets/jem_newsletter_3.pdf",
+   "mime": "application/pdf",
+   "size": 832366,
+   "new_rel": "public/projets/jem-newsletter-3.pdf"
+  },
+  {
+   "fid": "855",
+   "filename": "jem_newsletter_4.pdf",
+   "old_rel": "public/projets/jem_newsletter_4.pdf",
+   "mime": "application/pdf",
+   "size": 606146,
+   "new_rel": "public/projets/jem-newsletter-4.pdf"
+  },
+  {
+   "fid": "856",
+   "filename": "p1000189.jpg",
+   "old_rel": "public/actus/logos/p1000189.jpg",
+   "mime": "image/jpeg",
+   "size": 29471,
+   "new_rel": "public/actus/logos/p1000189.jpg"
+  },
+  {
+   "fid": "857",
+   "filename": "vip_fiche_dactivite_un_marche.pdf",
+   "old_rel": "public/vip_fiche_dactivite_un_marche.pdf",
+   "mime": "application/pdf",
+   "size": 1160997,
+   "new_rel": "public/vip-fiche-dactivite-un-marche.pdf"
+  },
+  {
+   "fid": "858",
+   "filename": "vip_photos_un_marche_dominical_a_olching.pdf",
+   "old_rel": "public/vip_photos_un_marche_dominical_a_olching.pdf",
+   "mime": "application/pdf",
+   "size": 1079323,
+   "new_rel": "public/vip-photos-un-marche-dominical-a-olching.pdf"
+  },
+  {
+   "fid": "859",
+   "filename": "vip_fiche_dactivite_visual_and_musical_inspiration.pdf",
+   "old_rel": "public/vip_fiche_dactivite_visual_and_musical_inspiration.pdf",
+   "mime": "application/pdf",
+   "size": 204019,
+   "new_rel": "public/vip-fiche-dactivite-visual-and-musical-inspiration.pdf"
+  },
+  {
+   "fid": "860",
+   "filename": "vip_fiche_dactivite_stories_behind_a_picture.pdf",
+   "old_rel": "public/vip_fiche_dactivite_stories_behind_a_picture.pdf",
+   "mime": "application/pdf",
+   "size": 97421,
+   "new_rel": "public/vip-fiche-dactivite-stories-behind-a-picture.pdf"
+  },
+  {
+   "fid": "861",
+   "filename": "vip_presentation_support_stories_behind_a_picture.pdf",
+   "old_rel": "public/vip_presentation_support_stories_behind_a_picture.pdf",
+   "mime": "application/pdf",
+   "size": 1685698,
+   "new_rel": "public/vip-presentation-support-stories-behind-a-picture.pdf"
+  },
+  {
+   "fid": "862",
+   "filename": "vip_support_dactivite_the_message_of_signs.pdf",
+   "old_rel": "public/vip_support_dactivite_the_message_of_signs.pdf",
+   "mime": "application/pdf",
+   "size": 1414839,
+   "new_rel": "public/vip-support-dactivite-the-message-of-signs.pdf"
+  },
+  {
+   "fid": "863",
+   "filename": "vip_fiche_dactivite_cherchez_les_details.pdf",
+   "old_rel": "public/vip_fiche_dactivite_cherchez_les_details.pdf",
+   "mime": "application/pdf",
+   "size": 441165,
+   "new_rel": "public/vip-fiche-dactivite-cherchez-les-details.pdf"
+  },
+  {
+   "fid": "864",
+   "filename": "vip_fiche_dactivite_track_the_details.pdf",
+   "old_rel": "public/vip_fiche_dactivite_track_the_details.pdf",
+   "mime": "application/pdf",
+   "size": 574579,
+   "new_rel": "public/vip-fiche-dactivite-track-the-details.pdf"
+  },
+  {
+   "fid": "865",
+   "filename": "vip_fiche_dactivite_whats_the_story.pdf",
+   "old_rel": "public/vip_fiche_dactivite_whats_the_story.pdf",
+   "mime": "application/pdf",
+   "size": 61529,
+   "new_rel": "public/vip-fiche-dactivite-whats-the-story.pdf"
+  },
+  {
+   "fid": "866",
+   "filename": "vip_fiche_dactivite_what_is_beauty.pdf",
+   "old_rel": "public/vip_fiche_dactivite_what_is_beauty.pdf",
+   "mime": "application/pdf",
+   "size": 76693,
+   "new_rel": "public/vip-fiche-dactivite-what-is-beauty.pdf"
+  },
+  {
+   "fid": "867",
+   "filename": "vip_support_dactivite_public_market_places.pdf",
+   "old_rel": "public/vip_support_dactivite_public_market_places.pdf",
+   "mime": "application/pdf",
+   "size": 1241378,
+   "new_rel": "public/vip-support-dactivite-public-market-places.pdf"
+  },
+  {
+   "fid": "868",
+   "filename": "vip_fiche_dactivite_creating_a_picture_cube.pdf",
+   "old_rel": "public/vip_fiche_dactivite_creating_a_picture_cube.pdf",
+   "mime": "application/pdf",
+   "size": 130886,
+   "new_rel": "public/vip-fiche-dactivite-creating-a-picture-cube.pdf"
+  },
+  {
+   "fid": "869",
+   "filename": "vip_10_pictures-poland.pdf",
+   "old_rel": "public/vip_10_pictures-poland.pdf",
+   "mime": "application/pdf",
+   "size": 790881,
+   "new_rel": "public/vip-10-pictures-poland.pdf"
+  },
+  {
+   "fid": "870",
+   "filename": "vip_10_pictures-wales.pdf",
+   "old_rel": "public/vip_10_pictures-wales.pdf",
+   "mime": "application/pdf",
+   "size": 1118027,
+   "new_rel": "public/vip-10-pictures-wales.pdf"
+  },
+  {
+   "fid": "871",
+   "filename": "vip_fiche_dactivite_describing_a_russian_painting.pdf",
+   "old_rel": "public/vip_fiche_dactivite_describing_a_russian_painting.pdf",
+   "mime": "application/pdf",
+   "size": 526202,
+   "new_rel": "public/vip-fiche-dactivite-describing-a-russian-painting.pdf"
+  },
+  {
+   "fid": "872",
+   "filename": "vip.png",
+   "old_rel": "public/inventions/screenshots/vip.png",
+   "mime": "image/png",
+   "size": 196168,
+   "new_rel": "public/inventions/screenshots/vip.png"
+  },
+  {
+   "fid": "873",
+   "filename": "vip_fiche_dactivite_imagine_a_phone_conversation.pdf",
+   "old_rel": "public/vip_fiche_dactivite_imagine_a_phone_conversation.pdf",
+   "mime": "application/pdf",
+   "size": 1510613,
+   "new_rel": "public/vip-fiche-dactivite-imagine-a-phone-conversation.pdf"
+  },
+  {
+   "fid": "874",
+   "filename": "vip_fiche_dactivite_presenting_job_activities.pdf",
+   "old_rel": "public/vip_fiche_dactivite_presenting_job_activities.pdf",
+   "mime": "application/pdf",
+   "size": 572262,
+   "new_rel": "public/vip-fiche-dactivite-presenting-job-activities.pdf"
+  },
+  {
+   "fid": "875",
+   "filename": "vip_fiche_dactivite_job_interview.pdf",
+   "old_rel": "public/vip_fiche_dactivite_job_interview.pdf",
+   "mime": "application/pdf",
+   "size": 2266472,
+   "new_rel": "public/vip-fiche-dactivite-job-interview.pdf"
+  },
+  {
+   "fid": "876",
+   "filename": "vip_how_to_use_images_in_pedagogical_documents.pdf",
+   "old_rel": "public/vip_how_to_use_images_in_pedagogical_documents.pdf",
+   "mime": "application/pdf",
+   "size": 300454,
+   "new_rel": "public/vip-how-to-use-images-in-pedagogical-documents.pdf"
+  },
+  {
+   "fid": "877",
+   "filename": "vip_fiche_dactivite_-_language_patchwork.pdf",
+   "old_rel": "public/vip_fiche_dactivite_-_language_patchwork.pdf",
+   "mime": "application/pdf",
+   "size": 230862,
+   "new_rel": "public/vip-fiche-dactivite-language-patchwork.pdf"
+  },
+  {
+   "fid": "878",
+   "filename": "vip_fiche_dactivite_-_lexical_field.pdf",
+   "old_rel": "public/vip_fiche_dactivite_-_lexical_field.pdf",
+   "mime": "application/pdf",
+   "size": 440645,
+   "new_rel": "public/vip-fiche-dactivite-lexical-field.pdf"
+  },
+  {
+   "fid": "879",
+   "filename": "vip_fiche_dactivite_-_travelogue.pdf",
+   "old_rel": "public/vip_fiche_dactivite_-_travelogue.pdf",
+   "mime": "application/pdf",
+   "size": 177513,
+   "new_rel": "public/vip-fiche-dactivite-travelogue.pdf"
+  },
+  {
+   "fid": "880",
+   "filename": "vip_fiche_dactivite_-_the_window.pdf",
+   "old_rel": "public/vip_fiche_dactivite_-_the_window.pdf",
+   "mime": "application/pdf",
+   "size": 185833,
+   "new_rel": "public/vip-fiche-dactivite-the-window.pdf"
+  },
+  {
+   "fid": "881",
+   "filename": "vip_fiche_dactivite_-_words_and_pictures.pdf",
+   "old_rel": "public/vip_fiche_dactivite_-_words_and_pictures.pdf",
+   "mime": "application/pdf",
+   "size": 276889,
+   "new_rel": "public/vip-fiche-dactivite-words-and-pictures.pdf"
+  },
+  {
+   "fid": "882",
+   "filename": "vip_photoquete_le_puy-en-velay.pdf",
+   "old_rel": "public/vip_photoquete_le_puy-en-velay.pdf",
+   "mime": "application/pdf",
+   "size": 786660,
+   "new_rel": "public/vip-photoquete-le-puy-en-velay.pdf"
+  },
+  {
+   "fid": "883",
+   "filename": "vip_fiche_dactivite_christmas_markets.pdf",
+   "old_rel": "public/vip_fiche_dactivite_christmas_markets.pdf",
+   "mime": "application/pdf",
+   "size": 1003566,
+   "new_rel": "public/vip-fiche-dactivite-christmas-markets.pdf"
+  },
+  {
+   "fid": "884",
+   "filename": "vip_photos_du_marche_de_noel_a_munich.pdf",
+   "old_rel": "public/vip_photos_du_marche_de_noel_a_munich.pdf",
+   "mime": "application/pdf",
+   "size": 889354,
+   "new_rel": "public/vip-photos-du-marche-de-noel-a-munich.pdf"
+  },
+  {
+   "fid": "885",
+   "filename": "migrantsconnectes.jpg",
+   "old_rel": "public/articles/logos/migrantsconnectes.jpg",
+   "mime": "image/jpeg",
+   "size": 104258,
+   "new_rel": "public/articles/logos/migrantsconnectes.jpg"
+  },
+  {
+   "fid": "888",
+   "filename": "logo_vm_cmyk_hd_copie.jpg",
+   "old_rel": "public/projets/logos/logo_vm_cmyk_hd_copie_0.jpg",
+   "mime": "image/jpeg",
+   "size": 7654,
+   "new_rel": "public/projets/logos/logo-vm-cmyk-hd-copie-0.jpg"
+  },
+  {
+   "fid": "889",
+   "filename": "vhsm_determination_of_soft_skills.pdf",
+   "old_rel": "public/articles/vhsm_determination_of_soft_skills.pdf",
+   "mime": "application/pdf",
+   "size": 2355340,
+   "new_rel": "public/articles/vhsm-determination-of-soft-skills.pdf"
+  },
+  {
+   "fid": "890",
+   "filename": "vhsm_questionnaire_competences_non_techniques_entreprises.pdf",
+   "old_rel": "public/articles/vhsm_questionnaire_competences_non_techniques_entreprises.pdf",
+   "mime": "application/pdf",
+   "size": 845749,
+   "new_rel": "public/articles/vhsm-questionnaire-competences-non-techniques-entreprises.pdf"
+  },
+  {
+   "fid": "891",
+   "filename": "vhsm_questionnaire_competences_non_techniques_specialistes_de_lemploi.pdf",
+   "old_rel": "public/articles/vhsm_questionnaire_competences_non_techniques_specialistes_de_lemploi.pdf",
+   "mime": "application/pdf",
+   "size": 843071,
+   "new_rel": "public/articles/vhsm-questionnaire-competences-non-techniques-specialistes-de-lemploi.pdf"
+  },
+  {
+   "fid": "892",
+   "filename": "vhsm_competences_and_levels.pdf",
+   "old_rel": "public/articles/vhsm_competences_and_levels.pdf",
+   "mime": "application/pdf",
+   "size": 125657,
+   "new_rel": "public/articles/vhsm-competences-and-levels.pdf"
+  },
+  {
+   "fid": "895",
+   "filename": "image_vhsm_bis.png",
+   "old_rel": "public/articles/logos/image_vhsm_bis.png",
+   "mime": "image/png",
+   "size": 197795,
+   "new_rel": "public/articles/logos/image-vhsm-bis.png"
+  },
+  {
+   "fid": "897",
+   "filename": "star_prj_iconorizz.gif",
+   "old_rel": "public/star_prj_iconorizz.gif",
+   "mime": "image/gif",
+   "size": 2607,
+   "new_rel": "public/star-prj-iconorizz.gif"
+  },
+  {
+   "fid": "899",
+   "filename": "lettre_job_club_ndeg3_fr.pdf",
+   "old_rel": "public/projets/lettre_job_club_ndeg3_fr.pdf",
+   "mime": "application/pdf",
+   "size": 123861,
+   "new_rel": "public/projets/lettre-job-club-ndeg3-fr.pdf"
+  },
+  {
+   "fid": "900",
+   "filename": "lettre_job_club_ndeg4_fr.pdf",
+   "old_rel": "public/projets/lettre_job_club_ndeg4_fr.pdf",
+   "mime": "application/pdf",
+   "size": 122824,
+   "new_rel": "public/projets/lettre-job-club-ndeg4-fr.pdf"
+  },
+  {
+   "fid": "901",
+   "filename": "lettre_job_club_ndeg5_fr.pdf",
+   "old_rel": "public/projets/lettre_job_club_ndeg5_fr.pdf",
+   "mime": "application/pdf",
+   "size": 119919,
+   "new_rel": "public/projets/lettre-job-club-ndeg5-fr.pdf"
+  },
+  {
+   "fid": "902",
+   "filename": "lettre_job_club_ndeg6_fr.pdf",
+   "old_rel": "public/projets/lettre_job_club_ndeg6_fr.pdf",
+   "mime": "application/pdf",
+   "size": 300516,
+   "new_rel": "public/projets/lettre-job-club-ndeg6-fr.pdf"
+  },
+  {
+   "fid": "903",
+   "filename": "comment_mettre_en_place_un_job_club_fr_web.pdf",
+   "old_rel": "public/projets/comment_mettre_en_place_un_job_club_fr_web.pdf",
+   "mime": "application/pdf",
+   "size": 711440,
+   "new_rel": "public/projets/comment-mettre-en-place-un-job-club-fr-web.pdf"
+  },
+  {
+   "fid": "904",
+   "filename": "validation_des_competences_en_job_club_methode.pdf",
+   "old_rel": "public/projets/validation_des_competences_en_job_club_methode.pdf",
+   "mime": "application/pdf",
+   "size": 174351,
+   "new_rel": "public/projets/validation-des-competences-en-job-club-methode.pdf"
+  },
+  {
+   "fid": "905",
+   "filename": "validation_des_competences_en_job_club_outils.pdf",
+   "old_rel": "public/projets/validation_des_competences_en_job_club_outils.pdf",
+   "mime": "application/pdf",
+   "size": 264745,
+   "new_rel": "public/projets/validation-des-competences-en-job-club-outils.pdf"
+  },
+  {
+   "fid": "906",
+   "filename": "logo_vm_cmyk_hd.jpg",
+   "old_rel": "public/actus/logos/logo_vm_cmyk_hd.jpg",
+   "mime": "image/jpeg",
+   "size": 804998,
+   "new_rel": "public/actus/logos/logo-vm-cmyk-hd.jpg"
+  },
+  {
+   "fid": "907",
+   "filename": "allo-tolerance_-_vertical_-_white.png",
+   "old_rel": "public/projets/logos/allo-tolerance_-_vertical_-_white.png",
+   "mime": "image/png",
+   "size": 28398,
+   "new_rel": "public/projets/logos/allo-tolerance-vertical-white.png"
+  },
+  {
+   "fid": "908",
+   "filename": "tolerance_lettre_ndeg1_fr.pdf",
+   "old_rel": "public/projets/tolerance_lettre_ndeg1_fr.pdf",
+   "mime": "application/pdf",
+   "size": 171444,
+   "new_rel": "public/projets/tolerance-lettre-ndeg1-fr.pdf"
+  },
+  {
+   "fid": "909",
+   "filename": "capture_decran_2016-09-14_a_10.42.23.png",
+   "old_rel": "public/actus/logos/capture_decran_2016-09-14_a_10.42.23.png",
+   "mime": "image/png",
+   "size": 279909,
+   "new_rel": "public/actus/logos/capture-decran-2016-09-14-a-10-42-23.png"
+  },
+  {
+   "fid": "910",
+   "filename": "mossa_vhsm.pdf",
+   "old_rel": "public/mossa_vhsm.pdf",
+   "mime": "application/pdf",
+   "size": 1065369,
+   "new_rel": "public/mossa-vhsm.pdf"
+  },
+  {
+   "fid": "911",
+   "filename": "mosse_vhsm.pdf",
+   "old_rel": "public/mosse_vhsm.pdf",
+   "mime": "application/pdf",
+   "size": 1737797,
+   "new_rel": "public/mosse-vhsm.pdf"
+  },
+  {
+   "fid": "912",
+   "filename": "mosp_strategy_vhsm.pdf",
+   "old_rel": "public/mosp_strategy_vhsm.pdf",
+   "mime": "application/pdf",
+   "size": 347896,
+   "new_rel": "public/mosp-strategy-vhsm.pdf"
+  },
+  {
+   "fid": "913",
+   "filename": "mosp_vhsm.pdf",
+   "old_rel": "public/mosp_vhsm.pdf",
+   "mime": "application/pdf",
+   "size": 3144364,
+   "new_rel": "public/mosp-vhsm.pdf"
+  },
+  {
+   "fid": "914",
+   "filename": "extra3d_logo_final.png",
+   "old_rel": "public/projets/logos/extra3d_logo_final.png",
+   "mime": "image/png",
+   "size": 23632,
+   "new_rel": "public/projets/logos/extra3d-logo-final.png"
+  },
+  {
+   "fid": "915",
+   "filename": "logo_2150324_print-high_resolution.jpg",
+   "old_rel": "public/projets/logos/logo_2150324_print-high_resolution.jpg",
+   "mime": "image/jpeg",
+   "size": 11952,
+   "new_rel": "public/projets/logos/logo-2150324-print-high-resolution.jpg"
+  },
+  {
+   "fid": "916",
+   "filename": "logo_aobade.png",
+   "old_rel": "public/projets/logos/logo_aobade.png",
+   "mime": "image/png",
+   "size": 27196,
+   "new_rel": "public/projets/logos/logo-aobade.png"
+  },
+  {
+   "fid": "917",
+   "filename": "open_badges.jpg",
+   "old_rel": "public/articles/logos/open_badges.jpg",
+   "mime": "image/jpeg",
+   "size": 128253,
+   "new_rel": "public/articles/logos/open-badges.jpg"
+  },
+  {
+   "fid": "918",
+   "filename": "badges_-_guide_pour_les_oganismes_de_formation_fr.pdf",
+   "old_rel": "public/articles/badges_-_guide_pour_les_oganismes_de_formation_fr.pdf",
+   "mime": "application/pdf",
+   "size": 444954,
+   "new_rel": "public/articles/badges-guide-pour-les-oganismes-de-formation-fr.pdf"
+  },
+  {
+   "fid": "919",
+   "filename": "badges_-_guide_pour_les_apprenants_fr.pdf",
+   "old_rel": "public/articles/badges_-_guide_pour_les_apprenants_fr.pdf",
+   "mime": "application/pdf",
+   "size": 432965,
+   "new_rel": "public/articles/badges-guide-pour-les-apprenants-fr.pdf"
+  },
+  {
+   "fid": "920",
+   "filename": "logo_png_blanco.png",
+   "old_rel": "public/projets/logos/logo_png_blanco.png",
+   "mime": "image/png",
+   "size": 28918,
+   "new_rel": "public/projets/logos/logo-png-blanco.png"
+  },
+  {
+   "fid": "921",
+   "filename": "logo_fablabbis.png",
+   "old_rel": "public/projets/logos/logo_fablabbis.png",
+   "mime": "image/png",
+   "size": 42729,
+   "new_rel": "public/projets/logos/logo-fablabbis.png"
+  },
+  {
+   "fid": "922",
+   "filename": "logo_fablab.png",
+   "old_rel": "public/logo_fablab.png",
+   "mime": "image/png",
+   "size": 158922,
+   "new_rel": "public/logo-fablab.png"
+  },
+  {
+   "fid": "926",
+   "filename": "culinart.png",
+   "old_rel": "public/projets/logos/culinart.png",
+   "mime": "image/png",
+   "size": 25203,
+   "new_rel": "public/projets/logos/culinart.png"
+  },
+  {
+   "fid": "927",
+   "filename": "brefe_logo.eps_.png",
+   "old_rel": "public/projets/logos/brefe_logo.eps_.png",
+   "mime": "image/png",
+   "size": 30282,
+   "new_rel": "public/projets/logos/brefe-logo-eps.png"
+  },
+  {
+   "fid": "929",
+   "filename": "nfil-logo.png",
+   "old_rel": "public/projets/logos/nfil-logo.png",
+   "mime": "image/png",
+   "size": 52359,
+   "new_rel": "public/projets/logos/nfil-logo.png"
+  },
+  {
+   "fid": "930",
+   "filename": "obade-guide.png",
+   "old_rel": "public/articles/logos/obade-guide.png",
+   "mime": "image/png",
+   "size": 229502,
+   "new_rel": "public/articles/logos/obade-guide.png"
+  },
+  {
+   "fid": "931",
+   "filename": "brefe_newsletter_ndeg1_fr.pdf",
+   "old_rel": "public/projets/brefe_newsletter_ndeg1_fr.pdf",
+   "mime": "application/pdf",
+   "size": 1398382,
+   "new_rel": "public/projets/brefe-newsletter-ndeg1-fr.pdf"
+  },
+  {
+   "fid": "932",
+   "filename": "newsletter_nfil_ndeg1.pdf",
+   "old_rel": "public/projets/newsletter_nfil_ndeg1.pdf",
+   "mime": "application/pdf",
+   "size": 481430,
+   "new_rel": "public/projets/newsletter-nfil-ndeg1.pdf"
+  },
+  {
+   "fid": "933",
+   "filename": "newsletter_nfil_ndeg2.pdf",
+   "old_rel": "public/projets/newsletter_nfil_ndeg2.pdf",
+   "mime": "application/pdf",
+   "size": 201678,
+   "new_rel": "public/projets/newsletter-nfil-ndeg2.pdf"
+  },
+  {
+   "fid": "934",
+   "filename": "newsletter_nfil_ndeg3.pdf",
+   "old_rel": "public/projets/newsletter_nfil_ndeg3.pdf",
+   "mime": "application/pdf",
+   "size": 156729,
+   "new_rel": "public/projets/newsletter-nfil-ndeg3.pdf"
+  },
+  {
+   "fid": "935",
+   "filename": "newsletter_nfil_ndeg4.pdf",
+   "old_rel": "public/projets/newsletter_nfil_ndeg4.pdf",
+   "mime": "application/pdf",
+   "size": 156068,
+   "new_rel": "public/projets/newsletter-nfil-ndeg4.pdf"
+  },
+  {
+   "fid": "936",
+   "filename": "brochure_nfil.pdf",
+   "old_rel": "public/projets/brochure_nfil.pdf",
+   "mime": "application/pdf",
+   "size": 1152212,
+   "new_rel": "public/projets/brochure-nfil.pdf"
+  },
+  {
+   "fid": "937",
+   "filename": "facebook.jpg",
+   "old_rel": "public/facebook.jpg",
+   "mime": "image/jpeg",
+   "size": 45286,
+   "new_rel": "public/facebook.jpg"
+  },
+  {
+   "fid": "938",
+   "filename": "new_vet_logo.png",
+   "old_rel": "public/projets/logos/new_vet_logo.png",
+   "mime": "image/png",
+   "size": 24147,
+   "new_rel": "public/projets/logos/new-vet-logo.png"
+  },
+  {
+   "fid": "939",
+   "filename": "brochure_new-vet_a5_-_fr.pdf",
+   "old_rel": "public/projets/brochure_new-vet_a5_-_fr.pdf",
+   "mime": "application/pdf",
+   "size": 336165,
+   "new_rel": "public/projets/brochure-new-vet-a5-fr.pdf"
+  },
+  {
+   "fid": "940",
+   "filename": "pic_share-your-story.jpg",
+   "old_rel": "public/actus/logos/pic_share-your-story.jpg",
+   "mime": "image/jpeg",
+   "size": 167537,
+   "new_rel": "public/actus/logos/pic-share-your-story.jpg"
+  },
+  {
+   "fid": "942",
+   "filename": "success_stories_-_european_vocational_skills_week_commission.jpg",
+   "old_rel": "public/actus/success_stories_-_european_vocational_skills_week_commission.jpg",
+   "mime": "image/jpeg",
+   "size": 520407,
+   "new_rel": "public/actus/success-stories-european-vocational-skills-week-commission.jpg"
+  },
+  {
+   "fid": "943",
+   "filename": "logo_cloud_eu-obp.png",
+   "old_rel": "public/projets/logos/logo_cloud_eu-obp.png",
+   "mime": "image/png",
+   "size": 14899,
+   "new_rel": "public/projets/logos/logo-cloud-eu-obp.png"
+  },
+  {
+   "fid": "944",
+   "filename": "reader-eu-obp-deploiement_des_badges_au_service_de_leducation_des_adultes.pdf",
+   "old_rel": "public/projets/reader-eu-obp-deploiement_des_badges_au_service_de_leducation_des_adultes.pdf",
+   "mime": "application/pdf",
+   "size": 589333,
+   "new_rel": "public/projets/reader-eu-obp-deploiement-des-badges-au-service-de-leducation-des-adultes.pdf"
+  },
+  {
+   "fid": "947",
+   "filename": "logotipo.jpg",
+   "old_rel": "public/projets/logos/logotipo.jpg",
+   "mime": "image/jpeg",
+   "size": 23390,
+   "new_rel": "public/projets/logos/logotipo.jpg"
+  },
+  {
+   "fid": "948",
+   "filename": "s4eg-logo-sample-2-horizontal-cmyk.jpg",
+   "old_rel": "public/projets/logos/s4eg-logo-sample-2-horizontal-cmyk.jpg",
+   "mime": "image/jpeg",
+   "size": 13058,
+   "new_rel": "public/projets/logos/s4eg-logo-sample-2-horizontal-cmyk.jpg"
+  },
+  {
+   "fid": "950",
+   "filename": "s4eg_newsletter_1.pdf",
+   "old_rel": "public/projets/s4eg_newsletter_1.pdf",
+   "mime": "application/pdf",
+   "size": 601042,
+   "new_rel": "public/projets/s4eg-newsletter-1.pdf"
+  },
+  {
+   "fid": "951",
+   "filename": "brefe_newsletter_ndeg2_fr.pdf",
+   "old_rel": "public/projets/brefe_newsletter_ndeg2_fr.pdf",
+   "mime": "application/pdf",
+   "size": 261554,
+   "new_rel": "public/projets/brefe-newsletter-ndeg2-fr.pdf"
+  },
+  {
+   "fid": "952",
+   "filename": "brefe_newsletter_ndeg3_fr.pdf",
+   "old_rel": "public/projets/brefe_newsletter_ndeg3_fr.pdf",
+   "mime": "application/pdf",
+   "size": 270689,
+   "new_rel": "public/projets/brefe-newsletter-ndeg3-fr.pdf"
+  },
+  {
+   "fid": "953",
+   "filename": "brefe_newsletter_ndeg4_fr.pdf",
+   "old_rel": "public/projets/brefe_newsletter_ndeg4_fr.pdf",
+   "mime": "application/pdf",
+   "size": 1238547,
+   "new_rel": "public/projets/brefe-newsletter-ndeg4-fr.pdf"
+  },
+  {
+   "fid": "958",
+   "filename": "accuracy-2739190_1920.jpg",
+   "old_rel": "public/inventions/screenshots/accuracy-2739190_1920.jpg",
+   "mime": "image/jpeg",
+   "size": 573625,
+   "new_rel": "public/inventions/screenshots/accuracy-2739190-1920.jpg"
+  },
+  {
+   "fid": "962",
+   "filename": "brefe_-_identifier_et_renforcer_les_competences_transversales_des_refugies.pdf",
+   "old_rel": "public/inventions/brefe_-_identifier_et_renforcer_les_competences_transversales_des_refugies_0.pdf",
+   "mime": "application/pdf",
+   "size": 1001184,
+   "new_rel": "public/inventions/brefe-identifier-et-renforcer-les-competences-transversales-des-refugies-0.pdf"
+  },
+  {
+   "fid": "963",
+   "filename": "brefe_-_employer_des_beneficiaires_dune_protection_internationale.pdf",
+   "old_rel": "public/inventions/brefe_-_employer_des_beneficiaires_dune_protection_internationale.pdf",
+   "mime": "application/pdf",
+   "size": 1309777,
+   "new_rel": "public/inventions/brefe-employer-des-beneficiaires-dune-protection-internationale.pdf"
+  },
+  {
+   "fid": "964",
+   "filename": "brefe_-_accompagner_les_refugies_et_les_primo-arrivants_vers_lemploi.pdf",
+   "old_rel": "public/inventions/brefe_-_accompagner_les_refugies_et_les_primo-arrivants_vers_lemploi.pdf",
+   "mime": "application/pdf",
+   "size": 743236,
+   "new_rel": "public/inventions/brefe-accompagner-les-refugies-et-les-primo-arrivants-vers-lemploi.pdf"
+  },
+  {
+   "fid": "965",
+   "filename": "logo_virti.png",
+   "old_rel": "public/projets/logos/logo_virti.png",
+   "mime": "image/png",
+   "size": 28115,
+   "new_rel": "public/projets/logos/logo-virti.png"
+  },
+  {
+   "fid": "966",
+   "filename": "page_garde_virti.jpg",
+   "old_rel": "public/articles/logos/page_garde_virti.jpg",
+   "mime": "image/jpeg",
+   "size": 129524,
+   "new_rel": "public/articles/logos/page-garde-virti.jpg"
+  },
+  {
+   "fid": "968",
+   "filename": "virti_-_le_potentiel_de_la_realite_virtuelle_pour_la_formation_des_detenus.pdf",
+   "old_rel": "public/articles/virti_-_le_potentiel_de_la_realite_virtuelle_pour_la_formation_des_detenus.pdf",
+   "mime": "application/pdf",
+   "size": 1717661,
+   "new_rel": "public/articles/virti-le-potentiel-de-la-realite-virtuelle-pour-la-formation-des-detenus.pdf"
+  },
+  {
+   "fid": "970",
+   "filename": "outlook-xacxtita.png",
+   "old_rel": "public/actus/logos/outlook-xacxtita.png",
+   "mime": "image/png",
+   "size": 36505,
+   "new_rel": "public/actus/logos/outlook-xacxtita.png"
+  },
+  {
+   "fid": "971",
+   "filename": "evsw2022_sticker_translations_fr.png",
+   "old_rel": "public/actus/logos/evsw2022_sticker_translations_fr.png",
+   "mime": "image/png",
+   "size": 90682,
+   "new_rel": "public/actus/logos/evsw2022-sticker-translations-fr.png"
+  },
+  {
+   "fid": "974",
+   "filename": "logo.png",
+   "old_rel": "public/projets/logos/logo_0.png",
+   "mime": "image/png",
+   "size": 50819,
+   "new_rel": "public/projets/logos/logo-0.png"
+  },
+  {
+   "fid": "975",
+   "filename": "r5jo9j4g.jpeg",
+   "old_rel": "public/projets/logos/r5jo9j4g.jpeg",
+   "mime": "image/jpeg",
+   "size": 16290,
+   "new_rel": "public/projets/logos/r5jo9j4g.jpeg"
+  },
+  {
+   "fid": "976",
+   "filename": "logo.jpg",
+   "old_rel": "public/projets/logos/logo.jpg",
+   "mime": "image/jpeg",
+   "size": 18416,
+   "new_rel": "public/projets/logos/logo.jpg"
+  },
+  {
+   "fid": "977",
+   "filename": "virti_newsletter_ndeg1_fr.pdf",
+   "old_rel": "public/projets/virti_newsletter_ndeg1_fr.pdf",
+   "mime": "application/pdf",
+   "size": 710416,
+   "new_rel": "public/projets/virti-newsletter-ndeg1-fr.pdf"
+  },
+  {
+   "fid": "978",
+   "filename": "virti_newsletter_ndeg2_fr.pdf",
+   "old_rel": "public/projets/virti_newsletter_ndeg2_fr.pdf",
+   "mime": "application/pdf",
+   "size": 699904,
+   "new_rel": "public/projets/virti-newsletter-ndeg2-fr.pdf"
+  },
+  {
+   "fid": "979",
+   "filename": "capture_decran_2022-04-12_a_15.53.01.png",
+   "old_rel": "public/actus/logos/capture_decran_2022-04-12_a_15.53.01.png",
+   "mime": "image/png",
+   "size": 982804,
+   "new_rel": "public/actus/logos/capture-decran-2022-04-12-a-15-53-01.png"
+  },
+  {
+   "fid": "980",
+   "filename": "sans_titre.png",
+   "old_rel": "public/projets/logos/sans_titre.png",
+   "mime": "image/png",
+   "size": 29699,
+   "new_rel": "public/projets/logos/sans-titre.png"
+  },
+  {
+   "fid": "983",
+   "filename": "step2lab_logo_horizontal.png",
+   "old_rel": "public/projets/logos/step2lab_logo_horizontal.png",
+   "mime": "image/png",
+   "size": 34207,
+   "new_rel": "public/projets/logos/step2lab-logo-horizontal.png"
+  },
+  {
+   "fid": "984",
+   "filename": "vision_logo_horizontal.png",
+   "old_rel": "public/projets/logos/vision_logo_horizontal.png",
+   "mime": "image/png",
+   "size": 28298,
+   "new_rel": "public/projets/logos/vision-logo-horizontal.png"
+  },
+  {
+   "fid": "985",
+   "filename": "ct-s1-logo-h-white.png",
+   "old_rel": "public/projets/logos/ct-s1-logo-h-white.png",
+   "mime": "image/png",
+   "size": 54157,
+   "new_rel": "public/projets/logos/ct-s1-logo-h-white.png"
+  },
+  {
+   "fid": "992",
+   "filename": "newvetsletter_1.pdf",
+   "old_rel": "public/projets/newvetsletter_1_0.pdf",
+   "mime": "application/pdf",
+   "size": 17276603,
+   "new_rel": "public/projets/newvetsletter-1-0.pdf"
+  },
+  {
+   "fid": "993",
+   "filename": "newvetsletter_2.pdf",
+   "old_rel": "public/projets/newvetsletter_2_0.pdf",
+   "mime": "application/pdf",
+   "size": 16811659,
+   "new_rel": "public/projets/newvetsletter-2-0.pdf"
+  },
+  {
+   "fid": "994",
+   "filename": "newvetsletter_3.pdf",
+   "old_rel": "public/projets/newvetsletter_3_0.pdf",
+   "mime": "application/pdf",
+   "size": 1357404,
+   "new_rel": "public/projets/newvetsletter-3-0.pdf"
+  },
+  {
+   "fid": "995",
+   "filename": "newvetsletter_4.pdf",
+   "old_rel": "public/projets/newvetsletter_4_0.pdf",
+   "mime": "application/pdf",
+   "size": 777832,
+   "new_rel": "public/projets/newvetsletter-4-0.pdf"
+  },
+  {
+   "fid": "996",
+   "filename": "newvetsletter_5.pdf",
+   "old_rel": "public/projets/newvetsletter_5_0.pdf",
+   "mime": "application/pdf",
+   "size": 596799,
+   "new_rel": "public/projets/newvetsletter-5-0.pdf"
+  },
+  {
+   "fid": "997",
+   "filename": "newvetsletter_6.pdf",
+   "old_rel": "public/projets/newvetsletter_6_0.pdf",
+   "mime": "application/pdf",
+   "size": 1015101,
+   "new_rel": "public/projets/newvetsletter-6-0.pdf"
+  },
+  {
+   "fid": "999",
+   "filename": "europe-g9f9faf903_640.jpg",
+   "old_rel": "public/actus/logos/europe-g9f9faf903_640.jpg",
+   "mime": "image/jpeg",
+   "size": 66509,
+   "new_rel": "public/actus/logos/europe-g9f9faf903-640.jpg"
+  },
+  {
+   "fid": "1000",
+   "filename": "new-vet_-_agenda_2nd_training_hotspot.pdf",
+   "old_rel": "public/actus/new-vet_-_agenda_2nd_training_hotspot.pdf",
+   "mime": "application/pdf",
+   "size": 410070,
+   "new_rel": "public/actus/new-vet-agenda-2nd-training-hotspot.pdf"
+  },
+  {
+   "fid": "1016",
+   "filename": "antisemitisme.pdf",
+   "old_rel": "public/articles/antisemitisme_0.pdf",
+   "mime": "application/pdf",
+   "size": 3533892,
+   "new_rel": "public/articles/antisemitisme-0.pdf"
+  },
+  {
+   "fid": "1017",
+   "filename": "aporophobie.pdf",
+   "old_rel": "public/articles/aporophobie_0.pdf",
+   "mime": "application/pdf",
+   "size": 3443384,
+   "new_rel": "public/articles/aporophobie-0.pdf"
+  },
+  {
+   "fid": "1018",
+   "filename": "capacitisme.pdf",
+   "old_rel": "public/articles/capacitisme_0.pdf",
+   "mime": "application/pdf",
+   "size": 4370282,
+   "new_rel": "public/articles/capacitisme-0.pdf"
+  },
+  {
+   "fid": "1019",
+   "filename": "discriminations_multiples.pdf",
+   "old_rel": "public/articles/discriminations_multiples_0.pdf",
+   "mime": "application/pdf",
+   "size": 4223825,
+   "new_rel": "public/articles/discriminations-multiples-0.pdf"
+  },
+  {
+   "fid": "1020",
+   "filename": "enbyphobie.pdf",
+   "old_rel": "public/articles/enbyphobie_0.pdf",
+   "mime": "application/pdf",
+   "size": 4179189,
+   "new_rel": "public/articles/enbyphobie-0.pdf"
+  },
+  {
+   "fid": "1021",
+   "filename": "homophobie.pdf",
+   "old_rel": "public/articles/homophobie_0.pdf",
+   "mime": "application/pdf",
+   "size": 3223672,
+   "new_rel": "public/articles/homophobie-0.pdf"
+  },
+  {
+   "fid": "1022",
+   "filename": "islamophobie.pdf",
+   "old_rel": "public/articles/islamophobie_0.pdf",
+   "mime": "application/pdf",
+   "size": 2756701,
+   "new_rel": "public/articles/islamophobie-0.pdf"
+  },
+  {
+   "fid": "1023",
+   "filename": "lgbtqi.pdf",
+   "old_rel": "public/articles/lgbtqi_0.pdf",
+   "mime": "application/pdf",
+   "size": 3127324,
+   "new_rel": "public/articles/lgbtqi-0.pdf"
+  },
+  {
+   "fid": "1024",
+   "filename": "machisme.pdf",
+   "old_rel": "public/articles/machisme_0.pdf",
+   "mime": "application/pdf",
+   "size": 3449665,
+   "new_rel": "public/articles/machisme-0.pdf"
+  },
+  {
+   "fid": "1025",
+   "filename": "misogynie.pdf",
+   "old_rel": "public/articles/misogynie_0.pdf",
+   "mime": "application/pdf",
+   "size": 3008921,
+   "new_rel": "public/articles/misogynie-0.pdf"
+  },
+  {
+   "fid": "1026",
+   "filename": "racisme.pdf",
+   "old_rel": "public/articles/racisme_0.pdf",
+   "mime": "application/pdf",
+   "size": 4698136,
+   "new_rel": "public/articles/racisme-0.pdf"
+  },
+  {
+   "fid": "1027",
+   "filename": "romaphobie.pdf",
+   "old_rel": "public/articles/romaphobie_0.pdf",
+   "mime": "application/pdf",
+   "size": 2895763,
+   "new_rel": "public/articles/romaphobie-0.pdf"
+  },
+  {
+   "fid": "1028",
+   "filename": "transphobie.pdf",
+   "old_rel": "public/articles/transphobie_0.pdf",
+   "mime": "application/pdf",
+   "size": 4280123,
+   "new_rel": "public/articles/transphobie-0.pdf"
+  },
+  {
+   "fid": "1029",
+   "filename": "references.pdf",
+   "old_rel": "public/articles/references_0.pdf",
+   "mime": "application/pdf",
+   "size": 501445,
+   "new_rel": "public/articles/references-0.pdf"
+  },
+  {
+   "fid": "1030",
+   "filename": "c.leydier.png",
+   "old_rel": "public/import/c.leydier.png",
+   "mime": "image/png",
+   "size": 417236,
+   "new_rel": "public/import/c-leydier.png"
+  },
+  {
+   "fid": "1031",
+   "filename": "capture_decran_2022-09-13_a_14.27.27.png",
+   "old_rel": "public/actus/logos/capture_decran_2022-09-13_a_14.27.27.png",
+   "mime": "image/png",
+   "size": 788450,
+   "new_rel": "public/actus/logos/capture-decran-2022-09-13-a-14-27-27.png"
+  },
+  {
+   "fid": "1032",
+   "filename": "validation_as_a_tool_for_social_inclusion.pdf",
+   "old_rel": "public/projets/validation_as_a_tool_for_social_inclusion.pdf",
+   "mime": "application/pdf",
+   "size": 604330,
+   "new_rel": "public/projets/validation-as-a-tool-for-social-inclusion.pdf"
+  },
+  {
+   "fid": "1033",
+   "filename": "reconnaissance_des_apprentissages_informels_et_non_formels_en_europe.pdf",
+   "old_rel": "public/projets/reconnaissance_des_apprentissages_informels_et_non_formels_en_europe.pdf",
+   "mime": "application/pdf",
+   "size": 263501,
+   "new_rel": "public/projets/reconnaissance-des-apprentissages-informels-et-non-formels-en-europe.pdf"
+  },
+  {
+   "fid": "1034",
+   "filename": "cyber-glasses-gb849baacb_1920.jpg",
+   "old_rel": "public/actus/logos/cyber-glasses-gb849baacb_1920.jpg",
+   "mime": "image/jpeg",
+   "size": 869295,
+   "new_rel": "public/actus/logos/cyber-glasses-gb849baacb-1920.jpg"
+  },
+  {
+   "fid": "1035",
+   "filename": "logo_e_2021.png",
+   "old_rel": "public/projets/logos/logo_e_2021.png",
+   "mime": "image/png",
+   "size": 31952,
+   "new_rel": "public/projets/logos/logo-e-2021.png"
+  },
+  {
+   "fid": "1036",
+   "filename": "banner_techvetlab.jpg",
+   "old_rel": "public/banner_techvetlab.jpg",
+   "mime": "image/jpeg",
+   "size": 71054,
+   "new_rel": "public/banner-techvetlab.jpg"
+  },
+  {
+   "fid": "1037",
+   "filename": "banner_techvetlab_0.jpg",
+   "old_rel": "public/banner_techvetlab_0.jpg",
+   "mime": "image/jpeg",
+   "size": 71054,
+   "new_rel": "public/banner-techvetlab-0.jpg"
+  },
+  {
+   "fid": "1038",
+   "filename": "medium_banner_techvetlab_0.jpg",
+   "old_rel": "public/medium_banner_techvetlab_0.jpg",
+   "mime": "image/jpeg",
+   "size": 6001,
+   "new_rel": "public/medium-banner-techvetlab-0.jpg"
+  },
+  {
+   "fid": "1039",
+   "filename": "banner_techvetlab_1.jpg",
+   "old_rel": "public/banner_techvetlab_1.jpg",
+   "mime": "image/jpeg",
+   "size": 71054,
+   "new_rel": "public/banner-techvetlab-1.jpg"
+  },
+  {
+   "fid": "1040",
+   "filename": "small_banner_techvetlab_1.jpg",
+   "old_rel": "public/small_banner_techvetlab_1.jpg",
+   "mime": "image/jpeg",
+   "size": 2060,
+   "new_rel": "public/small-banner-techvetlab-1.jpg"
+  },
+  {
+   "fid": "1041",
+   "filename": "banner_techvetlab_2.jpg",
+   "old_rel": "public/banner_techvetlab_2.jpg",
+   "mime": "image/jpeg",
+   "size": 71054,
+   "new_rel": "public/banner-techvetlab-2.jpg"
+  },
+  {
+   "fid": "1042",
+   "filename": "large_banner_techvetlab_2.jpg",
+   "old_rel": "public/large_banner_techvetlab_2.jpg",
+   "mime": "image/jpeg",
+   "size": 17757,
+   "new_rel": "public/large-banner-techvetlab-2.jpg"
+  },
+  {
+   "fid": "1047",
+   "filename": "prison_groupe_2.jpg",
+   "old_rel": "public/actus/logos/prison_groupe_2_3.jpg",
+   "mime": "image/jpeg",
+   "size": 1307726,
+   "new_rel": "public/actus/logos/prison-groupe-2-3.jpg"
+  },
+  {
+   "fid": "1049",
+   "filename": "capture_decran_2023-04-04_a_11.51.29.png",
+   "old_rel": "public/actus/logos/capture_decran_2023-04-04_a_11.51.29.png",
+   "mime": "image/png",
+   "size": 663733,
+   "new_rel": "public/actus/logos/capture-decran-2023-04-04-a-11-51-29.png"
+  },
+  {
+   "fid": "1050",
+   "filename": "s4eg_programme.pdf",
+   "old_rel": "public/actus/s4eg_programme.pdf",
+   "mime": "application/pdf",
+   "size": 385993,
+   "new_rel": "public/actus/s4eg-programme.pdf"
+  },
+  {
+   "fid": "1051",
+   "filename": "self-learn_logo_site_white_bg_full_small.png",
+   "old_rel": "public/projets/logos/self-learn_logo_site_white_bg_full_small.png",
+   "mime": "image/png",
+   "size": 31402,
+   "new_rel": "public/projets/logos/self-learn-logo-site-white-bg-full-small.png"
+  },
+  {
+   "fid": "1052",
+   "filename": "f5edcc82-quest-2_w1280.jpeg",
+   "old_rel": "public/actus/logos/f5edcc82-quest-2_w1280.jpeg",
+   "mime": "image/jpeg",
+   "size": 34317,
+   "new_rel": "public/actus/logos/f5edcc82-quest-2-w1280.jpeg"
+  },
+  {
+   "fid": "1053",
+   "filename": "invitation-11-mai-virti.pdf",
+   "old_rel": "public/actus/invitation-11-mai-virti.pdf",
+   "mime": "application/pdf",
+   "size": 491621,
+   "new_rel": "public/actus/invitation-11-mai-virti.pdf"
+  },
+  {
+   "fid": "1054",
+   "filename": "s4eg_newsletter_2.pdf",
+   "old_rel": "public/projets/s4eg_newsletter_2.pdf",
+   "mime": "application/pdf",
+   "size": 452630,
+   "new_rel": "public/projets/s4eg-newsletter-2.pdf"
+  },
+  {
+   "fid": "1055",
+   "filename": "s4eg_newsletter_3.pdf",
+   "old_rel": "public/projets/s4eg_newsletter_3.pdf",
+   "mime": "application/pdf",
+   "size": 1617641,
+   "new_rel": "public/projets/s4eg-newsletter-3.pdf"
+  },
+  {
+   "fid": "1056",
+   "filename": "s4eg_brochure.pdf",
+   "old_rel": "public/projets/s4eg_brochure.pdf",
+   "mime": "application/pdf",
+   "size": 765394,
+   "new_rel": "public/projets/s4eg-brochure.pdf"
+  },
+  {
+   "fid": "1060",
+   "filename": "ct_vr_newsletter-fr.pdf",
+   "old_rel": "public/projets/ct_vr_newsletter-fr.pdf",
+   "mime": "application/pdf",
+   "size": 1777246,
+   "new_rel": "public/projets/ct-vr-newsletter-fr.pdf"
+  },
+  {
+   "fid": "1061",
+   "filename": "virti_newsletter_ndeg3_fr.pdf",
+   "old_rel": "public/projets/virti_newsletter_ndeg3_fr.pdf",
+   "mime": "application/pdf",
+   "size": 2255844,
+   "new_rel": "public/projets/virti-newsletter-ndeg3-fr.pdf"
+  },
+  {
+   "fid": "1062",
+   "filename": "virti_newsletter_ndeg4_fr.pdf",
+   "old_rel": "public/projets/virti_newsletter_ndeg4_fr.pdf",
+   "mime": "application/pdf",
+   "size": 2315996,
+   "new_rel": "public/projets/virti-newsletter-ndeg4-fr.pdf"
+  },
+  {
+   "fid": "1063",
+   "filename": "2023-06-16_quand_la_realite_virtuelle_devient_un_outil_de_formation.jpg",
+   "old_rel": "public/2023-06-16_quand_la_realite_virtuelle_devient_un_outil_de_formation.jpg",
+   "mime": "image/jpeg",
+   "size": 1124409,
+   "new_rel": "public/2023-06-16-quand-la-realite-virtuelle-devient-un-outil-de-formation.jpg"
+  },
+  {
+   "fid": "1065",
+   "filename": "logo-pregres.png",
+   "old_rel": "public/actus/logos/logo-pregres.png",
+   "mime": "image/png",
+   "size": 5380,
+   "new_rel": "public/actus/logos/logo-pregres.png"
+  },
+  {
+   "fid": "1068",
+   "filename": "virti_-_le_potentiel_de_la_realite_virtuelle_pour_la_formation_des_personnes_detenues.pdf",
+   "old_rel": "public/projets/virti_-_le_potentiel_de_la_realite_virtuelle_pour_la_formation_des_personnes_detenues_0.pdf",
+   "mime": "application/pdf",
+   "size": 1634099,
+   "new_rel": "public/projets/virti-le-potentiel-de-la-realite-virtuelle-pour-la-formation-des-personnes-detenues-0.pdf"
+  },
+  {
+   "fid": "1069",
+   "filename": "virti_-_la_realite_virtuelle_pour_la_formation_des_personnes_detenues_-_guide_pratique_fr.pdf",
+   "old_rel": "public/projets/virti_-_la_realite_virtuelle_pour_la_formation_des_personnes_detenues_-_guide_pratique_fr_0.pdf",
+   "mime": "application/pdf",
+   "size": 3793657,
+   "new_rel": "public/projets/virti-la-realite-virtuelle-pour-la-formation-des-personnes-detenues-guide-pratique-fr-0.pdf"
+  },
+  {
+   "fid": "1070",
+   "filename": "colored_logo_new.png",
+   "old_rel": "public/projets/logos/colored_logo_new.png",
+   "mime": "image/png",
+   "size": 29735,
+   "new_rel": "public/projets/logos/colored-logo-new.png"
+  },
+  {
+   "fid": "1071",
+   "filename": "charte_pour_linclusion_numerique_et_sociale_fr.pdf",
+   "old_rel": "public/inventions/charte_pour_linclusion_numerique_et_sociale_fr.pdf",
+   "mime": "application/pdf",
+   "size": 402675,
+   "new_rel": "public/inventions/charte-pour-linclusion-numerique-et-sociale-fr.pdf"
+  },
+  {
+   "fid": "1072",
+   "filename": "charter_e-learning_towards_social_inclusion-en.pdf",
+   "old_rel": "public/inventions/charter_e-learning_towards_social_inclusion-en.pdf",
+   "mime": "application/pdf",
+   "size": 19887,
+   "new_rel": "public/inventions/charter-e-learning-towards-social-inclusion-en.pdf"
+  },
+  {
+   "fid": "1073",
+   "filename": "charter_e-learning_verso_inclusione_sociale-it.pdf",
+   "old_rel": "public/inventions/charter_e-learning_verso_inclusione_sociale-it.pdf",
+   "mime": "application/pdf",
+   "size": 24043,
+   "new_rel": "public/inventions/charter-e-learning-verso-inclusione-sociale-it.pdf"
+  },
+  {
+   "fid": "1074",
+   "filename": "charter_e-learning_towards_social_inclusion_gr.pdf",
+   "old_rel": "public/inventions/charter_e-learning_towards_social_inclusion_gr.pdf",
+   "mime": "application/pdf",
+   "size": 227840,
+   "new_rel": "public/inventions/charter-e-learning-towards-social-inclusion-gr.pdf"
+  },
+  {
+   "fid": "1075",
+   "filename": "charter_e-learning_hacia_inclusion_social-sp.pdf",
+   "old_rel": "public/inventions/charter_e-learning_hacia_inclusion_social-sp.pdf",
+   "mime": "application/pdf",
+   "size": 183047,
+   "new_rel": "public/inventions/charter-e-learning-hacia-inclusion-social-sp.pdf"
+  },
+  {
+   "fid": "1076",
+   "filename": "charter_e-learning_zur_sozialen_eingliederung-ge.pdf",
+   "old_rel": "public/inventions/charter_e-learning_zur_sozialen_eingliederung-ge.pdf",
+   "mime": "application/pdf",
+   "size": 24020,
+   "new_rel": "public/inventions/charter-e-learning-zur-sozialen-eingliederung-ge.pdf"
+  },
+  {
+   "fid": "1077",
+   "filename": "charter_e-learningin_avulla_yhteiskunnalliseen_osallistumise-fi.pdf",
+   "old_rel": "public/inventions/charter_e-learningin_avulla_yhteiskunnalliseen_osallistumise-fi.pdf",
+   "mime": "application/pdf",
+   "size": 21798,
+   "new_rel": "public/inventions/charter-e-learningin-avulla-yhteiskunnalliseen-osallistumise-fi.pdf"
+  },
+  {
+   "fid": "1078",
+   "filename": "charter_e-learning_para_inclusao_social-pt.pdf",
+   "old_rel": "public/inventions/charter_e-learning_para_inclusao_social-pt.pdf",
+   "mime": "application/pdf",
+   "size": 22236,
+   "new_rel": "public/inventions/charter-e-learning-para-inclusao-social-pt.pdf"
+  },
+  {
+   "fid": "1079",
+   "filename": "charter_e-learning_inclusio_social-sp2.pdf",
+   "old_rel": "public/inventions/charter_e-learning_inclusio_social-sp2.pdf",
+   "mime": "application/pdf",
+   "size": 24132,
+   "new_rel": "public/inventions/charter-e-learning-inclusio-social-sp2.pdf"
+  },
+  {
+   "fid": "1080",
+   "filename": "charter_e-indlaeringens_indforelse_samfundet-da.pdf",
+   "old_rel": "public/inventions/charter_e-indlaeringens_indforelse_samfundet-da.pdf",
+   "mime": "application/pdf",
+   "size": 23450,
+   "new_rel": "public/inventions/charter-e-indlaeringens-indforelse-samfundet-da.pdf"
+  },
+  {
+   "fid": "1081",
+   "filename": "charter_e-learning_mot_ett_socialt_medtagande-swe.pdf",
+   "old_rel": "public/inventions/charter_e-learning_mot_ett_socialt_medtagande-swe.pdf",
+   "mime": "application/pdf",
+   "size": 23485,
+   "new_rel": "public/inventions/charter-e-learning-mot-ett-socialt-medtagande-swe.pdf"
+  },
+  {
+   "fid": "1082",
+   "filename": "liste-signataires.pdf",
+   "old_rel": "public/inventions/liste-signataires.pdf",
+   "mime": "application/pdf",
+   "size": 614533,
+   "new_rel": "public/inventions/liste-signataires.pdf"
+  },
+  {
+   "fid": "1084",
+   "filename": "ctvr_2nd_newsletter_09-2023_fr.pdf",
+   "old_rel": "public/articles/ctvr_2nd_newsletter_09-2023_fr.pdf",
+   "mime": "application/pdf",
+   "size": 1279152,
+   "new_rel": "public/articles/ctvr-2nd-newsletter-09-2023-fr.pdf"
+  },
+  {
+   "fid": "1085",
+   "filename": "envelope-5656170_1280.jpg",
+   "old_rel": "public/articles/logos/envelope-5656170_1280.jpg",
+   "mime": "image/jpeg",
+   "size": 181162,
+   "new_rel": "public/articles/logos/envelope-5656170-1280.jpg"
+  },
+  {
+   "fid": "1086",
+   "filename": "ctvr_2nd_newsletter_09-2023_fr.pdf",
+   "old_rel": "public/projets/ctvr_2nd_newsletter_09-2023_fr.pdf",
+   "mime": "application/pdf",
+   "size": 1279152,
+   "new_rel": "public/projets/ctvr-2nd-newsletter-09-2023-fr.pdf"
+  },
+  {
+   "fid": "1087",
+   "filename": "self-learn-android-app.png",
+   "old_rel": "public/self-learn-android-app.png",
+   "mime": "image/png",
+   "size": 10633,
+   "new_rel": "public/self-learn-android-app.png"
+  },
+  {
+   "fid": "1088",
+   "filename": "self-learn-ios.png",
+   "old_rel": "public/self-learn-ios.png",
+   "mime": "image/png",
+   "size": 11608,
+   "new_rel": "public/self-learn-ios.png"
+  },
+  {
+   "fid": "1089",
+   "filename": "app_self-learn.png",
+   "old_rel": "public/actus/logos/app_self-learn.png",
+   "mime": "image/png",
+   "size": 281506,
+   "new_rel": "public/actus/logos/app-self-learn.png"
+  },
+  {
+   "fid": "1090",
+   "filename": "kit_le_temps_presse.zip",
+   "old_rel": "public/inventions/kit_le_temps_presse.zip",
+   "mime": "application/zip",
+   "size": 7635456,
+   "new_rel": "public/inventions/kit-le-temps-presse.zip"
+  },
+  {
+   "fid": "1091",
+   "filename": "capture_decran_2023-12-07_a_11.33.35.png",
+   "old_rel": "public/inventions/screenshots/capture_decran_2023-12-07_a_11.33.35.png",
+   "mime": "image/png",
+   "size": 768506,
+   "new_rel": "public/inventions/screenshots/capture-decran-2023-12-07-a-11-33-35.png"
+  },
+  {
+   "fid": "1092",
+   "filename": "virti-app.jpg",
+   "old_rel": "public/inventions/screenshots/virti-app.jpg",
+   "mime": "image/jpeg",
+   "size": 63376,
+   "new_rel": "public/inventions/screenshots/virti-app.jpg"
+  },
+  {
+   "fid": "1093",
+   "filename": "johane_steiner.png",
+   "old_rel": "public/johane_steiner.png",
+   "mime": "image/png",
+   "size": 467511,
+   "new_rel": "public/johane-steiner.png"
+  },
+  {
+   "fid": "1094",
+   "filename": "capture_decran_2023-12-07_a_18.32.16.png",
+   "old_rel": "public/inventions/screenshots/capture_decran_2023-12-07_a_18.32.16.png",
+   "mime": "image/png",
+   "size": 947149,
+   "new_rel": "public/inventions/screenshots/capture-decran-2023-12-07-a-18-32-16.png"
+  },
+  {
+   "fid": "1095",
+   "filename": "filtres_brefe.png",
+   "old_rel": "public/filtres_brefe.png",
+   "mime": "image/png",
+   "size": 117146,
+   "new_rel": "public/filtres-brefe.png"
+  },
+  {
+   "fid": "1096",
+   "filename": "boite_a_outils_brefe.png",
+   "old_rel": "public/boite_a_outils_brefe.png",
+   "mime": "image/png",
+   "size": 1264383,
+   "new_rel": "public/boite-a-outils-brefe.png"
+  },
+  {
+   "fid": "1098",
+   "filename": "guide_virti_batiment.png",
+   "old_rel": "public/inventions/screenshots/guide_virti_batiment_0.png",
+   "mime": "image/png",
+   "size": 975037,
+   "new_rel": "public/inventions/screenshots/guide-virti-batiment-0.png"
+  },
+  {
+   "fid": "1099",
+   "filename": "la_realite_virtuelle_pour_la_formation_des_personnes_detenues_-_guide_pratique_fr_livret.pdf",
+   "old_rel": "public/inventions/la_realite_virtuelle_pour_la_formation_des_personnes_detenues_-_guide_pratique_fr_livret.pdf",
+   "mime": "application/pdf",
+   "size": 2073275,
+   "new_rel": "public/inventions/la-realite-virtuelle-pour-la-formation-des-personnes-detenues-guide-pratique-fr-livret.pdf"
+  },
+  {
+   "fid": "1100",
+   "filename": "fr_-_ct_vr_newsletter_decembre_23.pdf",
+   "old_rel": "public/projets/fr_-_ct_vr_newsletter_decembre_23.pdf",
+   "mime": "application/pdf",
+   "size": 2413130,
+   "new_rel": "public/projets/fr-ct-vr-newsletter-decembre-23.pdf"
+  },
+  {
+   "fid": "1102",
+   "filename": "fr_-_ct_vr_newsletter_decembre_23.pdf",
+   "old_rel": "public/articles/fr_-_ct_vr_newsletter_decembre_23.pdf",
+   "mime": "application/pdf",
+   "size": 2413130,
+   "new_rel": "public/articles/fr-ct-vr-newsletter-decembre-23.pdf"
+  },
+  {
+   "fid": "1103",
+   "filename": "techvetlab_intr.png",
+   "old_rel": "public/actus/logos/techvetlab_intr.png",
+   "mime": "image/png",
+   "size": 794488,
+   "new_rel": "public/actus/logos/techvetlab-intr.png"
+  },
+  {
+   "fid": "1104",
+   "filename": "presentation_techvetlab.pdf",
+   "old_rel": "public/actus/presentation_techvetlab.pdf",
+   "mime": "application/pdf",
+   "size": 887621,
+   "new_rel": "public/actus/presentation-techvetlab.pdf"
+  },
+  {
+   "fid": "1105",
+   "filename": "logo_eng.jpg",
+   "old_rel": "public/projets/logos/logo_eng.jpg",
+   "mime": "image/jpeg",
+   "size": 14643,
+   "new_rel": "public/projets/logos/logo-eng.jpg"
+  },
+  {
+   "fid": "1110",
+   "filename": "dialogue_echange_ateliers.png",
+   "old_rel": "public/dialogue_echange_ateliers.png",
+   "mime": "image/png",
+   "size": 912276,
+   "new_rel": "public/dialogue-echange-ateliers.png"
+  },
+  {
+   "fid": "1121",
+   "filename": "logo_pic.jpg",
+   "old_rel": "public/logo_pic.jpg",
+   "mime": "image/jpeg",
+   "size": 209179,
+   "new_rel": "public/logo-pic.jpg"
+  },
+  {
+   "fid": "1122",
+   "filename": "logo_inspirer.jpg",
+   "old_rel": "public/logo_inspirer.jpg",
+   "mime": "image/jpeg",
+   "size": 153627,
+   "new_rel": "public/logo-inspirer.jpg"
+  },
+  {
+   "fid": "1123",
+   "filename": "logo_ramap.png",
+   "old_rel": "public/projets/logos/logo_ramap.png",
+   "mime": "image/png",
+   "size": 40265,
+   "new_rel": "public/projets/logos/logo-ramap.png"
+  },
+  {
+   "fid": "1124",
+   "filename": "forum_ouvert_ramap_-_30_novembre_-_restitution_graphique.pdf",
+   "old_rel": "public/projets/forum_ouvert_ramap_-_30_novembre_-_restitution_graphique.pdf",
+   "mime": "application/pdf",
+   "size": 2131835,
+   "new_rel": "public/projets/forum-ouvert-ramap-30-novembre-restitution-graphique.pdf"
+  },
+  {
+   "fid": "1125",
+   "filename": "les_8_actions_ramap.pdf",
+   "old_rel": "public/projets/les_8_actions_ramap.pdf",
+   "mime": "application/pdf",
+   "size": 2027148,
+   "new_rel": "public/projets/les-8-actions-ramap.pdf"
+  },
+  {
+   "fid": "1127",
+   "filename": "escape_game_ramap.jpg",
+   "old_rel": "public/projets/escape_game_ramap.jpg",
+   "mime": "image/jpeg",
+   "size": 237745,
+   "new_rel": "public/projets/escape-game-ramap.jpg"
+  },
+  {
+   "fid": "1128",
+   "filename": "fr_-_ct_vr_newsletter_janvier_24.pdf",
+   "old_rel": "public/articles/fr_-_ct_vr_newsletter_janvier_24.pdf",
+   "mime": "application/pdf",
+   "size": 1684943,
+   "new_rel": "public/articles/fr-ct-vr-newsletter-janvier-24.pdf"
+  },
+  {
+   "fid": "1129",
+   "filename": "fr_-_ct_vr_newsletter_janvier_24.pdf",
+   "old_rel": "public/projets/fr_-_ct_vr_newsletter_janvier_24.pdf",
+   "mime": "application/pdf",
+   "size": 1684943,
+   "new_rel": "public/projets/fr-ct-vr-newsletter-janvier-24.pdf"
+  },
+  {
+   "fid": "1131",
+   "filename": "ct_vr_newsletter-fr.pdf",
+   "old_rel": "public/articles/ct_vr_newsletter-fr.pdf",
+   "mime": "application/pdf",
+   "size": 1777246,
+   "new_rel": "public/articles/ct-vr-newsletter-fr.pdf"
+  },
+  {
+   "fid": "1133",
+   "filename": "jeu-evasion-aide-a-la-personne.pdf",
+   "old_rel": "public/projets/jeu-evasion-aide-a-la-personne.pdf",
+   "mime": "application/pdf",
+   "size": 805710,
+   "new_rel": "public/projets/jeu-evasion-aide-a-la-personne.pdf"
+  },
+  {
+   "fid": "1137",
+   "filename": "vision_pr3_le_potentiel_de_lutilisation_de_la_realite_virtuelle_dans_les_etablissements_penitentiaires_-_manuel_de_lutilisateur.pdf",
+   "old_rel": "public/actus/vision_pr3_le_potentiel_de_lutilisation_de_la_realite_virtuelle_dans_les_etablissements_penitentiaires_-_manuel_de_lutilisateur.pdf",
+   "mime": "application/pdf",
+   "size": 6787549,
+   "new_rel": "public/actus/vision-pr3-le-potentiel-de-lutilisation-de-la-realite-virtuelle-dans-les-etablissements-penitentiaires-manuel-de-lutilisateur.pdf"
+  },
+  {
+   "fid": "1139",
+   "filename": "vision_logo_horizontal.png",
+   "old_rel": "public/actus/logos/vision_logo_horizontal.png",
+   "mime": "image/png",
+   "size": 28298,
+   "new_rel": "public/actus/logos/vision-logo-horizontal.png"
+  },
+  {
+   "fid": "1140",
+   "filename": "step2lab_logo_horizontal.png",
+   "old_rel": "public/actus/logos/step2lab_logo_horizontal.png",
+   "mime": "image/png",
+   "size": 34207,
+   "new_rel": "public/actus/logos/step2lab-logo-horizontal.png"
+  },
+  {
+   "fid": "1141",
+   "filename": "skill4ia_logo-portrait-v2.png",
+   "old_rel": "public/projets/logos/skill4ia_logo-portrait-v2.png",
+   "mime": "image/png",
+   "size": 27880,
+   "new_rel": "public/projets/logos/skill4ia-logo-portrait-v2.png"
+  },
+  {
+   "fid": "1143",
+   "filename": "it.svg",
+   "old_rel": "public/pages/it.svg",
+   "mime": "image/svg+xml",
+   "size": 289,
+   "new_rel": "public/pages/it.svg"
+  },
+  {
+   "fid": "1144",
+   "filename": "padlet-guide-du-tuteur.png",
+   "old_rel": "public/inventions/screenshots/padlet-guide-du-tuteur.png",
+   "mime": "image/png",
+   "size": 420870,
+   "new_rel": "public/inventions/screenshots/padlet-guide-du-tuteur.png"
+  },
+  {
+   "fid": "1147",
+   "filename": "guide-du-tuteur.zip",
+   "old_rel": "public/inventions/guide-du-tuteur.zip",
+   "mime": "application/zip",
+   "size": 876923,
+   "new_rel": "public/inventions/guide-du-tuteur.zip"
+  },
+  {
+   "fid": "1148",
+   "filename": "ensemble_des_qrcodes_version_cliquable.pdf",
+   "old_rel": "public/projets/ensemble_des_qrcodes_version_cliquable.pdf",
+   "mime": "application/pdf",
+   "size": 477536,
+   "new_rel": "public/projets/ensemble-des-qrcodes-version-cliquable.pdf"
+  },
+  {
+   "fid": "1150",
+   "filename": "graph-ramap.png",
+   "old_rel": "public/pages/graph-ramap.png",
+   "mime": "image/png",
+   "size": 1165238,
+   "new_rel": "public/pages/graph-ramap.png"
+  },
+  {
+   "fid": "1151",
+   "filename": "forum_ouvert_ramap_-_30_novembre_-_restitution_graphique_compressed.pdf",
+   "old_rel": "public/projets/forum_ouvert_ramap_-_30_novembre_-_restitution_graphique_compressed.pdf",
+   "mime": "application/pdf",
+   "size": 2131835,
+   "new_rel": "public/projets/forum-ouvert-ramap-30-novembre-restitution-graphique-compressed.pdf"
+  },
+  {
+   "fid": "1152",
+   "filename": "guide-du-tuteur-docx.png",
+   "old_rel": "public/inventions/screenshots/guide-du-tuteur-docx.png",
+   "mime": "image/png",
+   "size": 26995,
+   "new_rel": "public/inventions/screenshots/guide-du-tuteur-docx.png"
+  },
+  {
+   "fid": "1153",
+   "filename": "2020_logo_gip_0.png",
+   "old_rel": "public/projets/logos/2020_logo_gip_0.png",
+   "mime": "image/png",
+   "size": 20783,
+   "new_rel": "public/projets/logos/2020-logo-gip-0.png"
+  },
+  {
+   "fid": "1154",
+   "filename": "step2lab_catalogue_reinsertion_reussie_des_personnes_sous_main_de_justice.pdf",
+   "old_rel": "public/actus/step2lab_catalogue_reinsertion_reussie_des_personnes_sous_main_de_justice.pdf",
+   "mime": "application/pdf",
+   "size": 4478970,
+   "new_rel": "public/actus/step2lab-catalogue-reinsertion-reussie-des-personnes-sous-main-de-justice.pdf"
+  },
+  {
+   "fid": "1155",
+   "filename": "banner_1.png",
+   "old_rel": "public/banner_1.png",
+   "mime": "image/png",
+   "size": 435514,
+   "new_rel": "public/banner-1.png"
+  },
+  {
+   "fid": "1156",
+   "filename": "purple_sea.jpg",
+   "old_rel": "public/actus/logos/purple_sea.jpg",
+   "mime": "image/jpeg",
+   "size": 173070,
+   "new_rel": "public/actus/logos/purple-sea.jpg"
+  },
+  {
+   "fid": "1161",
+   "filename": "affichette_cine_rencontre_purple_sea_qr_code.pdf",
+   "old_rel": "public/actus/affichette_cine_rencontre_purple_sea_qr_code.pdf",
+   "mime": "application/pdf",
+   "size": 6066544,
+   "new_rel": "public/actus/affichette-cine-rencontre-purple-sea-qr-code.pdf"
+  },
+  {
+   "fid": "1162",
+   "filename": "cine_rencontre_purple_sea_qr.pdf",
+   "old_rel": "public/actus/cine_rencontre_purple_sea_qr.pdf",
+   "mime": "application/pdf",
+   "size": 534928,
+   "new_rel": "public/actus/cine-rencontre-purple-sea-qr.pdf"
+  },
+  {
+   "fid": "1163",
+   "filename": "ramap-vademecum_tuteur.pdf",
+   "old_rel": "public/inventions/ramap-vademecum_tuteur.pdf",
+   "mime": "application/pdf",
+   "size": 3822453,
+   "new_rel": "public/inventions/ramap-vademecum-tuteur.pdf"
+  },
+  {
+   "fid": "1166",
+   "filename": "ramap_-_les_ateliers_.pdf",
+   "old_rel": "public/projets/ramap_-_les_ateliers_.pdf",
+   "mime": "application/pdf",
+   "size": 9035524,
+   "new_rel": "public/projets/ramap-les-ateliers.pdf"
+  },
+  {
+   "fid": "1168",
+   "filename": "banner_seing_the_invisible.jpg",
+   "old_rel": "public/banner_seing_the_invisible.jpg",
+   "mime": "image/jpeg",
+   "size": 188503,
+   "new_rel": "public/banner-seing-the-invisible.jpg"
+  },
+  {
+   "fid": "1169",
+   "filename": "partenaires_seing_the_invisible.jpg",
+   "old_rel": "public/partenaires_seing_the_invisible.jpg",
+   "mime": "image/jpeg",
+   "size": 182314,
+   "new_rel": "public/partenaires-seing-the-invisible.jpg"
+  },
+  {
+   "fid": "1171",
+   "filename": "logo_red_seing_the_invisible.png",
+   "old_rel": "public/projets/logos/logo_red_seing_the_invisible.png",
+   "mime": "image/png",
+   "size": 52728,
+   "new_rel": "public/projets/logos/logo-red-seing-the-invisible.png"
+  },
+  {
+   "fid": "1173",
+   "filename": "seing_the_invisible_-_contenu_de_formation_pour_les_enseignants_en.pdf",
+   "old_rel": "public/projets/seing_the_invisible_-_contenu_de_formation_pour_les_enseignants_en.pdf",
+   "mime": "application/pdf",
+   "size": 5558814,
+   "new_rel": "public/projets/seing-the-invisible-contenu-de-formation-pour-les-enseignants-en.pdf"
+  },
+  {
+   "fid": "1174",
+   "filename": "seing_the_invisible_-_corso_per_insegnanti_it_.pdf",
+   "old_rel": "public/projets/seing_the_invisible_-_corso_per_insegnanti_it_.pdf",
+   "mime": "application/pdf",
+   "size": 5594348,
+   "new_rel": "public/projets/seing-the-invisible-corso-per-insegnanti-it.pdf"
+  },
+  {
+   "fid": "1175",
+   "filename": "seing_the_invisible_-_curso_para_profesores_es.pdf",
+   "old_rel": "public/projets/seing_the_invisible_-_curso_para_profesores_es.pdf",
+   "mime": "application/pdf",
+   "size": 5600325,
+   "new_rel": "public/projets/seing-the-invisible-curso-para-profesores-es.pdf"
+  },
+  {
+   "fid": "1176",
+   "filename": "checklist_-_est-ce_que_ma_salle_est_adaptee_.pdf",
+   "old_rel": "public/projets/checklist_-_est-ce_que_ma_salle_est_adaptee_.pdf",
+   "mime": "application/pdf",
+   "size": 673132,
+   "new_rel": "public/projets/checklist-est-ce-que-ma-salle-est-adaptee.pdf"
+  },
+  {
+   "fid": "1178",
+   "filename": "21_fiches_dassistance_au_tutorat.zip",
+   "old_rel": "public/inventions/21_fiches_dassistance_au_tutorat_0.zip",
+   "mime": "application/zip",
+   "size": 2160502,
+   "new_rel": "public/inventions/21-fiches-dassistance-au-tutorat-0.zip"
+  },
+  {
+   "fid": "1179",
+   "filename": "ramap-assistance-au-tutorat.png",
+   "old_rel": "public/inventions/screenshots/ramap-assistance-au-tutorat.png",
+   "mime": "image/png",
+   "size": 451464,
+   "new_rel": "public/inventions/screenshots/ramap-assistance-au-tutorat.png"
+  },
+  {
+   "fid": "1180",
+   "filename": "image-espace-video-ramap.png",
+   "old_rel": "public/inventions/screenshots/image-espace-video-ramap.png",
+   "mime": "image/png",
+   "size": 827237,
+   "new_rel": "public/inventions/screenshots/image-espace-video-ramap.png"
+  },
+  {
+   "fid": "1182",
+   "filename": "ramap-vademecum.png",
+   "old_rel": "public/inventions/screenshots/ramap-vademecum.png",
+   "mime": "image/png",
+   "size": 312409,
+   "new_rel": "public/inventions/screenshots/ramap-vademecum.png"
+  },
+  {
+   "fid": "1183",
+   "filename": "synthese_formation_pour_site_web_cri.pdf",
+   "old_rel": "public/projets/synthese_formation_pour_site_web_cri.pdf",
+   "mime": "application/pdf",
+   "size": 715863,
+   "new_rel": "public/projets/synthese-formation-pour-site-web-cri.pdf"
+  },
+  {
+   "fid": "1184",
+   "filename": "synthese_specialites_pour_site_web_cri.pdf",
+   "old_rel": "public/projets/synthese_specialites_pour_site_web_cri.pdf",
+   "mime": "application/pdf",
+   "size": 723668,
+   "new_rel": "public/projets/synthese-specialites-pour-site-web-cri.pdf"
+  },
+  {
+   "fid": "1185",
+   "filename": "01_comportements_deni.pdf",
+   "old_rel": "public/01_comportements_deni.pdf",
+   "mime": "application/pdf",
+   "size": 139632,
+   "new_rel": "public/01-comportements-deni.pdf"
+  },
+  {
+   "fid": "1186",
+   "filename": "02_comportements_ponctualite.pdf",
+   "old_rel": "public/02_comportements_ponctualite.pdf",
+   "mime": "application/pdf",
+   "size": 145626,
+   "new_rel": "public/02-comportements-ponctualite.pdf"
+  },
+  {
+   "fid": "1187",
+   "filename": "03_comportements_perception.pdf",
+   "old_rel": "public/03_comportements_perception.pdf",
+   "mime": "application/pdf",
+   "size": 144291,
+   "new_rel": "public/03-comportements-perception.pdf"
+  },
+  {
+   "fid": "1188",
+   "filename": "04_comportements_intgration.pdf",
+   "old_rel": "public/04_comportements_intgration.pdf",
+   "mime": "application/pdf",
+   "size": 134747,
+   "new_rel": "public/04-comportements-intgration.pdf"
+  },
+  {
+   "fid": "1189",
+   "filename": "05_comportements_reperes.pdf",
+   "old_rel": "public/05_comportements_reperes.pdf",
+   "mime": "application/pdf",
+   "size": 142680,
+   "new_rel": "public/05-comportements-reperes.pdf"
+  },
+  {
+   "fid": "1190",
+   "filename": "06_comportements_gestion_relationnelle.pdf",
+   "old_rel": "public/06_comportements_gestion_relationnelle.pdf",
+   "mime": "application/pdf",
+   "size": 134712,
+   "new_rel": "public/06-comportements-gestion-relationnelle.pdf"
+  },
+  {
+   "fid": "1191",
+   "filename": "07_comportements_surestimation.pdf",
+   "old_rel": "public/07_comportements_surestimation.pdf",
+   "mime": "application/pdf",
+   "size": 142017,
+   "new_rel": "public/07-comportements-surestimation.pdf"
+  },
+  {
+   "fid": "1192",
+   "filename": "08_comportements_rejet_des_normes.pdf",
+   "old_rel": "public/08_comportements_rejet_des_normes.pdf",
+   "mime": "application/pdf",
+   "size": 137751,
+   "new_rel": "public/08-comportements-rejet-des-normes.pdf"
+  },
+  {
+   "fid": "1193",
+   "filename": "09_comportements_motivation_.pdf",
+   "old_rel": "public/09_comportements_motivation_.pdf",
+   "mime": "application/pdf",
+   "size": 143407,
+   "new_rel": "public/09-comportements-motivation.pdf"
+  },
+  {
+   "fid": "1194",
+   "filename": "10_apprentissages_evaluation.pdf",
+   "old_rel": "public/10_apprentissages_evaluation.pdf",
+   "mime": "application/pdf",
+   "size": 137740,
+   "new_rel": "public/10-apprentissages-evaluation.pdf"
+  },
+  {
+   "fid": "1195",
+   "filename": "11_apprentissages_postures.pdf",
+   "old_rel": "public/11_apprentissages_postures.pdf",
+   "mime": "application/pdf",
+   "size": 142692,
+   "new_rel": "public/11-apprentissages-postures.pdf"
+  },
+  {
+   "fid": "1196",
+   "filename": "12_apprentissages_apprentissage.pdf",
+   "old_rel": "public/12_apprentissages_apprentissage.pdf",
+   "mime": "application/pdf",
+   "size": 77818,
+   "new_rel": "public/12-apprentissages-apprentissage.pdf"
+  },
+  {
+   "fid": "1197",
+   "filename": "13_apprentissages_mobiliser_savoirs.pdf",
+   "old_rel": "public/13_apprentissages_mobiliser_savoirs.pdf",
+   "mime": "application/pdf",
+   "size": 144190,
+   "new_rel": "public/13-apprentissages-mobiliser-savoirs.pdf"
+  },
+  {
+   "fid": "1198",
+   "filename": "14_apprentissages_concentration.pdf",
+   "old_rel": "public/14_apprentissages_concentration.pdf",
+   "mime": "application/pdf",
+   "size": 135854,
+   "new_rel": "public/14-apprentissages-concentration.pdf"
+  },
+  {
+   "fid": "1199",
+   "filename": "15_emotions_manque_confiance.pdf",
+   "old_rel": "public/15_emotions_manque_confiance.pdf",
+   "mime": "application/pdf",
+   "size": 143839,
+   "new_rel": "public/15-emotions-manque-confiance.pdf"
+  },
+  {
+   "fid": "1200",
+   "filename": "16_emotions_sur-confiance.pdf",
+   "old_rel": "public/16_emotions_sur-confiance.pdf",
+   "mime": "application/pdf",
+   "size": 137306,
+   "new_rel": "public/16-emotions-sur-confiance.pdf"
+  },
+  {
+   "fid": "1201",
+   "filename": "17_emotions_repli.pdf",
+   "old_rel": "public/17_emotions_repli.pdf",
+   "mime": "application/pdf",
+   "size": 144630,
+   "new_rel": "public/17-emotions-repli.pdf"
+  },
+  {
+   "fid": "1202",
+   "filename": "18_emotions_surcharge_mentale.pdf",
+   "old_rel": "public/18_emotions_surcharge_mentale.pdf",
+   "mime": "application/pdf",
+   "size": 136884,
+   "new_rel": "public/18-emotions-surcharge-mentale.pdf"
+  },
+  {
+   "fid": "1203",
+   "filename": "19_emotions_intolrance_rflexions.pdf",
+   "old_rel": "public/19_emotions_intolrance_rflexions.pdf",
+   "mime": "application/pdf",
+   "size": 144493,
+   "new_rel": "public/19-emotions-intolrance-rflexions.pdf"
+  },
+  {
+   "fid": "1204",
+   "filename": "20_emotions_gestion_motionnelle.pdf",
+   "old_rel": "public/20_emotions_gestion_motionnelle.pdf",
+   "mime": "application/pdf",
+   "size": 135797,
+   "new_rel": "public/20-emotions-gestion-motionnelle.pdf"
+  },
+  {
+   "fid": "1205",
+   "filename": "21_emotions_anxit.pdf",
+   "old_rel": "public/21_emotions_anxit.pdf",
+   "mime": "application/pdf",
+   "size": 142444,
+   "new_rel": "public/21-emotions-anxit.pdf"
+  },
+  {
+   "fid": "1206",
+   "filename": "19_emotions_intolrance_rflexions_0.pdf",
+   "old_rel": "public/19_emotions_intolrance_rflexions_0.pdf",
+   "mime": "application/pdf",
+   "size": 144493,
+   "new_rel": "public/19-emotions-intolrance-rflexions-0.pdf"
+  },
+  {
+   "fid": "1207",
+   "filename": "20_emotions_gestion_motionnelle_0.pdf",
+   "old_rel": "public/20_emotions_gestion_motionnelle_0.pdf",
+   "mime": "application/pdf",
+   "size": 135797,
+   "new_rel": "public/20-emotions-gestion-motionnelle-0.pdf"
+  },
+  {
+   "fid": "1208",
+   "filename": "21_emotions_anxit_0.pdf",
+   "old_rel": "public/21_emotions_anxit_0.pdf",
+   "mime": "application/pdf",
+   "size": 142444,
+   "new_rel": "public/21-emotions-anxit-0.pdf"
+  },
+  {
+   "fid": "1209",
+   "filename": "12_apprentissages_apprentissage_0.pdf",
+   "old_rel": "public/12_apprentissages_apprentissage_0.pdf",
+   "mime": "application/pdf",
+   "size": 126378,
+   "new_rel": "public/12-apprentissages-apprentissage-0.pdf"
+  },
+  {
+   "fid": "1210",
+   "filename": "21_fiches_dassistance_au_tutorat.zip",
+   "old_rel": "public/21_fiches_dassistance_au_tutorat.zip",
+   "mime": "application/zip",
+   "size": 3345511,
+   "new_rel": "public/21-fiches-dassistance-au-tutorat.zip"
+  },
+  {
+   "fid": "1211",
+   "filename": "21_fiches_dassistance_au_tutorat.zip",
+   "old_rel": "public/inventions/21_fiches_dassistance_au_tutorat_1.zip",
+   "mime": "application/zip",
+   "size": 3345511,
+   "new_rel": "public/inventions/21-fiches-dassistance-au-tutorat-1.zip"
+  },
+  {
+   "fid": "1212",
+   "filename": "1-1-quelques-conseils-pour-les-premiers-jours.docx",
+   "old_rel": "public/1-1-quelques-conseils-pour-les-premiers-jours.docx",
+   "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+   "size": 51090,
+   "new_rel": "public/1-1-quelques-conseils-pour-les-premiers-jours.docx"
+  },
+  {
+   "fid": "1213",
+   "filename": "ramap_2023_-_guide_illustre_pour_mengager_dans_mon_parcours_professionnel.pdf",
+   "old_rel": "public/ramap_2023_-_guide_illustre_pour_mengager_dans_mon_parcours_professionnel.pdf",
+   "mime": "application/pdf",
+   "size": 5989094,
+   "new_rel": "public/ramap-2023-guide-illustre-pour-mengager-dans-mon-parcours-professionnel.pdf"
+  },
+  {
+   "fid": "1216",
+   "filename": "face-4406252_12801.jpg",
+   "old_rel": "public/actus/logos/face-4406252_12801.jpg",
+   "mime": "image/jpeg",
+   "size": 180267,
+   "new_rel": "public/actus/logos/face-4406252-12801.jpg"
+  },
+  {
+   "fid": "1217",
+   "filename": "women-5635784_1280.png",
+   "old_rel": "public/actus/logos/women-5635784_1280.png",
+   "mime": "image/png",
+   "size": 299869,
+   "new_rel": "public/actus/logos/women-5635784-1280.png"
+  },
+  {
+   "fid": "1218",
+   "filename": "agenda_-_wide.pdf",
+   "old_rel": "public/actus/agenda_-_wide.pdf",
+   "mime": "application/pdf",
+   "size": 53135,
+   "new_rel": "public/actus/agenda-wide.pdf"
+  },
+  {
+   "fid": "1219",
+   "filename": "wide_perception_de_lapprentissage_en_ligne_pendant_les_confinements.pdf",
+   "old_rel": "public/projets/wide_perception_de_lapprentissage_en_ligne_pendant_les_confinements.pdf",
+   "mime": "application/pdf",
+   "size": 1395072,
+   "new_rel": "public/projets/wide-perception-de-lapprentissage-en-ligne-pendant-les-confinements.pdf"
+  },
+  {
+   "fid": "1220",
+   "filename": "le_modele_lov-e_car-e-osity_de_ioannis_angelis.pdf",
+   "old_rel": "public/projets/le_modele_lov-e_car-e-osity_de_ioannis_angelis.pdf",
+   "mime": "application/pdf",
+   "size": 3176241,
+   "new_rel": "public/projets/le-modele-lov-e-car-e-osity-de-ioannis-angelis.pdf"
+  },
+  {
+   "fid": "1222",
+   "filename": "wide_rapport_dorientation.pdf",
+   "old_rel": "public/projets/wide_rapport_dorientation_0.pdf",
+   "mime": "application/pdf",
+   "size": 1058339,
+   "new_rel": "public/projets/wide-rapport-dorientation-0.pdf"
+  },
+  {
+   "fid": "1223",
+   "filename": "wide_-_guide_pour_integrer_le_bien-etre_dans_les_formations_en_ligne.pdf",
+   "old_rel": "public/projets/wide_-_guide_pour_integrer_le_bien-etre_dans_les_formations_en_ligne.pdf",
+   "mime": "application/pdf",
+   "size": 912737,
+   "new_rel": "public/projets/wide-guide-pour-integrer-le-bien-etre-dans-les-formations-en-ligne.pdf"
+  },
+  {
+   "fid": "1224",
+   "filename": "cellular-5114845_1280.jpg",
+   "old_rel": "public/actus/logos/cellular-5114845_1280.jpg",
+   "mime": "image/jpeg",
+   "size": 150184,
+   "new_rel": "public/actus/logos/cellular-5114845-1280.jpg"
+  },
+  {
+   "fid": "1225",
+   "filename": "kinokit-close-fr.pdf",
+   "old_rel": "public/projets/kinokit-close-fr.pdf",
+   "mime": "application/pdf",
+   "size": 8065814,
+   "new_rel": "public/projets/kinokit-close-fr.pdf"
+  },
+  {
+   "fid": "1226",
+   "filename": "developper_une_conscience_sociale_et_des_competences_relationnelles_avec_le_cinema.pdf",
+   "old_rel": "public/projets/developper_une_conscience_sociale_et_des_competences_relationnelles_avec_le_cinema.pdf",
+   "mime": "application/pdf",
+   "size": 3433961,
+   "new_rel": "public/projets/developper-une-conscience-sociale-et-des-competences-relationnelles-avec-le-cinema.pdf"
+  },
+  {
+   "fid": "1227",
+   "filename": "geometric-1732847_1280.jpg",
+   "old_rel": "public/actus/logos/geometric-1732847_1280.jpg",
+   "mime": "image/jpeg",
+   "size": 79611,
+   "new_rel": "public/actus/logos/geometric-1732847-1280.jpg"
+  },
+  {
+   "fid": "1229",
+   "filename": "capture_decran_2025-02-25_a_10.50.34.png",
+   "old_rel": "public/actus/logos/capture_decran_2025-02-25_a_10.50.34_0.png",
+   "mime": "image/png",
+   "size": 749407,
+   "new_rel": "public/actus/logos/capture-decran-2025-02-25-a-10-50-34-0.png"
+  },
+  {
+   "fid": "1230",
+   "filename": "les_principaux_resultats_du_projet_e2.0c.pdf",
+   "old_rel": "public/actus/les_principaux_resultats_du_projet_e2.0c.pdf",
+   "mime": "application/pdf",
+   "size": 1245068,
+   "new_rel": "public/actus/les-principaux-resultats-du-projet-e2-0c.pdf"
+  },
+  {
+   "fid": "1233",
+   "filename": "capture_decran_2025-09-15_a_14.45.58.png",
+   "old_rel": "public/actus/logos/capture_decran_2025-09-15_a_14.45.58.png",
+   "mime": "image/png",
+   "size": 3946744,
+   "new_rel": "public/actus/logos/capture-decran-2025-09-15-a-14-45-58.png"
+  },
+  {
+   "fid": "1234",
+   "filename": "bv2i_compendium_de_pratiques_contre_la_recidive.pdf",
+   "old_rel": "public/projets/bv2i_compendium_de_pratiques_contre_la_recidive.pdf",
+   "mime": "application/pdf",
+   "size": 1826513,
+   "new_rel": "public/projets/bv2i-compendium-de-pratiques-contre-la-recidive.pdf"
+  },
+  {
+   "fid": "1236",
+   "filename": "logo-square-1080-brand_hd.png",
+   "old_rel": "public/projets/logos/logo-square-1080-brand_hd.png",
+   "mime": "image/png",
+   "size": 602462,
+   "new_rel": "public/projets/logos/logo-square-1080-brand-hd.png"
+  },
+  {
+   "fid": "1238",
+   "filename": "logo_ka220_redtree_2024_eu.png",
+   "old_rel": "public/projets/logos/logo_ka220_redtree_2024_eu.png",
+   "mime": "image/png",
+   "size": 96758,
+   "new_rel": "public/projets/logos/logo-ka220-redtree-2024-eu.png"
+  },
+  {
+   "fid": "1239",
+   "filename": "logo_didactech.png",
+   "old_rel": "public/projets/logos/logo_didactech.png",
+   "mime": "image/png",
+   "size": 175816,
+   "new_rel": "public/projets/logos/logo-didactech.png"
+  },
+  {
+   "fid": "1240",
+   "filename": "capture_decran_2025-10-21_a_14.17.52.png",
+   "old_rel": "public/inventions/screenshots/capture_decran_2025-10-21_a_14.17.52.png",
+   "mime": "image/png",
+   "size": 1389037,
+   "new_rel": "public/inventions/screenshots/capture-decran-2025-10-21-a-14-17-52.png"
+  },
+  {
+   "fid": "1241",
+   "filename": "bv2i_compendium_de_pratiques_contre_la_recidive_document_synthetique.pdf",
+   "old_rel": "public/inventions/bv2i_compendium_de_pratiques_contre_la_recidive_document_synthetique.pdf",
+   "mime": "application/pdf",
+   "size": 1134706,
+   "new_rel": "public/inventions/bv2i-compendium-de-pratiques-contre-la-recidive-document-synthetique.pdf"
+  },
+  {
+   "fid": "1242",
+   "filename": "bv2i_lettre_ndeg1.pdf",
+   "old_rel": "public/projets/bv2i_lettre_ndeg1.pdf",
+   "mime": "application/pdf",
+   "size": 782997,
+   "new_rel": "public/projets/bv2i-lettre-ndeg1.pdf"
+  },
+  {
+   "fid": "1243",
+   "filename": "bv2i_lettre_ndeg2_fr.pdf",
+   "old_rel": "public/projets/bv2i_lettre_ndeg2_fr.pdf",
+   "mime": "application/pdf",
+   "size": 359821,
+   "new_rel": "public/projets/bv2i-lettre-ndeg2-fr.pdf"
+  },
+  {
+   "fid": "1244",
+   "filename": "women4agreeneu_logo.jpg",
+   "old_rel": "public/projets/logos/women4agreeneu_logo.jpg",
+   "mime": "image/jpeg",
+   "size": 107729,
+   "new_rel": "public/projets/logos/women4agreeneu-logo.jpg"
+  },
+  {
+   "fid": "1245",
+   "filename": "nature_humaine.png",
+   "old_rel": "public/articles/logos/nature_humaine.png",
+   "mime": "image/png",
+   "size": 3095873,
+   "new_rel": "public/articles/logos/nature-humaine.png"
+  },
+  {
+   "fid": "1246",
+   "filename": "logo_the_invisibles.png",
+   "old_rel": "public/projets/logos/logo_the_invisibles.png",
+   "mime": "image/png",
+   "size": 98162,
+   "new_rel": "public/projets/logos/logo-the-invisibles.png"
+  },
+  {
+   "fid": "1247",
+   "filename": "damet_logo_rgb_white.png",
+   "old_rel": "public/projets/logos/damet_logo_rgb_white.png",
+   "mime": "image/png",
+   "size": 119632,
+   "new_rel": "public/projets/logos/damet-logo-rgb-white.png"
+  },
+  {
+   "fid": "1248",
+   "filename": "capture_decran_2026-03-27_a_11.50.49.png",
+   "old_rel": "public/actus/logos/capture_decran_2026-03-27_a_11.50.49.png",
+   "mime": "image/png",
+   "size": 1490033,
+   "new_rel": "public/actus/logos/capture-decran-2026-03-27-a-11-50-49.png"
+  },
+  {
+   "fid": "1249",
+   "filename": "skills4ai_recueil_de_cas_version_frugale_nb.pdf",
+   "old_rel": "public/inventions/skills4ai_recueil_de_cas_version_frugale_nb.pdf",
+   "mime": "application/pdf",
+   "size": 679302,
+   "new_rel": "public/inventions/skills4ai-recueil-de-cas-version-frugale-nb.pdf"
+  },
+  {
+   "fid": "1250",
+   "filename": "capture_decran_2026-04-29_a_10.12.34.png",
+   "old_rel": "public/inventions/screenshots/capture_decran_2026-04-29_a_10.12.34.png",
+   "mime": "image/png",
+   "size": 133245,
+   "new_rel": "public/inventions/screenshots/capture-decran-2026-04-29-a-10-12-34.png"
+  },
+  {
+   "fid": "1251",
+   "filename": "tutor-ai.png",
+   "old_rel": "public/projets/logos/tutor-ai.png",
+   "mime": "image/png",
+   "size": 123017,
+   "new_rel": "public/projets/logos/tutor-ai.png"
+  },
+  {
+   "fid": "1252",
+   "filename": "fr_damet_1stnewsletter.pdf",
+   "old_rel": "public/projets/fr_damet_1stnewsletter.pdf",
+   "mime": "application/pdf",
+   "size": 788850,
+   "new_rel": "public/projets/fr-damet-1stnewsletter.pdf"
+  },
+  {
+   "fid": "1253",
+   "filename": "fr_damet_2ndnewsletter.pdf",
+   "old_rel": "public/projets/fr_damet_2ndnewsletter.pdf",
+   "mime": "application/pdf",
+   "size": 1201380,
+   "new_rel": "public/projets/fr-damet-2ndnewsletter.pdf"
+  },
+  {
+   "fid": "1254",
+   "filename": "guide_methodologique_les_invisibles.pdf",
+   "old_rel": "public/projets/guide_methodologique_les_invisibles.pdf",
+   "mime": "application/pdf",
+   "size": 5195714,
+   "new_rel": "public/projets/guide-methodologique-les-invisibles.pdf"
+  },
+  {
+   "fid": "1256",
+   "filename": "les_invisibles_quiz_vrai_ou_faux.pdf",
+   "old_rel": "public/projets/les_invisibles_quiz_vrai_ou_faux_0.pdf",
+   "mime": "application/pdf",
+   "size": 2304758,
+   "new_rel": "public/projets/les-invisibles-quiz-vrai-ou-faux-0.pdf"
+  },
+  {
+   "fid": "1257",
+   "filename": "lapplication_ai-inclusion.png",
+   "old_rel": "public/lapplication_ai-inclusion.png",
+   "mime": "image/png",
+   "size": 3088355,
+   "new_rel": "public/lapplication-ai-inclusion.png"
+  }
+ ]
+}

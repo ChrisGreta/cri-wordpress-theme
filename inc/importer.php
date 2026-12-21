@@ -128,13 +128,156 @@ function cri_import_rel_from_uri( $uri ) {
 }
 
 /**
- * Liste des fichiers référencés par le paquet (logos, pièces jointes, images des corps).
+ * Corrige un texte UTF-8 relu à tort en Windows-1252 (mojibake).
+ *
+ * @param string $text Texte source.
+ * @return string
+ */
+function cri_import_fix_mojibake( $text ) {
+		if ( ! is_string( $text ) || '' === $text || ! function_exists( 'mb_convert_encoding' ) ) {
+				return $text;
+		}
+		for ( $i = 0; $i < 3; $i++ ) {
+				if ( ! preg_match( '/Ã|Â|â€|ðŸ/u', $text ) ) {
+						break;
+				}
+				$converted = @mb_convert_encoding( $text, 'Windows-1252', 'UTF-8' ); // phpcs:ignore
+				if ( ! is_string( $converted ) || $converted === $text || ! mb_check_encoding( $converted, 'UTF-8' ) ) {
+						break;
+				}
+				$text = $converted;
+		}
+		return $text;
+}
+
+/**
+ * Produit la variante mojibake d'un texte UTF-8 (octets UTF-8 lus en Windows-1252).
+ *
+ * @param string $text Texte UTF-8 correct.
+ * @return string
+ */
+function cri_import_to_mojibake( $text ) {
+		if ( ! is_string( $text ) || '' === $text || ! function_exists( 'mb_convert_encoding' ) ) {
+				return $text;
+		}
+		$out = @mb_convert_encoding( $text, 'UTF-8', 'Windows-1252' ); // phpcs:ignore
+		return ( is_string( $out ) && '' !== $out && mb_check_encoding( $out, 'UTF-8' ) ) ? $out : $text;
+}
+
+/**
+ * Assainit un nom de fichier en minuscules ASCII, sans accents ni espaces.
+ *
+ * @param string $filename Nom d'origine.
+ * @return string
+ */
+function cri_import_clean_filename( $filename ) {
+		$filename = cri_import_fix_mojibake( (string) $filename );
+		if ( class_exists( 'Normalizer' ) ) {
+				$normalized = Normalizer::normalize( $filename, Normalizer::FORM_C );
+				if ( is_string( $normalized ) && '' !== $normalized ) {
+						$filename = $normalized;
+				}
+		}
+		$filename = str_replace( array( 'œ', 'Œ', 'æ', 'Æ', 'ß', '°', 'º' ), array( 'oe', 'oe', 'ae', 'ae', 'ss', '', '' ), $filename );
+		if ( function_exists( 'remove_accents' ) ) {
+				$filename = remove_accents( $filename );
+		}
+		$ext  = pathinfo( $filename, PATHINFO_EXTENSION );
+		$stem = pathinfo( $filename, PATHINFO_FILENAME );
+		$stem = strtolower( $stem );
+		$stem = preg_replace( '/[^a-z0-9]+/', '-', $stem );
+		$stem = trim( (string) $stem, '-' );
+		if ( '' === $stem ) {
+				$stem = 'fichier';
+		}
+		$ext = strtolower( $ext );
+		$ext = preg_replace( '/[^a-z0-9]+/', '', $ext );
+		return $ext ? $stem . '.' . $ext : $stem;
+}
+
+/**
+ * Nettoie chaque segment d'un chemin relatif de média.
+ *
+ * @param string $rel Chemin relatif.
+ * @return string
+ */
+function cri_import_clean_rel( $rel ) {
+		$parts = explode( '/', str_replace( '\\', '/', ltrim( (string) $rel, '/' ) ) );
+		$last  = array_pop( $parts );
+		$clean = array();
+		foreach ( $parts as $segment ) {
+				if ( '' === $segment ) {
+						continue;
+				}
+				$segment = cri_import_fix_mojibake( $segment );
+				if ( function_exists( 'remove_accents' ) ) {
+						$segment = remove_accents( $segment );
+				}
+				$segment = strtolower( $segment );
+				$segment = preg_replace( '/[^a-z0-9]+/', '-', $segment );
+				$segment = trim( (string) $segment, '-' );
+				if ( '' !== $segment ) {
+						$clean[] = $segment;
+				}
+		}
+		$clean[] = cri_import_clean_filename( $last );
+		return implode( '/', $clean );
+}
+
+/**
+ * Carte des médias Drupal issue du dump (fichiers publics et aequus).
+ *
+ * @return array<int,array>
+ */
+function cri_import_media_manifest() {
+		static $files = null;
+		if ( null === $files ) {
+				$files = array();
+				$path  = get_template_directory() . '/import/cri-media-map.json';
+				if ( is_readable( $path ) ) {
+						$data = json_decode( (string) file_get_contents( $path ), true );
+						if ( is_array( $data ) && ! empty( $data['files'] ) && is_array( $data['files'] ) ) {
+								$files = $data['files'];
+						}
+				}
+		}
+		return $files;
+}
+
+/**
+ * Index de la carte des médias par ancien chemin relatif.
+ *
+ * @return array<string,array>
+ */
+function cri_import_media_manifest_index() {
+		static $index = null;
+		if ( null === $index ) {
+				$index = array();
+				foreach ( cri_import_media_manifest() as $entry ) {
+						if ( ! empty( $entry['old_rel'] ) ) {
+								$index[ $entry['old_rel'] ] = $entry;
+						}
+				}
+		}
+		return $index;
+}
+
+/**
+ * Liste des fichiers à importer : carte complète, avec repli sur le paquet.
  *
  * @return array<string,string> chemin relatif => nom de fichier.
  */
 function cri_import_referenced_files() {
+		$refs = array();
+		foreach ( cri_import_media_manifest() as $entry ) {
+				if ( ! empty( $entry['old_rel'] ) ) {
+						$refs[ $entry['old_rel'] ] = ! empty( $entry['filename'] ) ? $entry['filename'] : basename( $entry['old_rel'] );
+				}
+		}
+		if ( $refs ) {
+				return $refs;
+		}
 		$bundle = cri_import_bundle();
-		$refs   = array();
 		foreach ( ( $bundle['nodes'] ?? array() ) as $node ) {
 				foreach ( ( $node['logos'] ?? array() ) as $logo ) {
 						if ( ! empty( $logo['uri'] ) ) {
@@ -156,6 +299,55 @@ function cri_import_referenced_files() {
 				}
 		}
 		return $refs;
+}
+
+/**
+ * Chemins candidats sur le disque : nom propre, variantes mojibake et Unicode.
+ *
+ * @param string $rel Chemin relatif attendu.
+ * @return array<int,string>
+ */
+function cri_import_source_candidates( $rel ) {
+		$list    = array( $rel );
+		$current = $rel;
+		for ( $i = 0; $i < 2; $i++ ) {
+				$next = cri_import_to_mojibake( $current );
+				if ( $next === $current ) {
+						break;
+				}
+				$list[]  = $next;
+				$current = $next;
+		}
+		if ( class_exists( 'Normalizer' ) ) {
+				foreach ( $list as $candidate ) {
+						$d = Normalizer::normalize( $candidate, Normalizer::FORM_D );
+						$c = Normalizer::normalize( $candidate, Normalizer::FORM_C );
+						if ( is_string( $d ) && '' !== $d ) {
+								$list[] = $d;
+						}
+						if ( is_string( $c ) && '' !== $c ) {
+								$list[] = $c;
+						}
+				}
+		}
+		return array_values( array_unique( $list ) );
+}
+
+/**
+ * Retrouve le fichier source malgré un nom disque accentué ou mal encodé.
+ *
+ * @param string $source Dossier source.
+ * @param string $rel    Chemin relatif attendu.
+ * @return string Chemin absolu ou chaîne vide.
+ */
+function cri_import_resolve_source_file( $source, $rel ) {
+		foreach ( cri_import_source_candidates( $rel ) as $candidate ) {
+				$path = $source . '/' . $candidate;
+				if ( is_file( $path ) ) {
+						return $path;
+				}
+		}
+		return '';
 }
 
 /**
@@ -183,21 +375,55 @@ function cri_import_media( $batch = 'drupal7', $args = array() ) {
 		}
 		$files = array();
 		if ( ! empty( $args['all'] ) ) {
-				$it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $source, FilesystemIterator::SKIP_DOTS ) );
+				$index = cri_import_media_manifest_index();
+				$it    = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $source, FilesystemIterator::SKIP_DOTS ) );
 				foreach ( $it as $file ) {
-						if ( $file->isFile() && '.htaccess' !== $file->getFilename() ) {
-								$rel           = ltrim( str_replace( '\\', '/', substr( $file->getPathname(), strlen( $source ) ) ), '/' );
-								$files[ $rel ] = $file->getFilename();
+						if ( ! $file->isFile() || '.htaccess' === $file->getFilename() ) {
+								continue;
+						}
+						$actual_rel = ltrim( str_replace( '\\', '/', substr( $file->getPathname(), strlen( $source ) ) ), '/' );
+						$fixed_rel  = cri_import_fix_mojibake( $actual_rel );
+						if ( isset( $index[ $fixed_rel ] ) ) {
+								$files[ $fixed_rel ] = $index[ $fixed_rel ];
+						} else {
+								$files[ $fixed_rel ] = array(
+										'fid'      => '',
+										'filename' => cri_import_fix_mojibake( $file->getFilename() ),
+										'old_rel'  => $fixed_rel,
+										'new_rel'  => cri_import_clean_rel( $fixed_rel ),
+										'mime'     => '',
+								);
 						}
 				}
 		} else {
-				$files = cri_import_referenced_files();
+				foreach ( cri_import_media_manifest() as $entry ) {
+						if ( ! empty( $entry['old_rel'] ) ) {
+								$files[ $entry['old_rel'] ] = $entry;
+						}
+				}
 		}
+		ksort( $files );
+		$used = array();
+		foreach ( $files as $rel => &$meta ) {
+				if ( empty( $meta['new_rel'] ) ) {
+						$meta['new_rel'] = cri_import_clean_rel( $rel );
+				}
+				$dest_rel = 'cri-import/' . $meta['new_rel'];
+				if ( isset( $used[ $dest_rel ] ) && $used[ $dest_rel ] !== $rel ) {
+						$dot = strrpos( $meta['new_rel'], '.' );
+						$tag = substr( md5( $rel ), 0, 6 );
+						$meta['new_rel'] = $dot ? substr( $meta['new_rel'], 0, $dot ) . '-' . $tag . substr( $meta['new_rel'], $dot ) : $meta['new_rel'] . '-' . $tag;
+						$dest_rel        = 'cri-import/' . $meta['new_rel'];
+				}
+				$used[ $dest_rel ] = $rel;
+				$meta['dest_rel']  = $dest_rel;
+		}
+		unset( $meta );
 		$report['referenced'] = count( $files );
 		$uploads              = wp_upload_dir();
-		foreach ( $files as $rel => $filename ) {
-				$src = $source . '/' . $rel;
-				if ( ! is_file( $src ) ) {
+		foreach ( $files as $rel => $meta ) {
+				$src = cri_import_resolve_source_file( $source, $rel );
+				if ( ! $src ) {
 						$report['missing'][] = $rel;
 						continue;
 				}
@@ -207,29 +433,25 @@ function cri_import_media( $batch = 'drupal7', $args = array() ) {
 						$report['skipped']++;
 						continue;
 				}
-				$hash    = hash_file( 'sha256', $src );
-				$dupes   = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_cri_import_sha256', 'meta_value' => $hash ) );
-				if ( $dupes ) {
-						cri_import_map_set( $batch, 'attachment', $rel, (int) $dupes[0] );
-						$report['skipped']++;
-						continue;
-				}
 				if ( $dry ) {
 						$report['would_import']++;
 						continue;
 				}
-				$dest_rel = 'cri-import/' . $rel;
+				$dest_rel = $meta['dest_rel'];
 				$dest     = trailingslashit( $uploads['basedir'] ) . $dest_rel;
 				if ( ! wp_mkdir_p( dirname( $dest ) ) || ! copy( $src, $dest ) ) {
 						$report['errors'][] = 'Copie impossible : ' . $rel;
 						continue;
 				}
+				$hash  = hash_file( 'sha256', $dest );
 				$ftype = wp_check_filetype( $dest );
-				$mime  = $ftype['type'] ? $ftype['type'] : 'application/octet-stream';
-				$att   = wp_insert_attachment(
+				$mime  = $ftype['type'] ? $ftype['type'] : ( ! empty( $meta['mime'] ) ? $meta['mime'] : 'application/octet-stream' );
+				$display = ! empty( $meta['filename'] ) ? cri_import_fix_mojibake( $meta['filename'] ) : cri_import_fix_mojibake( basename( $src ) );
+				$att     = wp_insert_attachment(
 						array(
 								'post_mime_type' => $mime,
-								'post_title'     => pathinfo( $filename, PATHINFO_FILENAME ),
+								'post_title'     => pathinfo( $display, PATHINFO_FILENAME ),
+								'post_name'      => pathinfo( $meta['new_rel'], PATHINFO_FILENAME ),
 								'post_content'   => '',
 								'post_status'    => 'inherit',
 								'guid'           => trailingslashit( $uploads['baseurl'] ) . $dest_rel,
@@ -240,11 +462,15 @@ function cri_import_media( $batch = 'drupal7', $args = array() ) {
 						$report['errors'][] = 'Attachement impossible : ' . $rel;
 						continue;
 				}
-				$meta = wp_generate_attachment_metadata( $att, $dest );
-				if ( $meta ) {
-						wp_update_attachment_metadata( $att, $meta );
+				$meta_wp = wp_generate_attachment_metadata( $att, $dest );
+				if ( $meta_wp ) {
+						wp_update_attachment_metadata( $att, $meta_wp );
 				}
 				update_post_meta( $att, '_cri_import_source', $rel );
+				update_post_meta( $att, '_cri_import_original_name', $display );
+				if ( ! empty( $meta['fid'] ) ) {
+						update_post_meta( $att, '_cri_import_fid', $meta['fid'] );
+				}
 				update_post_meta( $att, '_cri_import_batch', $batch );
 				update_post_meta( $att, '_cri_import_sha256', $hash );
 				cri_import_map_set( $batch, 'attachment', $rel, (int) $att );
@@ -603,7 +829,7 @@ function cri_import_run( $args = array() ) {
 				}
 				$new = preg_replace_callback(
 						'/href=("|\')([^"\']+)\1/i',
-						function ( $m ) use ( $path_map ) {
+						function ( $m ) use ( $path_map, $batch ) {
 								$url   = $m[2];
 								$parts = wp_parse_url( $url );
 								if ( ! empty( $parts['host'] ) ) {
@@ -617,6 +843,14 @@ function cri_import_run( $args = array() ) {
 										return $m[0];
 								}
 								$path = untrailingslashit( (string) wp_parse_url( $path, PHP_URL_PATH ) );
+								if ( preg_match( '#/sites/default/files/(.+)$#i', $path, $fm ) ) {
+										$rel     = cri_import_fix_mojibake( rawurldecode( $fm[1] ) );
+										$att     = cri_import_map_get( $batch, 'attachment', $rel );
+										$att_url = $att ? wp_get_attachment_url( $att ) : '';
+										if ( $att_url ) {
+												return 'href=' . $m[1] . esc_url( $att_url ) . $m[1];
+										}
+								}
 								if ( isset( $path_map[ $path ] ) ) {
 										return 'href=' . $m[1] . esc_url( $path_map[ $path ] ) . $m[1];
 								}
@@ -627,7 +861,7 @@ function cri_import_run( $args = array() ) {
 				$new = preg_replace_callback(
 						'/src=("|\')([^"\']*\/sites\/default\/files\/([^"\']+))\1/i',
 						function ( $m ) use ( $batch ) {
-								$rel = rawurldecode( $m[3] );
+								$rel = cri_import_fix_mojibake( rawurldecode( $m[3] ) );
 								$att = cri_import_map_get( $batch, 'attachment', $rel );
 								$url = $att ? wp_get_attachment_url( $att ) : '';
 								return $url ? 'src=' . $m[1] . esc_url( $url ) . $m[1] : $m[0];
@@ -702,7 +936,7 @@ function cri_import_status() {
 		$refs   = cri_import_referenced_files();
 		$present = 0;
 		foreach ( array_keys( $refs ) as $rel ) {
-				if ( is_file( $source . '/' . $rel ) ) {
+				if ( cri_import_resolve_source_file( $source, $rel ) ) {
 						$present++;
 				}
 		}
@@ -823,6 +1057,18 @@ function cri_import_admin_page() {
 		echo '<form method="post" onsubmit="return confirm(\'Supprimer tous les contenus, médias et termes créés par le lot drupal7 ?\');">';
 		wp_nonce_field( 'cri_import_action' );
 		echo '<input type="hidden" name="cri_action" value="rollback"><button type="submit" class="button button-link-delete">Annuler l’import</button> <span class="description">Supprime le lot drupal7 (posts, médias, termes) et ses correspondances.</span></form>';
+		$redirects = get_template_directory() . '/import/redirections-301.csv';
+		$audit     = get_template_directory() . '/import/plan-redirections-301.csv';
+		echo '<h2>Redirections 301</h2>';
+		if ( is_readable( $redirects ) ) {
+				$rule_count = max( 0, count( file( $redirects ) ) - 1 );
+				echo '<p>Le fichier CSV contient ' . esc_html( number_format_i18n( $rule_count ) ) . ' règles prêtes à importer dans le plugin Redirection (code 301).</p>';
+				echo '<p><a class="button button-primary" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=cri_download_redirects' ), 'cri_download_redirects' ) ) . '">Télécharger les redirections 301 (CSV)</a>';
+				if ( is_readable( $audit ) ) {
+						echo ' <a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=cri_download_redirect_audit' ), 'cri_download_redirect_audit' ) ) . '">Télécharger l’audit complet (CSV)</a>';
+				}
+				echo '</p>';
+		}
 		$readme = get_template_directory() . '/README.md';
 		if ( is_readable( $readme ) ) {
 				echo '<h2>README du thème</h2><pre style="background:#fff;border:1px solid #ccd0d4;padding:1.25rem;white-space:pre-wrap;max-width:900px;line-height:1.55">' . esc_html( (string) file_get_contents( $readme ) ) . '</pre>';
@@ -839,5 +1085,43 @@ add_action(
 		function () {
 				add_theme_page( 'Guide du thème CRI', 'Guide & import CRI', 'manage_options', 'cri-guide', 'cri_import_admin_page' );
 				add_management_page( 'Import CRI', 'Import CRI', 'manage_options', 'cri-import-admin', 'cri_import_admin_page' );
+		}
+);
+
+/**
+ * Envoie un CSV du thème en téléchargement protégé à l'administration.
+ *
+ * @param string $filename   Nom du fichier dans import/.
+ * @param string $output     Nom proposé au téléchargement.
+ * @param string $nonce_action Action de nonce à vérifier.
+ */
+function cri_import_download_csv( $filename, $output, $nonce_action = 'cri_download_redirects' ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+				wp_die( esc_html__( 'Accès refusé.', 'cri' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( $nonce_action );
+		$path = get_template_directory() . '/import/' . sanitize_file_name( $filename );
+		if ( ! is_readable( $path ) ) {
+				wp_die( esc_html__( 'Fichier indisponible.', 'cri' ) );
+		}
+		nocache_headers();
+		header( 'Content-Type: text/csv; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( $output ) . '"' );
+		header( 'Content-Length: ' . filesize( $path ) );
+		readfile( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
+		exit;
+}
+
+add_action(
+		'admin_post_cri_download_redirects',
+		function () {
+				cri_import_download_csv( 'redirections-301.csv', 'redirections-301.csv', 'cri_download_redirects' );
+		}
+);
+
+add_action(
+		'admin_post_cri_download_redirect_audit',
+		function () {
+				cri_import_download_csv( 'plan-redirections-301.csv', 'plan-redirections-301.csv', 'cri_download_redirect_audit' );
 		}
 );

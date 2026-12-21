@@ -1,5 +1,12 @@
 # Journal des versions — thème CRI
 
+## 1.1.0 — 21 décembre 2026
+
+- Carte média import/cri-media-map.json : 627 fichiers publics et aequus (fid, ancien nom, ancien chemin, type MIME, taille, nouveau chemin ASCII sans accent ni espace). Nettoyage des noms mojibake (UTF-8 relu en Windows-1252), résolution des collisions par suffixe de fid.
+- Importeur : recherche du fichier sur le disque sous son nom propre, ses variantes mojibake ou Unicode décomposé, copie vers wp-content/uploads/cri-import/ avec un nom SEO ASCII, réécriture des src et href internes vers les attachments WordPress.
+- Plan de redirections 301 étendu aux médias : 627 règles /sites/default/files/... (URL encodées, y compris les accents) vers la nouvelle médiathèque, soit 855 règles au total ; audit porté à 887 lignes.
+- Administration Apparence > Guide & import CRI : boutons « Télécharger les redirections 301 (CSV) » et « Télécharger l’audit complet (CSV) », protégés par capacité et nonce (admin-post.php). Le plan CSV reste versionné sur GitHub et accompagné à chaque évolution du thème.
+
 ## 1.0.0 — 21 décembre 2026
 
 Première version complète du thème classique PHP, prête à activer.
