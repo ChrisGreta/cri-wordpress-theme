@@ -69,7 +69,7 @@ foreach ( $cri_sections as $cri_type => $cri_section ) :
 				</div>
 			</div>
 		</section>
-<?php endforeach; ?>
+<?php if ( 'article' === $cri_type ) : ?>
 <?php
 $cri_lab_page    = get_page_by_path( 'le-laboratoire-pedagogique-du-greta-du-velay-cri' );
 $cri_lab_url     = $cri_lab_page instanceof WP_Post ? get_permalink( $cri_lab_page ) : home_url( '/le-laboratoire-pedagogique-du-greta-du-velay-cri/' );
@@ -83,7 +83,6 @@ $cri_team_html   = function_exists( 'cri_trombi_html' ) ? cri_trombi_html(
 	)
 ) : '';
 $cri_team_html   = apply_filters( 'cri_home_collaborators_html', $cri_team_html );
-$cri_team_archive = get_post_type_archive_link( 'collaborateur' );
 ?>
 <section class="home-cta home-cta--lab" aria-labelledby="cri-home-lab-title">
 	<div class="wrap">
@@ -110,13 +109,14 @@ $cri_team_archive = get_post_type_archive_link( 'collaborateur' );
 				<p class="eyebrow">L’équipe</p>
 				<h2 id="cri-home-team-title" class="section__title">Les collaborateurs du CRI</h2>
 			</div>
-			<?php if ( $cri_team_archive ) : ?><a class="link-more" href="<?php echo esc_url( $cri_team_archive ); ?>">Voir le trombi</a><?php endif; ?>
 		</div>
 		<p class="home-team__lead">Les actions du CRI sont menées par une équipe de permanents et par les formateurs des différents secteurs du Greta, en fonction de leur spécialité.</p>
 		<?php echo $cri_team_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML échappé dans le helper. ?>
 	</div>
 </section>
 <?php endif; ?>
+<?php endif; ?>
+<?php endforeach; ?>
 <?php $cri_contact_url = function_exists( 'cri_contact_page_url' ) ? cri_contact_page_url() : home_url( '/contact/' ); ?>
 <section class="home-cta" aria-labelledby="cri-home-cta-title">
 	<div class="wrap">

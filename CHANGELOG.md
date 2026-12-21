@@ -1,5 +1,11 @@
 # Journal des versions — thème CRI
 
+## 1.7.51 — 22 décembre 2026
+
+- Page d’accueil : le CTA « Le laboratoire pédagogique du Greta du Velay » et la section des trois collaborateurs sont déplacés juste après la section Actus, avant Projets et Outils. Le lien « Voir le trombi » est retiré de la section Collaborateurs.
+- Trombinoscope : suppression de l’archive publique `/collaborateurs/` (`has_archive` désactivé pour le type Collaborateur, entrée retirée du plan du site et gabarit d’archive supprimé). Les fiches individuelles restent accessibles sous `/collaborateurs/<slug>/`. Le shortcode `[cri_trombi]` reste disponible pour les pages, notamment la page du laboratoire.
+- Redirections 301 : ajout de `/collaborateurs` vers la page du laboratoire dans les règles et dans le plan d’audit ; rafraîchissement automatique des permaliens à chaque changement de version du thème et redirection de secours de l’ancienne archive.
+
 ## 1.7.50 — 21 décembre 2026
 
 - Page d’accueil : nouvel appel à l’action « Le laboratoire pédagogique du Greta du Velay », avec les missions du CRI et un lien vers la page de présentation du laboratoire.

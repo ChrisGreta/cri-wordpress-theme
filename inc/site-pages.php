@@ -29,7 +29,6 @@ function cri_plan_du_site_shortcode() {
 		'projet'    => array( 'Projets', true ),
 		'creation'  => array( 'Outils et créations', true ),
 		'partenaire' => array( 'Partenaires', false ),
-		'collaborateur' => array( 'Collaborateurs', true ),
 	);
 	foreach ( $sections as $type => $config ) {
 		$archive = get_post_type_archive_link( $type );

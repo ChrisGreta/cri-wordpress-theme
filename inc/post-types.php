@@ -35,7 +35,7 @@ function cri_register_content_model() {
 								),
 								'public'       => true,
 								'show_in_rest' => true,
-								'has_archive'  => true,
+								'has_archive'  => 'collaborateur' !== $slug,
 								'rewrite'      => array( 'slug' => $cfg[2], 'with_front' => false ),
 								'menu_icon'    => $cfg[3],
 								'supports'     => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'custom-fields' ),
@@ -68,6 +68,49 @@ function cri_register_content_model() {
 		}
 }
 add_action( 'init', 'cri_register_content_model', 5 );
+
+/**
+ * Rafraîchit les permaliens une seule fois après chaque mise à jour du thème.
+ */
+function cri_maybe_flush_rewrite_rules() {
+	if ( ! defined( 'CRI_THEME_VERSION' ) ) {
+		return;
+	}
+	if ( get_option( 'cri_rewrite_rules_version' ) === CRI_THEME_VERSION ) {
+		return;
+	}
+	flush_rewrite_rules( false );
+	update_option( 'cri_rewrite_rules_version', CRI_THEME_VERSION );
+}
+add_action( 'init', 'cri_maybe_flush_rewrite_rules', 99 );
+
+/**
+ * Redirige l’ancienne archive du trombinoscope vers la page du laboratoire.
+ */
+function cri_redirect_removed_collaborateur_archive() {
+	if ( ! is_404() && ! is_post_type_archive( 'collaborateur' ) ) {
+		return;
+	}
+	$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Chemin analysé puis comparé à une valeur fixe.
+	$path        = wp_parse_url( (string) $request_uri, PHP_URL_PATH );
+	$home_path   = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+	if ( ! is_string( $path ) || ! is_string( $home_path ) ) {
+		return;
+	}
+	$relative = $path;
+	if ( '' !== $home_path && '/' !== $home_path && 0 === strpos( $path, $home_path ) ) {
+		$relative = substr( $path, strlen( $home_path ) );
+	}
+	if ( 'collaborateurs' !== trim( $relative, '/' ) ) {
+		return;
+	}
+	$lab_page = get_page_by_path( 'le-laboratoire-pedagogique-du-greta-du-velay-cri' );
+	if ( $lab_page instanceof WP_Post ) {
+		wp_safe_redirect( get_permalink( $lab_page ), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'cri_redirect_removed_collaborateur_archive', 1 );
 
 add_action(
 		'after_switch_theme',
