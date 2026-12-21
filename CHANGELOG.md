@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.37 — 21 décembre 2026
+
+- Vérificateur de liens : la correction ne repasse plus sur les contenus déjà marqués « Corrigé ». `cri_link_checker_fix_all()` les ignore et les compte dans `skipped` ; un appel explicite avec `$force = true` permet de forcer une reprise.
+
 ## 1.7.36 — 21 décembre 2026
 
 - Vérificateur de liens : une redirection HTTP 301 vers la même adresse en HTTPS n’est plus seulement signalée comme valide ; l’URL d’origine est automatiquement réécrite en HTTPS dans le contenu ou le champ « Site web », puis le contenu passe en « Corrigé ».

@@ -1012,10 +1012,20 @@ add_action( 'wp_ajax_cri_link_check_post', 'cri_link_checker_ajax_check_post' );
 /**
  * Corrige un contenu : redirections et médias Drupal récupérés depuis le dossier FTP.
  *
- * @param int $post_id Identifiant du contenu.
+ * @param int  $post_id Identifiant du contenu.
+ * @param bool $force   Forcer une nouvelle correction même si le contenu est déjà marqué « Corrigé ».
  * @return array|WP_Error Résultat de l'analyse après correction.
  */
-function cri_link_checker_fix_post( $post_id ) {
+function cri_link_checker_fix_post( $post_id, $force = false ) {
+	$post_id = (int) $post_id;
+	if ( ! $force && 'fixed' === (string) get_post_meta( $post_id, '_cri_link_status', true ) ) {
+		$stored = get_post_meta( $post_id, '_cri_link_check', true );
+		if ( is_array( $stored ) ) {
+			$stored['skipped'] = true;
+			return $stored;
+		}
+		return new WP_Error( 'cri_lc_already_fixed', 'Contenu déjà corrigé.' );
+	}
 	return cri_link_checker_check_post( $post_id, array( 'recover_all' => true ) );
 }
 
@@ -1024,12 +1034,13 @@ function cri_link_checker_fix_post( $post_id ) {
  *
  * @param string $post_type Type de contenu, ou chaîne vide pour tous les types suivis.
  * @param int[]  $post_ids  Identifiants précis, facultatif.
- * @return array{total:int,fixed:int,remaining:int,errors:array}
+ * @param bool   $force     Forcer une nouvelle correction des contenus déjà marqués « Corrigé ».
+ * @return array{total:int,fixed:int,remaining:int,skipped:int,errors:array}
  */
-function cri_link_checker_fix_all( $post_type = '', $post_ids = array() ) {
+function cri_link_checker_fix_all( $post_type = '', $post_ids = array(), $force = false ) {
 	$types  = array_keys( cri_link_checker_post_types() );
 	$ids    = array_map( 'intval', (array) $post_ids );
-	$report = array( 'total' => 0, 'fixed' => 0, 'remaining' => 0, 'errors' => array() );
+	$report = array( 'total' => 0, 'fixed' => 0, 'remaining' => 0, 'skipped' => 0, 'errors' => array() );
 	if ( empty( $ids ) ) {
 		$query_types = '' !== $post_type && in_array( $post_type, $types, true ) ? array( $post_type ) : $types;
 		$ids         = get_posts(
@@ -1051,7 +1062,11 @@ function cri_link_checker_fix_all( $post_type = '', $post_ids = array() ) {
 		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
 			continue;
 		}
-		$result = cri_link_checker_fix_post( $post_id );
+		if ( ! $force && 'fixed' === (string) get_post_meta( $post_id, '_cri_link_status', true ) ) {
+			$report['skipped']++;
+			continue;
+		}
+		$result = cri_link_checker_fix_post( $post_id, $force );
 		$report['total']++;
 		if ( is_wp_error( $result ) ) {
 			$report['errors'][ $post_id ] = $result->get_error_message();
