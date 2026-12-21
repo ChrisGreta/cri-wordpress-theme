@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.6.4 — 21 décembre 2026
+
+- Collaborateur : rafraîchissement systématique des règles de réécriture à la première migration, y compris lorsque la purge des contenus a été faite avant le chargement de la nouvelle version.
+
 ## 1.6.3 — 21 décembre 2026
 
 - Nouveau type de contenu **Collaborateur** avec archive `/collaborateurs/`, fiche dédiée et libellé propre. Les six pages de collaborateurs (Pierre L. Carrolaggi, Céline Gibert, Valérie Alibert, Mathieu Gauzins, Christophe Leydier et Johane Steiner) sont désormais importées dans ce type ; une migration automatique déplace celles déjà présentes dans Pages.

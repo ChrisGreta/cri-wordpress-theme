@@ -143,9 +143,7 @@ function cri_migrate_pages_to_collaborateurs() {
 						$moved++;
 				}
 		}
-		if ( $moved ) {
-				flush_rewrite_rules( false );
-		}
+		flush_rewrite_rules( false );
 		update_option( 'cri_collaborators_migrated', $moved ? $moved : 1 );
 }
 add_action( 'init', 'cri_migrate_pages_to_collaborateurs', 21 );
