@@ -233,43 +233,10 @@ if ( 'article' === $cri_type ) {
 					<?php endforeach; ?>
 				</dl>
 			<?php endif; ?>
-			<?php
-			if ( 'projet' === $cri_type ) {
-				$cri_themes = wp_get_post_terms( $cri_id, 'theme', array( 'fields' => 'ids' ) );
-				if ( ! is_wp_error( $cri_themes ) && $cri_themes ) {
-					$cri_related = new WP_Query(
-						array(
-							'post_type'      => 'projet',
-							'post_status'    => 'publish',
-							'posts_per_page' => 10,
-							'post__not_in'   => array( $cri_id ),
-							'no_found_rows'  => true,
-							'tax_query'      => array(
-								array(
-									'taxonomy' => 'theme',
-									'field'    => 'term_id',
-									'terms'    => $cri_themes,
-								),
-							),
-						)
-					);
-					if ( $cri_related->have_posts() ) :
-						?>
-						<nav class="single-related" aria-label="Projets sur les mêmes thématiques">
-							<p class="chip-group__label">Projets</p>
-							<ul class="single-related__list">
-								<?php while ( $cri_related->have_posts() ) : $cri_related->the_post(); ?>
-									<li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></li>
-								<?php endwhile; wp_reset_postdata(); ?>
-							</ul>
-						</nav>
-					<?php endif; ?>
-				<?php } ?>
-			<?php } ?>
 			<?php if ( $cri_site_obsolete && function_exists( 'cri_link_checker_obsolete_html' ) ) : ?>
 				<p><?php echo cri_link_checker_obsolete_html( 'Site web', 'cri-link-obsolete--button' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Encart échappé par le vérificateur. ?></p>
 			<?php elseif ( $cri_site ) : ?>
-				<p><a class="btn btn--accent" href="<?php echo esc_url( $cri_site ); ?>" target="_blank" rel="noopener">Site web <span class="screen-reader-text">(nouvelle fenêtre)</span></a></p>
+				<p><a class="btn btn--accent btn--site" href="<?php echo esc_url( $cri_site ); ?>" target="_blank" rel="noopener"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Site web</span><span class="screen-reader-text">(nouvelle fenêtre)</span></a></p>
 			<?php endif; ?>
 			<?php if ( $cri_fb_obsolete && function_exists( 'cri_link_checker_obsolete_html' ) ) : ?>
 				<p><?php echo cri_link_checker_obsolete_html( 'Page Facebook', 'cri-link-obsolete--button' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Encart échappé par le vérificateur. ?></p>
@@ -339,6 +306,43 @@ if ( 'article' === $cri_type ) {
 					</section>
 					<?php
 				endif;
+			endif;
+		endif;
+	endif;
+	?>
+	<?php
+	if ( 'projet' === $cri_type ) :
+		$cri_suggest_themes = wp_get_post_terms( $cri_id, 'theme', array( 'fields' => 'ids' ) );
+		if ( ! is_wp_error( $cri_suggest_themes ) && $cri_suggest_themes ) :
+			$cri_suggest_query = new WP_Query(
+				array(
+					'post_type'           => 'projet',
+					'post_status'         => 'publish',
+					'posts_per_page'      => 4,
+					'post__not_in'        => array( $cri_id ),
+					'orderby'             => 'rand',
+					'ignore_sticky_posts' => true,
+					'no_found_rows'       => true,
+					'tax_query'           => array(
+						array(
+							'taxonomy' => 'theme',
+							'field'    => 'term_id',
+							'terms'    => $cri_suggest_themes,
+						),
+					),
+				)
+			);
+			if ( $cri_suggest_query->have_posts() ) :
+				?>
+				<section class="single-suggestions" aria-labelledby="cri-projet-suggestions">
+					<h2 id="cri-projet-suggestions" class="single-block__title">Ces projets pourraient vous intéresser également</h2>
+					<div class="card-grid card-grid--4">
+						<?php while ( $cri_suggest_query->have_posts() ) : $cri_suggest_query->the_post(); ?>
+							<?php get_template_part( 'template-parts/card', null, array( 'heading' => 'h3' ) ); ?>
+						<?php endwhile; wp_reset_postdata(); ?>
+					</div>
+				</section>
+				<?php
 			endif;
 		endif;
 	endif;

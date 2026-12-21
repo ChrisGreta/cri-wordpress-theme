@@ -1,5 +1,11 @@
 # Journal des versions — thème CRI
 
+## 1.7.54 — 22 décembre 2026
+
+- Fiche projet : suppression du bloc latéral « Projets ». La section « Ces projets pourraient vous intéresser également » affiche désormais quatre cartes de projets choisies aléatoirement parmi ceux qui partagent au moins un thème avec le projet consulté, à l’exclusion du projet courant.
+- Fiche projet : grille responsive des suggestions, à quatre colonnes sur ordinateur (trois sous 1100 px, deux sous 860 px, une sous 560 px), séparée du contenu précédent.
+- Bouton « Site web » des fiches : agrandi, précédé d’une icône de lien externe et ouvert dans un nouvel onglet avec une mention pour les lecteurs d’écran.
+
 ## 1.7.53 — 22 décembre 2026
 
 - Vérificateur de liens : lors de la validation manuelle, une boîte permet de saisir une URL de remplacement facultative. L’ancienne URL est remplacée dans le contenu et les champs, la nouvelle est enregistrée comme validée manuellement et le détail conserve l’ancienne adresse pour l’audit.
