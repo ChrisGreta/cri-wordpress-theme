@@ -115,30 +115,70 @@ if ( 'article' === $cri_type ) {
 				<div class="prose"><?php the_content(); ?></div>
 			<?php endif; ?>
 			<?php
-			$cri_fichiers = get_post_meta( $cri_id, 'fichiers', true );
-			if ( ! $cri_fichiers ) {
-					$cri_fichiers = cri_field( 'fichiers', $cri_id );
-			}
-			if ( is_array( $cri_fichiers ) && $cri_fichiers ) :
+			$cri_fichiers = function_exists( 'cri_field_rows' ) ? cri_field_rows( 'fichiers', $cri_id ) : array();
+			if ( $cri_fichiers ) :
+				$cri_files_count = count( $cri_fichiers );
+				if ( 'creation' === $cri_type ) {
+					$cri_download_title  = $cri_files_count > 1 ? 'Supports à télécharger' : 'Support à télécharger';
+					$cri_download_action = 'Télécharger le support';
+				} else {
+					$cri_download_title  = $cri_files_count > 1 ? 'Documents à télécharger' : 'Document à télécharger';
+					$cri_download_action = 'Télécharger le document';
+				}
 				?>
-				<section class="single-block">
-					<h2 class="single-block__title">Documents</h2>
-					<ul class="doc-list">
+				<section class="single-block single-block--download" aria-labelledby="cri-download-title">
+					<h2 id="cri-download-title" class="single-block__title"><?php echo esc_html( $cri_download_title ); ?></h2>
+					<ul class="download-list">
 						<?php foreach ( $cri_fichiers as $cri_row ) : ?>
 							<?php
+							if ( ! is_array( $cri_row ) ) {
+								continue;
+							}
 							$cri_fid = isset( $cri_row['fichier'] ) ? $cri_row['fichier'] : 0;
+							$cri_att = 0;
 							$cri_url = '';
 							if ( is_numeric( $cri_fid ) ) {
-									$cri_url = wp_get_attachment_url( (int) $cri_fid );
+								$cri_att = (int) $cri_fid;
+								$cri_url = wp_get_attachment_url( $cri_att );
 							} elseif ( is_array( $cri_fid ) && isset( $cri_fid['url'] ) ) {
-									$cri_url = $cri_fid['url'];
+								$cri_url = (string) $cri_fid['url'];
 							}
 							if ( ! $cri_url ) {
-									continue;
+								continue;
 							}
-							$cri_label = isset( $cri_row['description'] ) && $cri_row['description'] ? $cri_row['description'] : basename( $cri_url );
+							$cri_desc      = isset( $cri_row['description'] ) ? trim( (string) $cri_row['description'] ) : '';
+							$cri_file_path = $cri_att ? get_attached_file( $cri_att ) : '';
+							$cri_filename  = $cri_file_path ? wp_basename( $cri_file_path ) : wp_basename( (string) wp_parse_url( $cri_url, PHP_URL_PATH ) );
+							if ( '' === $cri_filename ) {
+								$cri_filename = $cri_url;
+							}
+							$cri_file_info = function_exists( 'cri_download_file_info' ) ? cri_download_file_info( $cri_url, $cri_att ) : array( 'label' => 'FICHIER', 'class' => 'generic' );
+							$cri_file_size = '';
+							if ( $cri_file_path && file_exists( $cri_file_path ) ) {
+								$cri_bytes = filesize( $cri_file_path );
+								if ( $cri_bytes ) {
+									$cri_file_size = size_format( $cri_bytes );
+								}
+							}
+							$cri_meta_parts = array();
+							if ( '' !== $cri_desc ) {
+								$cri_meta_parts[] = $cri_desc;
+							}
+							$cri_meta_parts[] = $cri_filename;
+							$cri_type_parts   = array( $cri_file_info['label'] );
+							if ( '' !== $cri_file_size ) {
+								$cri_type_parts[] = $cri_file_size;
+							}
+							$cri_meta_parts[] = implode( ' · ', $cri_type_parts );
+							$cri_aria         = $cri_download_action . ' : ' . ( '' !== $cri_desc ? $cri_desc . ' — ' : '' ) . $cri_filename . ' (' . implode( ', ', $cri_type_parts ) . ')';
 							?>
-							<li><a href="<?php echo esc_url( $cri_url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $cri_label ); ?> <span class="screen-reader-text">(nouvelle fenêtre)</span></a></li>
+							<li class="download-list__item">
+								<a class="btn btn--accent download-btn" href="<?php echo esc_url( $cri_url ); ?>" download aria-label="<?php echo esc_attr( $cri_aria ); ?>">
+									<?php echo function_exists( 'cri_download_file_icon' ) ? cri_download_file_icon( $cri_file_info ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG statique échappé. ?>
+									<span class="download-btn__label"><?php echo esc_html( $cri_download_action ); ?></span>
+								</a>
+								<p class="download-list__meta"><?php echo esc_html( implode( ' · ', $cri_meta_parts ) ); ?></p>
+							</li>
 						<?php endforeach; ?>
 					</ul>
 				</section>

@@ -8,7 +8,7 @@ get_header();
 $cri_pays   = isset( $_GET['pays'] ) && is_string( $_GET['pays'] ) ? sanitize_title( wp_unslash( $_GET['pays'] ) ) : '';
 $cri_nature = isset( $_GET['nature'] ) && is_string( $_GET['nature'] ) ? sanitize_title( wp_unslash( $_GET['nature'] ) ) : '';
 $cri_annee  = isset( $_GET['annee'] ) ? absint( wp_unslash( $_GET['annee'] ) ) : 0;
-$cri_search = isset( $_GET['s'] ) && is_string( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
+$cri_search = isset( $_GET['recherche'] ) && is_string( $_GET['recherche'] ) ? sanitize_text_field( wp_unslash( $_GET['recherche'] ) ) : '';
 $cri_paged  = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
 $cri_args   = array(
 		'post_type'      => 'partenaire',
@@ -99,7 +99,7 @@ if ( $cri_has_pays || $cri_has_nature || $cri_years ) {
 			</label>
 		<?php endif; ?>
 		<label for="cri-filter-search">Recherche
-			<input type="search" id="cri-filter-search" name="s" value="<?php echo esc_attr( $cri_search ); ?>" placeholder="Nom du partenaire">
+			<input type="search" id="cri-filter-search" name="recherche" value="<?php echo esc_attr( $cri_search ); ?>" placeholder="Nom du partenaire">
 		</label>
 		<button class="btn" type="submit">Filtrer</button>
 		<?php if ( $cri_pays || $cri_nature || $cri_annee || $cri_search ) : ?><a class="link-more" href="<?php echo esc_url( $cri_base ); ?>">Réinitialiser</a><?php endif; ?>
@@ -112,7 +112,7 @@ if ( $cri_has_pays || $cri_has_nature || $cri_years ) {
 			<?php endwhile; ?>
 		</div>
 		<?php
-		$cri_keep = array_filter( array( 'pays' => $cri_pays, 'nature' => $cri_nature, 'annee' => $cri_annee, 's' => $cri_search ) );
+		$cri_keep = array_filter( array( 'pays' => $cri_pays, 'nature' => $cri_nature, 'annee' => $cri_annee, 'recherche' => $cri_search ) );
 		$cri_links = paginate_links(
 				array(
 						'total'     => $cri_query->max_num_pages,

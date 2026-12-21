@@ -686,3 +686,47 @@ function cri_seed_partner_years() {
 	cri_partners_rebuild_years();
 }
 add_action( 'init', 'cri_seed_partner_years', 26 );
+
+/**
+ * Redirige les anciennes URL de l’annuaire des partenaires utilisant « s ».
+ *
+ * Le paramètre « s » est réservé par WordPress à la recherche globale : sa
+ * présence, même vide, charge le gabarit de recherche et masque les filtres.
+ */
+function cri_partner_archive_fix_legacy_search_param() {
+	if ( is_admin() || wp_doing_ajax() || ! isset( $_SERVER['REQUEST_URI'] ) || ! array_key_exists( 's', $_GET ) ) {
+		return;
+	}
+	$archive_url = get_post_type_archive_link( 'partenaire' );
+	if ( ! $archive_url ) {
+		return;
+	}
+	$request_path = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH );
+	$archive_path = (string) wp_parse_url( $archive_url, PHP_URL_PATH );
+	if ( untrailingslashit( $request_path ) !== untrailingslashit( $archive_path ) ) {
+		return;
+	}
+	$args = array();
+	if ( isset( $_GET['pays'] ) && is_string( $_GET['pays'] ) && '' !== $_GET['pays'] ) {
+		$args['pays'] = sanitize_title( wp_unslash( $_GET['pays'] ) );
+	}
+	if ( isset( $_GET['nature'] ) && is_string( $_GET['nature'] ) && '' !== $_GET['nature'] ) {
+		$args['nature'] = sanitize_title( wp_unslash( $_GET['nature'] ) );
+	}
+	if ( isset( $_GET['annee'] ) ) {
+		$annee = absint( wp_unslash( $_GET['annee'] ) );
+		if ( $annee ) {
+			$args['annee'] = $annee;
+		}
+	}
+	$recherche = isset( $_GET['recherche'] ) && is_string( $_GET['recherche'] ) ? sanitize_text_field( wp_unslash( $_GET['recherche'] ) ) : '';
+	if ( '' === $recherche && isset( $_GET['s'] ) && is_string( $_GET['s'] ) ) {
+		$recherche = sanitize_text_field( wp_unslash( $_GET['s'] ) );
+	}
+	if ( '' !== $recherche ) {
+		$args['recherche'] = $recherche;
+	}
+	wp_safe_redirect( add_query_arg( $args, $archive_url ), 302 );
+	exit;
+}
+add_action( 'template_redirect', 'cri_partner_archive_fix_legacy_search_param', 1 );

@@ -1,5 +1,10 @@
 # Journal des versions — thème CRI
 
+## 1.7.48 — 21 décembre 2026
+
+- Fiches création et projet : les fichiers du répéteur ACF sont désormais lus correctement, y compris lorsque le champ formaté n’est pas disponible, et proposés sous forme de boutons « Télécharger le support » ou « Télécharger le document », avec le nom du fichier, son format et sa taille. Une icône SVG est adaptée au type de fichier (ZIP, PDF, ODT, DOCX, XLSX, PPTX, images, audio, vidéo, etc.).
+- Annuaire des partenaires : le champ de recherche utilise le paramètre `recherche` au lieu de `s`, qui déclenchait la recherche globale de WordPress et masquait les filtres. Les anciennes URL contenant `s` sont redirigées vers l’annuaire avec les filtres conservés.
+
 ## 1.7.47 — 21 décembre 2026
 
 - Vérificateur de liens : ajout d’un tableau de bord « Liens corrigés » dans le menu d’administration. Il affiche une vue globale pour tous les contenus ou filtrée par type de contenu : nombre de liens en erreur au départ, corrections effectuées, reste à vérifier, taux de correction avec barre de progression, redirections 301/HTTPS, erreurs 404 remplacées par la racine, liens grisés (obsolètes), médias Drupal récupérés et détail par type de contenu. L’export Excel est déplacé sur cet écran uniquement ; les écrans « Vérifier Liens 🖇️ » par type renvoient vers le tableau de bord.

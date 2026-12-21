@@ -175,6 +175,129 @@ function cri_field( $key, $post_id = null ) {
 }
 
 /**
+ * Lit les lignes d’un champ répéteur ACF, avec repli sur les métadonnées indexées.
+ *
+ * @param string   $key     Nom du champ répéteur.
+ * @param int|null $post_id Identifiant du contenu.
+ * @return array<int,array<string,mixed>>
+ */
+function cri_field_rows( $key, $post_id = null ) {
+	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+	if ( function_exists( 'get_field' ) ) {
+		$rows = get_field( $key, $post_id, true );
+		if ( is_array( $rows ) ) {
+			return array_values( $rows );
+		}
+	}
+	$stored = get_post_meta( $post_id, $key, true );
+	if ( is_array( $stored ) ) {
+		return array_values( $stored );
+	}
+	if ( ! is_numeric( $stored ) || (int) $stored < 1 ) {
+		return array();
+	}
+	$rows  = array();
+	$count = (int) $stored;
+	for ( $i = 0; $i < $count; $i++ ) {
+		$row = array(
+			'fichier'     => get_post_meta( $post_id, $key . '_' . $i . '_fichier', true ),
+			'description' => get_post_meta( $post_id, $key . '_' . $i . '_description', true ),
+		);
+		if ( '' === $row['fichier'] || null === $row['fichier'] ) {
+			continue;
+		}
+		$rows[] = $row;
+	}
+	return $rows;
+}
+
+/**
+ * Déduit le format et la famille d’un fichier à télécharger.
+ *
+ * @param string $url           URL du fichier.
+ * @param int    $attachment_id Identifiant du média, facultatif.
+ * @return array{ext:string,label:string,class:string}
+ */
+function cri_download_file_info( $url, $attachment_id = 0 ) {
+	$ext  = '';
+	$mime = '';
+	if ( $attachment_id ) {
+		$path = get_attached_file( (int) $attachment_id );
+		if ( $path ) {
+			$ext = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
+		}
+		$mime = (string) get_post_mime_type( (int) $attachment_id );
+	}
+	if ( '' === $ext ) {
+		$url_path = (string) wp_parse_url( (string) $url, PHP_URL_PATH );
+		$ext      = strtolower( pathinfo( $url_path, PATHINFO_EXTENSION ) );
+	}
+	$ext = preg_replace( '/[^a-z0-9]+/', '', $ext );
+	if ( '' === $ext && '' !== $mime ) {
+		$mimes = array(
+			'application/pdf' => 'pdf',
+			'application/zip' => 'zip',
+			'text/csv'        => 'csv',
+			'image/jpeg'      => 'jpg',
+			'image/png'       => 'png',
+			'image/webp'      => 'webp',
+			'image/svg+xml'   => 'svg',
+			'audio/mpeg'      => 'mp3',
+			'video/mp4'       => 'mp4',
+		);
+		if ( isset( $mimes[ $mime ] ) ) {
+			$ext = $mimes[ $mime ];
+		}
+	}
+	$types = array(
+		'pdf'  => 'pdf',
+		'zip'  => 'archive', 'rar' => 'archive', '7z' => 'archive', 'tar' => 'archive', 'gz' => 'archive', 'bz2' => 'archive',
+		'doc'  => 'word',    'docx' => 'word',   'odt' => 'word',     'rtf' => 'word',     'txt' => 'word',
+		'xls'  => 'sheet',   'xlsx' => 'sheet',  'ods' => 'sheet',    'csv' => 'sheet',
+		'ppt'  => 'slides',  'pptx' => 'slides', 'odp' => 'slides',
+		'jpg'  => 'image',   'jpeg' => 'image',  'png' => 'image',    'gif' => 'image',    'webp' => 'image', 'svg' => 'image', 'avif' => 'image',
+		'mp3'  => 'audio',   'wav' => 'audio',   'ogg' => 'audio',    'm4a' => 'audio',    'flac' => 'audio',
+		'mp4'  => 'video',   'mov' => 'video',   'avi' => 'video',    'webm' => 'video',   'mkv' => 'video',
+	);
+	$class = isset( $types[ $ext ] ) ? $types[ $ext ] : 'generic';
+	$label = '' !== $ext ? strtoupper( $ext ) : 'FICHIER';
+	if ( strlen( $label ) > 5 ) {
+		$label = substr( $label, 0, 4 );
+	}
+	return array( 'ext' => $ext, 'label' => $label, 'class' => $class );
+}
+
+/**
+ * Icône SVG d’un fichier à télécharger, adaptée à sa famille.
+ *
+ * @param array{label?:string,class?:string} $info Informations du fichier.
+ * @return string SVG échappé.
+ */
+function cri_download_file_icon( $info ) {
+	$class = isset( $info['class'] ) ? sanitize_html_class( $info['class'] ) : 'generic';
+	$label = isset( $info['label'] ) && '' !== $info['label'] ? (string) $info['label'] : 'FICHIER';
+	$colors = array(
+		'pdf'     => '#8C1829',
+		'archive' => '#056286',
+		'word'    => '#067BA8',
+		'sheet'   => '#1E6B2E',
+		'slides'  => '#5C1325',
+		'image'   => '#056286',
+		'audio'   => '#5C1325',
+		'video'   => '#5C1325',
+		'generic' => '#66565C',
+	);
+	$bg        = isset( $colors[ $class ] ) ? $colors[ $class ] : $colors['generic'];
+	$font_size = strlen( $label ) > 4 ? '7.5' : ( strlen( $label ) > 3 ? '8.3' : '9.5' );
+	return '<svg class="download-icon download-icon--' . esc_attr( $class ) . '" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+		. '<path d="M10 4h20l8 8v27a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5Z" fill="#FAF6F3" stroke="#5C1325" stroke-width="2" stroke-linejoin="round"/>'
+		. '<path d="M30 4v8h8" fill="#E0F4FC" stroke="#5C1325" stroke-width="2" stroke-linejoin="round"/>'
+		. '<rect x="5" y="23" width="38" height="17" rx="4" fill="' . esc_attr( $bg ) . '"/>'
+		. '<text x="24" y="35.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="' . esc_attr( $font_size ) . '" font-weight="700" fill="#FFFFFF">' . esc_html( $label ) . '</text>'
+		. '</svg>';
+}
+
+/**
  * Libellé français d'un type de contenu.
  *
  * @param string|null $type Type WordPress.
