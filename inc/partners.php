@@ -373,3 +373,197 @@ function cri_seed_partner_profiles() {
 		cri_partner_apply_all_profiles();
 }
 add_action( 'init', 'cri_seed_partner_profiles', 25 );
+
+/**
+ * Année de fin d'une période de projet (« 2011-2013 » → 2013).
+ *
+ * @param string $period Période saisie.
+ * @return int Année la plus récente, ou 0 si aucune année n'est reconnue.
+ */
+function cri_partner_period_end_year( $period ) {
+	$period = trim( (string) $period );
+	if ( '' === $period ) {
+		return 0;
+	}
+	if ( ! preg_match_all( '/\b((?:19|20)\d{2})\b/u', $period, $matches ) ) {
+		return 0;
+	}
+	return (int) max( array_map( 'intval', $matches[1] ) );
+}
+
+/**
+ * Année de participation la plus récente d'un partenaire.
+ *
+ * @param int $partner_id Identifiant du partenaire.
+ * @return int Année de fin la plus récente, ou 0.
+ */
+function cri_partner_latest_year( $partner_id ) {
+	$partner_id = (int) $partner_id;
+	if ( metadata_exists( 'post', $partner_id, '_cri_partner_end_year' ) ) {
+		return max( 0, (int) get_post_meta( $partner_id, '_cri_partner_end_year', true ) );
+	}
+	$project_ids = get_post_meta( $partner_id, 'projets_lies', true );
+	$project_ids = is_array( $project_ids ) ? array_map( 'intval', $project_ids ) : array();
+	$year        = 0;
+	foreach ( array_unique( array_filter( $project_ids ) ) as $project_id ) {
+		if ( 'projet' !== get_post_type( $project_id ) ) {
+			continue;
+		}
+		$project_year = cri_partner_period_end_year( get_post_meta( $project_id, 'periode', true ) );
+		if ( ! $project_year ) {
+			$project_year = cri_partner_period_end_year( get_post_meta( $project_id, 'date_fin', true ) );
+		}
+		if ( $project_year > $year ) {
+			$year = $project_year;
+		}
+	}
+	return $year;
+}
+
+/**
+ * Années de participation disponibles pour le filtre de l'annuaire.
+ *
+ * @return int[]
+ */
+function cri_partner_year_options() {
+	$ids = get_posts(
+		array(
+			'post_type'        => 'partenaire',
+			'post_status'      => 'any',
+			'posts_per_page'   => -1,
+			'fields'           => 'ids',
+			'no_found_rows'    => true,
+			'suppress_filters' => true,
+		)
+	);
+	$years = array();
+	foreach ( array_map( 'intval', (array) $ids ) as $id ) {
+		$year = cri_partner_latest_year( $id );
+		if ( $year > 0 ) {
+			$years[ $year ] = $year;
+		}
+	}
+	krsort( $years, SORT_NUMERIC );
+	return array_values( $years );
+}
+
+/**
+ * Recalcule l'année de fin la plus récente de chaque partenaire.
+ *
+ * @return array{partners:int,with_year:int,changed:int}
+ */
+function cri_partners_rebuild_years() {
+	$partner_ids = get_posts(
+		array(
+			'post_type'        => 'partenaire',
+			'post_status'      => 'any',
+			'posts_per_page'   => -1,
+			'fields'           => 'ids',
+			'no_found_rows'    => true,
+			'suppress_filters' => true,
+		)
+	);
+	$project_ids = get_posts(
+		array(
+			'post_type'        => 'projet',
+			'post_status'      => 'any',
+			'posts_per_page'   => -1,
+			'fields'           => 'ids',
+			'no_found_rows'    => true,
+			'suppress_filters' => true,
+		)
+	);
+	$project_year       = array();
+	$partner_projects   = array();
+	foreach ( array_map( 'intval', (array) $project_ids ) as $project_id ) {
+		$year = cri_partner_period_end_year( get_post_meta( $project_id, 'periode', true ) );
+		if ( ! $year ) {
+			$year = cri_partner_period_end_year( get_post_meta( $project_id, 'date_fin', true ) );
+		}
+		$project_year[ $project_id ] = $year;
+		$linked = get_post_meta( $project_id, 'partenaires', true );
+		if ( ! is_array( $linked ) ) {
+			continue;
+		}
+		foreach ( $linked as $partner_id ) {
+			$partner_id = (int) $partner_id;
+			if ( $partner_id ) {
+				$partner_projects[ $partner_id ][] = $project_id;
+			}
+		}
+	}
+	$changed   = 0;
+	$with_year = 0;
+	foreach ( array_map( 'intval', (array) $partner_ids ) as $partner_id ) {
+		$linked = get_post_meta( $partner_id, 'projets_lies', true );
+		$linked = is_array( $linked ) ? array_map( 'intval', $linked ) : array();
+		if ( ! empty( $partner_projects[ $partner_id ] ) ) {
+			$linked = array_merge( $linked, $partner_projects[ $partner_id ] );
+		}
+		$year = 0;
+		foreach ( array_unique( array_filter( $linked ) ) as $project_id ) {
+			if ( isset( $project_year[ $project_id ] ) && $project_year[ $project_id ] > $year ) {
+				$year = $project_year[ $project_id ];
+			}
+		}
+		$old = (int) get_post_meta( $partner_id, '_cri_partner_end_year', true );
+		if ( $old !== $year ) {
+			update_post_meta( $partner_id, '_cri_partner_end_year', (int) $year );
+			$changed++;
+		}
+		if ( $year > 0 ) {
+			$with_year++;
+		}
+	}
+	update_option( 'cri_partner_years_seeded', defined( 'CRI_THEME_VERSION' ) ? CRI_THEME_VERSION : '1', false );
+	$GLOBALS['cri_partners_years_rebuilt'] = true;
+	return array(
+		'partners'  => count( (array) $partner_ids ),
+		'with_year' => $with_year,
+		'changed'   => $changed,
+	);
+}
+
+/**
+ * Planifie un recalcul unique après modification d'un projet.
+ */
+function cri_partner_schedule_year_rebuild() {
+	static $scheduled = false;
+	if ( $scheduled ) {
+		return;
+	}
+	$scheduled = true;
+	add_action(
+		'shutdown',
+		function () {
+			if ( empty( $GLOBALS['cri_partners_years_rebuilt'] ) ) {
+				cri_partners_rebuild_years();
+			}
+		}
+	);
+}
+
+/**
+ * Déclenche le recalcul après enregistrement d'un projet.
+ *
+ * @param int $post_id Identifiant du contenu.
+ */
+function cri_partner_maybe_schedule_year_rebuild( $post_id ) {
+	if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
+		return;
+	}
+	cri_partner_schedule_year_rebuild();
+}
+add_action( 'save_post_projet', 'cri_partner_maybe_schedule_year_rebuild' );
+
+/**
+ * Migration ponctuelle : calcule les années des partenaires après mise à jour du thème.
+ */
+function cri_seed_partner_years() {
+	$version = defined( 'CRI_THEME_VERSION' ) ? CRI_THEME_VERSION : '1';
+	if ( get_option( 'cri_partner_years_seeded' ) === $version ) {
+		return;
+	}
+	cri_partners_rebuild_years();
+}
+add_action( 'init', 'cri_seed_partner_years', 26 );

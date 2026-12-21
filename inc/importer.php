@@ -851,6 +851,9 @@ function cri_import_run( $args = array() ) {
 				}
 		}
 
+		if ( function_exists( 'cri_partners_rebuild_years' ) ) {
+				$report['partner_years'] = cri_partners_rebuild_years();
+		}
 		if ( function_exists( 'cri_media_sync_all' ) ) {
 				$report['media_taxonomies'] = cri_media_sync_all();
 		}

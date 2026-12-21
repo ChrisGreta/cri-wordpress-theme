@@ -1,12 +1,13 @@
 <?php
 /**
- * Annuaire des partenaires, filtrable par pays et par nature.
+ * Annuaire des partenaires, filtrable par pays, nature et année de participation.
  *
  * @package cri-wordpress-theme
  */
 get_header();
 $cri_pays   = isset( $_GET['pays'] ) && is_string( $_GET['pays'] ) ? sanitize_title( wp_unslash( $_GET['pays'] ) ) : '';
 $cri_nature = isset( $_GET['nature'] ) && is_string( $_GET['nature'] ) ? sanitize_title( wp_unslash( $_GET['nature'] ) ) : '';
+$cri_annee  = isset( $_GET['annee'] ) ? absint( wp_unslash( $_GET['annee'] ) ) : 0;
 $cri_search = isset( $_GET['s'] ) && is_string( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
 $cri_paged  = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
 $cri_args   = array(
@@ -14,8 +15,8 @@ $cri_args   = array(
 		'post_status'    => 'publish',
 		'posts_per_page' => 12,
 		'paged'          => $cri_paged,
-		'orderby'        => 'title',
-		'order'          => 'ASC',
+		'meta_key'       => '_cri_partner_end_year',
+		'orderby'        => array( 'meta_value_num' => 'DESC', 'title' => 'ASC' ),
 );
 if ( $cri_search ) {
 		$cri_args['s'] = $cri_search;
@@ -30,19 +31,26 @@ if ( $cri_nature ) {
 if ( $cri_tax ) {
 		$cri_args['tax_query'] = $cri_tax;
 }
+if ( $cri_annee ) {
+		$cri_args['meta_query'] = array(
+			array(
+				'key'     => '_cri_partner_end_year',
+				'value'   => $cri_annee,
+				'type'    => 'NUMERIC',
+				'compare' => '=',
+			),
+		);
+}
 $cri_query    = new WP_Query( $cri_args );
 $cri_pays_t   = get_terms( array( 'taxonomy' => 'pays', 'hide_empty' => true, 'orderby' => 'name', 'order' => 'ASC' ) );
 $cri_nature_t = get_terms( array( 'taxonomy' => 'nature', 'hide_empty' => true, 'orderby' => 'name', 'order' => 'ASC' ) );
 $cri_has_pays = ! is_wp_error( $cri_pays_t ) && ! empty( $cri_pays_t );
 $cri_has_nature = ! is_wp_error( $cri_nature_t ) && ! empty( $cri_nature_t );
-$cri_base     = get_post_type_archive_link( 'partenaire' );
-$cri_intro    = 'Les organisations partenaires des projets du Conseil Recherche Innovation.';
-if ( $cri_has_pays && $cri_has_nature ) {
-		$cri_intro .= ' Filtrez par pays ou par nature.';
-} elseif ( $cri_has_pays ) {
-		$cri_intro .= ' Filtrez par pays ou recherchez un partenaire.';
-} else {
-		$cri_intro .= ' Recherchez un partenaire.';
+$cri_years      = function_exists( 'cri_partner_year_options' ) ? cri_partner_year_options() : array();
+$cri_base       = get_post_type_archive_link( 'partenaire' );
+$cri_intro    = 'Les organisations partenaires des projets du Conseil Recherche Innovation. Classement par année de participation la plus récente, puis par ordre alphabétique.';
+if ( $cri_has_pays || $cri_has_nature || $cri_years ) {
+		$cri_intro .= ' Filtrez par pays, par nature ou par année de participation.';
 }
 ?>
 <div class="wrap page-layout">
@@ -73,11 +81,21 @@ if ( $cri_has_pays && $cri_has_nature ) {
 				</select>
 			</label>
 		<?php endif; ?>
+		<?php if ( $cri_years ) : ?>
+			<label for="cri-filter-annee">Année de participation
+				<select id="cri-filter-annee" name="annee">
+					<option value="">Toutes les années</option>
+					<?php foreach ( $cri_years as $cri_year ) : ?>
+						<option value="<?php echo esc_attr( $cri_year ); ?>" <?php selected( $cri_annee, $cri_year ); ?>><?php echo esc_html( $cri_year ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+		<?php endif; ?>
 		<label for="cri-filter-search">Recherche
 			<input type="search" id="cri-filter-search" name="s" value="<?php echo esc_attr( $cri_search ); ?>" placeholder="Nom du partenaire">
 		</label>
 		<button class="btn" type="submit">Filtrer</button>
-		<?php if ( $cri_pays || $cri_nature || $cri_search ) : ?><a class="link-more" href="<?php echo esc_url( $cri_base ); ?>">Réinitialiser</a><?php endif; ?>
+		<?php if ( $cri_pays || $cri_nature || $cri_annee || $cri_search ) : ?><a class="link-more" href="<?php echo esc_url( $cri_base ); ?>">Réinitialiser</a><?php endif; ?>
 	</form>
 	<p class="lead" role="status" aria-atomic="true"><?php echo esc_html( number_format_i18n( $cri_query->found_posts ) . ' partenaire(s)' ); ?></p>
 	<?php if ( $cri_query->have_posts() ) : ?>
@@ -87,7 +105,7 @@ if ( $cri_has_pays && $cri_has_nature ) {
 			<?php endwhile; ?>
 		</div>
 		<?php
-		$cri_keep = array_filter( array( 'pays' => $cri_pays, 'nature' => $cri_nature, 's' => $cri_search ) );
+		$cri_keep = array_filter( array( 'pays' => $cri_pays, 'nature' => $cri_nature, 'annee' => $cri_annee, 's' => $cri_search ) );
 		$cri_links = paginate_links(
 				array(
 						'total'     => $cri_query->max_num_pages,

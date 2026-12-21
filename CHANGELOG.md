@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.39 — 21 décembre 2026
+
+- Partenaires : classement de l’annuaire par année de participation la plus récente, puis par ordre alphabétique. L’année retenue est l’année de fin la plus récente des projets liés (`2011-2013` → `2013`), stockée dans `_cri_partner_end_year`, recalculée à l’import, à l’enregistrement d’un projet et à la mise à jour du thème. Ajout du filtre « Année de participation », du badge année sur les cartes et de la ligne correspondante sur les fiches partenaires.
+
 ## 1.7.38 — 21 décembre 2026
 
 - Vérificateur de liens : lors de la correction, un lien pointant vers un domaine introuvable ou expiré est remplacé par un encart grisé « Lien obsolète », sans `href`, avec l’explication affichée au survol. Les champs de site web ou de page Facebook concernés sont vidés, mémorisés dans `_cri_link_obsolete_meta` et affichés aussi sous forme d’encart grisé ; les révisions sont conservées.

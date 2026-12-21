@@ -293,6 +293,16 @@ function cri_card_badges( $post_id = null ) {
 			}
 		}
 	} elseif ( 'partenaire' === $type ) {
+		if ( function_exists( 'cri_partner_latest_year' ) ) {
+			$annee_participation = cri_partner_latest_year( $post_id );
+			if ( $annee_participation ) {
+				$badges[] = array(
+					'label' => (string) $annee_participation,
+					'class' => 'badge--periode',
+					'sr'    => 'Année de participation : ',
+				);
+			}
+		}
 		$code = function_exists( 'cri_partner_country_code' ) ? cri_partner_country_code( $post_id ) : '';
 		if ( $code ) {
 			$pays = function_exists( 'cri_partner_country_name' ) ? cri_partner_country_name( $code ) : strtoupper( $code );
