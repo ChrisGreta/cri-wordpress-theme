@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.10 — 21 décembre 2026
+
+- Archives Articles, Projets et Outils : 12 cartes par page disposées sur 3 colonnes (3 × 4), avec passage automatique à 2 colonnes puis 1 colonne sur tablette et mobile.
+
 ## 1.7.9 — 21 décembre 2026
 
 - Cartes partenaires : drapeau SVG rétabli pour les neuf partenaires sans URL de site (pays déduit des listes Drupal), libellé « Partenaire » retiré et logo affiché lorsqu’il existe (nouveau champ ACF Logo, sinon image mise en avant).
