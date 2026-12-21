@@ -361,7 +361,7 @@ function cri_seo_apply_fields( $object_id, $fields, $previous, $is_term = false 
 		$new     = array_key_exists( $key, $fields ) ? (string) $fields[ $key ] : '';
 		$current = (string) $get( $object_id, $key, true );
 		$old     = array_key_exists( $key, $previous ) ? (string) $previous[ $key ] : null;
-		$is_auto = '' === $current || ( null !== $old && $current === $old );
+		$is_auto = ( null === $old && '' === $current ) || ( null !== $old && $current === $old );
 		if ( ! $is_auto ) {
 			$result['kept']++;
 			continue;
