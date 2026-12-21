@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.42 — 21 décembre 2026
+
+- Vérificateur de liens : un délai de réponse dépassé (cURL 28) n’est plus signalé comme un lien cassé. Le délai passe de 6 à 12 secondes et, en cas de temporisation, la requête est relancée une fois avec 20 secondes. Si le serveur ne répond toujours pas, le lien et le contenu prennent le statut distinct « Délai dépassé », avec un filtre et un compteur dédiés, sans compter dans les liens à vérifier. Les anciens résultats concernés sont reclassés automatiquement à la mise à jour et revérifiés en arrière-plan.
+
 ## 1.7.41 — 21 décembre 2026
 
 - Partenaires : chaque carte et chaque fiche affichent désormais la période de participation complète, de l’année de début la plus ancienne à l’année de fin la plus récente (par exemple `2019-2028` pour Ikasia Technologies SL), au lieu de la seule année de fin. Les bornes sont stockées dans `_cri_partner_start_year` et `_cri_partner_end_year`, recalculées à l’import, à l’enregistrement d’un projet et à la mise à jour du thème. Le filtre « Année de participation » retient les partenaires dont la période englobe l’année choisie et propose toutes les années couvertes.

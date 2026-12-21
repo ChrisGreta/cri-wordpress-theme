@@ -86,6 +86,7 @@ function cri_link_checker_admin_css() {
 .cri-lc-item-meta{display:block;margin-top:.2rem;color:#646970;font-size:12px}
 .cri-lc-badge{display:inline-block;padding:.22rem .5rem;border-radius:999px;font-size:12px;font-weight:700;line-height:1.35;white-space:nowrap}
 .cri-lc-badge--broken{background:#fcf0f1;color:#8a2424;border:1px solid #d63638}
+.cri-lc-badge--timeout{background:#f0f6fc;color:#0a4b78;border:1px solid #72aee6}
 .cri-lc-badge--redirect{background:#fef6e7;color:#7a4b00;border:1px solid #dba617}
 .cri-lc-badge--fixed{background:#e7f5ff;color:#0a4b78;border:1px solid #2271b1}
 .cri-lc-badge--ok{background:#edfaef;color:#1e6b2e;border:1px solid #00a32a}
@@ -100,12 +101,14 @@ function cri_link_checker_admin_css() {
 .cri-lc-link__state{display:inline-block;margin-right:.35rem;padding:.08rem .38rem;border-radius:3px;font-weight:700}
 .cri-lc-link--ok .cri-lc-link__state{background:#edfaef;color:#1e6b2e}
 .cri-lc-link--redirect .cri-lc-link__state{background:#fef6e7;color:#7a4b00}
+.cri-lc-link--timeout .cri-lc-link__state{background:#f0f6fc;color:#0a4b78}
 .cri-lc-link--expired .cri-lc-link__state{background:#f0f0f1;color:#50575e}
 .cri-lc-link--broken .cri-lc-link__state,.cri-lc-link--invalid .cri-lc-link__state{background:#fcf0f1;color:#8a2424}
 .cri-lc-link--replaced .cri-lc-link__state{background:#edfaef;color:#1e6b2e}
 .cri-lc-url{word-break:break-all;background:transparent;padding:0;font-size:12px}
 .cri-lc-code,.cri-lc-source,.cri-lc-error,.cri-lc-target{display:inline-block;margin-left:.35rem;color:#50575e}
 .cri-lc-error{color:#8a2424}
+.cri-lc-link--timeout .cri-lc-error{color:#50575e}
 .cri-lc-target{word-break:break-all}
 .cri-lc-actions{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
 .cri-lc-admin-column{white-space:nowrap}
@@ -336,6 +339,34 @@ function cri_link_checker_is_expired_domain_error( $error ) {
 }
 
 /**
+ * Indique si une erreur réseau correspond à un délai d'attente dépassé.
+ *
+ * @param string $error Message d'erreur WP_Error.
+ * @return bool
+ */
+function cri_link_checker_is_timeout_error( $error ) {
+	$error = strtolower( trim( (string) $error ) );
+	if ( '' === $error ) {
+		return false;
+	}
+	$needles = array(
+		'curl error 28',
+		'operation timed out',
+		'timed out',
+		'timeout',
+		'délai dépassé',
+	);
+	$matched = false;
+	foreach ( $needles as $needle ) {
+		if ( false !== strpos( $error, $needle ) ) {
+			$matched = true;
+			break;
+		}
+	}
+	return (bool) apply_filters( 'cri_link_checker_timeout_error', $matched, $error );
+}
+
+/**
  * Vérifie une URL, suit les redirections et renvoie l'URL finale si elle répond.
  *
  * @param string $raw     URL d'origine.
@@ -351,13 +382,13 @@ function cri_link_checker_check_url( $raw, $post_id = 0 ) {
 		return array( 'status' => 'invalid', 'code' => 0, 'error' => isset( $prepared['error'] ) ? $prepared['error'] : 'Adresse invalide.', 'final_url' => '' );
 	}
 	$target        = $prepared['target'];
-	$timeout       = (int) apply_filters( 'cri_link_checker_timeout', 6 );
+	$timeout       = (int) apply_filters( 'cri_link_checker_timeout', 12 );
 	$max_redirects = (int) apply_filters( 'cri_link_checker_max_redirects', 5 );
 	if ( $max_redirects < 0 ) {
 		$max_redirects = 0;
 	}
 	$args = array(
-		'timeout'             => $timeout > 0 ? $timeout : 6,
+		'timeout'             => $timeout > 0 ? $timeout : 12,
 		'redirection'         => 0,
 		'sslverify'           => true,
 		'limit_response_size' => 2048,
@@ -369,11 +400,25 @@ function cri_link_checker_check_url( $raw, $post_id = 0 ) {
 	$hops          = 0;
 	$seen          = array( strtolower( $target ) => true );
 	while ( true ) {
-		$response = wp_remote_get( $current, $args );
+		$attempt    = 0;
+		$retry_args = array();
+		while ( true ) {
+			$response = wp_remote_get( $current, $attempt > 0 ? $retry_args : $args );
+			if ( is_wp_error( $response ) && 0 === $attempt && cri_link_checker_is_timeout_error( $response->get_error_message() ) ) {
+				$attempt++;
+				$retry_args            = $args;
+				$retry_args['timeout'] = max( 20, (int) $args['timeout'] + 5 );
+				continue;
+			}
+			break;
+		}
 		if ( is_wp_error( $response ) ) {
 			$error = $response->get_error_message();
 			if ( cri_link_checker_is_expired_domain_error( $error ) ) {
 				return array( 'status' => 'expired', 'code' => 0, 'error' => 'Domaine introuvable ou expiré.', 'final_url' => '' );
+			}
+			if ( cri_link_checker_is_timeout_error( $error ) ) {
+				return array( 'status' => 'timeout', 'code' => 0, 'error' => 'Délai dépassé — le serveur n’a pas répondu à temps ; le site n’est pas forcément indisponible.', 'final_url' => '' );
 			}
 			return array( 'status' => 'broken', 'code' => 0, 'error' => $error, 'final_url' => '' );
 		}
@@ -429,6 +474,32 @@ function cri_link_checker_check_url( $raw, $post_id = 0 ) {
 		}
 		return array( 'status' => 'broken', 'code' => $code, 'error' => $error, 'final_url' => $current );
 	}
+}
+
+/**
+ * Statut d'un contenu à partir du résumé de son analyse.
+ *
+ * @param array $summary Résumé des liens.
+ * @return string
+ */
+function cri_link_checker_status_from_summary( $summary ) {
+	$broken  = isset( $summary['broken'] ) ? (int) $summary['broken'] : 0;
+	$expired = isset( $summary['expired'] ) ? (int) $summary['expired'] : 0;
+	$invalid = isset( $summary['invalid'] ) ? (int) $summary['invalid'] : 0;
+	$issues  = $broken + $expired + $invalid;
+	if ( $issues > 0 ) {
+		return 'broken';
+	}
+	if ( ! empty( $summary['timeout'] ) ) {
+		return 'timeout';
+	}
+	if ( ! empty( $summary['redirect'] ) ) {
+		return 'redirect';
+	}
+	if ( ! empty( $summary['total'] ) ) {
+		return ! empty( $summary['replaced'] ) ? 'fixed' : 'ok';
+	}
+	return 'none';
 }
 
 /**
@@ -1022,7 +1093,7 @@ function cri_link_checker_check_post( $post_id, $args = array() ) {
 	$args            = wp_parse_args( (array) $args, array( 'recover_all' => false ) );
 	$collected       = cri_link_checker_collect_links( $post );
 	$links           = array();
-	$summary         = array( 'total' => 0, 'ok' => 0, 'redirect' => 0, 'broken' => 0, 'expired' => 0, 'invalid' => 0, 'skipped' => 0, 'replaced' => 0 );
+	$summary         = array( 'total' => 0, 'ok' => 0, 'redirect' => 0, 'broken' => 0, 'expired' => 0, 'invalid' => 0, 'timeout' => 0, 'skipped' => 0, 'replaced' => 0 );
 	$can_replace     = apply_filters( 'cri_link_checker_auto_replace_redirects', true, $post ) && current_user_can( 'edit_post', $post->ID );
 	$recover_limit   = (int) apply_filters( 'cri_link_checker_recover_media_limit', 20, $post );
 	$recovered_count = 0;
@@ -1121,7 +1192,7 @@ function cri_link_checker_check_post( $post_id, $args = array() ) {
 		unset( $link_item );
 	}
 	$issues   = $summary['broken'] + $summary['expired'] + $summary['invalid'];
-	$status   = $issues > 0 ? 'broken' : ( $summary['redirect'] > 0 ? 'redirect' : ( $summary['total'] > 0 ? ( $summary['replaced'] > 0 ? 'fixed' : 'ok' ) : 'none' ) );
+	$status   = cri_link_checker_status_from_summary( $summary );
 	$result   = array(
 		'checked_at' => time(),
 		'links'      => $links,
@@ -1131,6 +1202,7 @@ function cri_link_checker_check_post( $post_id, $args = array() ) {
 	update_post_meta( $post->ID, '_cri_link_status', $status );
 	update_post_meta( $post->ID, '_cri_link_total', (int) $summary['total'] );
 	update_post_meta( $post->ID, '_cri_link_issues', (int) $issues );
+	update_post_meta( $post->ID, '_cri_link_timeouts', (int) $summary['timeout'] );
 	update_post_meta( $post->ID, '_cri_link_redirects', (int) $summary['redirect'] );
 	update_post_meta( $post->ID, '_cri_link_replaced', (int) $summary['replaced'] );
 	return $result;
@@ -1150,7 +1222,7 @@ function cri_link_checker_invalidate_on_save( $post_id, $post ) {
 	if ( ! $post || ! isset( $types[ $post->post_type ] ) ) {
 		return;
 	}
-	foreach ( array( '_cri_link_check', '_cri_link_status', '_cri_link_total', '_cri_link_issues', '_cri_link_redirects', '_cri_link_replaced', '_cri_link_obsolete_meta' ) as $key ) {
+	foreach ( array( '_cri_link_check', '_cri_link_status', '_cri_link_total', '_cri_link_issues', '_cri_link_timeouts', '_cri_link_redirects', '_cri_link_replaced', '_cri_link_obsolete_meta' ) as $key ) {
 		delete_post_meta( $post_id, $key );
 	}
 }
@@ -1252,7 +1324,7 @@ function cri_link_checker_fix_all( $post_type = '', $post_ids = array(), $force 
 		$status = (string) get_post_meta( $post_id, '_cri_link_status', true );
 		if ( 'fixed' === $status ) {
 			$report['fixed']++;
-		} elseif ( in_array( $status, array( 'broken', 'redirect', 'unchecked' ), true ) ) {
+		} elseif ( in_array( $status, array( 'broken', 'redirect', 'unchecked', 'timeout' ), true ) ) {
 			$report['remaining']++;
 		}
 	}
@@ -1296,6 +1368,7 @@ add_action( 'wp_ajax_cri_link_fix_post', 'cri_link_checker_ajax_fix_post' );
 function cri_link_checker_status_labels() {
 	return array(
 		'broken'    => 'À vérifier',
+		'timeout'   => 'Délai dépassé',
 		'redirect'  => 'Redirections',
 		'fixed'     => 'Corrigé',
 		'ok'        => 'Valides',
@@ -1319,6 +1392,8 @@ function cri_link_checker_badge_html( $status, $post_id = 0 ) {
 	if ( $post_id ) {
 		if ( 'broken' === $status ) {
 			$count = (int) get_post_meta( $post_id, '_cri_link_issues', true );
+		} elseif ( 'timeout' === $status ) {
+			$count = (int) get_post_meta( $post_id, '_cri_link_timeouts', true );
 		} elseif ( 'redirect' === $status ) {
 			$count = (int) get_post_meta( $post_id, '_cri_link_redirects', true );
 		} elseif ( 'fixed' === $status ) {
@@ -1351,8 +1426,8 @@ function cri_link_checker_counts( $post_type ) {
 		'suppress_filters' => true,
 	);
 	$all        = new WP_Query( $base );
-	$counts     = array( 'all' => (int) $all->found_posts, 'broken' => 0, 'redirect' => 0, 'fixed' => 0, 'ok' => 0, 'none' => 0, 'unchecked' => 0 );
-	foreach ( array( 'broken', 'redirect', 'fixed', 'ok', 'none' ) as $status ) {
+	$counts     = array( 'all' => (int) $all->found_posts, 'broken' => 0, 'timeout' => 0, 'redirect' => 0, 'fixed' => 0, 'ok' => 0, 'none' => 0, 'unchecked' => 0 );
+	foreach ( array( 'broken', 'timeout', 'redirect', 'fixed', 'ok', 'none' ) as $status ) {
 		$args = array_merge(
 			$base,
 			array(
@@ -1431,7 +1506,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		wp_die( esc_html__( 'Accès refusé.', 'cri' ), '', array( 'response' => 403 ) );
 	}
 
-	$allowed_filters = array( 'all', 'broken', 'redirect', 'fixed', 'ok', 'unchecked', 'none' );
+	$allowed_filters = array( 'all', 'broken', 'timeout', 'redirect', 'fixed', 'ok', 'unchecked', 'none' );
 	$current_filter  = isset( $_GET['link_status'] ) ? sanitize_key( wp_unslash( $_GET['link_status'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ( ! in_array( $current_filter, $allowed_filters, true ) ) {
 		$current_filter = 'all';
@@ -1459,7 +1534,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 				'compare' => 'NOT EXISTS',
 			),
 		);
-	} elseif ( in_array( $current_filter, array( 'broken', 'redirect', 'fixed', 'ok', 'none' ), true ) ) {
+	} elseif ( in_array( $current_filter, array( 'broken', 'timeout', 'redirect', 'fixed', 'ok', 'none' ), true ) ) {
 		$args['meta_key']   = '_cri_link_status';
 		$args['meta_value'] = $current_filter;
 	}
@@ -1470,6 +1545,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 	$filters = array(
 		'all'       => 'Tous',
 		'broken'    => 'À vérifier',
+		'timeout'   => 'Délais dépassés',
 		'redirect'  => 'Redirections',
 		'fixed'     => 'Corrigés',
 		'unchecked' => 'Non vérifiés',
@@ -1529,7 +1605,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 				),
 				array(
 					'key'     => '_cri_link_status',
-					'value'   => array( 'broken', 'redirect', 'unchecked' ),
+					'value'   => array( 'broken', 'redirect', 'unchecked', 'timeout' ),
 					'compare' => 'IN',
 				),
 			),
@@ -1611,7 +1687,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 						$checked = isset( $result['checked_at'] ) ? (int) $result['checked_at'] : 0;
 						$state   = get_post_status_object( get_post_status( $post_id ) );
 						$state_label = $state ? $state->label : (string) get_post_status( $post_id );
-						$link_labels = array( 'ok' => 'OK', 'redirect' => 'Redirection', 'broken' => 'Cassé', 'invalid' => 'Invalide', 'expired' => 'Lien obsolète' );
+						$link_labels = array( 'ok' => 'OK', 'redirect' => 'Redirection', 'broken' => 'Cassé', 'invalid' => 'Invalide', 'expired' => 'Lien obsolète', 'timeout' => 'Délai dépassé' );
 						$edit_link   = get_edit_post_link( $post_id );
 						?>
 						<tr>
@@ -1658,7 +1734,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 							</td>
 							<td class="cri-lc-col-actions">
 								<div class="cri-lc-actions">
-									<?php if ( in_array( $status, array( 'broken', 'redirect', 'unchecked' ), true ) ) : ?>
+									<?php if ( in_array( $status, array( 'broken', 'redirect', 'unchecked', 'timeout' ), true ) ) : ?>
 									<button type="button" class="button button-small" data-cri-lc-fix="one" data-cri-lc-id="<?php echo (int) $post_id; ?>">Corriger</button>
 								<?php endif; ?>
 								<button type="button" class="button button-small" data-cri-lc-scan="one" data-cri-lc-id="<?php echo (int) $post_id; ?>">Vérifier</button>
@@ -1795,3 +1871,79 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 	</script>
 	<?php
 }
+
+/**
+ * Reclasse les anciens délais dépassés enregistrés comme liens cassés.
+ */
+function cri_link_checker_reclassify_timeout_results() {
+	$version = defined( 'CRI_THEME_VERSION' ) ? CRI_THEME_VERSION : '1';
+	if ( get_option( 'cri_link_checker_timeout_seeded' ) === $version ) {
+		return;
+	}
+	$ids = get_posts(
+		array(
+			'post_type'           => array_keys( cri_link_checker_post_types() ),
+			'post_status'         => cri_link_checker_post_statuses(),
+			'posts_per_page'      => -1,
+			'fields'              => 'ids',
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+			'suppress_filters'    => true,
+			'meta_key'            => '_cri_link_status',
+			'meta_value'          => 'broken',
+		)
+	);
+	$recheck = array();
+	foreach ( array_map( 'intval', (array) $ids ) as $post_id ) {
+		$result = get_post_meta( $post_id, '_cri_link_check', true );
+		if ( ! is_array( $result ) || empty( $result['links'] ) || ! is_array( $result['links'] ) ) {
+			continue;
+		}
+		$summary = isset( $result['summary'] ) && is_array( $result['summary'] ) ? $result['summary'] : array();
+		$summary = array_merge(
+			array( 'total' => 0, 'ok' => 0, 'redirect' => 0, 'broken' => 0, 'expired' => 0, 'invalid' => 0, 'timeout' => 0, 'skipped' => 0, 'replaced' => 0 ),
+			$summary
+		);
+		$changed = false;
+		foreach ( $result['links'] as &$link ) {
+			if ( is_array( $link ) && isset( $link['status'], $link['error'] ) && 'broken' === $link['status'] && cri_link_checker_is_timeout_error( $link['error'] ) ) {
+				$link['status'] = 'timeout';
+				$link['error']  = 'Délai dépassé — le serveur n’a pas répondu à temps ; le site n’est pas forcément indisponible.';
+				$summary['broken'] = max( 0, (int) $summary['broken'] - 1 );
+				$summary['timeout'] = (int) $summary['timeout'] + 1;
+				$changed = true;
+			}
+		}
+		unset( $link );
+		if ( ! $changed ) {
+			continue;
+		}
+		$result['summary'] = $summary;
+		update_post_meta( $post_id, '_cri_link_check', wp_slash( $result ) );
+		$issues = (int) $summary['broken'] + (int) $summary['expired'] + (int) $summary['invalid'];
+		update_post_meta( $post_id, '_cri_link_status', cri_link_checker_status_from_summary( $summary ) );
+		update_post_meta( $post_id, '_cri_link_issues', $issues );
+		update_post_meta( $post_id, '_cri_link_timeouts', (int) $summary['timeout'] );
+		$recheck[] = $post_id;
+	}
+	foreach ( array_slice( $recheck, 0, 25 ) as $post_id ) {
+		if ( ! wp_next_scheduled( 'cri_link_checker_recheck_timeout_post', array( $post_id ) ) ) {
+			wp_schedule_single_event( time() + 60, 'cri_link_checker_recheck_timeout_post', array( $post_id ) );
+		}
+	}
+	update_option( 'cri_link_checker_timeout_seeded', $version, false );
+}
+add_action( 'init', 'cri_link_checker_reclassify_timeout_results', 27 );
+
+/**
+ * Revérifie en arrière-plan un contenu dont un lien avait dépassé le délai.
+ *
+ * @param int $post_id Identifiant du contenu.
+ */
+function cri_link_checker_recheck_timeout_post( $post_id ) {
+	$post_id = (int) $post_id;
+	if ( $post_id > 0 ) {
+		cri_link_checker_check_post( $post_id );
+	}
+}
+add_action( 'cri_link_checker_recheck_timeout_post', 'cri_link_checker_recheck_timeout_post', 10, 1 );
