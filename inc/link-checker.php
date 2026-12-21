@@ -595,10 +595,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 	}
 	$query = new WP_Query( $args );
 
-	$base_url = menu_page_url( 'cri-link-checker-' . $post_type, false );
-	if ( ! $base_url ) {
-		$base_url = admin_url( 'edit.php?post_type=' . $post_type . '&page=cri-link-checker-' . $post_type );
-	}
+	$base_url = admin_url( 'edit.php?post_type=' . $post_type . '&page=cri-link-checker-' . $post_type );
 	$counts = cri_link_checker_counts( $post_type );
 	$filters = array(
 		'all'       => 'Tous',
