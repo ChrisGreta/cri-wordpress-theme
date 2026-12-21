@@ -50,8 +50,8 @@ $cri_countries    = array(
 		<div class="home-partners__panel">
 			<div class="home-partners__intro">
 				<p class="eyebrow">Réseau international</p>
-				<h2 id="cri-home-partners-title" class="section__title">Nos partenaires dans le monde</h2>
-				<p class="home-partners__lead">Le réseau du CRI réunit 305 partenaires : 291 dans 32 pays et 14 à l’échelle européenne. La carte met en évidence les pays d’implantation selon le nombre de partenaires.</p>
+				<h2 id="cri-home-partners-title" class="section__title">Nos partenaires en Europe</h2>
+				<p class="home-partners__lead">Le réseau du CRI réunit 305 partenaires : 291 dans 32 pays, dont 290 dans 31 pays d’Europe et 1 aux États-Unis, et 14 à l’échelle européenne. La carte présente les pays européens d’implantation selon le nombre de partenaires.</p>
 				<ul class="home-partners__stats">
 					<li><strong>305</strong><span>partenaires</span></li>
 					<li><strong>32</strong><span>pays</span></li>
@@ -65,7 +65,7 @@ $cri_countries    = array(
 					echo file_get_contents( $cri_map_file ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG statique du thème.
 				}
 				?>
-				<figcaption class="home-partners__caption">Les pays partenaires sont classés par nombre de partenaires : bleu clair (1–2), bleu (3–9), orange (10–24), bordeaux (25 et plus).</figcaption>
+				<figcaption class="home-partners__caption">Carte de l’Europe : les pays partenaires sont classés par nombre de partenaires — bleu clair (1–2), bleu (3–9), orange (10–24), bordeaux (25 et plus). Un partenaire est situé aux États-Unis, hors carte.</figcaption>
 			</figure>
 		</div>
 		<details class="home-partners__details">

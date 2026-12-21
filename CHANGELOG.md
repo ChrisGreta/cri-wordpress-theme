@@ -1,5 +1,10 @@
 # Journal des versions — thème CRI
 
+## 1.7.13 — 21 décembre 2026
+
+- En-tête : logo agrandi à 96 px de haut sur ordinateur (72 px sur mobile), avec un en-tête légèrement plus haut pour que le nom « conseil · recherche · innovation » reste lisible.
+- Accueil : carte des partenaires recadrée sur l’Europe, avec une légende et un texte adaptés ; les États-Unis restent comptés dans les statistiques et la répartition par pays.
+
 ## 1.7.12 — 21 décembre 2026
 
 - Page Contact : nouvelles coordonnées (courriel `cri@greta-auvergne.fr`, Lycée Lafayette, 21 boulevard Robert Schuman, 63000 Clermont-Ferrand) et formulaire de contact sécurisé directement dans le thème, sans extension.
