@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.2 — 21 décembre 2026
+
+- Partenaires : second lot de présentations courtes issues des sites officiels ; le fichier import/partner-profiles.json couvre désormais 180 fiches, toujours sans écraser une description existante. La mise à jour du thème réapplique automatiquement les nouveaux profils aux partenaires dont description_courte est vide.
+
 ## 1.7.1 — 21 décembre 2026
 
 - Partenaires : alimentation des pays à partir de l’ancienne liste Drupal (203 entrées avec code pays) et du ccTLD du site officiel, avec création des termes et rattachement automatique aux fiches existantes ou importées. Le sélecteur Pays n’est plus vide ; le sélecteur Nature reste masqué tant qu’aucune valeur n’existe dans la taxonomie.

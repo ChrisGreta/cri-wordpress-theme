@@ -577,28 +577,34 @@
       "country": "de"
     },
     "ikasia.es": {
-      "country": "es"
+      "country": "es",
+      "description": "L’entreprise développe des solutions d’impression 3D, notamment pour la biotechnologie, la santé et l’alimentation, et propose des activités éducatives destinées aux élèves."
     },
     "insitusocialclm.es": {
-      "country": "es"
+      "country": "es",
+      "description": "Cette association accompagne les personnes sans domicile en Castilla-La Mancha, sensibilise différents publics et coordonne des interventions sociales et des partenariats."
     },
     "prisonsystems.eu": {
-      "country": "eu"
+      "country": "eu",
+      "description": "L’organisation associe recherche, conseil et développement technologique pour répondre aux enjeux de la justice pénale, avec des formations et plateformes spécialisées."
     },
     "inovaconsult.com": {
       "country": "gb"
     },
     "iasa.kpi.ua": {
-      "country": "ua"
+      "country": "ua",
+      "description": "L’institut propose des formations en analyse des systèmes et mène des activités de recherche, de mobilité académique et de participation à des événements scientifiques."
     },
     "ifi.com.es": {
       "country": "es"
     },
     "integra.bg": {
-      "country": "bg"
+      "country": "bg",
+      "description": "L’association mène des initiatives dans l’éducation, la jeunesse, le sport, les arts et le soutien social, à travers plusieurs branches spécialisées."
     },
     "iha.help": {
-      "country": "gr"
+      "country": "gr",
+      "description": "L’organisation aide les personnes déplacées de force en Grèce par la distribution de biens essentiels et mobilise bénévoles et dons."
     },
     "intercambio.info": {
       "country": "gb"
@@ -610,28 +616,34 @@
       "country": "nl"
     },
     "8marec.si": {
-      "country": "si"
+      "country": "si",
+      "description": "L’institut mène des campagnes contre la misogynie et pour la réforme de la législation sur les violences sexuelles, en mobilisant la communauté."
     },
     "ww2.irradiare.com": {
       "country": "pt"
     },
     "ifoa.it": {
-      "country": "it"
+      "country": "it",
+      "description": "L’organisme propose orientation, formations et accompagnement à l’emploi pour les particuliers et les entreprises, ainsi que des cours spécialisés et de l’apprentissage."
     },
     "irfip.it": {
-      "country": "it"
+      "country": "it",
+      "description": "L’institut propose des formations financées ou autofinancées, notamment en alimentation, restauration et métiers artisanaux, ainsi que des possibilités de mobilité Erasmus."
     },
     "ieu.edu.tr": {
-      "country": "tr"
+      "country": "tr",
+      "description": "L’université présente des initiatives en recherche, développement durable et formation, ainsi que des événements, collaborations et programmes de micro-certification."
     },
     "kekena.gr": {
       "country": "gr"
     },
     "k3ylabs.com": {
-      "country": "fr"
+      "country": "fr",
+      "description": "Cette entreprise de cybersécurité associe sécurité offensive et recherche financée par l’Union européenne, proposant audits, tests d’intrusion, conseil et outils spécialisés."
     },
     "kaelearning.dk": {
-      "country": "dk"
+      "country": "dk",
+      "description": "Le site répertorie 461 formations en ligne proposées par 74 organismes, avec leur durée, leur prix et un lien d’information."
     },
     "kek-elta.com": {
       "country": "gr"
@@ -649,37 +661,45 @@
       "country": "gb"
     },
     "ekami.fi": {
-      "country": "fi"
+      "country": "fi",
+      "description": "L’établissement propose des formations professionnelles sur trois campus à Kotka et Hamina, ainsi que des préparations, des modules et des services liés à l’emploi."
     },
     "kvhs-verden.de": {
-      "country": "de"
+      "country": "de",
+      "description": "Cette institution présente des cours éducatifs, en ligne et le week-end, avec des outils de recherche, d’inscription et de rappel."
     },
     "alj.lu": {
-      "country": "lu"
+      "country": "lu",
+      "description": "La plateforme propose une intelligence artificielle spécialisée en ressources humaines au Luxembourg, fournissant des réponses juridiques actualisées pour soutenir les décisions RH."
     },
     "healthcare.ac.uk": {
       "country": "gb"
     },
     "fu.no": {
-      "country": "no"
+      "country": "no",
+      "description": "L’organisme propose des formations en santé, leadership et norvégien, du niveau débutant au niveau avancé, et souligne l’importance de l’accès à l’éducation."
     },
     "svietimoprofsajunga.lt": {
-      "country": "lt"
+      "country": "lt",
+      "description": "Ce syndicat lituanien représente des personnels de l’éducation et défend leurs intérêts professionnels et sociaux, en proposant négociation collective, conseil juridique et formations."
     },
     "ynternetorg": {
       "country": "ch"
     },
     "hesge.ch": {
-      "country": "ch"
+      "country": "ch",
+      "description": "Cette école propose des cursus de bachelor et de master, un Executive MBA et des formations continues, avec des services étudiants."
     },
     "lalligaonline.org": {
-      "country": "es"
+      "country": "es",
+      "description": "Cette association œuvre pour l’inclusion et l’autonomie des personnes ayant un handicap physique ou rhumatologique, et développe des actions d’accessibilité et d’insertion professionnelle."
     },
     "caffelazzarelle.jimdo.com": {
       "country": "it"
     },
     "en.scng.si": {
-      "country": "si"
+      "country": "si",
+      "description": "Le site publie des actualités sur des événements éducatifs, des mobilités d’étudiants et d’enseignants, ainsi que les activités d’un établissement professionnel supérieur."
     },
     "etterstad.vgs.no": {
       "country": "no"
@@ -691,7 +711,8 @@
       "country": "gr"
     },
     "lums.si": {
-      "country": "si"
+      "country": "si",
+      "description": "Le site présente des projets d’intégration des personnes immigrées, des examens linguistiques et des programmes d’activation sociale, et informe sur les possibilités d’apprentissage."
     },
     "lu-ptuj.si": {
       "country": "si"
@@ -700,13 +721,16 @@
       "country": "gr"
     },
     "mangfold.no": {
-      "country": "no"
+      "country": "no",
+      "description": "Organisation à but non lucratif, MiA promeut la diversité et l’inclusion au travail, et propose formations, ateliers et projets aux entreprises norvégiennes."
     },
     "mscdn.edu.pl": {
-      "country": "pl"
+      "country": "pl",
+      "description": "Le site rassemble des ressources éducatives, des orientations de politique scolaire, des rencontres, projets, concours et publications sur les pratiques pédagogiques."
     },
     "expandinghorizons.co.uk": {
-      "country": "gb"
+      "country": "gb",
+      "description": "L’organisation soutient l’inclusion sociale et économique dans la région de Liverpool par l’engagement communautaire, le développement des compétences et l’entrepreneuriat."
     },
     "metodo estudios consultores": {
       "country": "es"
@@ -715,64 +739,82 @@
       "country": "dk"
     },
     "piemonte.indettaglio.it": {
-      "country": "it"
+      "country": "it",
+      "description": "Cette commune située à 52 kilomètres de Turin présente des données démographiques, géographiques et des informations locales sur ses services et ressources."
     },
     "ajmanresa.org": {
-      "country": "es"
+      "country": "es",
+      "description": "Le site municipal informe sur les services aux citoyens, la culture, l’éducation, l’environnement, le commerce, les démarches électroniques et les actualités locales."
     },
     "mugla.meb.gov.tr": {
-      "country": "tr"
+      "country": "tr",
+      "description": "Le site présente la direction provinciale de l’éducation nationale de Muğla, avec le logo officiel et un lien vers le ministère turc de l’Éducation."
     },
     "myknowledgemap.com": {
-      "country": "gb"
+      "country": "gb",
+      "description": "Cette plateforme numérique accompagne l’enseignement par compétences avec des tableaux de bord, des évaluations en milieu professionnel et des outils de suivi étudiant."
     },
     "metodogrupo.com": {
-      "country": "es"
+      "country": "es",
+      "description": "Cabinet de conseil spécialisé en formation et développement technologique, il accompagne des clients dans la gestion du changement et la création de valeur durable."
     },
     "nea.gr": {
       "country": "gr"
     },
     "nanopaint-tech.com": {
-      "country": "pt"
+      "country": "pt",
+      "description": "L’entreprise développe des produits intelligents associant matériaux avancés, électronique imprimée, systèmes embarqués et logiciels, ainsi que des capteurs et encres fonctionnelles sur mesure."
     },
     "ntua.gr": {
-      "country": "gr"
+      "country": "gr",
+      "description": "L’université présente ses écoles, ses formations et plusieurs appels à candidatures pour des programmes de master ainsi qu’une offre de doctorat collaborative."
     },
     "newham.ac.uk": {
-      "country": "gb"
+      "country": "gb",
+      "description": "L’établissement propose des formations pour jeunes et adultes, des apprentissages et des cursus supérieurs sur plusieurs campus londoniens, avec des dispositifs de soutien inclusif."
     },
     "nieuwland.nl": {
-      "country": "nl"
+      "country": "nl",
+      "description": "Propose des services de réinsertion, d’activités quotidiennes et d’accompagnement à l’intégration, ainsi que des formations et services liés à la géoinformation."
     },
     "noorderpoort.nl": {
-      "country": "nl"
+      "country": "nl",
+      "description": "Propose des formations professionnelles dans plusieurs domaines et développe les compétences, les connaissances et la confiance nécessaires au marché du travail."
     },
     "nordicdf.eu": {
-      "country": "eu"
+      "country": "eu",
+      "description": "Mène des recherches et projets sur l’inclusion sociale, la formation professionnelle, les transitions verte et numérique, avec un réseau de partenaires."
     },
     "omnisumbria.it": {
-      "country": "it"
+      "country": "it",
+      "description": "Présente des activités de formation portant sur les qualifications professionnelles, la sécurité au travail et l’accès à des professions réglementées."
     },
     "hisdialresearch.org": {
       "country": "cy"
     },
     "papcorp.gr": {
-      "country": "gr"
+      "country": "gr",
+      "description": "Gère des hôtels et propose des prestations de restauration et d’organisation d’événements, ainsi que des produits faits maison depuis 1975."
     },
     "pnt-grp.com": {
-      "country": "gr"
+      "country": "gr",
+      "description": "Intervient en ingénierie et services TIC, réalise des projets de conception-construction et développe des solutions numériques liées à l’emploi."
     },
     "europole.org": {
-      "country": "it"
+      "country": "it",
+      "description": "Anime un réseau éducatif collaboratif, coordonne cinq réseaux européens et mène des activités de recherche en neuropsychopédagogie depuis 2024."
     },
     "posta-romana.ro": {
-      "country": "ro"
+      "country": "ro",
+      "description": "Présente des services postaux et des solutions aux entreprises, et décrit le traitement des données personnelles ainsi que les droits des utilisateurs."
     },
     "proandi.pt": {
-      "country": "pt"
+      "country": "pt",
+      "description": "Propose des formations professionnelles, développe des projets transnationaux et conseille en sécurité alimentaire, intelligence artificielle et ressources humaines."
     },
     "produsbn.ro": {
-      "country": "ro"
+      "country": "ro",
+      "description": "Représente et promeut les producteurs, l’artisanat et les traditions locales, et propose en ligne des produits agroalimentaires et des articles faits main."
     },
     "provincia.napoli.it": {
       "country": "it"
@@ -781,7 +823,8 @@
       "country": "ro"
     },
     "rkw.de": {
-      "country": "de"
+      "country": "de",
+      "description": "Soutient la compétitivité des petites et moyennes entreprises par l’information, le conseil et la formation, au sein d’un réseau d’organisations."
     },
     "rkw-nrw.de": {
       "country": "de"
@@ -793,43 +836,53 @@
       "country": "eu"
     },
     "redtree.es": {
-      "country": "es"
+      "country": "es",
+      "description": "Conçoit, coordonne et soutient des projets sociaux, éducatifs et européens dans six domaines, notamment l’éducation, la jeunesse, l’inclusion et la citoyenneté active."
     },
     "reshape.org": {
-      "country": "be"
+      "country": "be",
+      "description": "L’initiative agit pour réduire la récidive en mobilisant dons, bénévolat et partenariats, et propose des programmes de développement personnel et d’insertion professionnelle."
     },
     "rwth-aachen.de": {
-      "country": "de"
+      "country": "de",
+      "description": "Université internationale et interdisciplinaire, elle met en œuvre un plan d’action climatique et développe un partenariat stratégique autour de l’intelligence artificielle physique."
     },
     "rosleaderpartnership.ie": {
-      "country": "ie"
+      "country": "ie",
+      "description": "Elle soutient les personnes et communautés défavorisées du comté de Roscommon par des programmes d’inclusion, d’accompagnement des entreprises, de formation et d’insertion professionnelle."
     },
     "tiresias.org": {
       "country": "gb"
     },
     "malaga.es": {
-      "country": "es"
+      "country": "es",
+      "description": "Des aides ont été attribuées aux communes pour des projets PFEA, et une association a reçu un prix de solidarité internationale et droits humains."
     },
     "setinweb.it": {
       "country": "it"
     },
     "sqlearn.gr": {
-      "country": "gr"
+      "country": "gr",
+      "description": "Entreprise spécialisée dans la formation en ligne, elle fournit des plateformes à distance, conçoit des cours et organise des webinaires pour plusieurs secteurs."
     },
     "sqlearn.com": {
-      "country": "gr"
+      "country": "gr",
+      "description": "Ce prestataire propose aux marins et personnels à terre des formations numériques axées sur la sécurité, avec suivi des progrès via une plateforme pédagogique."
     },
     "pedagogic.com": {
       "country": "gr"
     },
     "szamalk.hu": {
-      "country": "hu"
+      "country": "hu",
+      "description": "L’établissement propose des formations en informatique, bureautique et management, ainsi que des ateliers spécialisés en gouvernance de l’intelligence artificielle et maison connectée."
     },
     "park.bntu.by": {
-      "country": "by"
+      "country": "by",
+      "description": "Ce parc scientifique et technologique accompagne la création d’entreprises innovantes, fournit des infrastructures et des services de développement, et valorise la recherche."
     },
     "mimbg.org": {
-      "country": "bg"
+      "country": "bg",
+      "description": "L’institut promeut le développement durable par l’éducation et la collaboration, soutient les jeunes et les groupes vulnérables, et conduit des projets de recherche."
     },
     "silsethconsulting.no": {
       "country": "no"
@@ -841,10 +894,12 @@
       "country": "it"
     },
     "lpf.lt": {
-      "country": "lt"
+      "country": "lt",
+      "description": "Fondée en 1994, cette organisation non gouvernementale soutient l’innovation sociale et l’égalité des chances, notamment par l’éducation sociale et des initiatives contre l’exclusion."
     },
     "ssf.org.es": {
-      "country": "es"
+      "country": "es",
+      "description": "Cette organisation favorise l’inclusion et le bien-être des populations vulnérables par des projets et partenariats portant notamment sur l’égalité, l’environnement, la jeunesse et les arts."
     },
     "somatica-ms.com": {
       "country": "it"
@@ -853,7 +908,8 @@
       "country": "it"
     },
     "sih.lt": {
-      "country": "lt"
+      "country": "lt",
+      "description": "Depuis 1993, cet établissement propose des formations linguistiques pour différents âges, des préparations aux examens, des cours en ligne et du perfectionnement professionnel."
     },
     "minerva.nu": {
       "country": "se"
@@ -865,16 +921,20 @@
       "country": "se"
     },
     "t-hap.com": {
-      "country": "cy"
+      "country": "cy",
+      "description": "Ce concept de bien-être associe éducation, thérapie et voyages, avec des services de formation, de conseil, de recherche sociale et d’accompagnement clinique."
     },
     "tisip.no": {
-      "country": "no"
+      "country": "no",
+      "description": "L’établissement propose une formation professionnelle de deux ans en exploitation informatique à distance, ainsi que des cours en ligne crédités et des ressources réglementaires."
     },
     "cut.ac.cy": {
-      "country": "cy"
+      "country": "cy",
+      "description": "Cette université publie des informations sur les admissions, les inscriptions, les formations de master et de doctorat, ainsi que les logements et bourses étudiantes."
     },
     "wshe.lodz.pl": {
-      "country": "pl"
+      "country": "pl",
+      "description": "Cet établissement propose des cursus de licence, master, doctorat et formation en ligne, ainsi que des programmes postuniversitaires et une pédagogie pratique liée aux entreprises."
     },
     "www-it.fmi.uni-sofia.bg": {
       "country": "bg"
@@ -886,46 +946,59 @@
       "country": "gb"
     },
     "timelab.org": {
-      "country": "be"
+      "country": "be",
+      "description": "Espace artistique consacré à la résilience spatiale, il favorise la conception collective, la participation et l’engagement de groupes variés dans des projets."
     },
     "timsoft.ro": {
       "country": "ro"
     },
     "tourismforall.org.uk": {
-      "country": "gb"
+      "country": "gb",
+      "description": "Cette association caritative indépendante œuvre pour l’accessibilité du tourisme et des loisirs, forme les entreprises et informe les voyageurs handicapés."
     },
     "thesigmanet.com": {
-      "country": "us"
+      "country": "us",
+      "description": "Le cabinet propose des services d’accréditation, de continuité d’activité, de gestion de crise, des risques et de la sécurité organisationnelle."
     },
     "training2000.it": {
-      "country": "it"
+      "country": "it",
+      "description": "Organisme privé de formation et de conseil, il accompagne entreprises et publics variés avec des programmes couvrant compétences numériques, technologies émergentes et durabilité."
     },
     "trainingvision.co.uk": {
-      "country": "gb"
+      "country": "gb",
+      "description": "Cette agence propose des mobilités de formation professionnelle, appuyées par des Smart Labs et une méthodologie structurée pour préparer et accompagner les apprenants."
     },
     "transform-network.net": {
-      "country": "eu"
+      "country": "eu",
+      "description": "Ce réseau européen développe la réflexion alternative et le dialogue politique à travers des analyses, des publications, des appels à contributions et des événements."
     },
     "blog.transit.es": {
-      "country": "es"
+      "country": "es",
+      "description": "L’organisation mène des initiatives culturelles portant sur les politiques, le dialogue, l’accessibilité des arts, la durabilité et les liens entre culture et société."
     },
     "c-hm.com": {
-      "country": "at"
+      "country": "at",
+      "description": "Cette organisation travaille sur la gouvernance migratoire et la santé par la recherche, des ateliers, des publications et des partenariats."
     },
     "ucitelji.hr": {
-      "country": "hr"
+      "country": "hr",
+      "description": "Cette association organise des projets et concours créatifs pour enseignants et élèves, notamment autour de l’éducation numérique, de l’intelligence artificielle et des outils digitaux."
     },
     "lst.tfo.upm.es": {
-      "country": "es"
+      "country": "es",
+      "description": "Cette organisation mobilise la technologie, les données et la recherche interdisciplinaire pour améliorer les soins, la prévention et les traitements personnalisés en santé."
     },
     "usal.es": {
-      "country": "es"
+      "country": "es",
+      "description": "Établissement à la longue histoire, il accueille plus de 30 000 étudiants et propose de nombreuses formations tout en organisant événements et activités universitaires."
     },
     "ubi.pt": {
-      "country": "pt"
+      "country": "pt",
+      "description": "L’université a accueilli 140 élèves du secondaire dans son programme junior et contribué au premier satellite portugais destiné à détecter les débris orbitaux."
     },
     "uminho.pt": {
-      "country": "pt"
+      "country": "pt",
+      "description": "Établissement d’enseignement supérieur proposant des formations de différents niveaux, menant des activités de recherche et soutenant l’innovation, la vie étudiante et les collaborations internationales."
     },
     "uib.es": {
       "country": "es"
@@ -934,25 +1007,31 @@
       "country": "gb"
     },
     "unisa.it": {
-      "country": "it"
+      "country": "it",
+      "description": "L’université participe à un projet de cartographie spectroscopique, publie des formations d’enseignants et lance un programme consacré à l’innovation et à l’intelligence artificielle."
     },
     "ugent.be": {
       "country": "be"
     },
     "uv.es": {
-      "country": "es"
+      "country": "es",
+      "description": "L’université présente ses formations, ses services aux étudiants, ses ressources de recherche, ses initiatives culturelles et ses actualités académiques."
     },
     "hneu.edu.ua": {
-      "country": "ua"
+      "country": "ua",
+      "description": "L’établissement développe des formations axées sur les compétences économiques, des partenariats internationaux et des dispositifs d’aide aux étudiants, dont des bourses et programmes préparatoires."
     },
     "en.bntu.by": {
-      "country": "by"
+      "country": "by",
+      "description": "Cette université technique associe formation, recherche et entrepreneuriat, propose des programmes dans plusieurs domaines et met à disposition des laboratoires et des installations sportives."
     },
     "in.tntu.edu.ua": {
-      "country": "ua"
+      "country": "ua",
+      "description": "L’établissement propose un enseignement technique et participe à des projets de mobilité et de modernisation pédagogique, ainsi qu’à des initiatives de coopération et de recherche."
     },
     "upta.es": {
-      "country": "es"
+      "country": "es",
+      "description": "L’organisation soutient les travailleurs indépendants avec des ressources, des formations et des projets liés à la prévention, à l’entrepreneuriat et à l’emploi autonome."
     },
     "kristianstad.se": {
       "country": "se"
@@ -964,13 +1043,16 @@
       "country": "tr"
     },
     "vhto.nl": {
-      "country": "nl"
+      "country": "nl",
+      "description": "L’organisation encourage la participation des femmes aux domaines techniques, en proposant des ressources aux acteurs éducatifs et professionnels et en valorisant des modèles féminins."
     },
     "vox.no": {
-      "country": "no"
+      "country": "no",
+      "description": "La page présente les examens de langue norvégienne, de langue des signes et de connaissance de la société, ainsi que leurs conditions d’inscription."
     },
     "vum.bg": {
-      "country": "bg"
+      "country": "bg",
+      "description": "L’établissement présente ses programmes, ses modalités d’admission et son campus, et met l’accent sur sa présence internationale et le développement du leadership."
     },
     "veleri.hr": {
       "country": "hr"
@@ -979,34 +1061,41 @@
       "country": "at"
     },
     "vhs-olching.de": {
-      "country": "de"
+      "country": "de",
+      "description": "L’établissement propose des cours de langues, de sport, de cuisine et de yoga, ainsi que des activités culturelles, des visites et des conférences."
     },
     "vhs-cham.de": {
-      "country": "de"
+      "country": "de",
+      "description": "Cette structure propose des cours de culture, santé, langues et développement professionnel, avec horaires, lieux et intervenants, ainsi que des événements citoyens."
     },
     "we-bridge.co.uk": {
       "country": "gb"
     },
     "europewelcome.eu": {
-      "country": "eu"
+      "country": "eu",
+      "description": "Cette organisation développe le capital humain par des mobilités en Europe et intervient en conception participative, gestion de projets, formation et sensibilisation européenne."
     },
     "west-lothian.ac.uk": {
-      "country": "gb"
+      "country": "gb",
+      "description": "Cet établissement propose des formations financées, accompagne l’accès direct à l’université et offre des expériences professionnelles, tout en organisant des événements d’information."
     },
     "wegre.org": {
       "country": "gr"
     },
     "waes.ac.uk": {
-      "country": "gb"
+      "country": "gb",
+      "description": "Ce collège pour adultes propose des cours en commerce, garde d’enfants, arts créatifs et compétences numériques, ainsi que des formations à distance et apprentissages."
     },
     "w4a.pt": {
-      "country": "pt"
+      "country": "pt",
+      "description": "Cette entreprise conçoit des solutions d’automatisation, d’Internet des objets et de gestion de l’eau, et développe des produits pour moteurs et accès sécurisé."
     },
     "wrc-research.ie": {
       "country": "ie"
     },
     "zarif.eu": {
-      "country": "eu"
+      "country": "eu",
+      "description": "Cette association accompagne les femmes actuellement hors de l’emploi par des formations informelles et non formelles, soutenant leur insertion professionnelle et leur entrepreneuriat."
     },
     "provincia.torino.it": {
       "country": "it"
