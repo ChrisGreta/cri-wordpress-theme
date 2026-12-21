@@ -440,7 +440,7 @@ function cri_import_media( $batch = 'drupal7', $args = array() ) {
 				$dest_rel = $meta['dest_rel'];
 				$dest     = trailingslashit( $uploads['basedir'] ) . $dest_rel;
 				if ( ! wp_mkdir_p( dirname( $dest ) ) || ! copy( $src, $dest ) ) {
-						$report['errors'][] = 'Copie impossible : ' . $rel;
+						$report['errors'][] = 'Copie impossible : ' . $rel . ' vers ' . $dest;
 						continue;
 				}
 				$hash  = hash_file( 'sha256', $dest );
@@ -459,7 +459,7 @@ function cri_import_media( $batch = 'drupal7', $args = array() ) {
 						$dest
 				);
 				if ( is_wp_error( $att ) || ! $att ) {
-						$report['errors'][] = 'Attachement impossible : ' . $rel;
+						$report['errors'][] = 'Attachement impossible : ' . $rel . ' — ' . ( is_wp_error( $att ) ? $att->get_error_message() : 'identifiant vide' );
 						continue;
 				}
 				$meta_wp = wp_generate_attachment_metadata( $att, $dest );
@@ -535,7 +535,8 @@ function cri_import_clean_html( $html ) {
 						$el->removeAttribute( 'height' );
 				}
 		}
-		$root  = $dom->getElementById( 'cri-clean-root' );
+		$roots = $xpath->query( '//*[@id="cri-clean-root"]' );
+		$root  = $roots ? $roots->item( 0 ) : null;
 		$clean = '';
 		if ( $root ) {
 				foreach ( $root->childNodes as $child ) {
@@ -571,6 +572,9 @@ function cri_import_terms( $names, $taxonomy, $batch, &$report ) {
 						if ( is_wp_error( $new ) ) {
 								$term = get_term_by( 'name', $name, $taxonomy );
 								$tid  = $term ? (int) $term->term_id : 0;
+								if ( ! $tid ) {
+										$report['errors'][] = 'Terme ' . $taxonomy . ' « ' . $name . ' » : ' . $new->get_error_message();
+								}
 						} else {
 								$tid = (int) $new['term_id'];
 								$report['terms_created']++;
@@ -622,9 +626,19 @@ function cri_import_run( $args = array() ) {
 		$batch = $batch ? $batch : 'drupal7';
 		$dry   = ! empty( $args['dry_run'] );
 		cri_import_install();
-		$report = array( 'batch' => $batch, 'dry_run' => $dry, 'posts_created' => 0, 'posts_updated' => 0, 'terms_created' => 0, 'partners_created' => 0, 'partners_linked' => 0, 'relations' => 0, 'links_rewritten' => 0, 'unresolved_logos' => 0, 'unresolved_files' => 0, 'warnings' => array(), 'media' => array() );
+		$report = array( 'batch' => $batch, 'dry_run' => $dry, 'posts_created' => 0, 'posts_updated' => 0, 'by_type' => array(), 'terms_created' => 0, 'partners_created' => 0, 'partners_linked' => 0, 'relations' => 0, 'links_rewritten' => 0, 'unresolved_logos' => 0, 'unresolved_files' => 0, 'errors' => array(), 'warnings' => array(), 'media' => array() );
 		if ( empty( $args['skip_media'] ) ) {
 				$report['media'] = cri_import_media( $batch, array( 'source' => $args['source'], 'dry_run' => $dry, 'all' => ! empty( $args['all'] ), 'sync_terms' => false ) );
+				if ( is_array( $report['media'] ) ) {
+						if ( empty( $report['media']['source_exists'] ) && ! empty( $report['media']['source'] ) ) {
+								$report['errors'][] = 'Dossier média introuvable : ' . $report['media']['source'];
+						}
+						if ( ! empty( $report['media']['errors'] ) && is_array( $report['media']['errors'] ) ) {
+								foreach ( $report['media']['errors'] as $media_error ) {
+										$report['errors'][] = 'Média : ' . $media_error;
+								}
+						}
+				}
 		}
 		if ( $dry ) {
 				return $report;
@@ -659,7 +673,6 @@ function cri_import_run( $args = array() ) {
 				if ( $existing ) {
 						$postarr['ID'] = $pid;
 						$result        = wp_update_post( $postarr, true );
-						$report['posts_updated']++;
 				} else {
 						$postarr['post_date']     = wp_date( 'Y-m-d H:i:s', (int) $node['created'] );
 						$postarr['post_date_gmt'] = gmdate( 'Y-m-d H:i:s', (int) $node['created'] );
@@ -671,8 +684,17 @@ function cri_import_run( $args = array() ) {
 						}
 				}
 				if ( is_wp_error( $result ) || ! $pid ) {
-						$report['warnings'][] = 'Post ' . $node['nid'] . ' : ' . ( is_wp_error( $result ) ? $result->get_error_message() : 'identifiant vide' );
+						$report['errors'][] = 'Post ' . $node['nid'] . ' (' . $node['title'] . ') : ' . ( is_wp_error( $result ) ? $result->get_error_message() : 'identifiant vide' );
 						continue;
+				}
+				if ( ! isset( $report['by_type'][ $node_type ] ) ) {
+						$report['by_type'][ $node_type ] = array( 'created' => 0, 'updated' => 0 );
+				}
+				if ( $existing ) {
+						$report['posts_updated']++;
+						$report['by_type'][ $node_type ]['updated']++;
+				} else {
+						$report['by_type'][ $node_type ]['created']++;
 				}
 				update_post_meta( $pid, '_cri_import_batch', $batch );
 				update_post_meta( $pid, '_cri_source_nid', $node['nid'] );
@@ -707,7 +729,10 @@ function cri_import_run( $args = array() ) {
 						}
 						$ids = cri_import_terms( $names, $taxonomy, $batch, $report );
 						if ( $ids ) {
-								wp_set_object_terms( $pid, $ids, $taxonomy );
+								$assigned = wp_set_object_terms( $pid, $ids, $taxonomy );
+								if ( is_wp_error( $assigned ) ) {
+										$report['errors'][] = 'Termes ' . $taxonomy . ' du contenu ' . $node['nid'] . ' : ' . $assigned->get_error_message();
+								}
 						}
 				}
 				$thumb = 0;
@@ -789,7 +814,7 @@ function cri_import_run( $args = array() ) {
 						if ( ! $part ) {
 								$new = wp_insert_post( array( 'post_type' => 'partenaire', 'post_title' => $link['name'], 'post_content' => '', 'post_status' => 'publish', 'post_name' => sanitize_title( $link['name'] ) ), true );
 								if ( is_wp_error( $new ) ) {
-										$report['warnings'][] = 'Partenaire ' . $link['name'] . ' : ' . $new->get_error_message();
+										$report['errors'][] = 'Partenaire ' . $link['name'] . ' : ' . $new->get_error_message();
 										continue;
 								}
 								$part = (int) $new;
@@ -918,6 +943,131 @@ function cri_import_run( $args = array() ) {
 		update_option( 'cri_import_last_report', $report );
 		update_option( 'cri_import_last_time', current_time( 'mysql' ) );
 		return $report;
+}
+
+/**
+ * Retourne les lignes lisibles du résumé d'un import.
+ *
+ * @param array $report Rapport de cri_import_run().
+ * @return array Lignes de résumé.
+ */
+function cri_import_summary_lines( $report ) {
+		if ( ! is_array( $report ) ) {
+				return array();
+		}
+		$lines  = array();
+		$by_type = isset( $report['by_type'] ) && is_array( $report['by_type'] ) ? $report['by_type'] : array();
+		if ( empty( $by_type ) && ! empty( $report['batch'] ) && ! empty( $report['posts_created'] ) && empty( $report['posts_updated'] ) ) {
+				global $wpdb;
+				$node_types = array( 'page', 'article', 'projet', 'creation', 'collaborateur' );
+				$rows       = $wpdb->get_results(
+						$wpdb->prepare(
+								"SELECT p.post_type, COUNT(*) AS n FROM {$wpdb->posts} p INNER JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = '_cri_import_batch' AND pm.meta_value = %s WHERE p.post_type <> 'attachment' AND p.post_type <> 'revision' AND p.post_status NOT IN ('trash','auto-draft') GROUP BY p.post_type",
+								$report['batch']
+						),
+						ARRAY_A
+				);
+				$total = 0;
+				$legacy = array();
+				foreach ( (array) $rows as $row ) {
+						if ( in_array( $row['post_type'], $node_types, true ) ) {
+								$legacy[ $row['post_type'] ] = array( 'created' => (int) $row['n'], 'updated' => 0 );
+								$total += (int) $row['n'];
+						}
+				}
+				if ( $total === (int) $report['posts_created'] ) {
+						$by_type = $legacy;
+				}
+		}
+		$defs    = array(
+				'page'          => array( 'une_cree' => '1 page créée', 'plusieurs_creees' => '%d pages créées', 'une_maj' => '1 page mise à jour', 'plusieurs_maj' => '%d pages mises à jour' ),
+				'article'       => array( 'une_cree' => '1 article créé', 'plusieurs_creees' => '%d articles créés', 'une_maj' => '1 article mis à jour', 'plusieurs_maj' => '%d articles mis à jour' ),
+				'projet'        => array( 'une_cree' => '1 projet créé', 'plusieurs_creees' => '%d projets créés', 'une_maj' => '1 projet mis à jour', 'plusieurs_maj' => '%d projets mis à jour' ),
+				'creation'      => array( 'une_cree' => '1 création créée', 'plusieurs_creees' => '%d créations créées', 'une_maj' => '1 création mise à jour', 'plusieurs_maj' => '%d créations mises à jour' ),
+				'collaborateur' => array( 'une_cree' => '1 collaborateur créé', 'plusieurs_creees' => '%d collaborateurs créés', 'une_maj' => '1 collaborateur mis à jour', 'plusieurs_maj' => '%d collaborateurs mis à jour' ),
+		);
+		foreach ( $defs as $type => $forms ) {
+				$row     = isset( $by_type[ $type ] ) && is_array( $by_type[ $type ] ) ? $by_type[ $type ] : array();
+				$created = isset( $row['created'] ) ? (int) $row['created'] : 0;
+				$updated = isset( $row['updated'] ) ? (int) $row['updated'] : 0;
+				$parts   = array();
+				if ( $created > 0 ) {
+						$parts[] = 1 === $created ? $forms['une_cree'] : sprintf( $forms['plusieurs_creees'], $created );
+				}
+				if ( $updated > 0 ) {
+						$parts[] = 1 === $updated ? $forms['une_maj'] : sprintf( $forms['plusieurs_maj'], $updated );
+				}
+				if ( $parts ) {
+						$lines[] = implode( ', ', $parts );
+				}
+		}
+		$partners = isset( $report['partners_created'] ) ? (int) $report['partners_created'] : 0;
+		if ( $partners > 0 ) {
+				$lines[] = 1 === $partners ? '1 partenaire créé' : sprintf( '%d partenaires créés', $partners );
+		}
+		if ( ! empty( $report['terms_created'] ) ) {
+				$terms = (int) $report['terms_created'];
+				$lines[] = 1 === $terms ? '1 terme créé' : sprintf( '%d termes créés', $terms );
+		}
+		if ( ! empty( $report['media'] ) && is_array( $report['media'] ) ) {
+				$media    = $report['media'];
+				$imported = isset( $media['imported'] ) ? (int) $media['imported'] : 0;
+				$skipped  = isset( $media['skipped'] ) ? (int) $media['skipped'] : 0;
+				$missing  = isset( $media['missing'] ) && is_array( $media['missing'] ) ? count( $media['missing'] ) : 0;
+				$parts    = array();
+				if ( $imported > 0 ) {
+						$parts[] = 1 === $imported ? '1 média importé' : sprintf( '%d médias importés', $imported );
+				}
+				if ( $skipped > 0 ) {
+						$parts[] = 1 === $skipped ? '1 média déjà présent' : sprintf( '%d médias déjà présents', $skipped );
+				}
+				if ( $missing > 0 ) {
+						$parts[] = 1 === $missing ? '1 fichier introuvable' : sprintf( '%d fichiers introuvables', $missing );
+				}
+				if ( $parts ) {
+						$lines[] = 'Médias : ' . implode( ', ', $parts );
+				}
+		}
+		$warnings = isset( $report['warnings'] ) && is_array( $report['warnings'] ) ? count( $report['warnings'] ) : 0;
+		if ( $warnings > 0 ) {
+				$lines[] = 1 === $warnings ? '1 avertissement' : sprintf( '%d avertissements', $warnings );
+		}
+		return $lines;
+}
+
+/**
+ * Affiche le résumé lisible d'un import.
+ *
+ * @param array $report Rapport de cri_import_run().
+ * @return string HTML échappé.
+ */
+function cri_import_summary_html( $report ) {
+		$lines  = cri_import_summary_lines( $report );
+		$errors = array();
+		if ( ! empty( $report['errors'] ) && is_array( $report['errors'] ) ) {
+				$errors = $report['errors'];
+		} elseif ( ! empty( $report['warnings'] ) && is_array( $report['warnings'] ) ) {
+				$errors = $report['warnings'];
+		}
+		if ( ! $lines && ! $errors ) {
+				return '';
+		}
+		$html = '';
+		if ( $lines ) {
+				$html .= '<ul class="cri-import-summary" style="margin:.4em 0 .8em;list-style:disc;padding-left:1.4em">';
+				foreach ( $lines as $line ) {
+						$html .= '<li>' . esc_html( $line ) . '</li>';
+				}
+				$html .= '</ul>';
+		}
+		if ( $errors ) {
+				$html .= '<p><strong>Erreurs rencontrées :</strong></p><ul class="cri-import-errors" style="margin:.4em 0 .8em;list-style:disc;padding-left:1.4em;color:#b32d2e">';
+				foreach ( $errors as $error ) {
+						$html .= '<li>' . esc_html( is_scalar( $error ) ? (string) $error : wp_json_encode( $error ) ) . '</li>';
+				}
+				$html .= '</ul>';
+		}
+		return $html;
 }
 
 /**
@@ -1139,12 +1289,17 @@ function cri_import_admin_page() {
 				return;
 		}
 		$notice = '';
+		$notice_class = 'notice-success';
+		$action = '';
 		if ( isset( $_POST['cri_action'] ) && check_admin_referer( 'cri_import_action' ) ) {
 				@set_time_limit( 0 ); // phpcs:ignore
 				$action = sanitize_key( wp_unslash( $_POST['cri_action'] ) );
 				if ( 'run' === $action ) {
 						$report = cri_import_run();
-						$notice = '<p><strong>Import terminé.</strong></p><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre>';
+						if ( ! empty( $report['errors'] ) ) {
+								$notice_class = 'notice-error';
+						}
+						$notice = '<p><strong>Import terminé.</strong></p>' . cri_import_summary_html( $report ) . '<details><summary>Détail technique (JSON)</summary><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre></details>';
 				} elseif ( 'media' === $action ) {
 						$report = cri_import_media();
 						$notice = '<p><strong>Import des médias terminé.</strong></p><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre>';
@@ -1163,10 +1318,17 @@ function cri_import_admin_page() {
 				}
 		}
 		$status = cri_import_status();
+		$last_report = get_option( 'cri_import_last_report', array() );
 		echo '<div class="wrap cri-admin">';
 		echo '<h1>CRI — Guide du thème et import</h1>';
 		if ( $notice ) {
-				echo '<div class="notice notice-success">' . $notice . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo '<div class="notice ' . esc_attr( $notice_class ) . '">' . $notice . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+		if ( 'run' !== $action && is_array( $last_report ) && $last_report ) {
+			$last_summary = cri_import_summary_html( $last_report );
+			if ( $last_summary ) {
+				echo '<h2>Résumé du dernier import</h2><div class="cri-import-last-summary">' . $last_summary . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			}
 		}
 		echo '<h2>État</h2><table class="widefat striped" style="max-width:900px"><tbody>';
 		echo '<tr><th style="width:260px">Version du thème</th><td>' . esc_html( $status['version'] ) . '</td></tr>';

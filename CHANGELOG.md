@@ -1,5 +1,11 @@
 # Journal des versions — thème CRI
 
+## 1.6.6 — 21 décembre 2026
+
+- Import : correction du nettoyage HTML qui vidait `post_content` (extraction du conteneur racine par XPath au lieu de `getElementById()` sur un fragment sans DTD). Les contenus existants seront remplis en relançant l’import.
+- Import : les erreurs WordPress, médias et taxonomies sont maintenant consignées dans la rubrique `errors` du rapport et affichées en clair à la fin de l’import.
+- Import : rapport détaillé par type de contenu (pages, articles, projets, créations, collaborateurs, partenaires) et pour les médias à la fin de l’import. Le détail JSON reste disponible dans un bloc repliable et le résumé du dernier import reste visible après rechargement de la page.
+
 ## 1.6.5 — 21 décembre 2026
 
 - Archive Collaborateurs : nouveau trombi en grille. Chaque fiche affiche l’image à la une comme vignette carrée (repli sur les initiales en l’absence de médias), le nom et une description courte, avec un lien vers la fiche.

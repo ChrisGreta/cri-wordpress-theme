@@ -74,7 +74,7 @@ Accès : Apparence > Guide & import CRI (ou Outils). Le guide affiche ce README 
 1. Activer le thème.
 2. Installer et activer SEOPress (recommandé) : l’import remplira ses champs natifs ; sinon les métadonnées sont tout de même préparées pour une activation ultérieure.
 3. Déposer le dossier des médias à la racine du site : /home/dstj2742/new.conseil-recherche-innovation.net/cri-import-media/ en conservant l'arborescence public/... (ex. public/projets/logos/logo.png). Le dossier est protégé par .htaccess et à supprimer après import.
-4. Cliquer « Lancer l'import » ou exécuter wp cri-import run. Les métadonnées SEO sont générées dans la foulée.
+4. Cliquer « Lancer l'import » ou exécuter wp cri-import run. Les métadonnées SEO sont générées dans la foulée. À la fin, l’écran affiche un résumé par type de contenu (pages, articles, projets, créations, collaborateurs, partenaires) et pour les médias, avec le détail technique repliable.
 
 La carte import/cri-media-map.json recense 627 fichiers publics et aequus : chaque entrée donne l'ancien nom (éventuellement mojibake), l'ancien chemin relatif, le fid, le type MIME, la taille et le nouveau chemin ASCII sans accent, espace ni parenthèse. L'importeur retrouve le fichier source sous son nom correct, sous sa variante mojibake ou sous une variante Unicode, puis le copie dans wp-content/uploads/cri-import/ avec le nom assaini. Les collisions sont résolues par suffixe de fid (ex. logo-714.png). Les liens src et href internes vers /sites/default/files/ sont réécrits vers les nouveaux attachments.
 
