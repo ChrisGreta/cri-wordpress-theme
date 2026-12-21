@@ -59,6 +59,9 @@ foreach ( $cri_sections as $cri_type => $cri_section ) :
 					<?php $cri_archive = get_post_type_archive_link( $cri_type ); ?>
 					<?php if ( $cri_archive ) : ?><a class="link-more" href="<?php echo esc_url( $cri_archive ); ?>">Tout voir</a><?php endif; ?>
 				</div>
+				<?php if ( 'creation' === $cri_type && function_exists( 'cri_pedagogical_resources_notice_html' ) ) : ?>
+					<div class="pedago-notice-wrap"><?php echo cri_pedagogical_resources_notice_html( 'home' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Message éditorial du thème. ?></div>
+				<?php endif; ?>
 				<div class="card-grid">
 					<?php while ( $cri_query->have_posts() ) : $cri_query->the_post(); ?>
 						<?php get_template_part( 'template-parts/card' ); ?>
@@ -67,9 +70,6 @@ foreach ( $cri_sections as $cri_type => $cri_section ) :
 			</div>
 		</section>
 <?php endforeach; ?>
-<?php if ( function_exists( 'cri_pedagogical_resources_notice_html' ) ) : ?>
-	<div class="wrap pedago-notice-wrap"><?php echo cri_pedagogical_resources_notice_html( 'home' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Message éditorial du thème. ?></div>
-<?php endif; ?>
 <?php $cri_contact_url = function_exists( 'cri_contact_page_url' ) ? cri_contact_page_url() : home_url( '/contact/' ); ?>
 <section class="home-cta" aria-labelledby="cri-home-cta-title">
 	<div class="wrap">

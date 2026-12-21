@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.27 — 21 décembre 2026
+
+- Accueil : le bandeau sur les productions pédagogiques du Greta Auvergne « Agence 43 » est déplacé juste après le titre « Outils et créations », avant les cartes.
+
 ## 1.7.26 — 21 décembre 2026
 
 - En-tête : le clic et l’appui long sur le logo visent désormais le lien vers l’accueil, sans afficher ni ouvrir le chemin de l’image.
