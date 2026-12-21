@@ -65,6 +65,8 @@ Paquet local flag-icons (https://flagicons.lipis.dev/, licence MIT), 278 drapeau
 
 ## Import Drupal 7 réversible
 
+L’écran Apparence > Guide & import CRI propose **Purger les contenus (hors médias)** : l’action supprime les posts, partenaires, termes et correspondances du lot `drupal7` pour reprendre l’import depuis zéro, tout en conservant les médias, leurs correspondances et les taxonomies médias. Équivalent WP-CLI : `wp cri-import purge-content`.
+
 Accès : Apparence > Guide & import CRI (ou Outils). Le guide affiche ce README et le journal des versions.
 
 1. Activer le thème.

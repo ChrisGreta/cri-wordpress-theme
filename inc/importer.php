@@ -962,6 +962,71 @@ function cri_import_rollback( $batch = 'drupal7' ) {
 }
 
 /**
+ * Purge les contenus importés d'un lot sans supprimer les médias.
+ *
+ * Supprime les posts, partenaires, termes et leurs correspondances, mais
+ * conserve les attachments, leurs correspondances et les taxonomies médias.
+ *
+ * @param string $batch Lot.
+ * @return array Rapport de purge.
+ */
+function cri_import_purge_content( $batch = 'drupal7' ) {
+		global $wpdb;
+		$batch  = preg_replace( '/[^a-zA-Z0-9_-]/', '', (string) $batch );
+		$batch  = $batch ? $batch : 'drupal7';
+		$table  = cri_import_table();
+		$report = array(
+				'batch'                 => $batch,
+				'posts_deleted'         => 0,
+				'partners_deleted'      => 0,
+				'terms_deleted'         => 0,
+				'attachments_preserved' => 0,
+				'map_rows_deleted'      => 0,
+				'errors'                => array(),
+		);
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) !== $table ) {
+				return $report;
+		}
+		$report['attachments_preserved'] = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $table WHERE batch=%s AND object_type=%s", $batch, 'attachment' ) );
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $table WHERE batch=%s AND object_type <> %s ORDER BY id DESC", $batch, 'attachment' ) );
+		if ( ! $rows ) {
+				return $report;
+		}
+		foreach ( $rows as $row ) {
+				if ( in_array( $row->object_type, array( 'post', 'partner' ), true ) ) {
+						$post = get_post( (int) $row->target_id );
+						if ( $post && 'attachment' !== $post->post_type ) {
+								wp_delete_post( (int) $row->target_id, true );
+								if ( 'partner' === $row->object_type ) {
+										$report['partners_deleted']++;
+								} else {
+										$report['posts_deleted']++;
+								}
+						}
+				}
+		}
+		foreach ( $rows as $row ) {
+				if ( 'term' === $row->object_type && $row->note ) {
+						$res = wp_delete_term( (int) $row->target_id, $row->note );
+						if ( true === $res ) {
+								$report['terms_deleted']++;
+						} elseif ( is_wp_error( $res ) ) {
+								$report['errors'][] = $row->note . ' #' . $row->target_id . ' : ' . $res->get_error_message();
+						}
+				}
+		}
+		$deleted = $wpdb->query( $wpdb->prepare( "DELETE FROM $table WHERE batch=%s AND object_type <> %s", $batch, 'attachment' ) );
+		$report['map_rows_deleted'] = (int) $deleted;
+		if ( get_option( 'cri_import_last_batch' ) === $batch ) {
+				delete_option( 'cri_import_last_report' );
+				delete_option( 'cri_import_last_time' );
+				delete_option( 'cri_import_last_batch' );
+		}
+		delete_option( 'cri_seo_last_sync' );
+		return $report;
+}
+
+/**
  * État de l'outil : paquet, dossier média, dernier lot.
  *
  * @return array
@@ -1040,6 +1105,16 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 						WP_CLI::line( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) );
 				}
 				/**
+				 * Purge les contenus sans supprimer les médias.
+				 *
+				 * ## OPTIONS
+				 * [--batch=<lot>]
+				 */
+				public function purge_content( $args, $assoc ) {
+						$report = cri_import_purge_content( $assoc['batch'] ?? 'drupal7' );
+						WP_CLI::line( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) );
+				}
+				/**
 				 * Génère les métadonnées SEO (SEOPress).
 				 *
 				 * ## OPTIONS
@@ -1076,6 +1151,9 @@ function cri_import_admin_page() {
 				} elseif ( 'seo' === $action ) {
 						$report = function_exists( 'cri_seo_sync_all' ) ? cri_seo_sync_all() : array();
 						$notice = '<p><strong>Métadonnées SEO générées.</strong></p><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre>';
+				} elseif ( 'purge_content' === $action ) {
+						$report = cri_import_purge_content();
+						$notice = '<p><strong>Contenus purgés — médias conservés.</strong></p><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre>';
 				} elseif ( 'rollback' === $action ) {
 						$report = cri_import_rollback();
 						$notice = '<p><strong>Import annulé.</strong></p><pre>' . esc_html( wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre>';
@@ -1126,6 +1204,9 @@ function cri_import_admin_page() {
 		echo '<form method="post" style="margin-bottom:1em">';
 		wp_nonce_field( 'cri_import_action' );
 		echo '<input type="hidden" name="cri_action" value="seo"><button type="submit" class="button">Régénérer les métadonnées SEO</button> <span class="description">Titres, descriptions, Open Graph, X et mots-clés cibles dans les champs SEOPress. Les valeurs modifiées manuellement sont conservées.</span></form>';
+		echo '<form method="post" onsubmit="return confirm(\'Supprimer tous les contenus, partenaires et termes importés, en conservant les médias et leurs correspondances ?\');" style="margin-bottom:1em">';
+		wp_nonce_field( 'cri_import_action' );
+		echo '<input type="hidden" name="cri_action" value="purge_content"><button type="submit" class="button button-link-delete">Purger les contenus (hors médias)</button> <span class="description">Supprime les posts, partenaires, termes et leurs correspondances, mais conserve les médias et la table de correspondance des attachments. À utiliser avant de relancer l’import depuis zéro.</span></form>';
 		echo '<form method="post" onsubmit="return confirm(\'Supprimer tous les contenus, médias et termes créés par le lot drupal7 ?\');">';
 		wp_nonce_field( 'cri_import_action' );
 		echo '<input type="hidden" name="cri_action" value="rollback"><button type="submit" class="button button-link-delete">Annuler l’import</button> <span class="description">Supprime le lot drupal7 (posts, médias, termes) et ses correspondances.</span></form>';
