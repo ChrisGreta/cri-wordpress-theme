@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.49 — 21 décembre 2026
+
+- Vérificateur de liens : ajout des boutons « Valider » et « Invalider » sur chaque URL, dans le détail des liens et directement dans la ligne du contenu lorsqu’elle ne contient qu’une URL. « Valider » crée le statut « Validé manuellement », conservé pendant les revérifications et exclu des liens en erreur. « Invalider » demande confirmation, remplace immédiatement l’URL par un encart grisé « Lien obsolète » dans le contenu ou le champ concerné et l’enregistre comme correction.
+
 ## 1.7.48 — 21 décembre 2026
 
 - Fiches création et projet : les fichiers du répéteur ACF sont désormais lus correctement, y compris lorsque le champ formaté n’est pas disponible, et proposés sous forme de boutons « Télécharger le support » ou « Télécharger le document », avec le nom du fichier, son format et sa taille. Une icône SVG est adaptée au type de fichier (ZIP, PDF, ODT, DOCX, XLSX, PPTX, images, audio, vidéo, etc.).
