@@ -70,6 +70,7 @@ function cri_link_checker_admin_css() {
 .cri-lc-tab.is-active .cri-lc-tab-count{background:rgba(255,255,255,.22)}
 .cri-lc-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:0 0 1rem}
 .cri-lc-toolbar form{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0 0 0 auto}
+.cri-lc-recheck{display:inline-flex;align-items:center;gap:.35rem;font-size:13px;color:#1d2327;white-space:nowrap}
 .cri-lc-progress{display:flex;flex-direction:column;gap:.35rem;margin:0 0 1rem;padding:.8rem 1rem;background:#fff;border:1px solid #c3c4c7;border-radius:4px;max-width:760px}
 .cri-lc-progress[hidden]{display:none}
 .cri-lc-progress__track{height:10px;background:#dcdcde;border-radius:999px;overflow:hidden}
@@ -621,10 +622,31 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		)
 	);
 	$all_ids      = array_map( 'intval', (array) $all_ids );
+	$pending_ids  = get_posts(
+		array(
+			'post_type'           => $post_type,
+			'post_status'         => cri_link_checker_post_statuses(),
+			'posts_per_page'      => -1,
+			'fields'              => 'ids',
+			'orderby'             => 'ID',
+			'order'               => 'ASC',
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+			'suppress_filters'    => true,
+			'meta_query'          => array(
+				array(
+					'key'     => '_cri_link_status',
+					'compare' => 'NOT EXISTS',
+				),
+			),
+		)
+	);
+	$pending_ids  = array_map( 'intval', (array) $pending_ids );
 	$script_data  = array(
-		'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-		'nonce'   => wp_create_nonce( 'cri_link_checker' ),
-		'ids'     => $all_ids,
+		'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
+		'nonce'      => wp_create_nonce( 'cri_link_checker' ),
+		'ids'        => $all_ids,
+		'pendingIds' => $pending_ids,
 	);
 	?>
 	<div class="wrap cri-lc-wrap">
@@ -648,7 +670,8 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		</nav>
 
 		<div class="cri-lc-toolbar">
-			<button type="button" class="button button-primary" data-cri-lc-scan="all"<?php echo empty( $all_ids ) ? ' disabled' : ''; ?>>Analyser tous les contenus (<?php echo esc_html( number_format_i18n( count( $all_ids ) ) ); ?>)</button>
+			<button type="button" class="button button-primary" data-cri-lc-scan="all"<?php echo empty( $pending_ids ) ? ' disabled' : ''; ?>><?php echo esc_html( sprintf( 'Analyser les contenus non vérifiés (%s)', number_format_i18n( count( $pending_ids ) ) ) ); ?></button>
+			<label class="cri-lc-recheck" for="cri-lc-recheck-all"><input type="checkbox" id="cri-lc-recheck-all" data-cri-lc-recheck> Revérifier aussi les contenus déjà vérifiés</label>
 			<form method="get" action="<?php echo esc_url( admin_url( 'edit.php' ) ); ?>">
 				<input type="hidden" name="post_type" value="<?php echo esc_attr( $post_type ); ?>">
 				<input type="hidden" name="page" value="<?php echo esc_attr( 'cri-link-checker-' . $post_type ); ?>">
@@ -779,6 +802,8 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		var cfg = window.criLinkCheckerData || {};
 		if (!cfg.ajaxUrl || !cfg.nonce) { return; }
 		var busy = false;
+		var recheck = document.querySelector('[data-cri-lc-recheck]');
+		var scanAll = document.querySelector('[data-cri-lc-scan="all"]');
 		var progress = document.querySelector('.cri-lc-progress');
 		var bar = document.querySelector('[data-cri-lc-bar]');
 		var text = document.querySelector('[data-cri-lc-text]');
@@ -800,6 +825,23 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 					}
 					return payload.data;
 				});
+		}
+		function selectedIds() {
+			if (recheck && recheck.checked) { return cfg.ids || []; }
+			return cfg.pendingIds || [];
+		}
+		function refreshScanButton() {
+			if (!scanAll) { return; }
+			var ids = selectedIds();
+			var count = ids.length;
+			if (recheck && recheck.checked) {
+				scanAll.textContent = 'Revérifier tous les contenus (' + count + ')';
+			} else if (count === 0) {
+				scanAll.textContent = 'Tous les contenus sont vérifiés';
+			} else {
+				scanAll.textContent = 'Analyser les contenus non vérifiés (' + count + ')';
+			}
+			scanAll.disabled = busy || count === 0;
 		}
 		function run(ids) {
 			if (busy || !ids || !ids.length) { return; }
@@ -825,10 +867,12 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 			button.addEventListener('click', function (event) {
 				event.preventDefault();
 				var single = button.getAttribute('data-cri-lc-id');
-				var ids = single ? [parseInt(single, 10)] : (cfg.ids || []);
+				var ids = single ? [parseInt(single, 10)] : selectedIds();
 				run(ids);
 			});
 		});
+		if (recheck) { recheck.addEventListener('change', refreshScanButton); }
+		refreshScanButton();
 	})();
 	</script>
 	<?php
