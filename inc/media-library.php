@@ -427,7 +427,7 @@ function cri_media_project_relations( $project_map ) {
 		};
 		$posts = get_posts(
 				array(
-						'post_type'      => array( 'projet', 'creation', 'actualite', 'article' ),
+						'post_type'      => array( 'projet', 'creation', 'article' ),
 						'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
 						'posts_per_page' => -1,
 				)

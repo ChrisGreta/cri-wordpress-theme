@@ -2,14 +2,14 @@ source,target,regex,code,type,hits,title,status
 /pages/les-sites-du-cri-greta-auvergne-agence-43,https://new.conseil-recherche-innovation.net/,0,301,url,0,Nœud absent du dump — repli archive (nid 79),enabled
 /projets/valorize-high-skilled-migrants,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 489),enabled
 /articles/12-competences-pour-lemploi,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 490),enabled
-/actus/rester-actif,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 491),enabled
-/actus/se-former-pour-rester-actif,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 491),enabled
+/actus/rester-actif,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 491),enabled
+/actus/se-former-pour-rester-actif,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 491),enabled
 /pages/chapo-page-daccueil,https://new.conseil-recherche-innovation.net/,0,301,url,0,Nœud absent du dump — repli archive (nid 492),enabled
 /pages/chapo-page-daccueil-v2,https://new.conseil-recherche-innovation.net/,0,301,url,0,Nœud absent du dump — repli archive (nid 492),enabled
 /articles/jobclub-etude-de-cas,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 493),enabled
 /vhsm,https://new.conseil-recherche-innovation.net/,0,301,url,0,Nœud absent du dump — repli archive (nid 494),enabled
 /projets/allo-tolerance,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 495),enabled
-/actus/rester-actif-0,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 496),enabled
+/actus/rester-actif-0,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 496),enabled
 /projets/extra-3d,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 497),enabled
 /projets/boosting-individual-competences,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 498),enabled
 /projets/open-badges-adult-education,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 499),enabled
@@ -25,7 +25,7 @@ source,target,regex,code,type,hits,title,status
 /articles/3-guides-sur-les-badges-ouverts,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 507),enabled
 /pages/mentions-legales-et-politique-de-confidentialite,https://new.conseil-recherche-innovation.net/,0,301,url,0,Nœud absent du dump — repli archive (nid 508),enabled
 /projets/new-vet,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 509),enabled
-/actus/votre-experience-de-la-formation-professionnelle,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 510),enabled
+/actus/votre-experience-de-la-formation-professionnelle,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 510),enabled
 /projets/eu-obp-european-open-badges-platform,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 511),enabled
 /projets/liditec,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 512),enabled
 /projets/s4eg,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 513),enabled
@@ -33,36 +33,36 @@ source,target,regex,code,type,hits,title,status
 /projets/virti,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 515),enabled
 /articles/le-potentiel-de-la-realite-virtuelle-pour-la-formation-des-detenus,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 516),enabled
 /articles/le-potentiel-de-la-realite-virtuelle-pour-la-formation-des-personnes-detenues,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 516),enabled
-/actus/partagez-votre-experience-de-la-formation-professionnelle,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 517),enabled
+/actus/partagez-votre-experience-de-la-formation-professionnelle,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 517),enabled
 /projets/inclusion-educativa-en-la-diversidad,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 518),enabled
 /projets/inclusion-educative-dans-la-diversite,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 518),enabled
 /projets/learning-helping,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 519),enabled
 /projets/virtual-internships-tech-centers,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 520),enabled
-/actus/la-caravane-de-lalternance,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 521),enabled
+/actus/la-caravane-de-lalternance,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 521),enabled
 /projets/wide-welness-digital-education,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 522),enabled
 /projets/wide-wellness-digital-education,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 522),enabled
 /projets/vision-visualising-future-through-training,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 523),enabled
 /projets/step2lab-systematic-transition-prison-labour-market,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 524),enabled
 /projets/ctvr-creative-teaching-through-virtual-reality,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 525),enabled
-/actus/les-outils-europeens-au-service-de-la-mobilite,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 526),enabled
+/actus/les-outils-europeens-au-service-de-la-mobilite,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 526),enabled
 /articles/affiches-lutte-contre-les-discours-de-haine,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 527),enabled
 /pages/christophe-leydier,https://new.conseil-recherche-innovation.net/,0,301,url,0,Nœud absent du dump — repli archive (nid 529),enabled
-/actus/prendre-en-compte-les-differences-lecole,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 530),enabled
-/actus/badgez-toutes-vos-competences,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 531),enabled
-/actus/ctvr-creative-teaching-through-virtual-reality,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 532),enabled
+/actus/prendre-en-compte-les-differences-lecole,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 530),enabled
+/actus/badgez-toutes-vos-competences,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 531),enabled
+/actus/ctvr-creative-teaching-through-virtual-reality,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 532),enabled
 /projets/techvetlab,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 533),enabled
-/actus/step2lab-systematictransition-prison-labour-market-3,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 538),enabled
-/actus/une-formation-pour-ameliorer-linsertion-professionnelle-des-detenus,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 538),enabled
-/actus/des-jeux-pour-lemploi,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 540),enabled
+/actus/step2lab-systematictransition-prison-labour-market-3,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 538),enabled
+/actus/une-formation-pour-ameliorer-linsertion-professionnelle-des-detenus,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 538),enabled
+/actus/des-jeux-pour-lemploi,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 540),enabled
 /projets/self-learn,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 541),enabled
-/actus/la-realite-virtuelle-pour-former-les-detenus,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 542),enabled
-/actus/la-realite-virtuelle-pour-former-les-personnes-detenues,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 542),enabled
-/actus/quand-la-realite,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 543),enabled
-/actus/quand-la-realite-virtuelle-devient-un-outil-de-formation,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 543),enabled
+/actus/la-realite-virtuelle-pour-former-les-detenus,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 542),enabled
+/actus/la-realite-virtuelle-pour-former-les-personnes-detenues,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 542),enabled
+/actus/quand-la-realite,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 543),enabled
+/actus/quand-la-realite-virtuelle-devient-un-outil-de-formation,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 543),enabled
 /projets/close,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 544),enabled
 /articles/connectez-vous-lavenir-de-la-formation-avec-ctvr-restez-informe-grace-nos-newsletters,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 545),enabled
 /articles/connectez-vous-lavenir-de-la-formation-avec-nos-newsletters-ctvr,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 545),enabled
-/actus/lapplication-self-learn,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 546),enabled
+/actus/lapplication-self-learn,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 546),enabled
 /outils/le-temps-presse,https://new.conseil-recherche-innovation.net/outils/,0,301,url,0,Nœud absent du dump — repli archive (nid 547),enabled
 /outils/virti-une-application-de-realite-virtuelle,https://new.conseil-recherche-innovation.net/outils/,0,301,url,0,Nœud absent du dump — repli archive (nid 548),enabled
 /pages/johane-steiner,https://new.conseil-recherche-innovation.net/,0,301,url,0,contenu non publié — redirection vers l’archive (nid 549),enabled
@@ -79,12 +79,12 @@ source,target,regex,code,type,hits,title,status
 /node/79,https://new.conseil-recherche-innovation.net/,0,301,url,0,Nœud absent du dump — repli archive (nid 79),enabled
 /node/489,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 489),enabled
 /node/490,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 490),enabled
-/node/491,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 491),enabled
+/node/491,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 491),enabled
 /node/492,https://new.conseil-recherche-innovation.net/,0,301,url,0,Nœud absent du dump — repli archive (nid 492),enabled
 /node/493,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 493),enabled
 /node/494,https://new.conseil-recherche-innovation.net/,0,301,url,0,Nœud absent du dump — repli archive (nid 494),enabled
 /node/495,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 495),enabled
-/node/496,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 496),enabled
+/node/496,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 496),enabled
 /node/497,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 497),enabled
 /node/498,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 498),enabled
 /node/499,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 499),enabled
@@ -98,71 +98,71 @@ source,target,regex,code,type,hits,title,status
 /node/507,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 507),enabled
 /node/508,https://new.conseil-recherche-innovation.net/,0,301,url,0,Nœud absent du dump — repli archive (nid 508),enabled
 /node/509,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 509),enabled
-/node/510,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 510),enabled
+/node/510,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 510),enabled
 /node/511,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 511),enabled
 /node/512,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 512),enabled
 /node/513,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 513),enabled
 /node/514,https://new.conseil-recherche-innovation.net/outils/,0,301,url,0,Nœud absent du dump — repli archive (nid 514),enabled
 /node/515,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 515),enabled
 /node/516,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 516),enabled
-/node/517,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 517),enabled
+/node/517,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 517),enabled
 /node/518,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 518),enabled
 /node/519,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 519),enabled
 /node/520,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 520),enabled
-/node/521,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 521),enabled
+/node/521,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 521),enabled
 /node/522,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 522),enabled
 /node/523,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 523),enabled
 /node/524,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 524),enabled
 /node/525,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 525),enabled
-/node/526,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 526),enabled
+/node/526,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 526),enabled
 /node/527,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 527),enabled
 /node/529,https://new.conseil-recherche-innovation.net/,0,301,url,0,Nœud absent du dump — repli archive (nid 529),enabled
-/node/530,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 530),enabled
-/node/531,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 531),enabled
-/node/532,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 532),enabled
+/node/530,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 530),enabled
+/node/531,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 531),enabled
+/node/532,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 532),enabled
 /node/533,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 533),enabled
-/node/538,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 538),enabled
-/node/540,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 540),enabled
+/node/538,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 538),enabled
+/node/540,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 540),enabled
 /node/541,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 541),enabled
-/node/542,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 542),enabled
-/node/543,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 543),enabled
+/node/542,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 542),enabled
+/node/543,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 543),enabled
 /node/544,https://new.conseil-recherche-innovation.net/projets/,0,301,url,0,Nœud absent du dump — repli archive (nid 544),enabled
 /node/545,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive (nid 545),enabled
-/node/546,https://new.conseil-recherche-innovation.net/actus/,0,301,url,0,Nœud absent du dump — repli archive (nid 546),enabled
+/node/546,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Nœud absent du dump — repli archive Articles (nid 546),enabled
 /node/547,https://new.conseil-recherche-innovation.net/outils/,0,301,url,0,Nœud absent du dump — repli archive (nid 547),enabled
 /node/548,https://new.conseil-recherche-innovation.net/outils/,0,301,url,0,Nœud absent du dump — repli archive (nid 548),enabled
 /node/549,https://new.conseil-recherche-innovation.net/,0,301,url,0,Ancienne URL Drupal node/549 → nouvelle URL,enabled
 /node/550,https://new.conseil-recherche-innovation.net/outils/,0,301,url,0,Ancienne URL Drupal node/550 → nouvelle URL,enabled
 /node/551,https://new.conseil-recherche-innovation.net/outils/mettre-en-place-un-projet-de-realite-virtuelle-pour-des-personnes-detenues/,0,301,url,0,Ancienne URL Drupal node/551 → nouvelle URL,enabled
 /node/552,https://new.conseil-recherche-innovation.net/projets/ramap/,0,301,url,0,Ancienne URL Drupal node/552 → nouvelle URL,enabled
-/node/553,https://new.conseil-recherche-innovation.net/actus/lalternance-distance/,0,301,url,0,Ancienne URL Drupal node/553 → nouvelle URL,enabled
+/node/553,https://new.conseil-recherche-innovation.net/articles/lalternance-distance/,0,301,url,0,Ancienne URL Drupal node/553 → nouvelle URL,enabled
 /node/554,https://new.conseil-recherche-innovation.net/projets/e20c/,0,301,url,0,Ancienne URL Drupal node/554 → nouvelle URL,enabled
-/node/555,https://new.conseil-recherche-innovation.net/actus/step2lab-systematictransition-prison-labour-market/,0,301,url,0,Ancienne URL Drupal node/555 → nouvelle URL,enabled
-/node/556,https://new.conseil-recherche-innovation.net/actus/vision-visualising-future-through-training/,0,301,url,0,Ancienne URL Drupal node/556 → nouvelle URL,enabled
+/node/555,https://new.conseil-recherche-innovation.net/articles/step2lab-systematictransition-prison-labour-market/,0,301,url,0,Ancienne URL Drupal node/555 → nouvelle URL,enabled
+/node/556,https://new.conseil-recherche-innovation.net/articles/vision-visualising-future-through-training/,0,301,url,0,Ancienne URL Drupal node/556 → nouvelle URL,enabled
 /node/558,https://new.conseil-recherche-innovation.net/la-boite-outils-du-tuteur2/,0,301,url,0,Ancienne URL Drupal node/558 → nouvelle URL,enabled
 /node/560,https://new.conseil-recherche-innovation.net/projets/skills4ai/,0,301,url,0,Ancienne URL Drupal node/560 → nouvelle URL,enabled
 /node/561,https://new.conseil-recherche-innovation.net/outils/la-boite-outils-du-tuteur/,0,301,url,0,Ancienne URL Drupal node/561 → nouvelle URL,enabled
-/node/562,https://new.conseil-recherche-innovation.net/actus/une-traversee-pas-comme-les-autres/,0,301,url,0,Ancienne URL Drupal node/562 → nouvelle URL,enabled
+/node/562,https://new.conseil-recherche-innovation.net/articles/une-traversee-pas-comme-les-autres/,0,301,url,0,Ancienne URL Drupal node/562 → nouvelle URL,enabled
 /node/563,https://new.conseil-recherche-innovation.net/projets/seeing-invisible/,0,301,url,0,Ancienne URL Drupal node/563 → nouvelle URL,enabled
 /node/564,https://new.conseil-recherche-innovation.net/outils/,0,301,url,0,Ancienne URL Drupal node/564 → nouvelle URL,enabled
 /node/565,https://new.conseil-recherche-innovation.net/outils/espace-video-ramap/,0,301,url,0,Ancienne URL Drupal node/565 → nouvelle URL,enabled
-/node/566,https://new.conseil-recherche-innovation.net/actus/utilisation-de-lintelligence-articificielle/,0,301,url,0,Ancienne URL Drupal node/566 → nouvelle URL,enabled
-/node/567,https://new.conseil-recherche-innovation.net/actus/prendre-en-compte-et-developper-le-bien-etre-en-formation/,0,301,url,0,Ancienne URL Drupal node/567 → nouvelle URL,enabled
-/node/568,https://new.conseil-recherche-innovation.net/actus/self-learn-une-application-de-remise-niveau/,0,301,url,0,Ancienne URL Drupal node/568 → nouvelle URL,enabled
+/node/566,https://new.conseil-recherche-innovation.net/articles/utilisation-de-lintelligence-articificielle/,0,301,url,0,Ancienne URL Drupal node/566 → nouvelle URL,enabled
+/node/567,https://new.conseil-recherche-innovation.net/articles/prendre-en-compte-et-developper-le-bien-etre-en-formation/,0,301,url,0,Ancienne URL Drupal node/567 → nouvelle URL,enabled
+/node/568,https://new.conseil-recherche-innovation.net/articles/self-learn-une-application-de-remise-niveau/,0,301,url,0,Ancienne URL Drupal node/568 → nouvelle URL,enabled
 /node/573,https://new.conseil-recherche-innovation.net/articles/lia-et-la-formation-des-adultes/,0,301,url,0,Ancienne URL Drupal node/573 → nouvelle URL,enabled
-/node/574,https://new.conseil-recherche-innovation.net/actus/comprendre-lia-et-ses-enjeux/,0,301,url,0,Ancienne URL Drupal node/574 → nouvelle URL,enabled
-/node/575,https://new.conseil-recherche-innovation.net/actus/creer-sa-premiere-formation-en-ligne/,0,301,url,0,Ancienne URL Drupal node/575 → nouvelle URL,enabled
+/node/574,https://new.conseil-recherche-innovation.net/articles/comprendre-lia-et-ses-enjeux/,0,301,url,0,Ancienne URL Drupal node/574 → nouvelle URL,enabled
+/node/575,https://new.conseil-recherche-innovation.net/articles/creer-sa-premiere-formation-en-ligne/,0,301,url,0,Ancienne URL Drupal node/575 → nouvelle URL,enabled
 /node/576,https://new.conseil-recherche-innovation.net/projets/bv2i/,0,301,url,0,Ancienne URL Drupal node/576 → nouvelle URL,enabled
-/node/577,https://new.conseil-recherche-innovation.net/actus/close-lhotel-du-departement/,0,301,url,0,Ancienne URL Drupal node/577 → nouvelle URL,enabled
+/node/577,https://new.conseil-recherche-innovation.net/articles/close-lhotel-du-departement/,0,301,url,0,Ancienne URL Drupal node/577 → nouvelle URL,enabled
 /node/578,https://new.conseil-recherche-innovation.net/projets/reconnecting-education-homeless-people/,0,301,url,0,Ancienne URL Drupal node/578 → nouvelle URL,enabled
 /node/579,https://new.conseil-recherche-innovation.net/projets/didactech/,0,301,url,0,Ancienne URL Drupal node/579 → nouvelle URL,enabled
 /node/580,https://new.conseil-recherche-innovation.net/outils/lutter-contre-la-recidive-par-lacces-lemploi/,0,301,url,0,Ancienne URL Drupal node/580 → nouvelle URL,enabled
 /node/581,https://new.conseil-recherche-innovation.net/projets/women4agreeneu/,0,301,url,0,Ancienne URL Drupal node/581 → nouvelle URL,enabled
 /node/582,https://new.conseil-recherche-innovation.net/articles/nature-humaine/,0,301,url,0,Ancienne URL Drupal node/582 → nouvelle URL,enabled
-/node/583,https://new.conseil-recherche-innovation.net/actus/comment-ameliorer-lacces-des-femmes-aux-greentech/,0,301,url,0,Ancienne URL Drupal node/583 → nouvelle URL,enabled
+/node/583,https://new.conseil-recherche-innovation.net/articles/comment-ameliorer-lacces-des-femmes-aux-greentech/,0,301,url,0,Ancienne URL Drupal node/583 → nouvelle URL,enabled
 /node/584,https://new.conseil-recherche-innovation.net/projets/invisibles/,0,301,url,0,Ancienne URL Drupal node/584 → nouvelle URL,enabled
 /node/585,https://new.conseil-recherche-innovation.net/projets/damet/,0,301,url,0,Ancienne URL Drupal node/585 → nouvelle URL,enabled
-/node/586,https://new.conseil-recherche-innovation.net/actus/les-femmes-dans-la-transition-ecologique/,0,301,url,0,Ancienne URL Drupal node/586 → nouvelle URL,enabled
+/node/586,https://new.conseil-recherche-innovation.net/articles/les-femmes-dans-la-transition-ecologique/,0,301,url,0,Ancienne URL Drupal node/586 → nouvelle URL,enabled
 /node/587,https://new.conseil-recherche-innovation.net/outils/cas-dutilisation-de-lia-en-formation/,0,301,url,0,Ancienne URL Drupal node/587 → nouvelle URL,enabled
 /node/588,https://new.conseil-recherche-innovation.net/projets/tutor-ia/,0,301,url,0,Ancienne URL Drupal node/588 → nouvelle URL,enabled
 /taxonomy/term/2,https://new.conseil-recherche-innovation.net/theme/apprentissage-informel/,0,301,url,0,Ancienne URL de terme Drupal → terme WordPress (Apprentissage informel),enabled
@@ -227,6 +227,19 @@ source,target,regex,code,type,hits,title,status
 /taxonomy/term/127,https://new.conseil-recherche-innovation.net/theme/attractivite-des-metiers/,0,301,url,0,Ancienne URL de terme Drupal → terme WordPress (Attractivité des métiers),enabled
 /taxonomy/term/128,https://new.conseil-recherche-innovation.net/theme/metier-d-aide-a-la-personne/,0,301,url,0,Ancienne URL de terme Drupal → terme WordPress (Métier d'aide à la personne),enabled
 /theme/metier-daide-la-personne,https://new.conseil-recherche-innovation.net/theme/metier-d-aide-a-la-personne/,0,301,url,0,Ancien alias de taxonomie → theme,enabled
+/actus/lalternance-distance,https://new.conseil-recherche-innovation.net/articles/lalternance-distance/,0,301,url,0,Actualité fusionnée dans Articles — redirection vers la nouvelle URL,enabled
+/actus/step2lab-systematictransition-prison-labour-market,https://new.conseil-recherche-innovation.net/articles/step2lab-systematictransition-prison-labour-market/,0,301,url,0,Actualité fusionnée dans Articles — redirection vers la nouvelle URL,enabled
+/actus/vision-visualising-future-through-training,https://new.conseil-recherche-innovation.net/articles/vision-visualising-future-through-training/,0,301,url,0,Actualité fusionnée dans Articles — redirection vers la nouvelle URL,enabled
+/actus/une-traversee-pas-comme-les-autres,https://new.conseil-recherche-innovation.net/articles/une-traversee-pas-comme-les-autres/,0,301,url,0,Actualité fusionnée dans Articles — redirection vers la nouvelle URL,enabled
+/actus/utilisation-de-lintelligence-articificielle,https://new.conseil-recherche-innovation.net/articles/utilisation-de-lintelligence-articificielle/,0,301,url,0,Actualité fusionnée dans Articles — redirection vers la nouvelle URL,enabled
+/actus/prendre-en-compte-et-developper-le-bien-etre-en-formation,https://new.conseil-recherche-innovation.net/articles/prendre-en-compte-et-developper-le-bien-etre-en-formation/,0,301,url,0,Actualité fusionnée dans Articles — redirection vers la nouvelle URL,enabled
+/actus/self-learn-une-application-de-remise-niveau,https://new.conseil-recherche-innovation.net/articles/self-learn-une-application-de-remise-niveau/,0,301,url,0,Actualité fusionnée dans Articles — redirection vers la nouvelle URL,enabled
+/actus/comprendre-lia-et-ses-enjeux,https://new.conseil-recherche-innovation.net/articles/comprendre-lia-et-ses-enjeux/,0,301,url,0,Actualité fusionnée dans Articles — redirection vers la nouvelle URL,enabled
+/actus/creer-sa-premiere-formation-en-ligne,https://new.conseil-recherche-innovation.net/articles/creer-sa-premiere-formation-en-ligne/,0,301,url,0,Actualité fusionnée dans Articles — redirection vers la nouvelle URL,enabled
+/actus/close-lhotel-du-departement,https://new.conseil-recherche-innovation.net/articles/close-lhotel-du-departement/,0,301,url,0,Actualité fusionnée dans Articles — redirection vers la nouvelle URL,enabled
+/actus/comment-ameliorer-lacces-des-femmes-aux-greentech,https://new.conseil-recherche-innovation.net/articles/comment-ameliorer-lacces-des-femmes-aux-greentech/,0,301,url,0,Actualité fusionnée dans Articles — redirection vers la nouvelle URL,enabled
+/actus/les-femmes-dans-la-transition-ecologique,https://new.conseil-recherche-innovation.net/articles/les-femmes-dans-la-transition-ecologique/,0,301,url,0,Actualité fusionnée dans Articles — redirection vers la nouvelle URL,enabled
+/actus,https://new.conseil-recherche-innovation.net/articles/,0,301,url,0,Ancienne archive Actualités → archive Articles,enabled
 /sites/default/files/aequus/Aequus%20-%20Opportunit%c3%a9s%20de%20d%c3%a9veloppement%20TPE-PME%20(Lobbying).pdf,https://new.conseil-recherche-innovation.net/wp-content/uploads/cri-import/aequus/aequus-opportunites-de-developpement-tpe-pme-lobbying.pdf,0,301,url,0,Média Drupal : Aequus - Opportunités de développement TPE-PME (Lobbying).pdf → médiathèque WordPress,enabled
 /sites/default/files/aequus/Aequus%20-%20Opportunit%c3%a9s%20de%20d%c3%a9veloppement%20TPE-PME%20(Lobbying)_0.pdf,https://new.conseil-recherche-innovation.net/wp-content/uploads/cri-import/aequus/aequus-opportunites-de-developpement-tpe-pme-lobbying-0.pdf,0,301,url,0,Média Drupal : Aequus - Opportunités de développement TPE-PME (Lobbying).pdf → médiathèque WordPress,enabled
 /sites/default/files/aequus/Audit%20des%20pratiques.pdf,https://new.conseil-recherche-innovation.net/wp-content/uploads/cri-import/aequus/audit-des-pratiques.pdf,0,301,url,0,Média Drupal : Audit des pratiques.pdf → médiathèque WordPress,enabled

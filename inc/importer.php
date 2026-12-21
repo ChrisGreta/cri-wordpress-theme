@@ -644,8 +644,9 @@ function cri_import_run( $args = array() ) {
 				if ( ! $slug ) {
 						$slug = sanitize_title( $node['title'] );
 				}
+				$node_type = ( 'actualite' === $node['type'] ) ? 'article' : $node['type'];
 				$postarr = array(
-						'post_type'    => $node['type'],
+						'post_type'    => $node_type,
 						'post_title'   => $node['title'],
 						'post_content' => wp_slash( $content ),
 						'post_excerpt' => wp_slash( isset( $node['description_courte'] ) ? (string) $node['description_courte'] : '' ),

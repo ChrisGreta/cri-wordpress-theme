@@ -1,6 +1,6 @@
 <?php
 /**
- * Contenu détaillé d'un article, projet, actualité, création, partenaire ou page.
+ * Contenu détaillé d'un article, projet, création, partenaire ou page.
  *
  * @package cri-wordpress-theme
  */
@@ -24,9 +24,11 @@ if ( 'projet' === $cri_type ) {
 				$cri_meta['Logo'] = $cri_logo_map[ $cri_logo_exp ];
 		}
 }
-if ( 'actualite' === $cri_type ) {
-		$cri_meta['Date de l’actualité'] = get_post_meta( $cri_id, 'date_actu', true );
-		$cri_meta['Date de fin']          = get_post_meta( $cri_id, 'date_fin', true );
+$cri_date_actu = get_post_meta( $cri_id, 'date_actu', true );
+$cri_date_fin  = get_post_meta( $cri_id, 'date_fin', true );
+if ( $cri_date_actu || $cri_date_fin ) {
+		$cri_meta['Date']        = $cri_date_actu;
+		$cri_meta['Date de fin'] = $cri_date_fin;
 }
 $cri_credit = get_post_meta( $cri_id, 'credit', true );
 if ( $cri_credit ) {

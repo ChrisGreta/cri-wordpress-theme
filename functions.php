@@ -57,15 +57,15 @@ add_action(
 				$wp_customize->add_section(
 						'cri_colors',
 						array(
-								'title'       => 'Couleurs CRI',
-								'description' => 'Surcharges de la palette définie dans theme.json.',
+								'title'       => 'Couleurs CRI × Greta Auvergne',
+								'description' => 'Surcharges des accents de la palette définie dans theme.json.',
 								'priority'    => 40,
 						)
 				);
 				$wp_customize->add_setting( 'cri_accent_color', array( 'default' => '#0A5A96', 'sanitize_callback' => 'sanitize_hex_color' ) );
-				$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'cri_accent_color', array( 'label' => 'Bleu principal', 'section' => 'cri_colors' ) ) );
-				$wp_customize->add_setting( 'cri_cta_color', array( 'default' => '#B4432B', 'sanitize_callback' => 'sanitize_hex_color' ) );
-				$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'cri_cta_color', array( 'label' => 'Couleur d’action (terracotta)', 'section' => 'cri_colors' ) ) );
+				$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'cri_accent_color', array( 'label' => 'Bleu CRI (liens et boutons principaux)', 'section' => 'cri_colors' ) ) );
+				$wp_customize->add_setting( 'cri_cta_color', array( 'default' => '#A61E35', 'sanitize_callback' => 'sanitize_hex_color' ) );
+				$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'cri_cta_color', array( 'label' => 'Rouge Greta (boutons d’action)', 'section' => 'cri_colors' ) ) );
 		}
 );
 
@@ -73,8 +73,8 @@ add_action(
 		'wp_head',
 		function () {
 				$primary = get_theme_mod( 'cri_accent_color', '#0A5A96' );
-				$cta     = get_theme_mod( 'cri_cta_color', '#B4432B' );
-				printf( '<style id="cri-colors">:root{--cri-primary:%1$s;--cri-accent:%2$s;}</style>', esc_attr( $primary ), esc_attr( $cta ) );
+				$cta     = get_theme_mod( 'cri_cta_color', '#A61E35' );
+				printf( '<style id="cri-colors">:root{--cri-primary:%1$s;--wp--preset--color--primary:%1$s;--cri-accent:%2$s;--wp--preset--color--accent:%2$s;}</style>', esc_attr( $primary ), esc_attr( $cta ) );
 		},
 		20
 );
@@ -106,7 +106,6 @@ function cri_type_label( $type = null ) {
 		$labels = array(
 				'projet'     => 'Projet',
 				'creation'   => 'Création',
-				'actualite'  => 'Actualité',
 				'article'    => 'Article',
 				'partenaire' => 'Partenaire',
 				'page'       => 'Page',
@@ -123,9 +122,29 @@ add_action(
 				if ( is_admin() || ! $query->is_main_query() ) {
 						return;
 				}
-				if ( $query->is_post_type_archive( array( 'projet', 'creation', 'actualite', 'article' ) ) || $query->is_tax( array( 'theme', 'cofinancement', 'type_creation' ) ) ) {
+				if ( $query->is_post_type_archive( array( 'projet', 'creation', 'article' ) ) || $query->is_tax( array( 'theme', 'cofinancement', 'type_creation' ) ) ) {
 						$query->set( 'orderby', 'date' );
 						$query->set( 'order', 'DESC' );
 				}
 		}
+);
+
+/**
+ * Masque le type d'article natif de WordPress, inutilisé par le thème.
+ * Le menu Articles pointe vers le type de contenu personnalisé article.
+ */
+add_action(
+		'admin_menu',
+		function () {
+				remove_menu_page( 'edit.php' );
+		},
+		999
+);
+
+add_action(
+		'admin_bar_menu',
+		function ( $wp_admin_bar ) {
+				$wp_admin_bar->remove_node( 'new-post' );
+		},
+		999
 );

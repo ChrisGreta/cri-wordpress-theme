@@ -14,13 +14,13 @@ $cri_partners_url = get_post_type_archive_link( 'partenaire' );
 		<p class="hero__lead"><?php bloginfo( 'description' ); ?></p>
 		<div class="hero__actions">
 			<?php if ( $cri_partners_url ) : ?><a class="btn btn--accent" href="<?php echo esc_url( $cri_partners_url ); ?>">Annuaire des partenaires</a><?php endif; ?>
-			<a class="btn btn--ghost" href="#actualites">Dernières actualités</a>
+			<a class="btn btn--ghost" href="#articles">Derniers articles</a>
 		</div>
 	</div>
 </section>
 <?php
 $cri_sections = array(
-		'actualite' => array( 'id' => 'actualites', 'label' => 'Actualités', 'count' => 4 ),
+		'article'   => array( 'id' => 'articles', 'label' => 'Articles', 'count' => 4 ),
 		'projet'    => array( 'id' => 'projets', 'label' => 'Projets', 'count' => 4 ),
 		'creation'  => array( 'id' => 'outils', 'label' => 'Outils et créations', 'count' => 4 ),
 );

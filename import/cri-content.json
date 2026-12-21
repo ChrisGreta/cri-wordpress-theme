@@ -1,1714 +1,1713 @@
 {
- "generated": "2026-12-21",
- "source_db": "dstj2742_crid7",
- "notes": "Paquet normalisé du dump Drupal 7 nettoyé — 34 nœuds présents. Types Drupal: invention→creation. Les fid absents de file_managed ont uri/filename null.",
- "counts": {
-  "nodes": 34,
-  "by_type": {
-   "page": 2,
-   "creation": 7,
-   "projet": 11,
-   "actualite": 12,
-   "article": 2
-  }
- },
- "nodes": [
-  {
-   "nid": "549",
-   "drupal_type": "page",
-   "type": "page",
-   "title": "Johane Steiner",
-   "wp_status": "draft",
-   "created": 1701963915,
-   "changed": 1701964234,
-   "alias": "/pages/johane-steiner",
-   "body_html": null,
-   "description_courte": null,
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [],
-   "fichiers": [],
-   "projet_nids": [],
-   "partenaires_html": null
+  "generated": "2026-12-21",
+  "source_db": "dstj2742_crid7",
+  "notes": "Paquet normalisé du dump Drupal 7 nettoyé — 34 nœuds présents. Types Drupal: invention→creation, actualite→article (fusion Actualités dans Articles). Les fid absents de file_managed ont uri/filename null.",
+  "counts": {
+    "nodes": 34,
+    "by_type": {
+      "page": 2,
+      "creation": 7,
+      "projet": 11,
+      "article": 14
+    }
   },
-  {
-   "nid": "550",
-   "drupal_type": "invention",
-   "type": "creation",
-   "title": "Outils et ressources pour l'emploi des réfugiés",
-   "wp_status": "draft",
-   "created": 1628358021,
-   "changed": 1701970922,
-   "alias": "/outils/outils-et-ressources-pour-lemploi-des-refugies",
-   "body_html": null,
-   "description_courte": null,
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": {
-    "url": "https://www.brefe.eu/fr/toolbox",
-    "title": "La boîte à outils Brefe"
-   },
-   "site_web_projet": null,
-   "themes": [
-    "Insertion sociale et professionnelle",
-    "Migrant(e)s"
-   ],
-   "cofinancements": [],
-   "types_produit": [
-    "En ligne"
-   ],
-   "logos": [
+  "nodes": [
     {
-     "fid": "1094",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [],
-   "projet_nids": [
-    "505"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "551",
-   "drupal_type": "invention",
-   "type": "creation",
-   "title": "Mettre en place un projet de réalité virtuelle pour des personnes détenues",
-   "wp_status": "publish",
-   "created": 1686002400,
-   "changed": 1701974709,
-   "alias": "/outils/mettre-en-place-un-projet-de-realite-virtuelle-pour-des-personnes-detenues",
-   "body_html": null,
-   "description_courte": null,
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Personnes sous main de justice"
-   ],
-   "cofinancements": [],
-   "types_produit": [
-    "Pour imprimer"
-   ],
-   "logos": [
-    {
-     "fid": "1098",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1099",
-     "description": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "projet_nids": [
-    "515"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "552",
-   "drupal_type": "projet",
-   "type": "projet",
-   "title": "RAMAP",
-   "wp_status": "publish",
-   "created": 1702890919,
-   "changed": 1743074424,
-   "alias": "/projets/ramap",
-   "body_html": null,
-   "description_courte": "Renforcer l'attractivité des métiers de l'aide à la personne",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": "2023",
-   "statut": "termine",
-   "logo_explicite": "logo_explicite",
-   "site_web": {
-    "url": "https://conseil-recherche-innovation.net/sites/default/files/public/projets/nl1_septembre-2023.pdf",
-    "title": "Newsletter 1"
-   },
-   "site_web_projet": null,
-   "themes": [
-    "Attractivité des métiers",
-    "Compétences clés",
-    "Formation",
-    "Insertion sociale et professionnelle",
-    "Métier d'aide à la personne",
-    "Migrant(e)s",
-    "Territoires",
-    "Tutorat"
-   ],
-   "cofinancements": [
-    "PIC Axe 3 innovation Pôle Emploi"
-   ],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1123",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1125",
-     "description": "Les 8 actions Ramap",
-     "uri": null,
-     "filename": null
+      "nid": "549",
+      "drupal_type": "page",
+      "type": "page",
+      "title": "Johane Steiner",
+      "wp_status": "draft",
+      "created": 1701963915,
+      "changed": 1701964234,
+      "alias": "/pages/johane-steiner",
+      "body_html": null,
+      "description_courte": null,
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [],
+      "fichiers": [],
+      "projet_nids": [],
+      "partenaires_html": null
     },
     {
-     "fid": "1124",
-     "description": "Restitution graphique du forum du 30 novembre",
-     "uri": null,
-     "filename": null
+      "nid": "550",
+      "drupal_type": "invention",
+      "type": "creation",
+      "title": "Outils et ressources pour l'emploi des réfugiés",
+      "wp_status": "draft",
+      "created": 1628358021,
+      "changed": 1701970922,
+      "alias": "/outils/outils-et-ressources-pour-lemploi-des-refugies",
+      "body_html": null,
+      "description_courte": null,
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": {
+        "url": "https://www.brefe.eu/fr/toolbox",
+        "title": "La boîte à outils Brefe"
+      },
+      "site_web_projet": null,
+      "themes": [
+        "Insertion sociale et professionnelle",
+        "Migrant(e)s"
+      ],
+      "cofinancements": [],
+      "types_produit": [
+        "En ligne"
+      ],
+      "logos": [
+        {
+          "fid": "1094",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [],
+      "projet_nids": [
+        "505"
+      ],
+      "partenaires_html": null
     },
     {
-     "fid": "1127",
-     "description": "Visuel de l'escape game",
-     "uri": null,
-     "filename": null
+      "nid": "551",
+      "drupal_type": "invention",
+      "type": "creation",
+      "title": "Mettre en place un projet de réalité virtuelle pour des personnes détenues",
+      "wp_status": "publish",
+      "created": 1686002400,
+      "changed": 1701974709,
+      "alias": "/outils/mettre-en-place-un-projet-de-realite-virtuelle-pour-des-personnes-detenues",
+      "body_html": null,
+      "description_courte": null,
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Personnes sous main de justice"
+      ],
+      "cofinancements": [],
+      "types_produit": [
+        "Pour imprimer"
+      ],
+      "logos": [
+        {
+          "fid": "1098",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1099",
+          "description": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "projet_nids": [
+        "515"
+      ],
+      "partenaires_html": null
     },
     {
-     "fid": "1133",
-     "description": "Affichette diffusion de l'escape game \"Découverte des métiers de l'aide à la personne\"",
-     "uri": null,
-     "filename": null
+      "nid": "552",
+      "drupal_type": "projet",
+      "type": "projet",
+      "title": "RAMAP",
+      "wp_status": "publish",
+      "created": 1702890919,
+      "changed": 1743074424,
+      "alias": "/projets/ramap",
+      "body_html": null,
+      "description_courte": "Renforcer l'attractivité des métiers de l'aide à la personne",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": "2023",
+      "statut": "termine",
+      "logo_explicite": "logo_explicite",
+      "site_web": {
+        "url": "https://conseil-recherche-innovation.net/sites/default/files/public/projets/nl1_septembre-2023.pdf",
+        "title": "Newsletter 1"
+      },
+      "site_web_projet": null,
+      "themes": [
+        "Attractivité des métiers",
+        "Compétences clés",
+        "Formation",
+        "Insertion sociale et professionnelle",
+        "Métier d'aide à la personne",
+        "Migrant(e)s",
+        "Territoires",
+        "Tutorat"
+      ],
+      "cofinancements": [
+        "PIC Axe 3 innovation Pôle Emploi"
+      ],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1123",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1125",
+          "description": "Les 8 actions Ramap",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1124",
+          "description": "Restitution graphique du forum du 30 novembre",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1127",
+          "description": "Visuel de l'escape game",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1133",
+          "description": "Affichette diffusion de l'escape game \"Découverte des métiers de l'aide à la personne\"",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1148",
+          "description": "QR codes cliquables pour accéder au test d'orientiation en 6 langues",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1151",
+          "description": "Synthèse graphique du forum Ramap du 30 novembre 2023",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1166",
+          "description": "Synthèse graphique des ateliers Ramap",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1183",
+          "description": "Une offre de formation sur mesure dans le secteur de l'aide à la personne",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1184",
+          "description": "Quatre spécialités pour enrichir la formation",
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "projet_nids": [],
+      "partenaires_html": null
     },
     {
-     "fid": "1148",
-     "description": "QR codes cliquables pour accéder au test d'orientiation en 6 langues",
-     "uri": null,
-     "filename": null
+      "nid": "553",
+      "drupal_type": "actualite",
+      "type": "article",
+      "title": "L'alternance à distance",
+      "wp_status": "publish",
+      "created": 1704322800,
+      "changed": 1705516366,
+      "alias": "/actus/lalternance-distance",
+      "body_html": null,
+      "description_courte": "Organiser une alternance virtuelle dans des entreprises technologiques",
+      "credit": null,
+      "date_actu": "Le 17 janvier à 13h30",
+      "date_fin": "18/01/2024",
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Fablab / Formalab",
+        "Formation",
+        "Technologie"
+      ],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1103",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1104",
+          "description": "Présentation TechVETLab",
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "projet_nids": [
+        "533"
+      ],
+      "partenaires_html": null
     },
     {
-     "fid": "1151",
-     "description": "Synthèse graphique du forum Ramap du 30 novembre 2023",
-     "uri": null,
-     "filename": null
+      "nid": "554",
+      "drupal_type": "projet",
+      "type": "projet",
+      "title": "E2.0C",
+      "wp_status": "publish",
+      "created": 1695420000,
+      "changed": 1770124484,
+      "alias": "/projets/e20c",
+      "body_html": null,
+      "description_courte": "Des centres virtuels pour la formation tout au long de la vie",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": "2022-2024",
+      "statut": "termine",
+      "logo_explicite": "logo_absent",
+      "site_web": null,
+      "site_web_projet": {
+        "url": "https://www.education2chance.eu",
+        "title": "NULL"
+      },
+      "themes": [
+        "Insertion sociale et professionnelle"
+      ],
+      "cofinancements": [
+        "Erasmus +"
+      ],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1105",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [],
+      "projet_nids": [],
+      "partenaires_html": null
     },
     {
-     "fid": "1166",
-     "description": "Synthèse graphique des ateliers Ramap",
-     "uri": null,
-     "filename": null
+      "nid": "555",
+      "drupal_type": "actualite",
+      "type": "article",
+      "title": "STEP2LAB - SystematicTransition from Prison into the Labour Market",
+      "wp_status": "publish",
+      "created": 1706804122,
+      "changed": 1711535267,
+      "alias": "/actus/step2lab-systematictransition-prison-labour-market",
+      "body_html": null,
+      "description_courte": "Témoignages de réinsertion réussie des personnes sous main de justice",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": "20/02/24",
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Personnes sous main de justice"
+      ],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1140",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1154",
+          "description": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "projet_nids": [
+        "524"
+      ],
+      "partenaires_html": null
     },
     {
-     "fid": "1183",
-     "description": "Une offre de formation sur mesure dans le secteur de l'aide à la personne",
-     "uri": null,
-     "filename": null
+      "nid": "556",
+      "drupal_type": "actualite",
+      "type": "article",
+      "title": "VISION - Visualising the future through training",
+      "wp_status": "publish",
+      "created": 1710405699,
+      "changed": 1710405810,
+      "alias": "/actus/vision-visualising-future-through-training",
+      "body_html": null,
+      "description_courte": "Le potentiel de l'utilisation de la réalité virtuelle dans les établissements pénitentiaires - manuel de l'utilisateur",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": "1/04/24",
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Personnes sous main de justice"
+      ],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1139",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1137",
+          "description": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "projet_nids": [
+        "523"
+      ],
+      "partenaires_html": null
     },
     {
-     "fid": "1184",
-     "description": "Quatre spécialités pour enrichir la formation",
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "projet_nids": [],
-   "partenaires_html": null
-  },
-  {
-   "nid": "553",
-   "drupal_type": "actualite",
-   "type": "actualite",
-   "title": "L'alternance à distance",
-   "wp_status": "publish",
-   "created": 1704322800,
-   "changed": 1705516366,
-   "alias": "/actus/lalternance-distance",
-   "body_html": null,
-   "description_courte": "Organiser une alternance virtuelle dans des entreprises technologiques",
-   "credit": null,
-   "date_actu": "Le 17 janvier à 13h30",
-   "date_fin": "18/01/2024",
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Fablab / Formalab",
-    "Formation",
-    "Technologie"
-   ],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1103",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1104",
-     "description": "Présentation TechVETLab",
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "projet_nids": [
-    "533"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "554",
-   "drupal_type": "projet",
-   "type": "projet",
-   "title": "E2.0C",
-   "wp_status": "publish",
-   "created": 1695420000,
-   "changed": 1770124484,
-   "alias": "/projets/e20c",
-   "body_html": null,
-   "description_courte": "Des centres virtuels pour la formation tout au long de la vie",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": "2022-2024",
-   "statut": "termine",
-   "logo_explicite": "logo_absent",
-   "site_web": null,
-   "site_web_projet": {
-    "url": "https://www.education2chance.eu",
-    "title": "NULL"
-   },
-   "themes": [
-    "Insertion sociale et professionnelle"
-   ],
-   "cofinancements": [
-    "Erasmus +"
-   ],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1105",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [],
-   "projet_nids": [],
-   "partenaires_html": null
-  },
-  {
-   "nid": "555",
-   "drupal_type": "actualite",
-   "type": "actualite",
-   "title": "STEP2LAB - SystematicTransition from Prison into the Labour Market",
-   "wp_status": "publish",
-   "created": 1706804122,
-   "changed": 1711535267,
-   "alias": "/actus/step2lab-systematictransition-prison-labour-market",
-   "body_html": null,
-   "description_courte": "Témoignages de réinsertion réussie des personnes sous main de justice",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": "20/02/24",
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Personnes sous main de justice"
-   ],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1140",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1154",
-     "description": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "projet_nids": [
-    "524"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "556",
-   "drupal_type": "actualite",
-   "type": "actualite",
-   "title": "VISION - Visualising the future through training",
-   "wp_status": "publish",
-   "created": 1710405699,
-   "changed": 1710405810,
-   "alias": "/actus/vision-visualising-future-through-training",
-   "body_html": null,
-   "description_courte": "Le potentiel de l'utilisation de la réalité virtuelle dans les établissements pénitentiaires - manuel de l'utilisateur",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": "1/04/24",
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Personnes sous main de justice"
-   ],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1139",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1137",
-     "description": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "projet_nids": [
-    "523"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "558",
-   "drupal_type": "page",
-   "type": "page",
-   "title": "La boîte à outils du tuteur",
-   "wp_status": "publish",
-   "created": 1710511060,
-   "changed": 1710756847,
-   "alias": "/ramap/la-boite-outils-du-tuteur2",
-   "body_html": null,
-   "description_courte": null,
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [],
-   "fichiers": [],
-   "projet_nids": [],
-   "partenaires_html": null
-  },
-  {
-   "nid": "560",
-   "drupal_type": "projet",
-   "type": "projet",
-   "title": "Skills4AI",
-   "wp_status": "publish",
-   "created": 1710750893,
-   "changed": 1793799551,
-   "alias": "/projets/skills4ai",
-   "body_html": null,
-   "description_courte": "Préparer les enseignants, les formateurs et les apprenants aux usages de l'intelligence artificielle",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": "2023-2026",
-   "statut": "termine",
-   "logo_explicite": "logo_explicite",
-   "site_web": null,
-   "site_web_projet": {
-    "url": "https://skills4ai.eu",
-    "title": "NULL"
-   },
-   "themes": [
-    "eLearning",
-    "Technologie"
-   ],
-   "cofinancements": [
-    "Erasmus +"
-   ],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1141",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [],
-   "projet_nids": [],
-   "partenaires_html": null
-  },
-  {
-   "nid": "561",
-   "drupal_type": "invention",
-   "type": "creation",
-   "title": "La boîte à outils du tuteur des métiers de l'aide à la personne",
-   "wp_status": "publish",
-   "created": 1710755646,
-   "changed": 1714742195,
-   "alias": "/ramap/la-boite-outils-du-tuteur",
-   "body_html": null,
-   "description_courte": null,
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Tutorat"
-   ],
-   "cofinancements": [],
-   "types_produit": [
-    "Pour imprimer"
-   ],
-   "logos": [
-    {
-     "fid": "1182",
-     "alt": null,
-     "uri": null,
-     "filename": null
+      "nid": "558",
+      "drupal_type": "page",
+      "type": "page",
+      "title": "La boîte à outils du tuteur",
+      "wp_status": "publish",
+      "created": 1710511060,
+      "changed": 1710756847,
+      "alias": "/ramap/la-boite-outils-du-tuteur2",
+      "body_html": null,
+      "description_courte": null,
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [],
+      "fichiers": [],
+      "projet_nids": [],
+      "partenaires_html": null
     },
     {
-     "fid": "1152",
-     "alt": null,
-     "uri": null,
-     "filename": null
+      "nid": "560",
+      "drupal_type": "projet",
+      "type": "projet",
+      "title": "Skills4AI",
+      "wp_status": "publish",
+      "created": 1710750893,
+      "changed": 1793799551,
+      "alias": "/projets/skills4ai",
+      "body_html": null,
+      "description_courte": "Préparer les enseignants, les formateurs et les apprenants aux usages de l'intelligence artificielle",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": "2023-2026",
+      "statut": "termine",
+      "logo_explicite": "logo_explicite",
+      "site_web": null,
+      "site_web_projet": {
+        "url": "https://skills4ai.eu",
+        "title": "NULL"
+      },
+      "themes": [
+        "eLearning",
+        "Technologie"
+      ],
+      "cofinancements": [
+        "Erasmus +"
+      ],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1141",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [],
+      "projet_nids": [],
+      "partenaires_html": null
     },
     {
-     "fid": "1144",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1163",
-     "description": "Le vade-mecum du tuteur (.pdf, 3,65 Mo)",
-     "uri": null,
-     "filename": null
+      "nid": "561",
+      "drupal_type": "invention",
+      "type": "creation",
+      "title": "La boîte à outils du tuteur des métiers de l'aide à la personne",
+      "wp_status": "publish",
+      "created": 1710755646,
+      "changed": 1714742195,
+      "alias": "/ramap/la-boite-outils-du-tuteur",
+      "body_html": null,
+      "description_courte": null,
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Tutorat"
+      ],
+      "cofinancements": [],
+      "types_produit": [
+        "Pour imprimer"
+      ],
+      "logos": [
+        {
+          "fid": "1182",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1152",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1144",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1163",
+          "description": "Le vade-mecum du tuteur (.pdf, 3,65 Mo)",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1147",
+          "description": "18 fiches \"Guide du tuteur\" au format Word pour être facilement adaptées",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1211",
+          "description": "21 Fiches d'assistance à la résolution de problèmes au format pdf (.zip 3,2 Mo)",
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "projet_nids": [
+        "552"
+      ],
+      "partenaires_html": null
     },
     {
-     "fid": "1147",
-     "description": "18 fiches \"Guide du tuteur\" au format Word pour être facilement adaptées",
-     "uri": null,
-     "filename": null
+      "nid": "562",
+      "drupal_type": "actualite",
+      "type": "article",
+      "title": "Une traversée pas comme les autres",
+      "wp_status": "publish",
+      "created": 1711645254,
+      "changed": 1712065250,
+      "alias": "/actus/une-traversee-pas-comme-les-autres",
+      "body_html": "<p>Unis Cité et le Greta du Velay vous invitent à regarder le film <strong>Purple Sea</strong> réalisé par Amel Alzakout et Khaled Abdulwahed,</p>\r\n\r\n<p class=\"rtecenter\">le 10 avril à 14h au lycée Simone Weil - Le Puy-en-Velay.</p>\r\n\r\n<p>\"<em>Réalisé à partir d’images filmées par l’artiste syrienne Amel Alzakout après que le bateau sur lequel elle fuyait la Syrie eut fait naufrage, au large de Lesbos, Purple Sea rend compte du moment où la co-réalisatrice et les autres passagers flottent dans l’eau avec leurs gilets de sauvetage, dans l’attente de secours. En off, sa voix accompagne cette expérience extrêmement poignante.</em>\"</p>\r\n\r\n<p>La projection sera suivie de témoignages et d'ateliers :</p>\r\n\r\n<ul>\r\n\t<li>une analyse filmique avec Jacques Besson</li>\r\n\t<li>un débat mouvant animé par des jeunes en service civique</li>\r\n\t<li>un échange sur l'engagement avec l'association de solidarité locale <a href=\"https://laloco.org\" target=\"_blank\">La Loco</a> qui, entre autres actions, apporte un appui à l'intégration des demandeurs d'asile.</li>\r\n</ul>\r\n\r\n<p>Quel rôle que peut jouer le cinéma, fiction ou documentaire, pour nous faire comprendre <a href=\"https://www.un.org/fr/un75/issue-briefs\" target=\"_blank\">les enjeux du monde</a> et nous permettre de devenir des citoyens conscients et engagés ?</p>\r\n\r\n<p>Elle s'adresse plus particulièrement aux enseignants, aux élèves et aux associations.</p>\r\n\r\n<p>La participation est libre et gratuite pour les lycéens, stagiaires, enseignants, formateurs et association sous condition d'inscription : <a href=\"https://framaforms.org/inscription-cine-rencontre-purple-sea-1712060469\" target=\"_blank\"><strong>Je souhaite participer</strong></a>.</p>\r\n\r\n<p>Cette après-midi est rendue possible grâce au soutien du <a href=\"https://www.cnc.fr/\" target=\"_blank\">CNC</a> et du programme Erasmus + de l'Union Européenne dans le cadre du projet <a href=\"https://close-erasmus.eu/\">CLOSE</a>.</p>\r\n\r\n<p>&nbsp;</p>",
+      "description_courte": "Ciné rencontre autour du film Purple Sea",
+      "credit": null,
+      "date_actu": "Le 10 avril à 14h",
+      "date_fin": "11/04/2023",
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Citoyenneté européenne",
+        "Diversité",
+        "Migrant(e)s"
+      ],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1156",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1161",
+          "description": "Affichette pour votre établissement",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1162",
+          "description": "Programme 10 avril 14h - 17h(30)",
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "projet_nids": [
+        "544"
+      ],
+      "partenaires_html": null
     },
     {
-     "fid": "1211",
-     "description": "21 Fiches d'assistance à la résolution de problèmes au format pdf (.zip 3,2 Mo)",
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "projet_nids": [
-    "552"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "562",
-   "drupal_type": "actualite",
-   "type": "actualite",
-   "title": "Une traversée pas comme les autres",
-   "wp_status": "publish",
-   "created": 1711645254,
-   "changed": 1712065250,
-   "alias": "/actus/une-traversee-pas-comme-les-autres",
-   "body_html": "<p>Unis Cité et le Greta du Velay vous invitent à regarder le film <strong>Purple Sea</strong> réalisé par Amel Alzakout et Khaled Abdulwahed,</p>\r\n\r\n<p class=\"rtecenter\">le 10 avril à 14h au lycée Simone Weil - Le Puy-en-Velay.</p>\r\n\r\n<p>\"<em>Réalisé à partir d’images filmées par l’artiste syrienne Amel Alzakout après que le bateau sur lequel elle fuyait la Syrie eut fait naufrage, au large de Lesbos, Purple Sea rend compte du moment où la co-réalisatrice et les autres passagers flottent dans l’eau avec leurs gilets de sauvetage, dans l’attente de secours. En off, sa voix accompagne cette expérience extrêmement poignante.</em>\"</p>\r\n\r\n<p>La projection sera suivie de témoignages et d'ateliers :</p>\r\n\r\n<ul>\r\n\t<li>une analyse filmique avec Jacques Besson</li>\r\n\t<li>un débat mouvant animé par des jeunes en service civique</li>\r\n\t<li>un échange sur l'engagement avec l'association de solidarité locale <a href=\"https://laloco.org\" target=\"_blank\">La Loco</a> qui, entre autres actions, apporte un appui à l'intégration des demandeurs d'asile.</li>\r\n</ul>\r\n\r\n<p>Quel rôle que peut jouer le cinéma, fiction ou documentaire, pour nous faire comprendre <a href=\"https://www.un.org/fr/un75/issue-briefs\" target=\"_blank\">les enjeux du monde</a> et nous permettre de devenir des citoyens conscients et engagés ?</p>\r\n\r\n<p>Elle s'adresse plus particulièrement aux enseignants, aux élèves et aux associations.</p>\r\n\r\n<p>La participation est libre et gratuite pour les lycéens, stagiaires, enseignants, formateurs et association sous condition d'inscription : <a href=\"https://framaforms.org/inscription-cine-rencontre-purple-sea-1712060469\" target=\"_blank\"><strong>Je souhaite participer</strong></a>.</p>\r\n\r\n<p>Cette après-midi est rendue possible grâce au soutien du <a href=\"https://www.cnc.fr/\" target=\"_blank\">CNC</a> et du programme Erasmus + de l'Union Européenne dans le cadre du projet <a href=\"https://close-erasmus.eu/\">CLOSE</a>.</p>\r\n\r\n<p>&nbsp;</p>",
-   "description_courte": "Ciné rencontre autour du film Purple Sea",
-   "credit": null,
-   "date_actu": "Le 10 avril à 14h",
-   "date_fin": "11/04/2023",
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Citoyenneté européenne",
-    "Diversité",
-    "Migrant(e)s"
-   ],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1156",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1161",
-     "description": "Affichette pour votre établissement",
-     "uri": null,
-     "filename": null
+      "nid": "563",
+      "drupal_type": "projet",
+      "type": "projet",
+      "title": "Seeing the Invisible",
+      "wp_status": "publish",
+      "created": 1681218282,
+      "changed": 1743074553,
+      "alias": "/projets/seeing-invisible",
+      "body_html": "<p><em>Seeing the Invisible</em> a vu le jour pour assister les enseignants d'élèves malvoyants afin qu'ils puissent s'intégrer pleinement dans la classe et réussir leur scolarité, en face à face ou par des cours à distance. Il apporte également la confiance, la sécurité et la tranquillité pour faire face aux moments difficiles que vit l'enseignant. Il s'agit également de faciliter leur intégration dans l'environnement local, en le rendant plus inclusif et plus sensible aux difficultés rencontrées par les personnes souffrant de troubles visuels. En particulier, S<em>eing the Invisible </em>s'attache à :</p>\r\n\r\n<ul>\r\n\t<li>Fournir aux enseignants une formation spécifique sur la basse vision.</li>\r\n\t<li>Promouvoir une éducation scolaire inclusive, innovante, adaptée et attrayante pour les élèves.</li>\r\n\t<li>Faciliter l'utilisation de matériel numérique pour faciliter l'apprentissage.</li>\r\n\t<li>Encourager la participation d'experts, de médecins et des familles.</li>\r\n\t<li>Sensibiliser la communauté éducative à l'importance d'adapter les écoles aux personnes malvoyantes.</li>\r\n</ul>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<p><img alt=\"partenaires_seing_the_invisible.jpg\" src=\"/sites/default/files/public/partenaires_seing_the_invisible.jpg\" style=\"width: 650px; height: 69px;\" /></p>",
+      "description_courte": "Créer des outils numériques pour permettre à tout élève malvoyant de s'intégrer pleinement dans la classe",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": "2022-2024",
+      "statut": "termine",
+      "logo_explicite": "logo_explicite",
+      "site_web": {
+        "url": "https://play.google.com/store/apps/details?id=com.seeingtheinvisible.android&hl=en_US",
+        "title": "Application pour les enseignants (Android)"
+      },
+      "site_web_projet": {
+        "url": "http://www.schoolforall.eu/seeingtheinvisible/",
+        "title": "NULL"
+      },
+      "themes": [],
+      "cofinancements": [
+        "Erasmus +"
+      ],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1171",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1173",
+          "description": "Contenu de formation pour les enseignants (EN)",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1174",
+          "description": "Corso per insegnanti (IT)",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1175",
+          "description": "Curso para profesores (ES)",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1176",
+          "description": "Checklist : Est-ce que ma salle est adaptée ?",
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "projet_nids": [],
+      "partenaires_html": null
     },
     {
-     "fid": "1162",
-     "description": "Programme 10 avril 14h - 17h(30)",
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "projet_nids": [
-    "544"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "563",
-   "drupal_type": "projet",
-   "type": "projet",
-   "title": "Seeing the Invisible",
-   "wp_status": "publish",
-   "created": 1681218282,
-   "changed": 1743074553,
-   "alias": "/projets/seeing-invisible",
-   "body_html": "<p><em>Seeing the Invisible</em> a vu le jour pour assister les enseignants d'élèves malvoyants afin qu'ils puissent s'intégrer pleinement dans la classe et réussir leur scolarité, en face à face ou par des cours à distance. Il apporte également la confiance, la sécurité et la tranquillité pour faire face aux moments difficiles que vit l'enseignant. Il s'agit également de faciliter leur intégration dans l'environnement local, en le rendant plus inclusif et plus sensible aux difficultés rencontrées par les personnes souffrant de troubles visuels. En particulier, S<em>eing the Invisible </em>s'attache à :</p>\r\n\r\n<ul>\r\n\t<li>Fournir aux enseignants une formation spécifique sur la basse vision.</li>\r\n\t<li>Promouvoir une éducation scolaire inclusive, innovante, adaptée et attrayante pour les élèves.</li>\r\n\t<li>Faciliter l'utilisation de matériel numérique pour faciliter l'apprentissage.</li>\r\n\t<li>Encourager la participation d'experts, de médecins et des familles.</li>\r\n\t<li>Sensibiliser la communauté éducative à l'importance d'adapter les écoles aux personnes malvoyantes.</li>\r\n</ul>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<p><img alt=\"partenaires_seing_the_invisible.jpg\" src=\"/sites/default/files/public/partenaires_seing_the_invisible.jpg\" style=\"width: 650px; height: 69px;\" /></p>",
-   "description_courte": "Créer des outils numériques pour permettre à tout élève malvoyant de s'intégrer pleinement dans la classe",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": "2022-2024",
-   "statut": "termine",
-   "logo_explicite": "logo_explicite",
-   "site_web": {
-    "url": "https://play.google.com/store/apps/details?id=com.seeingtheinvisible.android&hl=en_US",
-    "title": "Application pour les enseignants (Android)"
-   },
-   "site_web_projet": {
-    "url": "http://www.schoolforall.eu/seeingtheinvisible/",
-    "title": "NULL"
-   },
-   "themes": [],
-   "cofinancements": [
-    "Erasmus +"
-   ],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1171",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1173",
-     "description": "Contenu de formation pour les enseignants (EN)",
-     "uri": null,
-     "filename": null
+      "nid": "564",
+      "drupal_type": "invention",
+      "type": "creation",
+      "title": "Le Vade-mecum du tuteur",
+      "wp_status": "draft",
+      "created": 1714377952,
+      "changed": 1714392034,
+      "alias": "/outils/le-vade-mecum-du-tuteur",
+      "body_html": "<p>Les 21 fiches \"Guide du Tuteur\"</p>\r\n\r\n<ul>\r\n\t<li><strong>Comportements</strong>\r\n\r\n\t<ul>\r\n\t\t<li>1.&nbsp;Déni de la portée de ses actes*</li>\r\n\t\t<li>2. Problème de ponctualité*</li>\r\n\t\t<li>3. Perception négative du travail*</li>\r\n\t\t<li>4. Intégration*</li>\r\n\t\t<li>5. Manque de repères sociaux*</li>\r\n\t\t<li>6. Gestion relationnelle*</li>\r\n\t\t<li>7. Surestimation de ses compétences*</li>\r\n\t\t<li>8. Rejet des normes professionnelles*</li>\r\n\t\t<li>9. Manque de motivation*</li>\r\n\t</ul>\r\n\t</li>\r\n\t<li><strong>Apprentissages</strong>\r\n\t<ul>\r\n\t\t<li>10. Crainte de l’évaluation*</li>\r\n\t\t<li>11. Problèmes de postures*</li>\r\n\t\t<li>12. Difficultés d’apprentissage</li>\r\n\t\t<li>13. Difficultés pour mobiliser ses savoirs*</li>\r\n\t\t<li>14. Difficultés liées à l’attention, mémorisation, concentration*</li>\r\n\t</ul>\r\n\t</li>\r\n\t<li><strong>Gestion des émotions</strong>\r\n\t<ul>\r\n\t\t<li>15. Manque de confiance en soi*</li>\r\n\t\t<li>16. Sur-confiance en soi*</li>\r\n\t\t<li>17. Repli sur soi*</li>\r\n\t\t<li>18. Problème de surcharge mentale*</li>\r\n\t\t<li>19. Intolérance vis-à-vis des réflexions*</li>\r\n\t\t<li>20. Gestion émotionnelle*</li>\r\n\t\t<li>21. Anxiété*</li>\r\n\t</ul>\r\n\t</li>\r\n</ul>\r\n\r\n<p>*Les Fiches 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21 sont tirées du <a href=\"https://conseil-recherche-innovation.net/sites/default/files/public/inventions/Guide%20du%20Tuteur-CRI-Greta%20du%20Velay.pdf\" target=\"_blank\">Guide du tuteur en entreprise \"Accompagner les personnes en difficulté dans l'emploi\"</a> réalisé en 2005 par le Greta du Velay, Céline Gibert, Pierre Carrolaggi et Jérôme Combaz que nous remercions. Elles restent donc disponibles sous la <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.fr\" target=\"_blank\">Licence Creative Commons CC-BY-SA</a>.</p>",
+      "description_courte": null,
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [],
+      "cofinancements": [],
+      "types_produit": [
+        "En ligne"
+      ],
+      "logos": [
+        {
+          "fid": "1179",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1178",
+          "description": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "projet_nids": [
+        "552"
+      ],
+      "partenaires_html": null
     },
     {
-     "fid": "1174",
-     "description": "Corso per insegnanti (IT)",
-     "uri": null,
-     "filename": null
+      "nid": "565",
+      "drupal_type": "invention",
+      "type": "creation",
+      "title": "Espace vidéo - RAMAP",
+      "wp_status": "publish",
+      "created": 1714380186,
+      "changed": 1714672455,
+      "alias": "/outils/espace-video-ramap",
+      "body_html": "<p><strong>RAMAP - Les publics bénéficiaires</strong></p>\r\n\r\n<p><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"315\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/F5wlmnJECYA?si=cZUi9pvXe4g2_4YI\" title=\"YouTube video player\" width=\"560\"></iframe></p>\r\n\r\n<p><strong>RAMAP - Conditions et contrats de travail</strong></p>\r\n\r\n<p><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"315\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/UGcD68Y7gsk?si=wfR7otA60dZbFVn5\" title=\"YouTube video player\" width=\"560\"></iframe></p>\r\n\r\n<p><strong>RAMAP - Qualités attendues et valeurs métiers</strong></p>\r\n\r\n<p><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"315\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/pxgdMjFqwok?si=9hOfwBDpbzLfkuvs\" title=\"YouTube video player\" width=\"560\"></iframe></p>\r\n\r\n<p><strong>RAMAP - Les parcours de formation</strong></p>\r\n\r\n<p><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"315\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/WU5-OiH9f1g?si=UQN7Sr2VPA-zcam5\" title=\"YouTube video player\" width=\"560\"></iframe></p>\r\n\r\n<p><strong>RAMAP - Diversité métiers en EHPAD</strong></p>\r\n\r\n<p><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"315\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/AkR5RM3yQus?si=f_9Ubd7C7n4HHLHN\" title=\"YouTube video player\" width=\"560\"></iframe></p>\r\n\r\n<hr />\r\n<p><strong>Et en Bonus, Forum des métiers</strong></p>\r\n\r\n<p><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"315\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/gbF-A0PTcF4?si=wOUk5L6AmCHaiV6I\" title=\"YouTube video player\" width=\"560\"></iframe></p>",
+      "description_courte": null,
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": {
+        "url": "https://www.youtube.com/watch?v=F5wlmnJECYA",
+        "title": "Vidéo Youtube : RAMAP - Les publics bénéficiaires"
+      },
+      "site_web_projet": null,
+      "themes": [],
+      "cofinancements": [],
+      "types_produit": [
+        "A regarder"
+      ],
+      "logos": [
+        {
+          "fid": "1180",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [],
+      "projet_nids": [
+        "552"
+      ],
+      "partenaires_html": null
     },
     {
-     "fid": "1175",
-     "description": "Curso para profesores (ES)",
-     "uri": null,
-     "filename": null
+      "nid": "566",
+      "drupal_type": "actualite",
+      "type": "article",
+      "title": "Utilisation de l'intelligence articificielle",
+      "wp_status": "publish",
+      "created": 1714744453,
+      "changed": 1732715809,
+      "alias": "/actus/utilisation-de-lintelligence-articificielle",
+      "body_html": "<p>Nous sommes à la recherche de cas concrets d'utilisation de l'IA, au collège, dans les lycées d'enseignement général et technologique, dans les lycées professionnels ou bien en formation d'adultes. Si vous acceptez de partager votre expérience, <a href=\"mailto:cri@velay.greta?subject=Utilisation%20de%20l'IA\">merci de nous contacter</a>.</p>",
+      "description_courte": "Vous êtes enseignant ou formateur et vous utilisez l'IA...",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Technologie"
+      ],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1216",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [],
+      "projet_nids": [
+        "560"
+      ],
+      "partenaires_html": null
     },
     {
-     "fid": "1176",
-     "description": "Checklist : Est-ce que ma salle est adaptée ?",
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "projet_nids": [],
-   "partenaires_html": null
-  },
-  {
-   "nid": "564",
-   "drupal_type": "invention",
-   "type": "creation",
-   "title": "Le Vade-mecum du tuteur",
-   "wp_status": "draft",
-   "created": 1714377952,
-   "changed": 1714392034,
-   "alias": "/outils/le-vade-mecum-du-tuteur",
-   "body_html": "<p>Les 21 fiches \"Guide du Tuteur\"</p>\r\n\r\n<ul>\r\n\t<li><strong>Comportements</strong>\r\n\r\n\t<ul>\r\n\t\t<li>1.&nbsp;Déni de la portée de ses actes*</li>\r\n\t\t<li>2. Problème de ponctualité*</li>\r\n\t\t<li>3. Perception négative du travail*</li>\r\n\t\t<li>4. Intégration*</li>\r\n\t\t<li>5. Manque de repères sociaux*</li>\r\n\t\t<li>6. Gestion relationnelle*</li>\r\n\t\t<li>7. Surestimation de ses compétences*</li>\r\n\t\t<li>8. Rejet des normes professionnelles*</li>\r\n\t\t<li>9. Manque de motivation*</li>\r\n\t</ul>\r\n\t</li>\r\n\t<li><strong>Apprentissages</strong>\r\n\t<ul>\r\n\t\t<li>10. Crainte de l’évaluation*</li>\r\n\t\t<li>11. Problèmes de postures*</li>\r\n\t\t<li>12. Difficultés d’apprentissage</li>\r\n\t\t<li>13. Difficultés pour mobiliser ses savoirs*</li>\r\n\t\t<li>14. Difficultés liées à l’attention, mémorisation, concentration*</li>\r\n\t</ul>\r\n\t</li>\r\n\t<li><strong>Gestion des émotions</strong>\r\n\t<ul>\r\n\t\t<li>15. Manque de confiance en soi*</li>\r\n\t\t<li>16. Sur-confiance en soi*</li>\r\n\t\t<li>17. Repli sur soi*</li>\r\n\t\t<li>18. Problème de surcharge mentale*</li>\r\n\t\t<li>19. Intolérance vis-à-vis des réflexions*</li>\r\n\t\t<li>20. Gestion émotionnelle*</li>\r\n\t\t<li>21. Anxiété*</li>\r\n\t</ul>\r\n\t</li>\r\n</ul>\r\n\r\n<p>*Les Fiches 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21 sont tirées du <a href=\"https://conseil-recherche-innovation.net/sites/default/files/public/inventions/Guide%20du%20Tuteur-CRI-Greta%20du%20Velay.pdf\" target=\"_blank\">Guide du tuteur en entreprise \"Accompagner les personnes en difficulté dans l'emploi\"</a> réalisé en 2005 par le Greta du Velay, Céline Gibert, Pierre Carrolaggi et Jérôme Combaz que nous remercions. Elles restent donc disponibles sous la <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.fr\" target=\"_blank\">Licence Creative Commons CC-BY-SA</a>.</p>",
-   "description_courte": null,
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [],
-   "cofinancements": [],
-   "types_produit": [
-    "En ligne"
-   ],
-   "logos": [
-    {
-     "fid": "1179",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1178",
-     "description": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "projet_nids": [
-    "552"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "565",
-   "drupal_type": "invention",
-   "type": "creation",
-   "title": "Espace vidéo - RAMAP",
-   "wp_status": "publish",
-   "created": 1714380186,
-   "changed": 1714672455,
-   "alias": "/outils/espace-video-ramap",
-   "body_html": "<p><strong>RAMAP - Les publics bénéficiaires</strong></p>\r\n\r\n<p><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"315\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/F5wlmnJECYA?si=cZUi9pvXe4g2_4YI\" title=\"YouTube video player\" width=\"560\"></iframe></p>\r\n\r\n<p><strong>RAMAP - Conditions et contrats de travail</strong></p>\r\n\r\n<p><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"315\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/UGcD68Y7gsk?si=wfR7otA60dZbFVn5\" title=\"YouTube video player\" width=\"560\"></iframe></p>\r\n\r\n<p><strong>RAMAP - Qualités attendues et valeurs métiers</strong></p>\r\n\r\n<p><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"315\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/pxgdMjFqwok?si=9hOfwBDpbzLfkuvs\" title=\"YouTube video player\" width=\"560\"></iframe></p>\r\n\r\n<p><strong>RAMAP - Les parcours de formation</strong></p>\r\n\r\n<p><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"315\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/WU5-OiH9f1g?si=UQN7Sr2VPA-zcam5\" title=\"YouTube video player\" width=\"560\"></iframe></p>\r\n\r\n<p><strong>RAMAP - Diversité métiers en EHPAD</strong></p>\r\n\r\n<p><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"315\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/AkR5RM3yQus?si=f_9Ubd7C7n4HHLHN\" title=\"YouTube video player\" width=\"560\"></iframe></p>\r\n\r\n<hr />\r\n<p><strong>Et en Bonus, Forum des métiers</strong></p>\r\n\r\n<p><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"315\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/gbF-A0PTcF4?si=wOUk5L6AmCHaiV6I\" title=\"YouTube video player\" width=\"560\"></iframe></p>",
-   "description_courte": null,
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": {
-    "url": "https://www.youtube.com/watch?v=F5wlmnJECYA",
-    "title": "Vidéo Youtube : RAMAP - Les publics bénéficiaires"
-   },
-   "site_web_projet": null,
-   "themes": [],
-   "cofinancements": [],
-   "types_produit": [
-    "A regarder"
-   ],
-   "logos": [
-    {
-     "fid": "1180",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [],
-   "projet_nids": [
-    "552"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "566",
-   "drupal_type": "actualite",
-   "type": "actualite",
-   "title": "Utilisation de l'intelligence articificielle",
-   "wp_status": "publish",
-   "created": 1714744453,
-   "changed": 1732715809,
-   "alias": "/actus/utilisation-de-lintelligence-articificielle",
-   "body_html": "<p>Nous sommes à la recherche de cas concrets d'utilisation de l'IA, au collège, dans les lycées d'enseignement général et technologique, dans les lycées professionnels ou bien en formation d'adultes. Si vous acceptez de partager votre expérience, <a href=\"mailto:cri@velay.greta?subject=Utilisation%20de%20l'IA\">merci de nous contacter</a>.</p>",
-   "description_courte": "Vous êtes enseignant ou formateur et vous utilisez l'IA...",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Technologie"
-   ],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1216",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [],
-   "projet_nids": [
-    "560"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "567",
-   "drupal_type": "actualite",
-   "type": "actualite",
-   "title": "Prendre en compte et développer le bien-être en formation",
-   "wp_status": "publish",
-   "created": 1725400800,
-   "changed": 1727430122,
-   "alias": "/actus/prendre-en-compte-et-developper-le-bien-etre-en-formation",
-   "body_html": "<p>Nous vous invitons à une après-midi d'échange et de réflexion sur la prise en compte du bien-être des apprenants et des formateurs, en particulier lorsque la formation se déroule pour tout ou partie en ligne :</p>\r\n\r\n<ul>\r\n\t<li>le 18 septembre à partir de 13h au 27 bd du Président Bertrand - Le Puy-en-Velay.</li>\r\n</ul>\r\n\r\n<p>Vous pourrez découvrir l'approche développée dans le projet Erasmus+ Wide avec des techniques d'animation et les outils associés.</p>\r\n\r\n<p>La participation est libre mais un <a href=\"mailto:cri@greta-auvergne.fr?subject=Atelier%20Wide&amp;body=Bonjour%2C%0AJe%20souhaite%20participer%20%C3%A0%20l'atelier%20sur%20le%20bien-%C3%AAtre%20en%20formation.%0ACordialement\">courriel d'inscription</a> sera le bienvenu.</p>\r\n\r\n<p>&nbsp;</p>",
-   "description_courte": null,
-   "credit": null,
-   "date_actu": null,
-   "date_fin": "18/09/2024",
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "eLearning"
-   ],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1217",
-     "alt": "Image par Nhi Nguyễn Tường de Pixabay",
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1218",
-     "description": "Programme",
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "projet_nids": [
-    "522"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "568",
-   "drupal_type": "actualite",
-   "type": "actualite",
-   "title": "Self-Learn : une application de remise à niveau",
-   "wp_status": "publish",
-   "created": 1717538400,
-   "changed": 1747140566,
-   "alias": "/actus/self-learn-une-application-de-remise-niveau",
-   "body_html": "<p>Le 3 Juillet prochain à 10h, nous vous présenterons un site web et une application Android pour une remise à niveau en autonomie dans trois domaines, la compréhension de l'écrit, la maîtrise des fonctions mathématiques de base et l'utilisation des outils numériques.</p>\r\n\r\n<p>Cet outil en accès libre, élaboré par notre partenaire turc <a href=\"https://www.pnt-grp.com\" target=\"_blank\">Point</a> dans le projet Erasmus+ self-Learn pourra être utile à vos stagiaires.</p>",
-   "description_courte": "à découvrir au lycée Simone Weil",
-   "credit": null,
-   "date_actu": "Le 03/07/2024 à 10h",
-   "date_fin": "03/07/2024",
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Apprentissage informel",
-    "Compétences clés"
-   ],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1224",
-     "alt": "Image smartphone par Liz Bravo de Pixabay",
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [],
-   "projet_nids": [
-    "541"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "573",
-   "drupal_type": "article",
-   "type": "article",
-   "title": "L'IA et la formation des adultes",
-   "wp_status": "publish",
-   "created": 1736417083,
-   "changed": 1736417719,
-   "alias": "/articles/lia-et-la-formation-des-adultes",
-   "body_html": "<p>Le 24 novembre 2024, l’émission Live 48 DIGITAL a diffusé en direct sur Youtube une émission sur le thème de l’intelligence artificielle (IA) et son application dans les secteur de la communication et de la pédagogie pour adultes. Cet événement a réuni différents interlocuteurs pour discuter des innovations, des avantages et des défis de l’IA.</p>\r\n\r\n<h4>Introduction à l’IA et interview de Quentin Belin</h4>\r\n\r\n<p>L’importance croissante de l’IA dans divers secteurs et notamment dans le graphisme et la communication a été souligné par Quentin, graphiste et directeur artistique chez AFA Multimédia qui a donné des exemples pour améliorer l’efficacité, la créativité et la personnalisation.</p>\r\n\r\n<h4>L’IA dans le monde de la formation avec l’interview de Christophe Leydier du Greta</h4>\r\n\r\n<p>L’animateur a souligné les opportunités pour personnaliser l’apprentissage et améliorer l’efficacité des programmes éducatifs. Christophe Leydier, formateur informatique au Greta, en charge du projet Skills4AI a partagé son expertise sur l’utilisation de l’IA dans la formation des adultes notamment sur la conception de support de cours ou la génération d'évaluations.</p>\r\n\r\n<p>Découvrez son intervention (à partir de 40 min 15). Bon visionnage.</p>\r\n\r\n<div class=\"media_embed\" height=\"321px\" width=\"570px\"><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"321px\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/D9E3rTYrohk\" title=\"L'intelligence artificielle\" width=\"570px\"></iframe></div>\r\n\r\n<p>&nbsp;</p>",
-   "description_courte": null,
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Technologie"
-   ],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [],
-   "fichiers": [],
-   "projet_nids": [
-    "560"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "574",
-   "drupal_type": "actualite",
-   "type": "actualite",
-   "title": "Comprendre l'IA et ses enjeux",
-   "wp_status": "publish",
-   "created": 1736761709,
-   "changed": 1736761768,
-   "alias": "/actus/comprendre-lia-et-ses-enjeux",
-   "body_html": "<p>Dans le projet Erasmus+ Skills4AI, nous préparons des vidéos pour sensibiliser les jeunes à l'intelligence artificielle et à ses enjeux.<br />\r\n<a href=\"https://docs.google.com/forms/d/1TbKjD8VBv44OBAofAa89DP8_JNHHcFpB2SArwjQonCI/viewform?ts=6746c44f&amp;edit_requested=true\" target=\"_blank\">En répondant à quelques questions</a>, vous nous aiderez à mieux répondre à vos besoins.<br />\r\nMerci pour votre participation !</p>",
-   "description_courte": "Répondez au questionnaire",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": "30/03/2025",
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Technologie"
-   ],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1227",
-     "alt": "Image de Sambeet D sur Pixabay",
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [],
-   "projet_nids": [
-    "560"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "575",
-   "drupal_type": "actualite",
-   "type": "actualite",
-   "title": "Créer sa première formation en ligne",
-   "wp_status": "publish",
-   "created": 1740475266,
-   "changed": 1740483741,
-   "alias": "/actus/creer-sa-premiere-formation-en-ligne",
-   "body_html": "<p>Vous êtes un organisme de formation, vous avez déjà un site sous Wordpress ou c'est un projet.</p>\r\n\r\n<p>Vous souhaitez virtualiser une partie de votre offre de formation en proposant des ressources et des parcours distants afin de toucher de nouveaux publics ou de soutenir des apprenants parfois empêchés de se déplacer.</p>\r\n\r\n<p>Dans le cadre du projet Erasmus+ E2.0C, nous vous proposons un webinaire pour créer une formation simplement à partir du plugin WP Courseware en s'aidant de l'IA générative.</p>\r\n\r\n<p><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"315\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/lq1cMj5svyM?si=VQqtQbuIS8ofG5hN\" title=\"YouTube video player\" width=\"560\"></iframe></p>\r\n\r\n<p>Merci de <a href=\"https://framaforms.org/e20c-evaluation-1740475391\" target=\"_blank\">partager votre avis en répondant à trois questions</a>.</p>",
-   "description_courte": "en moins d'une heure : un webinaire pour utiliser Wordpress et WP Courseware avec l'IA",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Insertion sociale et professionnelle"
-   ],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1229",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1230",
-     "description": "Les principaux résultats du projet E2.0C",
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "projet_nids": [
-    "554"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "576",
-   "drupal_type": "projet",
-   "type": "projet",
-   "title": "BV2i",
-   "wp_status": "publish",
-   "created": 1747211887,
-   "changed": 1761644617,
-   "alias": "/projets/bv2i",
-   "body_html": "<p>BV2i lutte contre la récidive et la réitération et contribue à l'intégration des anciens détenus en agissant à trois niveaux :</p>\r\n\r\n<ol>\r\n\t<li>analyse et promotion d'initiatives visant à préparer les détenus à l'emploi,</li>\r\n\t<li>formation des personnes sous main de justice pour acquérir les connaissances et les compétences nécessaires à la recherche d'un emploi et s'orienter vers des secteurs qui recrutent,</li>\r\n\t<li>soutien aux employeurs pour l'intégration réussie des personnes qui ont été incarcérées.</li>\r\n</ol>\r\n\r\n<p>Un parcours d'apprentissage interactif hors ligne vers l'emploi, composé de 5 modules et d'une présentation de 5 secteurs en pénurie, est créé et testé en utilisant une <a href=\"https://moodlebox.net/fr/\" target=\"_blank\">MoodleBox</a> dans les centres de détention. L'intérêt de ce type de dispositif est qu'il permet une interactivité et un accès à des ressources sélectionnées sans avoir besoin de se connecter à internet.</p>\r\n\r\n<p>Un guide pratique sera diffusé pour sensibiliser et préparer d'autres centres de détention à la mise en place de MoodleBox.</p>\r\n\r\n<p>Enfin, un guide sera également élaboré pour motiver les entreprises à employer des personnes anciennement incarcérées et pour sécuriser la phase d'intégration.</p>",
-   "description_courte": "Améliorer l'insertion professionnelle des personnes détenues",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": "2024-2026",
-   "statut": "en_cours",
-   "logo_explicite": "logo_nonexplicite",
-   "site_web": null,
-   "site_web_projet": {
-    "url": "https://bv2i.eu/",
-    "title": "NULL"
-   },
-   "themes": [
-    "Attractivité des métiers",
-    "Insertion sociale et professionnelle",
-    "Personnes sous main de justice",
-    "Technologie"
-   ],
-   "cofinancements": [
-    "Erasmus +"
-   ],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1236",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1242",
-     "description": "Téléchargez la lettre d'information n°1",
-     "uri": "public://public/projets/bv2i_lettre_ndeg1.pdf",
-     "filename": "bv2i_lettre_ndeg1.pdf"
+      "nid": "567",
+      "drupal_type": "actualite",
+      "type": "article",
+      "title": "Prendre en compte et développer le bien-être en formation",
+      "wp_status": "publish",
+      "created": 1725400800,
+      "changed": 1727430122,
+      "alias": "/actus/prendre-en-compte-et-developper-le-bien-etre-en-formation",
+      "body_html": "<p>Nous vous invitons à une après-midi d'échange et de réflexion sur la prise en compte du bien-être des apprenants et des formateurs, en particulier lorsque la formation se déroule pour tout ou partie en ligne :</p>\r\n\r\n<ul>\r\n\t<li>le 18 septembre à partir de 13h au 27 bd du Président Bertrand - Le Puy-en-Velay.</li>\r\n</ul>\r\n\r\n<p>Vous pourrez découvrir l'approche développée dans le projet Erasmus+ Wide avec des techniques d'animation et les outils associés.</p>\r\n\r\n<p>La participation est libre mais un <a href=\"mailto:cri@greta-auvergne.fr?subject=Atelier%20Wide&amp;body=Bonjour%2C%0AJe%20souhaite%20participer%20%C3%A0%20l'atelier%20sur%20le%20bien-%C3%AAtre%20en%20formation.%0ACordialement\">courriel d'inscription</a> sera le bienvenu.</p>\r\n\r\n<p>&nbsp;</p>",
+      "description_courte": null,
+      "credit": null,
+      "date_actu": null,
+      "date_fin": "18/09/2024",
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "eLearning"
+      ],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1217",
+          "alt": "Image par Nhi Nguyễn Tường de Pixabay",
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1218",
+          "description": "Programme",
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "projet_nids": [
+        "522"
+      ],
+      "partenaires_html": null
     },
     {
-     "fid": "1234",
-     "description": "Téléchargez notre recueil de pratiques \"Lutter contre la récidive par l'accès à l'emploi\"",
-     "uri": null,
-     "filename": null
+      "nid": "568",
+      "drupal_type": "actualite",
+      "type": "article",
+      "title": "Self-Learn : une application de remise à niveau",
+      "wp_status": "publish",
+      "created": 1717538400,
+      "changed": 1747140566,
+      "alias": "/actus/self-learn-une-application-de-remise-niveau",
+      "body_html": "<p>Le 3 Juillet prochain à 10h, nous vous présenterons un site web et une application Android pour une remise à niveau en autonomie dans trois domaines, la compréhension de l'écrit, la maîtrise des fonctions mathématiques de base et l'utilisation des outils numériques.</p>\r\n\r\n<p>Cet outil en accès libre, élaboré par notre partenaire turc <a href=\"https://www.pnt-grp.com\" target=\"_blank\">Point</a> dans le projet Erasmus+ self-Learn pourra être utile à vos stagiaires.</p>",
+      "description_courte": "à découvrir au lycée Simone Weil",
+      "credit": null,
+      "date_actu": "Le 03/07/2024 à 10h",
+      "date_fin": "03/07/2024",
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Apprentissage informel",
+        "Compétences clés"
+      ],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1224",
+          "alt": "Image smartphone par Liz Bravo de Pixabay",
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [],
+      "projet_nids": [
+        "541"
+      ],
+      "partenaires_html": null
     },
     {
-     "fid": "1243",
-     "description": "Téléchargez la lettre d'information n°2",
-     "uri": "public://public/projets/bv2i_lettre_ndeg2_fr.pdf",
-     "filename": "bv2i_lettre_ndeg2_fr.pdf"
-    }
-   ],
-   "projet_nids": [],
-   "partenaires_html": "<ul>\r\n\t<li><a href=\"http://justicia.gencat.cat/ca/ambits/cire/\" target=\"_blank\">CIRE, Centre d'initiatives pour la réinsertion</a>&nbsp; (ES)</li>\r\n\t<li><a href=\"https://reshape.org/\" target=\"_blank\">Reshape</a> (PT)</li>\r\n\t<li><a href=\"https://anp.gov.ro/\" target=\"_blank\">Centre pénitentiaire de Iasi</a> (RO)</li>\r\n\t<li>L'association de l'école pénitentiaire de Corfou (GR)</li>\r\n</ul>"
-  },
-  {
-   "nid": "577",
-   "drupal_type": "actualite",
-   "type": "actualite",
-   "title": "Close à l'hôtel du département",
-   "wp_status": "publish",
-   "created": 1752184800,
-   "changed": 1757941868,
-   "alias": "/actus/close-lhotel-du-departement",
-   "body_html": "<p>Le 29 août, à l'hôtel du département, les élèves de l'école de la deuxième chance vous présenteront le court métrage <em>Nature humaine</em>&nbsp;qu'ils ont réalisé en stop motion dans le cadre du projet Erasmus+ Close. Vous pourrez échanger avec eux et avec des formateurs sur l'utilisation du cinéma en formation, depuis l'analyse filmique jusqu'à la réalisation, afin de développer les compétences psycho-sociales indispensables pour agir en citoyen éclairé. Ce sera également l'occasion de découvrir d'autres projets culturels réalisés par de jeunes altiligériens soutenus par Altipop.&nbsp;</p>\r\n\r\n<p>Venez nombreux à partir de 13h30 !</p>",
-   "description_courte": "Des films faits par des jeunes",
-   "credit": null,
-   "date_actu": "Vendredi 29 août de 13h45 à 17h30",
-   "date_fin": "05/09/2025",
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Compétences clés"
-   ],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1233",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [],
-   "projet_nids": [
-    "544"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "578",
-   "drupal_type": "projet",
-   "type": "projet",
-   "title": "Reconnecting Education with Homeless People",
-   "wp_status": "publish",
-   "created": 1758202051,
-   "changed": 1758205766,
-   "alias": "/projets/reconnecting-education-homeless-people",
-   "body_html": "<p>Le profil des personnes sans domicile fixe évolue. Ce projet concerne plus particulièrement un nouveau profil de jeunes sans domicile fixe, âgés de 18 à 30 ans. Parmi eux, on trouve notamment des migrants, des jeunes sortis de l'aide sociale à l'enfance, des victimes de différentes discriminations (liées à l'origine, au genre, à l'orientation...) et des expulsés de leur logement. Ces personnes peuvent être sans abri ou&nbsp;vivre dans des refuges, des hébergements temporaires ou dépendre de l'hospitalité de la famille et d'amis. Elles&nbsp;ont encore toutes les capacités pour participer pleinement à la société mais elles sont en danger. Le projet vise donc à :</p>\r\n\r\n<ul>\r\n\t<li>rendre possible leur inclusion,</li>\r\n\t<li>améliorer leur confiance en eux,</li>\r\n\t<li>faciliter leur accès à des opportunités de formation,</li>\r\n\t<li>développer leur compétences d'apprentissage,</li>\r\n\t<li>préparer les formateurs à intervenir auprès de ces personnes,</li>\r\n\t<li>renforcer les collaborations entre les différents intervenants.</li>\r\n</ul>\r\n\r\n<p>Pour atteindre ces objectifs, nous développons :</p>\r\n\r\n<ul>\r\n\t<li>un guide méthodologique pour aider les techniciens, travailleurs sociaux, éducateurs et formateurs à mettre en œuvre la stratégie innovante d'inclusion éducative, sociale, personnelle et professionnelle des adultes sans domicile fixe par un accès aux dispositifs d'éducation et de formation,</li>\r\n\t<li>une formation en ligne pour préparer les éducateurs et les formateurs,</li>\r\n\t<li>des ressources formatives ouvertes adaptées aux personnes sans domicile fixe.</li>\r\n</ul>",
-   "description_courte": "Engager les personnes sans domicile fixe en formation",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": "2024-2026",
-   "statut": "en_cours",
-   "logo_explicite": "logo_explicite",
-   "site_web": null,
-   "site_web_projet": {
-    "url": "www.reconnectinghomelesspeople.eu",
-    "title": "NULL"
-   },
-   "themes": [
-    "Compétences clés",
-    "Insertion sociale et professionnelle",
-    "Migrant(e)s"
-   ],
-   "cofinancements": [
-    "Erasmus +"
-   ],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1238",
-     "alt": null,
-     "uri": null,
-     "filename": null
-    }
-   ],
-   "fichiers": [],
-   "projet_nids": [],
-   "partenaires_html": "<ul>\r\n\t<li><a href=\"http://www.redtree.es\">RedTree</a> (ES)</li>\r\n\t<li><a href=\"http://smallcodes.com/\">Smallcodes</a> (IT)</li>\r\n\t<li><a href=\"https://espacio-publico.com/\" target=\"_blank\">Fundación Espacio Público </a>(ES)</li>\r\n\t<li><a href=\"https://insitusocialclm.es/\">In Situ Social CLM</a> (ES)</li>\r\n\t<li><a href=\"http://www.lesvossolidarity.org/en/\">Lesvos solidarity</a> (GR)</li>\r\n</ul>"
-  },
-  {
-   "nid": "579",
-   "drupal_type": "projet",
-   "type": "projet",
-   "title": "Didactech",
-   "wp_status": "publish",
-   "created": 1760090006,
-   "changed": 1793799585,
-   "alias": "/projets/didactech",
-   "body_html": "<p>Didactech propose de créer des ateliers de fabrication numérique, les Techlabs, dans des collèges ou des écoles primaires qui ne disposent pas encore des moyens techniques ou humains permettant de familiariser les élèves avec ces nouvelles technologies. En développant une culture et un intérêt pour le domaine scientifique et technologique,&nbsp;Didactech veut donner envie aux élèves de se former&nbsp;et de s'orienter vers ces carrières.</p>\r\n\r\n<p>Didactech prévoit de diffuser :</p>\r\n\r\n<ul>\r\n\t<li>un guide méthodologique et pratique pour intégrer un Techlab à l'école,</li>\r\n\t<li>un programme d'activités pédagogiques scolaires et extra-scolaires pour motiver et former les élèves ayant des difficultés dans les matières scientifiques et technologiques et susciter leur intérêt pour le secteur technologique,</li>\r\n\t<li>une formation en ligne pour accompagner les enseignants dans la mise en oeuvre et l'animation des Techlabs,</li>\r\n\t<li>un catalogue des supports pédagogiques créés dans les Techlabs par des élèves du secondaire pour un transfert aux écoles primaires,</li>\r\n\t<li>un guide pour permettre à une entreprise technologique de créer des ateliers pour les enseignants afin de créer des partenariats locaux avec les Techlabs.</li>\r\n</ul>\r\n\r\n<p>Des actions pour promouvoir la culture scientifique et technologique à l'école seront également menées. Elles mettront l'accent sur&nbsp;le rôle essentiel des femmes dans les entreprises technologiques et les centres de recherche.</p>",
-   "description_courte": "Des laboratoires de fabrication numérique à l'école",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": "2025-2026",
-   "statut": "termine",
-   "logo_explicite": "logo_explicite",
-   "site_web": null,
-   "site_web_projet": {
-    "url": "https://www.didactechlab.eu/",
-    "title": "NULL"
-   },
-   "themes": [
-    "Fablab / Formalab",
-    "Technologie"
-   ],
-   "cofinancements": [
-    "Erasmus +"
-   ],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1239",
-     "alt": "Logo Didactech",
-     "uri": "public://public/projets/logos/logo_didactech.png",
-     "filename": "logo_didactech.png"
-    }
-   ],
-   "fichiers": [],
-   "projet_nids": [],
-   "partenaires_html": "<ul>\r\n\t<li><a href=\"http://www.ikasia.es/\" target=\"_blank\">Ikasia Technologies SL</a> (ES)</li>\r\n\t<li><a href=\"https://nanopaint-tech.com/\" target=\"_blank\">Nanopaint</a> (PT)</li>\r\n\t<li><a href=\"https://smallcodes.com/index.php/en/home-eng/\" target=\"_blank\">Smallcodes</a> (IT)</li>\r\n\t<li><a href=\"https://www.redtree.es/intro/\" target=\"_blank\">RedTree Making Projects Coop.V</a>. (ES)</li>\r\n\t<li><a href=\"https://www.isaacperal.net/\" target=\"_blank\">IES Isaac Peral</a> (ES)</li>\r\n\t<li><a href=\"https://1epal-k-achaias.ach.sch.gr/\" target=\"_blank\">1st Epalgematiko Lykeio Kato Achaias</a> (GR)</li>\r\n\t<li><a href=\"https://1epal-patras.ach.sch.gr/\" target=\"_blank\">1st Vocational School of Patras</a> (GR)</li>\r\n</ul>"
-  },
-  {
-   "nid": "580",
-   "drupal_type": "invention",
-   "type": "creation",
-   "title": "Lutter contre la récidive par l'accès à l'emploi",
-   "wp_status": "publish",
-   "created": 1761055202,
-   "changed": 1761055202,
-   "alias": "/outils/lutter-contre-la-recidive-par-lacces-lemploi",
-   "body_html": "<p>Ce recueil présente des initiatives mises en œuvre dans différents pays pour faciliter l'accès à l'emploi des personnes sous main de justice.&nbsp;Elles visent à améliorer l'insertion sociale et professionnel pour diminuer les risques de récidive ou de réitération. Avec nos partenaires du projet Erasmus+ BV2i, nous avons analysé et inclus des pratiques qui utilisent plusieurs approches, souvent combinées :</p>\r\n\r\n<ul>\r\n\t<li>la formation professionnelle,</li>\r\n\t<li>le développement de compétences transversales nécessaires pour travailler mais aussi pour trouver un emploi</li>\r\n\t<li>la mise en place d’une transition vers le travail avec un suivi dans&nbsp;l’emploi,</li>\r\n\t<li>un accompagnement individualisé,</li>\r\n\t<li>la lutte contre la stigmatisation par des actions de communication,</li>\r\n\t<li>l'engagement des entreprises qui peuvent trouver de nombreux avantages à embaucher des personnes ayant purgé leur peine.</li>\r\n</ul>\r\n\r\n<p>Ce recueil est plus qu'un guide pour inspirer de nouvelles initiatives, c'est un appel à l'action. En investissant dans l'intégration professionnelle, nous investissons dans des sociétés plus sûres et plus justes.&nbsp;Nous espérons qu'il motivera les différents intervenants à adopter et à adapter ces pratiques, parce que tout le monde mérite une seconde chance.</p>",
-   "description_courte": null,
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Insertion sociale et professionnelle",
-    "Personnes sous main de justice"
-   ],
-   "cofinancements": [],
-   "types_produit": [
-    "Pour imprimer"
-   ],
-   "logos": [
-    {
-     "fid": "1240",
-     "alt": null,
-     "uri": "public://public/inventions/screenshots/capture_decran_2025-10-21_a_14.17.52.png",
-     "filename": "capture_decran_2025-10-21_a_14.17.52.png"
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1241",
-     "description": "Recueil de pratiques favorisant l'accès à l'emploi des personnes sous main de justice",
-     "uri": "public://public/inventions/bv2i_compendium_de_pratiques_contre_la_recidive_document_synthetique.pdf",
-     "filename": "bv2i_compendium_de_pratiques_contre_la_recidive_document_synthetique.pdf"
-    }
-   ],
-   "projet_nids": [
-    "576"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "581",
-   "drupal_type": "projet",
-   "type": "projet",
-   "title": "Women4AGreenEU",
-   "wp_status": "publish",
-   "created": 1761751082,
-   "changed": 1776246509,
-   "alias": "/projets/women4agreeneu",
-   "body_html": "<p>Women4AGreenEU veut accroître la participation et la réussite des femmes dans le secteur des technologies vertes grâce à une stratégie à plusieurs niveaux qui intègre la connaissance, la promotion, l'expérimentation politique, l'éducation et la formation. Women4AGreenEU&nbsp;soutient directement l'<a href=\"https://commission.europa.eu/energy-climate-change-environment/overall-targets-and-reporting/2030-targets_fr\" target=\"_blank\">agenda européen en matière d’environnement, de climat et d’énergie</a>, <a href=\"https://www.touteleurope.eu/economie-et-social/qu-est-ce-que-le-plan-industriel-du-pacte-vert-propose-par-la-commission-europeenne/\" target=\"_blank\">le plan industriel du pacte vert</a> qui vise à accélèrer la transition vers la neutralité climatique, le <a href=\"https://pact-for-skills.ec.europa.eu/index_en?prefLang=fr\" target=\"_blank\">pacte pour les compétences</a> et <a href=\"https://education.ec.europa.eu/fr/education-levels/vocational-education-and-training/about-vocational-education-and-training\" target=\"_blank\">la déclaration&nbsp;d’Osnabrück</a> sur l’enseignement et la formation professionnels en tant que moteur de la reprise et des transitions justes vers des économies numériques et vertes.&nbsp;Women4AGreenEU :</p>\r\n\r\n<ul>\r\n\t<li>formalise un réseau d'initiatives facilitant l'accès des femmes aux emplois des technologies vertes et aux formations correspondantes,</li>\r\n\t<li>met en place des actions de mentorat avec la formation et l'accompagnement nécessaire,</li>\r\n\t<li>cherche et diffuse des pratiques d'orientation des femmes vers les technologies vertes, en matière de formation initiale et continue mais aussi de création d'entreprises.</li>\r\n</ul>",
-   "description_courte": "Développer la place des femmes dans les technologies vertes",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": "2025-2027",
-   "statut": "en_cours",
-   "logo_explicite": "logo_absent",
-   "site_web": {
-    "url": "https://www.youtube.com/watch?v=UvMqXH-AsFI",
-    "title": "Métiers et stéréotypes de genre : ouvrir le champ des possibles"
-   },
-   "site_web_projet": {
-    "url": "https://women4agreen.eu",
-    "title": "NULL"
-   },
-   "themes": [
-    "Attractivité des métiers",
-    "Femmes",
-    "Technologie"
-   ],
-   "cofinancements": [
-    "Erasmus +"
-   ],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1244",
-     "alt": "Logo Women for a green EU",
-     "uri": "public://public/projets/logos/women4agreeneu_logo.jpg",
-     "filename": "women4agreeneu_logo.jpg"
-    }
-   ],
-   "fichiers": [],
-   "projet_nids": [],
-   "partenaires_html": "<p><a href=\"https://www.dei.gr/en/\" target=\"_blank\">Dimosia Epicheirisi Ilektrismou Anonymi Etaireia</a>&nbsp;- ΔΕΗ S.A. (GR)</p>\r\n\r\n<ul>\r\n\t<li><a href=\"http://https://cradle4sdg.eu/\" target=\"_blank\">Cradle Single Member</a> P.C. (GR)</li>\r\n\t<li><a href=\"https://nordicdf.eu/\" target=\"_blank\">Nordic Diaspora Forum</a> (SE)</li>\r\n\t<li><a href=\"https://www.cetri.net/\" target=\"_blank\">Center for Technology Research and Innovation</a> - CETRI (GR)</li>\r\n\t<li><a href=\"https://www.veleri.hr/\" target=\"_blank\">Veleučilište u Rijeci -&nbsp;Rijeka&nbsp;Polytechnic</a> (HR)</li>\r\n\t<li><a href=\"http://www.esprominho.pt/\" target=\"_blank\">Esprominho</a> – Escola Profissional do Minho (PT)</li>\r\n\t<li><a href=\"http://k3ylabs.com/\" target=\"_blank\">K3Y</a> (BG)</li>\r\n\t<li><a href=\"https://www.rosleaderpartnership.ie/\" target=\"_blank\">Roscommon Integrated Development Company </a>(IE)</li>\r\n</ul>"
-  },
-  {
-   "nid": "582",
-   "drupal_type": "article",
-   "type": "article",
-   "title": "Nature humaine",
-   "wp_status": "publish",
-   "created": 1762610188,
-   "changed": 1762610301,
-   "alias": "/articles/nature-humaine",
-   "body_html": "<p>Un court métrage pour alerter sur la destruction de notre planète : une réalisation des élèves de l'école de la deuxième chance au Puy-en-Velay.</p>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<div style=\"position:relative;padding-bottom:56.25%;height:0;overflow:hidden;\"><iframe allow=\"web-share\" allowfullscreentitle=\"Dailymotion Video Player\" src=\"https://geo.dailymotion.com/player.html?video=x9tff3c\" style=\"width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden; border:none;\"></iframe></div>\r\n\r\n<div style=\"position:relative;padding-bottom:56.25%;height:0;overflow:hidden;\">&nbsp;</div>\r\n\r\n<p>&nbsp;</p>",
-   "description_courte": null,
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1245",
-     "alt": null,
-     "uri": "public://public/articles/logos/nature_humaine.png",
-     "filename": "nature_humaine.png"
-    }
-   ],
-   "fichiers": [],
-   "projet_nids": [
-    "544"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "583",
-   "drupal_type": "actualite",
-   "type": "actualite",
-   "title": "Comment améliorer l'accès des femmes aux Greentech ?",
-   "wp_status": "publish",
-   "created": 1762871370,
-   "changed": 1764752256,
-   "alias": "/actus/comment-ameliorer-lacces-des-femmes-aux-greentech",
-   "body_html": "<p>Vous travaillez dans le secteur scientifique et technologique ? Merci de prendre cinq minutes pour partager votre opinion sur les actions qui permettraient d'améliorer l'accès des femmes à ces métiers, en particulier dans le secteur des Greentech.</p>\r\n\r\n<p><iframe border=\"0\" height=\"800\" src=\"https://framaforms.org/faciliter-lacces-des-femmes-aux-greentech-1762856064\" width=\"100%\"></iframe></p>",
-   "description_courte": "Merci de partager votre expérience",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": "31/12/2025",
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Attractivité des métiers"
-   ],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [],
-   "fichiers": [],
-   "projet_nids": [
-    "581"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "584",
-   "drupal_type": "projet",
-   "type": "projet",
-   "title": "The invisibles",
-   "wp_status": "publish",
-   "created": 1764701871,
-   "changed": 1796290689,
-   "alias": "/projets/invisibles",
-   "body_html": "<p>Le projet <em>Les Invisibles</em> prend en compte la situation et les besoins des jeunes qui n'ont pas de logement fixe et qui ne vivent plus avec leurs parents. Ils sont amenés à utiliser différentes solutions temporaires (amis, foyers...), aléatoires, ou à dormir dans des lieux non prévus pour l'habitation. <a href=\"https://www.info.gouv.fr/organisation/delegation-interministerielle-a-l-hebergement-et-a-l-acces-au-logement/quelle-est-la-situation-du-sans-abrisme-en-france\" target=\"_blank\">En France, le gouvernement</a> estime leur nombre à plus de 350 000 soit deux fois plus qu'il y a dix ans, soulignant cependant que&nbsp;les personnes en hébergement contraint chez un tiers un soir donné sont très compliquées à quantifier. Ils doivent être repérés et accompagnés pour se stabiliser, reprendre confiance, se préparer pour une formation ou un un travail et accéder à des solutions de logement dignes et pérennes. <em>Les Invisibles</em> :</p>\r\n\r\n<ul>\r\n\t<li>développe et teste une application qui, avec l'aide de l'IA les aide à résoudre leurs besoins quotidiens,</li>\r\n\t<li>met en place des conditions matérielles et psychologiques qui permettent de se former</li>\r\n\t<li>facilite un accès à des ressources pour développer la confiance en soi, l'estime de soi et d'autres compétences pour s'engager dans une formation ou pouvoir travailler</li>\r\n\t<li>expérimente un service global&nbsp;dans la ville Alcázar de San Juan, province de Ciudad Real en Espagne avec l'association In Situ.</li>\r\n</ul>\r\n\r\n<p><em>Les Invisibles</em> met en réseau des organismes sociaux, des associations, des éducateurs et des organismes de formation formelle et non-formelle pour faciliter le repérage et rendre possible des transitions. Il contribue également à sensibiliser à la situation précaire de certains jeunes, dont le nombre, en particulier celui des jeunes femmes ne cesse d'augmenter : dans la tranche d'âges de 18 à 29 ans, en 2012, les femmes sans domicile étaient déjà presque aussi nombreuses que les hommes (<a href=\"https://www.insee.fr/fr/statistiques/1281324#titre-bloc-3\" target=\"_blank\">48&nbsp;%</a>).</p>\r\n\r\n<p>_____</p>\r\n\r\n<p><a href=\"https://play.google.com/store/apps/details?id=com.theinvisibles.android&amp;pcampaignid=web_share\" target=\"_blank\">Télécharger AI-Inclusion, l'application Android</a>&nbsp;réalisée dans le projet : avec l'aide de l'IA, elle répond aux questions des personnes sans-abri, par exemple pour trouver à manger, où dormir ou pour se soigner à proximité.</p>\r\n\r\n<p><img alt=\"lapplication_ai-inclusion.png\" src=\"/sites/default/files/public/lapplication_ai-inclusion.png\" style=\"width: 600px; height: 848px;\" /></p>\r\n\r\n<p>&nbsp;</p>",
-   "description_courte": "Former les personnes qui n'ont pas de domicile fixe",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": "2025-2027",
-   "statut": "en_cours",
-   "logo_explicite": "logo_explicite",
-   "site_web": null,
-   "site_web_projet": {
-    "url": "https://www.theinvisiblesproject.eu",
-    "title": "NULL"
-   },
-   "themes": [
-    "Apprentissage informel",
-    "eInclusion"
-   ],
-   "cofinancements": [
-    "Erasmus +"
-   ],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1246",
-     "alt": null,
-     "uri": "public://public/projets/logos/logo_the_invisibles.png",
-     "filename": "logo_the_invisibles.png"
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1254",
-     "description": "La méthode expérimentée dans Les Invisibles  (pdf, 5 Mo)",
-     "uri": "public://public/projets/guide_methodologique_les_invisibles.pdf",
-     "filename": "guide_methodologique_les_invisibles.pdf"
+      "nid": "573",
+      "drupal_type": "article",
+      "type": "article",
+      "title": "L'IA et la formation des adultes",
+      "wp_status": "publish",
+      "created": 1736417083,
+      "changed": 1736417719,
+      "alias": "/articles/lia-et-la-formation-des-adultes",
+      "body_html": "<p>Le 24 novembre 2024, l’émission Live 48 DIGITAL a diffusé en direct sur Youtube une émission sur le thème de l’intelligence artificielle (IA) et son application dans les secteur de la communication et de la pédagogie pour adultes. Cet événement a réuni différents interlocuteurs pour discuter des innovations, des avantages et des défis de l’IA.</p>\r\n\r\n<h4>Introduction à l’IA et interview de Quentin Belin</h4>\r\n\r\n<p>L’importance croissante de l’IA dans divers secteurs et notamment dans le graphisme et la communication a été souligné par Quentin, graphiste et directeur artistique chez AFA Multimédia qui a donné des exemples pour améliorer l’efficacité, la créativité et la personnalisation.</p>\r\n\r\n<h4>L’IA dans le monde de la formation avec l’interview de Christophe Leydier du Greta</h4>\r\n\r\n<p>L’animateur a souligné les opportunités pour personnaliser l’apprentissage et améliorer l’efficacité des programmes éducatifs. Christophe Leydier, formateur informatique au Greta, en charge du projet Skills4AI a partagé son expertise sur l’utilisation de l’IA dans la formation des adultes notamment sur la conception de support de cours ou la génération d'évaluations.</p>\r\n\r\n<p>Découvrez son intervention (à partir de 40 min 15). Bon visionnage.</p>\r\n\r\n<div class=\"media_embed\" height=\"321px\" width=\"570px\"><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"321px\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/D9E3rTYrohk\" title=\"L'intelligence artificielle\" width=\"570px\"></iframe></div>\r\n\r\n<p>&nbsp;</p>",
+      "description_courte": null,
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Technologie"
+      ],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [],
+      "fichiers": [],
+      "projet_nids": [
+        "560"
+      ],
+      "partenaires_html": null
     },
     {
-     "fid": "1256",
-     "description": "Les jeunes sans-abri : quiz vrai ou faux (2,2 Mo)",
-     "uri": "public://public/projets/les_invisibles_quiz_vrai_ou_faux_0.pdf",
-     "filename": "les_invisibles_quiz_vrai_ou_faux.pdf"
-    }
-   ],
-   "projet_nids": [],
-   "partenaires_html": "<ul>\r\n\t<li><a href=\"http://www.ikasia.es/\" target=\"_blank\">Ikasia Technologies</a> (ES)</li>\r\n\t<li><a href=\"https://www.educationandtraining.eu/\" target=\"_blank\">RedTree&nbsp;Education &amp; Training</a> (ES)</li>\r\n\t<li><a href=\"https://smallcodes.com/index.php/en/home-eng/\" target=\"_blank\">Smallcodes</a> (IT)</li>\r\n\t<li><a href=\"https://insitusocialclm.es/\" target=\"_blank\">In-situ social CLM</a> (ES)</li>\r\n\t<li><a href=\"https://www.iha.help/\" target=\"_blank\">InterEuropean Human Aid Association</a>&nbsp;(GR)</li>\r\n</ul>"
-  },
-  {
-   "nid": "585",
-   "drupal_type": "projet",
-   "type": "projet",
-   "title": "DAMET",
-   "wp_status": "publish",
-   "created": 1770032688,
-   "changed": 1793801511,
-   "alias": "/projets/damet",
-   "body_html": "<h3><strong>Pourquoi DAMET ?</strong></h3>\r\n\r\n<p>Face à l’évolution constante des outils numériques, à l’arrivée de l’IA générative et l’exigence d’une pédagogie plus flexible et personnalisée, nombreux sont les formateurs à exprimer un besoin croissant d’accompagnement pour maîtriser ces technologies afin d'évaluer leur intérêt et d'envisager des applications potentielles.</p>\r\n\r\n<p>DAMET veut combler ce fossé entre les compétences des éducateurs et les injonctions, parfois contradictoires, d’un écosystème éducatif que l'on veut toujours plus moderne, réactif et innovant.</p>\r\n\r\n<h3><strong>Objectifs</strong></h3>\r\n\r\n<ol>\r\n\t<li>Renforcer les compétences numériques des éducateurs pour se répérer dans un environnement en constante évolution.</li>\r\n\t<li>Intégrer des outils d’IA dans les pratiques pédagogiques, de manière pertinente et éthique.</li>\r\n\t<li>Créer un système de micro-certifications pour une reconnaissance progressive et flexible des compétences acquises.</li>\r\n\t<li>Développer des parcours de formation&nbsp;accessibles et adaptés aux besoins.</li>\r\n</ol>\r\n\r\n<p>Ces objectifs s’inscrivent dans une logique d’inclusion numérique et de professionnalisation durable.</p>\r\n\r\n<h3><strong>Les activités clés</strong></h3>\r\n\r\n<p>Pour atteindre ses ambitions, Damet :</p>\r\n\r\n<ul>\r\n\t<li><strong>Développe une formation en ligne à l’IA</strong></li>\r\n\t<li><strong>Crée une plateforme de compétences numériques </strong>avec<strong>&nbsp;</strong>un système de micro-certifications pour valoriser les acquis à chaque étape et rendre visible la progression professionnelle.</li>\r\n\t<li><strong>Met en place des ateliers de formation de formateurs </strong>pour diffuser les outils et méthodes DAMET dans leurs propres réseaux, garantissant ainsi un effet multiplicateur.</li>\r\n\t<li><strong>Teste et adapte les ressources </strong>développées&nbsp;pour garantir leur adaptation aux besoins.</li>\r\n\t<li><strong>Organise des événements autour du projet </strong>pour promouvoir les résultats et sensibiliser les différents acteurs.</li>\r\n</ul>\r\n\r\n<h3><strong>Les résultats attendus</strong></h3>\r\n\r\n<p><strong>Une amélioration significative des compétences numériques des éducateurs grâce au programme de formation modulaire</strong>&nbsp;et flexible, adapté à la diversité des profils. L’intégration de technologies émergentes avec l’IA, soutient non seulement la montée en compétences, mais aussi la reconversion professionnelle des formateurs souhaitant évoluer dans un environnement éducatif modernisé.</p>\r\n\r\n<p><strong>Des micro-certifications&nbsp;pour&nbsp;</strong>valider et de reconnaître l’acquisition progressive de compétences numériques, en cohérence avec les cadres DigCompEdu et le cadre européen des certifications.&nbsp;</p>\r\n\r\n<p><strong>Une adoption plus raisonnée et plus confiante des outils basés sur l’IA dans l’éducation des adultes.</strong></p>",
-   "description_courte": "Renforcer les compétences numériques des éducateurs d’adultes à l’ère de l’IA",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": "2025-2027",
-   "statut": "en_cours",
-   "logo_explicite": "logo_explicite",
-   "site_web": null,
-   "site_web_projet": {
-    "url": "https://damet-edu.eu/fr/",
-    "title": "NULL"
-   },
-   "themes": [
-    "eLearning",
-    "Formation",
-    "Technologie"
-   ],
-   "cofinancements": [
-    "Erasmus +"
-   ],
-   "types_produit": [],
-   "logos": [
-    {
-     "fid": "1247",
-     "alt": null,
-     "uri": "public://public/projets/logos/damet_logo_rgb_white.png",
-     "filename": "damet_logo_rgb_white.png"
-    }
-   ],
-   "fichiers": [
-    {
-     "fid": "1252",
-     "description": null,
-     "uri": "public://public/projets/fr_damet_1stnewsletter.pdf",
-     "filename": "fr_damet_1stnewsletter.pdf"
+      "nid": "574",
+      "drupal_type": "actualite",
+      "type": "article",
+      "title": "Comprendre l'IA et ses enjeux",
+      "wp_status": "publish",
+      "created": 1736761709,
+      "changed": 1736761768,
+      "alias": "/actus/comprendre-lia-et-ses-enjeux",
+      "body_html": "<p>Dans le projet Erasmus+ Skills4AI, nous préparons des vidéos pour sensibiliser les jeunes à l'intelligence artificielle et à ses enjeux.<br />\r\n<a href=\"https://docs.google.com/forms/d/1TbKjD8VBv44OBAofAa89DP8_JNHHcFpB2SArwjQonCI/viewform?ts=6746c44f&amp;edit_requested=true\" target=\"_blank\">En répondant à quelques questions</a>, vous nous aiderez à mieux répondre à vos besoins.<br />\r\nMerci pour votre participation !</p>",
+      "description_courte": "Répondez au questionnaire",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": "30/03/2025",
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Technologie"
+      ],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1227",
+          "alt": "Image de Sambeet D sur Pixabay",
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [],
+      "projet_nids": [
+        "560"
+      ],
+      "partenaires_html": null
     },
     {
-     "fid": "1253",
-     "description": null,
-     "uri": "public://public/projets/fr_damet_2ndnewsletter.pdf",
-     "filename": "fr_damet_2ndnewsletter.pdf"
-    }
-   ],
-   "projet_nids": [],
-   "partenaires_html": "<ul>\r\n\t<li><a href=\"https://www.lu-ptuj.si/\">Ljudska Univerza Ptuj&nbsp;(Slovénie)</a></li>\r\n\t<li><a href=\"https://www.svietimoprofsajunga.lt/\">LESTU - Syndicat lituanien de l'éducation et des sciences (Lituanie</a>)</li>\r\n\t<li><a href=\"https://www.omnisumbria.it/\">OMNIS (Italie</a>)</li>\r\n\t<li><a href=\"https://lalligaonline.org/\">LaLliga (Espagne)</a></li>\r\n\t<li><a href=\"https://emvio.gr/en/\">EMVIO (Grèce)</a></li>\r\n</ul>"
-  },
-  {
-   "nid": "586",
-   "drupal_type": "actualite",
-   "type": "actualite",
-   "title": "Les femmes dans la transition écologique",
-   "wp_status": "publish",
-   "created": 1774608704,
-   "changed": 1774608806,
-   "alias": "/actus/les-femmes-dans-la-transition-ecologique",
-   "body_html": "<p>Dans le cadre du projet Erasmus+ Women4AGreenEU, le Greta Auvergne organise un atelier pour identifier les freins, les opportunités et les solutions concrètes à mettre en œuvre, aux niveaux national et européen.</p>\r\n\r\n<p>Vous travaillez dans l'éducation, la formation, l'orientation, pour l'accès à l'emploi,&nbsp;vous vous impliquez pour l'égalité des chances, vous êtes déléguée pour l'égalité femmes-hommes, vous êtes employeur ou recruteur, votre expertise et votre expérience sont essentielles pour :</p>\r\n\r\n<ul>\r\n\t<li>analyser les barrières structurelles, culturelles et économiques qui limitent l’accès des femmes aux métiers de la transition écologique,</li>\r\n\t<li>valoriser les bonnes pratiques et initiatives inspirantes,</li>\r\n\t<li>co-construire des recommandations politiques opérationnelles, destinées à alimenter une feuille de route européenne en faveur d’une transition écologique plus inclusive.</li>\r\n</ul>\r\n\r\n<p>Lieu : 27 boulevard du Président Bertrand - Le Puy-en-Velay [04 71 09 80 30]</p>\r\n\r\n<p><a href=\"mailto:cri@greta-auvergne.fr?subject=Participation%20%C3%A0%20l'atelier%20sur%20le%20r%C3%B4le%20des%20femmes%20dans%20les%20GreenTech&amp;body=Bonjour%2C%0A%0AJe%20vous%20confirme%20ma%20participation.%0A%0ACordialement.\">Merci de confirmer votre participation.</a>&nbsp;</p>",
-   "description_courte": "Comment développer la place des femmes dans les métiers de la transition écologique ?",
-   "credit": null,
-   "date_actu": "31 mars de 10h à 13h",
-   "date_fin": "02/04/2026",
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Diversité",
-    "Femmes"
-   ],
-   "cofinancements": [],
-   "types_produit": [],
-   "logos": [
+      "nid": "575",
+      "drupal_type": "actualite",
+      "type": "article",
+      "title": "Créer sa première formation en ligne",
+      "wp_status": "publish",
+      "created": 1740475266,
+      "changed": 1740483741,
+      "alias": "/actus/creer-sa-premiere-formation-en-ligne",
+      "body_html": "<p>Vous êtes un organisme de formation, vous avez déjà un site sous Wordpress ou c'est un projet.</p>\r\n\r\n<p>Vous souhaitez virtualiser une partie de votre offre de formation en proposant des ressources et des parcours distants afin de toucher de nouveaux publics ou de soutenir des apprenants parfois empêchés de se déplacer.</p>\r\n\r\n<p>Dans le cadre du projet Erasmus+ E2.0C, nous vous proposons un webinaire pour créer une formation simplement à partir du plugin WP Courseware en s'aidant de l'IA générative.</p>\r\n\r\n<p><iframe allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen=\"\" frameborder=\"0\" height=\"315\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube.com/embed/lq1cMj5svyM?si=VQqtQbuIS8ofG5hN\" title=\"YouTube video player\" width=\"560\"></iframe></p>\r\n\r\n<p>Merci de <a href=\"https://framaforms.org/e20c-evaluation-1740475391\" target=\"_blank\">partager votre avis en répondant à trois questions</a>.</p>",
+      "description_courte": "en moins d'une heure : un webinaire pour utiliser Wordpress et WP Courseware avec l'IA",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Insertion sociale et professionnelle"
+      ],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1229",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1230",
+          "description": "Les principaux résultats du projet E2.0C",
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "projet_nids": [
+        "554"
+      ],
+      "partenaires_html": null
+    },
     {
-     "fid": "1248",
-     "alt": null,
-     "uri": "public://public/actus/logos/capture_decran_2026-03-27_a_11.50.49.png",
-     "filename": "capture_decran_2026-03-27_a_11.50.49.png"
-    }
-   ],
-   "fichiers": [],
-   "projet_nids": [
-    "581"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "587",
-   "drupal_type": "invention",
-   "type": "creation",
-   "title": "Cas d'utilisation de l'IA en formation",
-   "wp_status": "publish",
-   "created": 1767683602,
-   "changed": 1777524426,
-   "alias": "/outils/cas-dutilisation-de-lia-en-formation",
-   "body_html": "<p>Nous vous proposons ce document qui regroupe des exemples d'utilisation de l'IA en formation, classés en fonction de l'objectif recherché et du moment d'intervention :</p>\r\n\r\n<ul>\r\n\t<li>assistance à la préparation des cours</li>\r\n\t<li>assistance à l'évaluation</li>\r\n\t<li>assistance aux apprenants</li>\r\n\t<li>former avec l'IA</li>\r\n\t<li>former les apprenants à l'IA</li>\r\n</ul>",
-   "description_courte": null,
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": null,
-   "statut": null,
-   "logo_explicite": null,
-   "site_web": null,
-   "site_web_projet": null,
-   "themes": [
-    "Formation",
-    "Technologie"
-   ],
-   "cofinancements": [],
-   "types_produit": [
-    "Pour imprimer"
-   ],
-   "logos": [
+      "nid": "576",
+      "drupal_type": "projet",
+      "type": "projet",
+      "title": "BV2i",
+      "wp_status": "publish",
+      "created": 1747211887,
+      "changed": 1761644617,
+      "alias": "/projets/bv2i",
+      "body_html": "<p>BV2i lutte contre la récidive et la réitération et contribue à l'intégration des anciens détenus en agissant à trois niveaux :</p>\r\n\r\n<ol>\r\n\t<li>analyse et promotion d'initiatives visant à préparer les détenus à l'emploi,</li>\r\n\t<li>formation des personnes sous main de justice pour acquérir les connaissances et les compétences nécessaires à la recherche d'un emploi et s'orienter vers des secteurs qui recrutent,</li>\r\n\t<li>soutien aux employeurs pour l'intégration réussie des personnes qui ont été incarcérées.</li>\r\n</ol>\r\n\r\n<p>Un parcours d'apprentissage interactif hors ligne vers l'emploi, composé de 5 modules et d'une présentation de 5 secteurs en pénurie, est créé et testé en utilisant une <a href=\"https://moodlebox.net/fr/\" target=\"_blank\">MoodleBox</a> dans les centres de détention. L'intérêt de ce type de dispositif est qu'il permet une interactivité et un accès à des ressources sélectionnées sans avoir besoin de se connecter à internet.</p>\r\n\r\n<p>Un guide pratique sera diffusé pour sensibiliser et préparer d'autres centres de détention à la mise en place de MoodleBox.</p>\r\n\r\n<p>Enfin, un guide sera également élaboré pour motiver les entreprises à employer des personnes anciennement incarcérées et pour sécuriser la phase d'intégration.</p>",
+      "description_courte": "Améliorer l'insertion professionnelle des personnes détenues",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": "2024-2026",
+      "statut": "en_cours",
+      "logo_explicite": "logo_nonexplicite",
+      "site_web": null,
+      "site_web_projet": {
+        "url": "https://bv2i.eu/",
+        "title": "NULL"
+      },
+      "themes": [
+        "Attractivité des métiers",
+        "Insertion sociale et professionnelle",
+        "Personnes sous main de justice",
+        "Technologie"
+      ],
+      "cofinancements": [
+        "Erasmus +"
+      ],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1236",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1242",
+          "description": "Téléchargez la lettre d'information n°1",
+          "uri": "public://public/projets/bv2i_lettre_ndeg1.pdf",
+          "filename": "bv2i_lettre_ndeg1.pdf"
+        },
+        {
+          "fid": "1234",
+          "description": "Téléchargez notre recueil de pratiques \"Lutter contre la récidive par l'accès à l'emploi\"",
+          "uri": null,
+          "filename": null
+        },
+        {
+          "fid": "1243",
+          "description": "Téléchargez la lettre d'information n°2",
+          "uri": "public://public/projets/bv2i_lettre_ndeg2_fr.pdf",
+          "filename": "bv2i_lettre_ndeg2_fr.pdf"
+        }
+      ],
+      "projet_nids": [],
+      "partenaires_html": "<ul>\r\n\t<li><a href=\"http://justicia.gencat.cat/ca/ambits/cire/\" target=\"_blank\">CIRE, Centre d'initiatives pour la réinsertion</a>&nbsp; (ES)</li>\r\n\t<li><a href=\"https://reshape.org/\" target=\"_blank\">Reshape</a> (PT)</li>\r\n\t<li><a href=\"https://anp.gov.ro/\" target=\"_blank\">Centre pénitentiaire de Iasi</a> (RO)</li>\r\n\t<li>L'association de l'école pénitentiaire de Corfou (GR)</li>\r\n</ul>"
+    },
     {
-     "fid": "1250",
-     "alt": null,
-     "uri": "public://public/inventions/screenshots/capture_decran_2026-04-29_a_10.12.34.png",
-     "filename": "capture_decran_2026-04-29_a_10.12.34.png"
-    }
-   ],
-   "fichiers": [
+      "nid": "577",
+      "drupal_type": "actualite",
+      "type": "article",
+      "title": "Close à l'hôtel du département",
+      "wp_status": "publish",
+      "created": 1752184800,
+      "changed": 1757941868,
+      "alias": "/actus/close-lhotel-du-departement",
+      "body_html": "<p>Le 29 août, à l'hôtel du département, les élèves de l'école de la deuxième chance vous présenteront le court métrage <em>Nature humaine</em>&nbsp;qu'ils ont réalisé en stop motion dans le cadre du projet Erasmus+ Close. Vous pourrez échanger avec eux et avec des formateurs sur l'utilisation du cinéma en formation, depuis l'analyse filmique jusqu'à la réalisation, afin de développer les compétences psycho-sociales indispensables pour agir en citoyen éclairé. Ce sera également l'occasion de découvrir d'autres projets culturels réalisés par de jeunes altiligériens soutenus par Altipop.&nbsp;</p>\r\n\r\n<p>Venez nombreux à partir de 13h30 !</p>",
+      "description_courte": "Des films faits par des jeunes",
+      "credit": null,
+      "date_actu": "Vendredi 29 août de 13h45 à 17h30",
+      "date_fin": "05/09/2025",
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Compétences clés"
+      ],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1233",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [],
+      "projet_nids": [
+        "544"
+      ],
+      "partenaires_html": null
+    },
     {
-     "fid": "1249",
-     "description": "Recueil de cas d'utilisation de l'IA en formation",
-     "uri": "public://public/inventions/skills4ai_recueil_de_cas_version_frugale_nb.pdf",
-     "filename": "skills4ai_recueil_de_cas_version_frugale_nb.pdf"
-    }
-   ],
-   "projet_nids": [
-    "560"
-   ],
-   "partenaires_html": null
-  },
-  {
-   "nid": "588",
-   "drupal_type": "projet",
-   "type": "projet",
-   "title": "Tutor-IA",
-   "wp_status": "publish",
-   "created": 1793800461,
-   "changed": 1793800461,
-   "alias": "/projets/tutor-ia",
-   "body_html": "<p>Le projet Erasmus+ Tutor-IA&nbsp; vise à accroître l’offre de stages au sein d’entreprises technologiques pour les élèves et les stagiaires en formation professionnelle, en particulier ceux en situation de handicap intellectuel pour élargir leur accès à l'emploi dans le champ technologique.</p>\r\n\r\n<p>Tutor-IA veut proposer une stratégie utilisant l'IA pour une mise en relation \"intelligente\" des entreprises et des centres de formation afin de simplifier les processus de sélection, de définition des postes, les mécanismes d’adaptation du poste et d'en automatiser une partie.&nbsp;</p>\r\n\r\n<p>En outre Tutor-IA sera capable de présenter de manière automatique des recommandations pour adapter les postes de travail et les ressources d’apprentissage aux besoins des apprenants pendant leur période en entreprise.</p>\r\n\r\n<p>Tutor-IA vise les différents types de stage en entreprise ainsi que les mobilités européennes.</p>",
-   "description_courte": "Faciliter la mise en relation entre la formation professionnelle et les entreprises pour mieux accueillir les appenants en situation de handicap",
-   "credit": null,
-   "date_actu": null,
-   "date_fin": null,
-   "periode": "2026-2028",
-   "statut": "en_cours",
-   "logo_explicite": "logo_explicite",
-   "site_web": null,
-   "site_web_projet": {
-    "url": "https://www.tutor-ia.eu",
-    "title": "NULL"
-   },
-   "themes": [
-    "Diversité",
-    "Formation",
-    "Handicap"
-   ],
-   "cofinancements": [
-    "Erasmus +"
-   ],
-   "types_produit": [],
-   "logos": [
+      "nid": "578",
+      "drupal_type": "projet",
+      "type": "projet",
+      "title": "Reconnecting Education with Homeless People",
+      "wp_status": "publish",
+      "created": 1758202051,
+      "changed": 1758205766,
+      "alias": "/projets/reconnecting-education-homeless-people",
+      "body_html": "<p>Le profil des personnes sans domicile fixe évolue. Ce projet concerne plus particulièrement un nouveau profil de jeunes sans domicile fixe, âgés de 18 à 30 ans. Parmi eux, on trouve notamment des migrants, des jeunes sortis de l'aide sociale à l'enfance, des victimes de différentes discriminations (liées à l'origine, au genre, à l'orientation...) et des expulsés de leur logement. Ces personnes peuvent être sans abri ou&nbsp;vivre dans des refuges, des hébergements temporaires ou dépendre de l'hospitalité de la famille et d'amis. Elles&nbsp;ont encore toutes les capacités pour participer pleinement à la société mais elles sont en danger. Le projet vise donc à :</p>\r\n\r\n<ul>\r\n\t<li>rendre possible leur inclusion,</li>\r\n\t<li>améliorer leur confiance en eux,</li>\r\n\t<li>faciliter leur accès à des opportunités de formation,</li>\r\n\t<li>développer leur compétences d'apprentissage,</li>\r\n\t<li>préparer les formateurs à intervenir auprès de ces personnes,</li>\r\n\t<li>renforcer les collaborations entre les différents intervenants.</li>\r\n</ul>\r\n\r\n<p>Pour atteindre ces objectifs, nous développons :</p>\r\n\r\n<ul>\r\n\t<li>un guide méthodologique pour aider les techniciens, travailleurs sociaux, éducateurs et formateurs à mettre en œuvre la stratégie innovante d'inclusion éducative, sociale, personnelle et professionnelle des adultes sans domicile fixe par un accès aux dispositifs d'éducation et de formation,</li>\r\n\t<li>une formation en ligne pour préparer les éducateurs et les formateurs,</li>\r\n\t<li>des ressources formatives ouvertes adaptées aux personnes sans domicile fixe.</li>\r\n</ul>",
+      "description_courte": "Engager les personnes sans domicile fixe en formation",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": "2024-2026",
+      "statut": "en_cours",
+      "logo_explicite": "logo_explicite",
+      "site_web": null,
+      "site_web_projet": {
+        "url": "www.reconnectinghomelesspeople.eu",
+        "title": "NULL"
+      },
+      "themes": [
+        "Compétences clés",
+        "Insertion sociale et professionnelle",
+        "Migrant(e)s"
+      ],
+      "cofinancements": [
+        "Erasmus +"
+      ],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1238",
+          "alt": null,
+          "uri": null,
+          "filename": null
+        }
+      ],
+      "fichiers": [],
+      "projet_nids": [],
+      "partenaires_html": "<ul>\r\n\t<li><a href=\"http://www.redtree.es\">RedTree</a> (ES)</li>\r\n\t<li><a href=\"http://smallcodes.com/\">Smallcodes</a> (IT)</li>\r\n\t<li><a href=\"https://espacio-publico.com/\" target=\"_blank\">Fundación Espacio Público </a>(ES)</li>\r\n\t<li><a href=\"https://insitusocialclm.es/\">In Situ Social CLM</a> (ES)</li>\r\n\t<li><a href=\"http://www.lesvossolidarity.org/en/\">Lesvos solidarity</a> (GR)</li>\r\n</ul>"
+    },
     {
-     "fid": "1251",
-     "alt": null,
-     "uri": "public://public/projets/logos/tutor-ai.png",
-     "filename": "tutor-ai.png"
+      "nid": "579",
+      "drupal_type": "projet",
+      "type": "projet",
+      "title": "Didactech",
+      "wp_status": "publish",
+      "created": 1760090006,
+      "changed": 1793799585,
+      "alias": "/projets/didactech",
+      "body_html": "<p>Didactech propose de créer des ateliers de fabrication numérique, les Techlabs, dans des collèges ou des écoles primaires qui ne disposent pas encore des moyens techniques ou humains permettant de familiariser les élèves avec ces nouvelles technologies. En développant une culture et un intérêt pour le domaine scientifique et technologique,&nbsp;Didactech veut donner envie aux élèves de se former&nbsp;et de s'orienter vers ces carrières.</p>\r\n\r\n<p>Didactech prévoit de diffuser :</p>\r\n\r\n<ul>\r\n\t<li>un guide méthodologique et pratique pour intégrer un Techlab à l'école,</li>\r\n\t<li>un programme d'activités pédagogiques scolaires et extra-scolaires pour motiver et former les élèves ayant des difficultés dans les matières scientifiques et technologiques et susciter leur intérêt pour le secteur technologique,</li>\r\n\t<li>une formation en ligne pour accompagner les enseignants dans la mise en oeuvre et l'animation des Techlabs,</li>\r\n\t<li>un catalogue des supports pédagogiques créés dans les Techlabs par des élèves du secondaire pour un transfert aux écoles primaires,</li>\r\n\t<li>un guide pour permettre à une entreprise technologique de créer des ateliers pour les enseignants afin de créer des partenariats locaux avec les Techlabs.</li>\r\n</ul>\r\n\r\n<p>Des actions pour promouvoir la culture scientifique et technologique à l'école seront également menées. Elles mettront l'accent sur&nbsp;le rôle essentiel des femmes dans les entreprises technologiques et les centres de recherche.</p>",
+      "description_courte": "Des laboratoires de fabrication numérique à l'école",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": "2025-2026",
+      "statut": "termine",
+      "logo_explicite": "logo_explicite",
+      "site_web": null,
+      "site_web_projet": {
+        "url": "https://www.didactechlab.eu/",
+        "title": "NULL"
+      },
+      "themes": [
+        "Fablab / Formalab",
+        "Technologie"
+      ],
+      "cofinancements": [
+        "Erasmus +"
+      ],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1239",
+          "alt": "Logo Didactech",
+          "uri": "public://public/projets/logos/logo_didactech.png",
+          "filename": "logo_didactech.png"
+        }
+      ],
+      "fichiers": [],
+      "projet_nids": [],
+      "partenaires_html": "<ul>\r\n\t<li><a href=\"http://www.ikasia.es/\" target=\"_blank\">Ikasia Technologies SL</a> (ES)</li>\r\n\t<li><a href=\"https://nanopaint-tech.com/\" target=\"_blank\">Nanopaint</a> (PT)</li>\r\n\t<li><a href=\"https://smallcodes.com/index.php/en/home-eng/\" target=\"_blank\">Smallcodes</a> (IT)</li>\r\n\t<li><a href=\"https://www.redtree.es/intro/\" target=\"_blank\">RedTree Making Projects Coop.V</a>. (ES)</li>\r\n\t<li><a href=\"https://www.isaacperal.net/\" target=\"_blank\">IES Isaac Peral</a> (ES)</li>\r\n\t<li><a href=\"https://1epal-k-achaias.ach.sch.gr/\" target=\"_blank\">1st Epalgematiko Lykeio Kato Achaias</a> (GR)</li>\r\n\t<li><a href=\"https://1epal-patras.ach.sch.gr/\" target=\"_blank\">1st Vocational School of Patras</a> (GR)</li>\r\n</ul>"
+    },
+    {
+      "nid": "580",
+      "drupal_type": "invention",
+      "type": "creation",
+      "title": "Lutter contre la récidive par l'accès à l'emploi",
+      "wp_status": "publish",
+      "created": 1761055202,
+      "changed": 1761055202,
+      "alias": "/outils/lutter-contre-la-recidive-par-lacces-lemploi",
+      "body_html": "<p>Ce recueil présente des initiatives mises en œuvre dans différents pays pour faciliter l'accès à l'emploi des personnes sous main de justice.&nbsp;Elles visent à améliorer l'insertion sociale et professionnel pour diminuer les risques de récidive ou de réitération. Avec nos partenaires du projet Erasmus+ BV2i, nous avons analysé et inclus des pratiques qui utilisent plusieurs approches, souvent combinées :</p>\r\n\r\n<ul>\r\n\t<li>la formation professionnelle,</li>\r\n\t<li>le développement de compétences transversales nécessaires pour travailler mais aussi pour trouver un emploi</li>\r\n\t<li>la mise en place d’une transition vers le travail avec un suivi dans&nbsp;l’emploi,</li>\r\n\t<li>un accompagnement individualisé,</li>\r\n\t<li>la lutte contre la stigmatisation par des actions de communication,</li>\r\n\t<li>l'engagement des entreprises qui peuvent trouver de nombreux avantages à embaucher des personnes ayant purgé leur peine.</li>\r\n</ul>\r\n\r\n<p>Ce recueil est plus qu'un guide pour inspirer de nouvelles initiatives, c'est un appel à l'action. En investissant dans l'intégration professionnelle, nous investissons dans des sociétés plus sûres et plus justes.&nbsp;Nous espérons qu'il motivera les différents intervenants à adopter et à adapter ces pratiques, parce que tout le monde mérite une seconde chance.</p>",
+      "description_courte": null,
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Insertion sociale et professionnelle",
+        "Personnes sous main de justice"
+      ],
+      "cofinancements": [],
+      "types_produit": [
+        "Pour imprimer"
+      ],
+      "logos": [
+        {
+          "fid": "1240",
+          "alt": null,
+          "uri": "public://public/inventions/screenshots/capture_decran_2025-10-21_a_14.17.52.png",
+          "filename": "capture_decran_2025-10-21_a_14.17.52.png"
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1241",
+          "description": "Recueil de pratiques favorisant l'accès à l'emploi des personnes sous main de justice",
+          "uri": "public://public/inventions/bv2i_compendium_de_pratiques_contre_la_recidive_document_synthetique.pdf",
+          "filename": "bv2i_compendium_de_pratiques_contre_la_recidive_document_synthetique.pdf"
+        }
+      ],
+      "projet_nids": [
+        "576"
+      ],
+      "partenaires_html": null
+    },
+    {
+      "nid": "581",
+      "drupal_type": "projet",
+      "type": "projet",
+      "title": "Women4AGreenEU",
+      "wp_status": "publish",
+      "created": 1761751082,
+      "changed": 1776246509,
+      "alias": "/projets/women4agreeneu",
+      "body_html": "<p>Women4AGreenEU veut accroître la participation et la réussite des femmes dans le secteur des technologies vertes grâce à une stratégie à plusieurs niveaux qui intègre la connaissance, la promotion, l'expérimentation politique, l'éducation et la formation. Women4AGreenEU&nbsp;soutient directement l'<a href=\"https://commission.europa.eu/energy-climate-change-environment/overall-targets-and-reporting/2030-targets_fr\" target=\"_blank\">agenda européen en matière d’environnement, de climat et d’énergie</a>, <a href=\"https://www.touteleurope.eu/economie-et-social/qu-est-ce-que-le-plan-industriel-du-pacte-vert-propose-par-la-commission-europeenne/\" target=\"_blank\">le plan industriel du pacte vert</a> qui vise à accélèrer la transition vers la neutralité climatique, le <a href=\"https://pact-for-skills.ec.europa.eu/index_en?prefLang=fr\" target=\"_blank\">pacte pour les compétences</a> et <a href=\"https://education.ec.europa.eu/fr/education-levels/vocational-education-and-training/about-vocational-education-and-training\" target=\"_blank\">la déclaration&nbsp;d’Osnabrück</a> sur l’enseignement et la formation professionnels en tant que moteur de la reprise et des transitions justes vers des économies numériques et vertes.&nbsp;Women4AGreenEU :</p>\r\n\r\n<ul>\r\n\t<li>formalise un réseau d'initiatives facilitant l'accès des femmes aux emplois des technologies vertes et aux formations correspondantes,</li>\r\n\t<li>met en place des actions de mentorat avec la formation et l'accompagnement nécessaire,</li>\r\n\t<li>cherche et diffuse des pratiques d'orientation des femmes vers les technologies vertes, en matière de formation initiale et continue mais aussi de création d'entreprises.</li>\r\n</ul>",
+      "description_courte": "Développer la place des femmes dans les technologies vertes",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": "2025-2027",
+      "statut": "en_cours",
+      "logo_explicite": "logo_absent",
+      "site_web": {
+        "url": "https://www.youtube.com/watch?v=UvMqXH-AsFI",
+        "title": "Métiers et stéréotypes de genre : ouvrir le champ des possibles"
+      },
+      "site_web_projet": {
+        "url": "https://women4agreen.eu",
+        "title": "NULL"
+      },
+      "themes": [
+        "Attractivité des métiers",
+        "Femmes",
+        "Technologie"
+      ],
+      "cofinancements": [
+        "Erasmus +"
+      ],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1244",
+          "alt": "Logo Women for a green EU",
+          "uri": "public://public/projets/logos/women4agreeneu_logo.jpg",
+          "filename": "women4agreeneu_logo.jpg"
+        }
+      ],
+      "fichiers": [],
+      "projet_nids": [],
+      "partenaires_html": "<p><a href=\"https://www.dei.gr/en/\" target=\"_blank\">Dimosia Epicheirisi Ilektrismou Anonymi Etaireia</a>&nbsp;- ΔΕΗ S.A. (GR)</p>\r\n\r\n<ul>\r\n\t<li><a href=\"http://https://cradle4sdg.eu/\" target=\"_blank\">Cradle Single Member</a> P.C. (GR)</li>\r\n\t<li><a href=\"https://nordicdf.eu/\" target=\"_blank\">Nordic Diaspora Forum</a> (SE)</li>\r\n\t<li><a href=\"https://www.cetri.net/\" target=\"_blank\">Center for Technology Research and Innovation</a> - CETRI (GR)</li>\r\n\t<li><a href=\"https://www.veleri.hr/\" target=\"_blank\">Veleučilište u Rijeci -&nbsp;Rijeka&nbsp;Polytechnic</a> (HR)</li>\r\n\t<li><a href=\"http://www.esprominho.pt/\" target=\"_blank\">Esprominho</a> – Escola Profissional do Minho (PT)</li>\r\n\t<li><a href=\"http://k3ylabs.com/\" target=\"_blank\">K3Y</a> (BG)</li>\r\n\t<li><a href=\"https://www.rosleaderpartnership.ie/\" target=\"_blank\">Roscommon Integrated Development Company </a>(IE)</li>\r\n</ul>"
+    },
+    {
+      "nid": "582",
+      "drupal_type": "article",
+      "type": "article",
+      "title": "Nature humaine",
+      "wp_status": "publish",
+      "created": 1762610188,
+      "changed": 1762610301,
+      "alias": "/articles/nature-humaine",
+      "body_html": "<p>Un court métrage pour alerter sur la destruction de notre planète : une réalisation des élèves de l'école de la deuxième chance au Puy-en-Velay.</p>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<div style=\"position:relative;padding-bottom:56.25%;height:0;overflow:hidden;\"><iframe allow=\"web-share\" allowfullscreentitle=\"Dailymotion Video Player\" src=\"https://geo.dailymotion.com/player.html?video=x9tff3c\" style=\"width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden; border:none;\"></iframe></div>\r\n\r\n<div style=\"position:relative;padding-bottom:56.25%;height:0;overflow:hidden;\">&nbsp;</div>\r\n\r\n<p>&nbsp;</p>",
+      "description_courte": null,
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1245",
+          "alt": null,
+          "uri": "public://public/articles/logos/nature_humaine.png",
+          "filename": "nature_humaine.png"
+        }
+      ],
+      "fichiers": [],
+      "projet_nids": [
+        "544"
+      ],
+      "partenaires_html": null
+    },
+    {
+      "nid": "583",
+      "drupal_type": "actualite",
+      "type": "article",
+      "title": "Comment améliorer l'accès des femmes aux Greentech ?",
+      "wp_status": "publish",
+      "created": 1762871370,
+      "changed": 1764752256,
+      "alias": "/actus/comment-ameliorer-lacces-des-femmes-aux-greentech",
+      "body_html": "<p>Vous travaillez dans le secteur scientifique et technologique ? Merci de prendre cinq minutes pour partager votre opinion sur les actions qui permettraient d'améliorer l'accès des femmes à ces métiers, en particulier dans le secteur des Greentech.</p>\r\n\r\n<p><iframe border=\"0\" height=\"800\" src=\"https://framaforms.org/faciliter-lacces-des-femmes-aux-greentech-1762856064\" width=\"100%\"></iframe></p>",
+      "description_courte": "Merci de partager votre expérience",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": "31/12/2025",
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Attractivité des métiers"
+      ],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [],
+      "fichiers": [],
+      "projet_nids": [
+        "581"
+      ],
+      "partenaires_html": null
+    },
+    {
+      "nid": "584",
+      "drupal_type": "projet",
+      "type": "projet",
+      "title": "The invisibles",
+      "wp_status": "publish",
+      "created": 1764701871,
+      "changed": 1796290689,
+      "alias": "/projets/invisibles",
+      "body_html": "<p>Le projet <em>Les Invisibles</em> prend en compte la situation et les besoins des jeunes qui n'ont pas de logement fixe et qui ne vivent plus avec leurs parents. Ils sont amenés à utiliser différentes solutions temporaires (amis, foyers...), aléatoires, ou à dormir dans des lieux non prévus pour l'habitation. <a href=\"https://www.info.gouv.fr/organisation/delegation-interministerielle-a-l-hebergement-et-a-l-acces-au-logement/quelle-est-la-situation-du-sans-abrisme-en-france\" target=\"_blank\">En France, le gouvernement</a> estime leur nombre à plus de 350 000 soit deux fois plus qu'il y a dix ans, soulignant cependant que&nbsp;les personnes en hébergement contraint chez un tiers un soir donné sont très compliquées à quantifier. Ils doivent être repérés et accompagnés pour se stabiliser, reprendre confiance, se préparer pour une formation ou un un travail et accéder à des solutions de logement dignes et pérennes. <em>Les Invisibles</em> :</p>\r\n\r\n<ul>\r\n\t<li>développe et teste une application qui, avec l'aide de l'IA les aide à résoudre leurs besoins quotidiens,</li>\r\n\t<li>met en place des conditions matérielles et psychologiques qui permettent de se former</li>\r\n\t<li>facilite un accès à des ressources pour développer la confiance en soi, l'estime de soi et d'autres compétences pour s'engager dans une formation ou pouvoir travailler</li>\r\n\t<li>expérimente un service global&nbsp;dans la ville Alcázar de San Juan, province de Ciudad Real en Espagne avec l'association In Situ.</li>\r\n</ul>\r\n\r\n<p><em>Les Invisibles</em> met en réseau des organismes sociaux, des associations, des éducateurs et des organismes de formation formelle et non-formelle pour faciliter le repérage et rendre possible des transitions. Il contribue également à sensibiliser à la situation précaire de certains jeunes, dont le nombre, en particulier celui des jeunes femmes ne cesse d'augmenter : dans la tranche d'âges de 18 à 29 ans, en 2012, les femmes sans domicile étaient déjà presque aussi nombreuses que les hommes (<a href=\"https://www.insee.fr/fr/statistiques/1281324#titre-bloc-3\" target=\"_blank\">48&nbsp;%</a>).</p>\r\n\r\n<p>_____</p>\r\n\r\n<p><a href=\"https://play.google.com/store/apps/details?id=com.theinvisibles.android&amp;pcampaignid=web_share\" target=\"_blank\">Télécharger AI-Inclusion, l'application Android</a>&nbsp;réalisée dans le projet : avec l'aide de l'IA, elle répond aux questions des personnes sans-abri, par exemple pour trouver à manger, où dormir ou pour se soigner à proximité.</p>\r\n\r\n<p><img alt=\"lapplication_ai-inclusion.png\" src=\"/sites/default/files/public/lapplication_ai-inclusion.png\" style=\"width: 600px; height: 848px;\" /></p>\r\n\r\n<p>&nbsp;</p>",
+      "description_courte": "Former les personnes qui n'ont pas de domicile fixe",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": "2025-2027",
+      "statut": "en_cours",
+      "logo_explicite": "logo_explicite",
+      "site_web": null,
+      "site_web_projet": {
+        "url": "https://www.theinvisiblesproject.eu",
+        "title": "NULL"
+      },
+      "themes": [
+        "Apprentissage informel",
+        "eInclusion"
+      ],
+      "cofinancements": [
+        "Erasmus +"
+      ],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1246",
+          "alt": null,
+          "uri": "public://public/projets/logos/logo_the_invisibles.png",
+          "filename": "logo_the_invisibles.png"
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1254",
+          "description": "La méthode expérimentée dans Les Invisibles  (pdf, 5 Mo)",
+          "uri": "public://public/projets/guide_methodologique_les_invisibles.pdf",
+          "filename": "guide_methodologique_les_invisibles.pdf"
+        },
+        {
+          "fid": "1256",
+          "description": "Les jeunes sans-abri : quiz vrai ou faux (2,2 Mo)",
+          "uri": "public://public/projets/les_invisibles_quiz_vrai_ou_faux_0.pdf",
+          "filename": "les_invisibles_quiz_vrai_ou_faux.pdf"
+        }
+      ],
+      "projet_nids": [],
+      "partenaires_html": "<ul>\r\n\t<li><a href=\"http://www.ikasia.es/\" target=\"_blank\">Ikasia Technologies</a> (ES)</li>\r\n\t<li><a href=\"https://www.educationandtraining.eu/\" target=\"_blank\">RedTree&nbsp;Education &amp; Training</a> (ES)</li>\r\n\t<li><a href=\"https://smallcodes.com/index.php/en/home-eng/\" target=\"_blank\">Smallcodes</a> (IT)</li>\r\n\t<li><a href=\"https://insitusocialclm.es/\" target=\"_blank\">In-situ social CLM</a> (ES)</li>\r\n\t<li><a href=\"https://www.iha.help/\" target=\"_blank\">InterEuropean Human Aid Association</a>&nbsp;(GR)</li>\r\n</ul>"
+    },
+    {
+      "nid": "585",
+      "drupal_type": "projet",
+      "type": "projet",
+      "title": "DAMET",
+      "wp_status": "publish",
+      "created": 1770032688,
+      "changed": 1793801511,
+      "alias": "/projets/damet",
+      "body_html": "<h3><strong>Pourquoi DAMET ?</strong></h3>\r\n\r\n<p>Face à l’évolution constante des outils numériques, à l’arrivée de l’IA générative et l’exigence d’une pédagogie plus flexible et personnalisée, nombreux sont les formateurs à exprimer un besoin croissant d’accompagnement pour maîtriser ces technologies afin d'évaluer leur intérêt et d'envisager des applications potentielles.</p>\r\n\r\n<p>DAMET veut combler ce fossé entre les compétences des éducateurs et les injonctions, parfois contradictoires, d’un écosystème éducatif que l'on veut toujours plus moderne, réactif et innovant.</p>\r\n\r\n<h3><strong>Objectifs</strong></h3>\r\n\r\n<ol>\r\n\t<li>Renforcer les compétences numériques des éducateurs pour se répérer dans un environnement en constante évolution.</li>\r\n\t<li>Intégrer des outils d’IA dans les pratiques pédagogiques, de manière pertinente et éthique.</li>\r\n\t<li>Créer un système de micro-certifications pour une reconnaissance progressive et flexible des compétences acquises.</li>\r\n\t<li>Développer des parcours de formation&nbsp;accessibles et adaptés aux besoins.</li>\r\n</ol>\r\n\r\n<p>Ces objectifs s’inscrivent dans une logique d’inclusion numérique et de professionnalisation durable.</p>\r\n\r\n<h3><strong>Les activités clés</strong></h3>\r\n\r\n<p>Pour atteindre ses ambitions, Damet :</p>\r\n\r\n<ul>\r\n\t<li><strong>Développe une formation en ligne à l’IA</strong></li>\r\n\t<li><strong>Crée une plateforme de compétences numériques </strong>avec<strong>&nbsp;</strong>un système de micro-certifications pour valoriser les acquis à chaque étape et rendre visible la progression professionnelle.</li>\r\n\t<li><strong>Met en place des ateliers de formation de formateurs </strong>pour diffuser les outils et méthodes DAMET dans leurs propres réseaux, garantissant ainsi un effet multiplicateur.</li>\r\n\t<li><strong>Teste et adapte les ressources </strong>développées&nbsp;pour garantir leur adaptation aux besoins.</li>\r\n\t<li><strong>Organise des événements autour du projet </strong>pour promouvoir les résultats et sensibiliser les différents acteurs.</li>\r\n</ul>\r\n\r\n<h3><strong>Les résultats attendus</strong></h3>\r\n\r\n<p><strong>Une amélioration significative des compétences numériques des éducateurs grâce au programme de formation modulaire</strong>&nbsp;et flexible, adapté à la diversité des profils. L’intégration de technologies émergentes avec l’IA, soutient non seulement la montée en compétences, mais aussi la reconversion professionnelle des formateurs souhaitant évoluer dans un environnement éducatif modernisé.</p>\r\n\r\n<p><strong>Des micro-certifications&nbsp;pour&nbsp;</strong>valider et de reconnaître l’acquisition progressive de compétences numériques, en cohérence avec les cadres DigCompEdu et le cadre européen des certifications.&nbsp;</p>\r\n\r\n<p><strong>Une adoption plus raisonnée et plus confiante des outils basés sur l’IA dans l’éducation des adultes.</strong></p>",
+      "description_courte": "Renforcer les compétences numériques des éducateurs d’adultes à l’ère de l’IA",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": "2025-2027",
+      "statut": "en_cours",
+      "logo_explicite": "logo_explicite",
+      "site_web": null,
+      "site_web_projet": {
+        "url": "https://damet-edu.eu/fr/",
+        "title": "NULL"
+      },
+      "themes": [
+        "eLearning",
+        "Formation",
+        "Technologie"
+      ],
+      "cofinancements": [
+        "Erasmus +"
+      ],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1247",
+          "alt": null,
+          "uri": "public://public/projets/logos/damet_logo_rgb_white.png",
+          "filename": "damet_logo_rgb_white.png"
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1252",
+          "description": null,
+          "uri": "public://public/projets/fr_damet_1stnewsletter.pdf",
+          "filename": "fr_damet_1stnewsletter.pdf"
+        },
+        {
+          "fid": "1253",
+          "description": null,
+          "uri": "public://public/projets/fr_damet_2ndnewsletter.pdf",
+          "filename": "fr_damet_2ndnewsletter.pdf"
+        }
+      ],
+      "projet_nids": [],
+      "partenaires_html": "<ul>\r\n\t<li><a href=\"https://www.lu-ptuj.si/\">Ljudska Univerza Ptuj&nbsp;(Slovénie)</a></li>\r\n\t<li><a href=\"https://www.svietimoprofsajunga.lt/\">LESTU - Syndicat lituanien de l'éducation et des sciences (Lituanie</a>)</li>\r\n\t<li><a href=\"https://www.omnisumbria.it/\">OMNIS (Italie</a>)</li>\r\n\t<li><a href=\"https://lalligaonline.org/\">LaLliga (Espagne)</a></li>\r\n\t<li><a href=\"https://emvio.gr/en/\">EMVIO (Grèce)</a></li>\r\n</ul>"
+    },
+    {
+      "nid": "586",
+      "drupal_type": "actualite",
+      "type": "article",
+      "title": "Les femmes dans la transition écologique",
+      "wp_status": "publish",
+      "created": 1774608704,
+      "changed": 1774608806,
+      "alias": "/actus/les-femmes-dans-la-transition-ecologique",
+      "body_html": "<p>Dans le cadre du projet Erasmus+ Women4AGreenEU, le Greta Auvergne organise un atelier pour identifier les freins, les opportunités et les solutions concrètes à mettre en œuvre, aux niveaux national et européen.</p>\r\n\r\n<p>Vous travaillez dans l'éducation, la formation, l'orientation, pour l'accès à l'emploi,&nbsp;vous vous impliquez pour l'égalité des chances, vous êtes déléguée pour l'égalité femmes-hommes, vous êtes employeur ou recruteur, votre expertise et votre expérience sont essentielles pour :</p>\r\n\r\n<ul>\r\n\t<li>analyser les barrières structurelles, culturelles et économiques qui limitent l’accès des femmes aux métiers de la transition écologique,</li>\r\n\t<li>valoriser les bonnes pratiques et initiatives inspirantes,</li>\r\n\t<li>co-construire des recommandations politiques opérationnelles, destinées à alimenter une feuille de route européenne en faveur d’une transition écologique plus inclusive.</li>\r\n</ul>\r\n\r\n<p>Lieu : 27 boulevard du Président Bertrand - Le Puy-en-Velay [04 71 09 80 30]</p>\r\n\r\n<p><a href=\"mailto:cri@greta-auvergne.fr?subject=Participation%20%C3%A0%20l'atelier%20sur%20le%20r%C3%B4le%20des%20femmes%20dans%20les%20GreenTech&amp;body=Bonjour%2C%0A%0AJe%20vous%20confirme%20ma%20participation.%0A%0ACordialement.\">Merci de confirmer votre participation.</a>&nbsp;</p>",
+      "description_courte": "Comment développer la place des femmes dans les métiers de la transition écologique ?",
+      "credit": null,
+      "date_actu": "31 mars de 10h à 13h",
+      "date_fin": "02/04/2026",
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Diversité",
+        "Femmes"
+      ],
+      "cofinancements": [],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1248",
+          "alt": null,
+          "uri": "public://public/actus/logos/capture_decran_2026-03-27_a_11.50.49.png",
+          "filename": "capture_decran_2026-03-27_a_11.50.49.png"
+        }
+      ],
+      "fichiers": [],
+      "projet_nids": [
+        "581"
+      ],
+      "partenaires_html": null
+    },
+    {
+      "nid": "587",
+      "drupal_type": "invention",
+      "type": "creation",
+      "title": "Cas d'utilisation de l'IA en formation",
+      "wp_status": "publish",
+      "created": 1767683602,
+      "changed": 1777524426,
+      "alias": "/outils/cas-dutilisation-de-lia-en-formation",
+      "body_html": "<p>Nous vous proposons ce document qui regroupe des exemples d'utilisation de l'IA en formation, classés en fonction de l'objectif recherché et du moment d'intervention :</p>\r\n\r\n<ul>\r\n\t<li>assistance à la préparation des cours</li>\r\n\t<li>assistance à l'évaluation</li>\r\n\t<li>assistance aux apprenants</li>\r\n\t<li>former avec l'IA</li>\r\n\t<li>former les apprenants à l'IA</li>\r\n</ul>",
+      "description_courte": null,
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": null,
+      "statut": null,
+      "logo_explicite": null,
+      "site_web": null,
+      "site_web_projet": null,
+      "themes": [
+        "Formation",
+        "Technologie"
+      ],
+      "cofinancements": [],
+      "types_produit": [
+        "Pour imprimer"
+      ],
+      "logos": [
+        {
+          "fid": "1250",
+          "alt": null,
+          "uri": "public://public/inventions/screenshots/capture_decran_2026-04-29_a_10.12.34.png",
+          "filename": "capture_decran_2026-04-29_a_10.12.34.png"
+        }
+      ],
+      "fichiers": [
+        {
+          "fid": "1249",
+          "description": "Recueil de cas d'utilisation de l'IA en formation",
+          "uri": "public://public/inventions/skills4ai_recueil_de_cas_version_frugale_nb.pdf",
+          "filename": "skills4ai_recueil_de_cas_version_frugale_nb.pdf"
+        }
+      ],
+      "projet_nids": [
+        "560"
+      ],
+      "partenaires_html": null
+    },
+    {
+      "nid": "588",
+      "drupal_type": "projet",
+      "type": "projet",
+      "title": "Tutor-IA",
+      "wp_status": "publish",
+      "created": 1793800461,
+      "changed": 1793800461,
+      "alias": "/projets/tutor-ia",
+      "body_html": "<p>Le projet Erasmus+ Tutor-IA&nbsp; vise à accroître l’offre de stages au sein d’entreprises technologiques pour les élèves et les stagiaires en formation professionnelle, en particulier ceux en situation de handicap intellectuel pour élargir leur accès à l'emploi dans le champ technologique.</p>\r\n\r\n<p>Tutor-IA veut proposer une stratégie utilisant l'IA pour une mise en relation \"intelligente\" des entreprises et des centres de formation afin de simplifier les processus de sélection, de définition des postes, les mécanismes d’adaptation du poste et d'en automatiser une partie.&nbsp;</p>\r\n\r\n<p>En outre Tutor-IA sera capable de présenter de manière automatique des recommandations pour adapter les postes de travail et les ressources d’apprentissage aux besoins des apprenants pendant leur période en entreprise.</p>\r\n\r\n<p>Tutor-IA vise les différents types de stage en entreprise ainsi que les mobilités européennes.</p>",
+      "description_courte": "Faciliter la mise en relation entre la formation professionnelle et les entreprises pour mieux accueillir les appenants en situation de handicap",
+      "credit": null,
+      "date_actu": null,
+      "date_fin": null,
+      "periode": "2026-2028",
+      "statut": "en_cours",
+      "logo_explicite": "logo_explicite",
+      "site_web": null,
+      "site_web_projet": {
+        "url": "https://www.tutor-ia.eu",
+        "title": "NULL"
+      },
+      "themes": [
+        "Diversité",
+        "Formation",
+        "Handicap"
+      ],
+      "cofinancements": [
+        "Erasmus +"
+      ],
+      "types_produit": [],
+      "logos": [
+        {
+          "fid": "1251",
+          "alt": null,
+          "uri": "public://public/projets/logos/tutor-ai.png",
+          "filename": "tutor-ai.png"
+        }
+      ],
+      "fichiers": [],
+      "projet_nids": [],
+      "partenaires_html": "<ul>\r\n\t<li><a href=\"http://www.ikasia.es/\" target=\"_blank\">Ikasia Technologies SL</a> (ES)</li>\r\n\t<li><a href=\"https://nanopaint-tech.com/\" target=\"_blank\">Nanopaint</a> (PT)</li>\r\n\t<li><a href=\"https://smallcodes.com/index.php/en/home-eng/\" target=\"_blank\">Smallcodes</a> (IT)</li>\r\n\t<li><a href=\"https://www.redtree.es/intro/\" target=\"_blank\">RedTree Making Projects Coop.V.</a> (ES)</li>\r\n\t<li><a href=\"https://1epal-k-achaias.ach.sch.gr/\" target=\"_blank\">1st Epalgematiko Lykeio Kato Achaias</a> (GR)</li>\r\n\t<li><a href=\"https://1epal-patras.ach.sch.gr/\" target=\"_blank\">1st Vocational School of Patras</a> (GR)</li>\r\n\t<li><a href=\"https://suertesvillar.org/\" target=\"_blank\">Centro de Atención a la Diversidad Las Suertes - ADIS</a> (ES)</li>\r\n</ul>"
     }
-   ],
-   "fichiers": [],
-   "projet_nids": [],
-   "partenaires_html": "<ul>\r\n\t<li><a href=\"http://www.ikasia.es/\" target=\"_blank\">Ikasia Technologies SL</a> (ES)</li>\r\n\t<li><a href=\"https://nanopaint-tech.com/\" target=\"_blank\">Nanopaint</a> (PT)</li>\r\n\t<li><a href=\"https://smallcodes.com/index.php/en/home-eng/\" target=\"_blank\">Smallcodes</a> (IT)</li>\r\n\t<li><a href=\"https://www.redtree.es/intro/\" target=\"_blank\">RedTree Making Projects Coop.V.</a> (ES)</li>\r\n\t<li><a href=\"https://1epal-k-achaias.ach.sch.gr/\" target=\"_blank\">1st Epalgematiko Lykeio Kato Achaias</a> (GR)</li>\r\n\t<li><a href=\"https://1epal-patras.ach.sch.gr/\" target=\"_blank\">1st Vocational School of Patras</a> (GR)</li>\r\n\t<li><a href=\"https://suertesvillar.org/\" target=\"_blank\">Centro de Atención a la Diversidad Las Suertes - ADIS</a> (ES)</li>\r\n</ul>"
-  }
- ],
- "files": [
-  {
-   "fid": "1239",
-   "filename": "logo_didactech.png",
-   "uri": "public://public/projets/logos/logo_didactech.png",
-   "mime": "image/png",
-   "size": 175816
-  },
-  {
-   "fid": "1240",
-   "filename": "capture_decran_2025-10-21_a_14.17.52.png",
-   "uri": "public://public/inventions/screenshots/capture_decran_2025-10-21_a_14.17.52.png",
-   "mime": "image/png",
-   "size": 1389037
-  },
-  {
-   "fid": "1241",
-   "filename": "bv2i_compendium_de_pratiques_contre_la_recidive_document_synthetique.pdf",
-   "uri": "public://public/inventions/bv2i_compendium_de_pratiques_contre_la_recidive_document_synthetique.pdf",
-   "mime": "application/pdf",
-   "size": 1134706
-  },
-  {
-   "fid": "1242",
-   "filename": "bv2i_lettre_ndeg1.pdf",
-   "uri": "public://public/projets/bv2i_lettre_ndeg1.pdf",
-   "mime": "application/pdf",
-   "size": 782997
-  },
-  {
-   "fid": "1243",
-   "filename": "bv2i_lettre_ndeg2_fr.pdf",
-   "uri": "public://public/projets/bv2i_lettre_ndeg2_fr.pdf",
-   "mime": "application/pdf",
-   "size": 359821
-  },
-  {
-   "fid": "1244",
-   "filename": "women4agreeneu_logo.jpg",
-   "uri": "public://public/projets/logos/women4agreeneu_logo.jpg",
-   "mime": "image/jpeg",
-   "size": 107729
-  },
-  {
-   "fid": "1245",
-   "filename": "nature_humaine.png",
-   "uri": "public://public/articles/logos/nature_humaine.png",
-   "mime": "image/png",
-   "size": 3095873
-  },
-  {
-   "fid": "1246",
-   "filename": "logo_the_invisibles.png",
-   "uri": "public://public/projets/logos/logo_the_invisibles.png",
-   "mime": "image/png",
-   "size": 98162
-  },
-  {
-   "fid": "1247",
-   "filename": "damet_logo_rgb_white.png",
-   "uri": "public://public/projets/logos/damet_logo_rgb_white.png",
-   "mime": "image/png",
-   "size": 119632
-  },
-  {
-   "fid": "1248",
-   "filename": "capture_decran_2026-03-27_a_11.50.49.png",
-   "uri": "public://public/actus/logos/capture_decran_2026-03-27_a_11.50.49.png",
-   "mime": "image/png",
-   "size": 1490033
-  },
-  {
-   "fid": "1249",
-   "filename": "skills4ai_recueil_de_cas_version_frugale_nb.pdf",
-   "uri": "public://public/inventions/skills4ai_recueil_de_cas_version_frugale_nb.pdf",
-   "mime": "application/pdf",
-   "size": 679302
-  },
-  {
-   "fid": "1250",
-   "filename": "capture_decran_2026-04-29_a_10.12.34.png",
-   "uri": "public://public/inventions/screenshots/capture_decran_2026-04-29_a_10.12.34.png",
-   "mime": "image/png",
-   "size": 133245
-  },
-  {
-   "fid": "1251",
-   "filename": "tutor-ai.png",
-   "uri": "public://public/projets/logos/tutor-ai.png",
-   "mime": "image/png",
-   "size": 123017
-  },
-  {
-   "fid": "1252",
-   "filename": "fr_damet_1stnewsletter.pdf",
-   "uri": "public://public/projets/fr_damet_1stnewsletter.pdf",
-   "mime": "application/pdf",
-   "size": 788850
-  },
-  {
-   "fid": "1253",
-   "filename": "fr_damet_2ndnewsletter.pdf",
-   "uri": "public://public/projets/fr_damet_2ndnewsletter.pdf",
-   "mime": "application/pdf",
-   "size": 1201380
-  },
-  {
-   "fid": "1254",
-   "filename": "guide_methodologique_les_invisibles.pdf",
-   "uri": "public://public/projets/guide_methodologique_les_invisibles.pdf",
-   "mime": "application/pdf",
-   "size": 5195714
-  },
-  {
-   "fid": "1256",
-   "filename": "les_invisibles_quiz_vrai_ou_faux.pdf",
-   "uri": "public://public/projets/les_invisibles_quiz_vrai_ou_faux_0.pdf",
-   "mime": "application/pdf",
-   "size": 2304758
-  },
-  {
-   "fid": "1257",
-   "filename": "lapplication_ai-inclusion.png",
-   "uri": "public://public/lapplication_ai-inclusion.png",
-   "mime": "image/png",
-   "size": 3088355
-  }
- ]
+  ],
+  "files": [
+    {
+      "fid": "1239",
+      "filename": "logo_didactech.png",
+      "uri": "public://public/projets/logos/logo_didactech.png",
+      "mime": "image/png",
+      "size": 175816
+    },
+    {
+      "fid": "1240",
+      "filename": "capture_decran_2025-10-21_a_14.17.52.png",
+      "uri": "public://public/inventions/screenshots/capture_decran_2025-10-21_a_14.17.52.png",
+      "mime": "image/png",
+      "size": 1389037
+    },
+    {
+      "fid": "1241",
+      "filename": "bv2i_compendium_de_pratiques_contre_la_recidive_document_synthetique.pdf",
+      "uri": "public://public/inventions/bv2i_compendium_de_pratiques_contre_la_recidive_document_synthetique.pdf",
+      "mime": "application/pdf",
+      "size": 1134706
+    },
+    {
+      "fid": "1242",
+      "filename": "bv2i_lettre_ndeg1.pdf",
+      "uri": "public://public/projets/bv2i_lettre_ndeg1.pdf",
+      "mime": "application/pdf",
+      "size": 782997
+    },
+    {
+      "fid": "1243",
+      "filename": "bv2i_lettre_ndeg2_fr.pdf",
+      "uri": "public://public/projets/bv2i_lettre_ndeg2_fr.pdf",
+      "mime": "application/pdf",
+      "size": 359821
+    },
+    {
+      "fid": "1244",
+      "filename": "women4agreeneu_logo.jpg",
+      "uri": "public://public/projets/logos/women4agreeneu_logo.jpg",
+      "mime": "image/jpeg",
+      "size": 107729
+    },
+    {
+      "fid": "1245",
+      "filename": "nature_humaine.png",
+      "uri": "public://public/articles/logos/nature_humaine.png",
+      "mime": "image/png",
+      "size": 3095873
+    },
+    {
+      "fid": "1246",
+      "filename": "logo_the_invisibles.png",
+      "uri": "public://public/projets/logos/logo_the_invisibles.png",
+      "mime": "image/png",
+      "size": 98162
+    },
+    {
+      "fid": "1247",
+      "filename": "damet_logo_rgb_white.png",
+      "uri": "public://public/projets/logos/damet_logo_rgb_white.png",
+      "mime": "image/png",
+      "size": 119632
+    },
+    {
+      "fid": "1248",
+      "filename": "capture_decran_2026-03-27_a_11.50.49.png",
+      "uri": "public://public/actus/logos/capture_decran_2026-03-27_a_11.50.49.png",
+      "mime": "image/png",
+      "size": 1490033
+    },
+    {
+      "fid": "1249",
+      "filename": "skills4ai_recueil_de_cas_version_frugale_nb.pdf",
+      "uri": "public://public/inventions/skills4ai_recueil_de_cas_version_frugale_nb.pdf",
+      "mime": "application/pdf",
+      "size": 679302
+    },
+    {
+      "fid": "1250",
+      "filename": "capture_decran_2026-04-29_a_10.12.34.png",
+      "uri": "public://public/inventions/screenshots/capture_decran_2026-04-29_a_10.12.34.png",
+      "mime": "image/png",
+      "size": 133245
+    },
+    {
+      "fid": "1251",
+      "filename": "tutor-ai.png",
+      "uri": "public://public/projets/logos/tutor-ai.png",
+      "mime": "image/png",
+      "size": 123017
+    },
+    {
+      "fid": "1252",
+      "filename": "fr_damet_1stnewsletter.pdf",
+      "uri": "public://public/projets/fr_damet_1stnewsletter.pdf",
+      "mime": "application/pdf",
+      "size": 788850
+    },
+    {
+      "fid": "1253",
+      "filename": "fr_damet_2ndnewsletter.pdf",
+      "uri": "public://public/projets/fr_damet_2ndnewsletter.pdf",
+      "mime": "application/pdf",
+      "size": 1201380
+    },
+    {
+      "fid": "1254",
+      "filename": "guide_methodologique_les_invisibles.pdf",
+      "uri": "public://public/projets/guide_methodologique_les_invisibles.pdf",
+      "mime": "application/pdf",
+      "size": 5195714
+    },
+    {
+      "fid": "1256",
+      "filename": "les_invisibles_quiz_vrai_ou_faux.pdf",
+      "uri": "public://public/projets/les_invisibles_quiz_vrai_ou_faux_0.pdf",
+      "mime": "application/pdf",
+      "size": 2304758
+    },
+    {
+      "fid": "1257",
+      "filename": "lapplication_ai-inclusion.png",
+      "uri": "public://public/lapplication_ai-inclusion.png",
+      "mime": "image/png",
+      "size": 3088355
+    }
+  ]
 }

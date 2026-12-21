@@ -95,7 +95,6 @@ function cri_seo_type_qualifier( $type ) {
 	$labels = array(
 		'projet'     => 'Projet',
 		'creation'   => 'Outil',
-		'actualite'  => 'Actualité',
 		'article'    => 'Article',
 		'partenaire' => 'Partenaire',
 	);
@@ -141,7 +140,6 @@ function cri_seo_description_suffix( $type ) {
 	$suffixes = array(
 		'projet'     => 'Projet du CRI.',
 		'creation'   => 'Ressource et outil du CRI.',
-		'actualite'  => 'Actualité du CRI.',
 		'article'    => 'Article du CRI.',
 		'partenaire' => 'Partenaire du CRI.',
 	);
@@ -184,10 +182,8 @@ function cri_seo_fallback_description( $title, $type = '' ) {
 			return cri_seo_truncate( sprintf( '%s : objectifs, partenaires et ressources du projet porté par le CRI.', $title ), 160 );
 		case 'creation':
 			return cri_seo_truncate( sprintf( '%s : méthode, guide ou ressource créée par le CRI pour la formation et l’innovation.', $title ), 160 );
-		case 'actualite':
-			return cri_seo_truncate( sprintf( '%s : actualité, événement et ressources du CRI.', $title ), 160 );
 		case 'article':
-			return cri_seo_truncate( sprintf( '%s : article et analyse du CRI sur la formation, le numérique et l’innovation.', $title ), 160 );
+			return cri_seo_truncate( sprintf( '%s : article et ressources du CRI sur la formation, le numérique et l’innovation.', $title ), 160 );
 		case 'partenaire':
 			return cri_seo_truncate( sprintf( '%s : partenaire du CRI, coordonnées, site web et projets associés.', $title ), 160 );
 		default:
@@ -428,7 +424,7 @@ function cri_seo_term_fields( $term, $taxonomy ) {
 		'nature'        => 'Nature',
 	);
 	$templates = array(
-		'theme'         => 'Découvrez les projets, actualités et ressources du CRI autour du thème « %s ».',
+		'theme'         => 'Découvrez les articles, projets et ressources du CRI autour du thème « %s ».',
 		'cofinancement' => 'Projets et ressources du CRI bénéficiant d’un cofinancement « %s ».',
 		'type_creation' => 'Outils et créations du CRI de type « %s » : méthodes, guides et ressources pour la formation.',
 		'pays'          => 'Partenaires du CRI situés en « %s » : coordonnées, sites web et projets associés.',

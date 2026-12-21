@@ -1,5 +1,14 @@
 # Journal des versions — thème CRI
 
+## 1.4.0 — 21 décembre 2026
+
+- Fusion Actualités → Articles : le type de contenu actualite et ses gabarits sont retirés ; les 12 actualités du paquet d’import deviennent des articles, avec conservation des dates d’événement dans les champs date_actu et date_fin.
+- Administration : un seul menu Articles subsiste ; le type natif Posts de WordPress, inutilisé, est masqué du menu et de la barre d’administration. Les éventuels contenus déjà importés sous actualite sont convertis automatiquement en articles.
+- Accueil, menu de repli, archives et SEO adaptés : les derniers contenus affichés sont les articles ; le libellé et les descriptions de repli ne mentionnent plus un type Actualité distinct.
+- Redirections 301 : les 12 anciennes URL /actus/<slug> redirigent vers /articles/<slug>/, l’ancienne archive /actus vers /articles/ et les replis des actualités absentes pointent vers l’archive Articles. Le plan passe à 868 règles (241 contenus et taxonomies + 627 médias) et 888 lignes d’audit.
+- Palette CRI × Greta Auvergne : 18 teintes dans theme.json (bleu CRI, bleu ciel et orange CRI ; rouge et bleu marine Greta, déclinaisons profondes et voilées), bandeau supérieur et hero combinant les quatre couleurs, cartes différenciées par type, boutons d’action rouges, pied de page bleu marine et orange, réglages customizer actualisés.
+- Aucun fichier média déplacé : les URL /sites/default/files/public/actus/... restent inchangées et les 627 règles médias sont conservées.
+
 ## 1.3.0 — 21 décembre 2026
 
 - SEO : nouveau module inc/seo.php compatible SEOPress. À l’import, chaque contenu importé reçoit un titre SEO, une meta description, les titres et descriptions Open Graph et X, une image sociale issue de l’image mise en avant, des mots-clés cibles et les dimensions de l’image.

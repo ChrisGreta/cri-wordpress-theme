@@ -12,7 +12,7 @@
       "palettes": [
         {
           "slug": "cri",
-          "name": "CRI",
+          "name": "CRI × Greta Auvergne",
           "colors": [
             {
               "slug": "primary",
@@ -21,13 +21,58 @@
             },
             {
               "slug": "primary-dark",
-              "name": "Bleu profond",
-              "color": "#063E68"
+              "name": "Bleu CRI profond",
+              "color": "#07456F"
+            },
+            {
+              "slug": "navy",
+              "name": "Bleu marine Greta",
+              "color": "#1B2559"
+            },
+            {
+              "slug": "navy-deep",
+              "name": "Bleu marine profond",
+              "color": "#11183D"
             },
             {
               "slug": "sky",
-              "name": "Bleu clair",
+              "name": "Bleu ciel CRI",
               "color": "#A8D8F8"
+            },
+            {
+              "slug": "sky-soft",
+              "name": "Bleu ciel voilé",
+              "color": "#EAF5FD"
+            },
+            {
+              "slug": "orange",
+              "name": "Orange CRI",
+              "color": "#F28C1B"
+            },
+            {
+              "slug": "orange-soft",
+              "name": "Orange voilé",
+              "color": "#FFF1DE"
+            },
+            {
+              "slug": "red",
+              "name": "Rouge Greta",
+              "color": "#A61E35"
+            },
+            {
+              "slug": "red-dark",
+              "name": "Rouge Greta profond",
+              "color": "#7D1428"
+            },
+            {
+              "slug": "red-soft",
+              "name": "Rouge voilé",
+              "color": "#FBE8EC"
+            },
+            {
+              "slug": "accent",
+              "name": "Rouge Greta (accent)",
+              "color": "#A61E35"
             },
             {
               "slug": "ink",
@@ -42,22 +87,17 @@
             {
               "slug": "surface",
               "name": "Surface chaude",
-              "color": "#F4F2EC"
+              "color": "#F7F4EE"
             },
             {
               "slug": "sand",
               "name": "Sable",
-              "color": "#E0E0D8"
+              "color": "#EAE5DB"
             },
             {
               "slug": "paper",
               "name": "Blanc",
               "color": "#FFFFFF"
-            },
-            {
-              "slug": "accent",
-              "name": "Terracotta",
-              "color": "#B4432B"
             },
             {
               "slug": "border",
@@ -172,6 +212,9 @@
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--serif)",
           "lineHeight": "1.15"
+        },
+        "color": {
+          "text": "var(--wp--preset--color--navy)"
         }
       }
     }

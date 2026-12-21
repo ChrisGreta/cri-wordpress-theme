@@ -8,7 +8,7 @@ get_header();
 ?>
 <div class="wrap page-layout">
 	<header class="page-head">
-		<h1 class="page-title"><?php echo esc_html( is_home() ? 'Actualités' : get_the_archive_title() ); ?></h1>
+		<h1 class="page-title"><?php echo esc_html( is_home() ? 'Articles' : get_the_archive_title() ); ?></h1>
 	</header>
 	<?php if ( have_posts() ) : ?>
 		<div class="card-grid">

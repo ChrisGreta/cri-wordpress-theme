@@ -1,8 +1,12 @@
 # Thème CRI — Conseil Recherche Innovation
 
-Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI.
+Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI × Greta Auvergne.
 
-Version courante : **1.3.0** — voir CHANGELOG.md.
+Version courante : **1.4.0** — voir CHANGELOG.md.
+
+## Palette et design
+
+La palette CRI × Greta Auvergne est déclarée dans `theme.json` et reprise dans `assets/css/main.css` : bleu CRI `#0A5A96`, bleu ciel `#A8D8F8`, orange CRI `#F28C1B`, rouge Greta `#A61E35` et bleu marine Greta `#1B2559`, avec leurs déclinaisons profondes et voilées. Le bandeau supérieur, le hero, les cartes par type, les boutons d’action et le pied de page combinent ces couleurs. Les réglages du customizer permettent de surcharger le bleu principal et le rouge d’action.
 
 ## Prérequis
 
@@ -26,20 +30,18 @@ Apparence > Thèmes > « CRI — Conseil Recherche Innovation » > Activer. À l
 |---|---|---|---|
 | Article | article | /articles/ | thème |
 | Projet | projet | /projets/ | thème, co-financement |
-| Actualité | actualite | /actus/ | thème |
 | Création | creation | /outils/ | thème, type de création |
 | Partenaire | partenaire | /partenaires/ | pays, nature |
 | Page | page | racine | — |
 
-Le type Drupal « invention » devient « creation ».
+Le type Drupal « invention » devient « creation ». Le type Drupal « actualite » est fusionné dans « article » : les actualités importées deviennent automatiquement des articles, les anciennes URL `/actus/<slug>` redirigent en 301 vers `/articles/<slug>` et l’ancienne archive `/actus` vers `/articles`. Le type natif « Posts » de WordPress, inutilisé, est masqué dans l’administration pour laisser un seul menu « Articles ».
 
 ## Champs ACF
 
 - Tous types : description_courte (chapo, aussi copié dans l'extrait), logo en image mise en avant.
 - Projet : logo_explicite (logo_explicite / logo_nonexplicite / logo_absent), statut (en_cours / termine), periode, site_web, credit, partenaires (relation vers Partenaire), fichiers (répéteur : fichier + description).
 - Création : credit, site_web, projet_lie (relation vers Projet), fichiers.
-- Actualité : date_actu, date_fin, credit, site_web, projet_lie, fichiers.
-- Article : credit, site_web, projet_lie, fichiers.
+- Article : date_actu et date_fin (dates d’article ou d’événement), credit, site_web, projet_lie, fichiers.
 - Partenaire : site_web, description ; pays et nature en taxonomies.
 
 Les groupes sont déclarés en PHP dans inc/acf-fields.php, donc versionnés avec le thème.
@@ -70,7 +72,7 @@ Accès : Apparence > Guide & import CRI (ou Outils). Le guide affiche ce README 
 
 La carte import/cri-media-map.json recense 627 fichiers publics et aequus : chaque entrée donne l'ancien nom (éventuellement mojibake), l'ancien chemin relatif, le fid, le type MIME, la taille et le nouveau chemin ASCII sans accent, espace ni parenthèse. L'importeur retrouve le fichier source sous son nom correct, sous sa variante mojibake ou sous une variante Unicode, puis le copie dans wp-content/uploads/cri-import/ avec le nom assaini. Les collisions sont résolues par suffixe de fid (ex. logo-714.png). Les liens src et href internes vers /sites/default/files/ sont réécrits vers les nouveaux attachments.
 
-L'import lit le paquet normalisé import/cri-content.json (34 nœuds du dump nettoyé). Chaque objet créé porte la méta _cri_import_batch (défaut drupal7) et une ligne de la table wp_cri_import_map (nid → post_id, fid → attachment_id, terme → term_id). Relancer met à jour au lieu de dupliquer. Le HTML d'origine est conservé dans _cri_original_html.
+L'import lit le paquet normalisé import/cri-content.json (34 nœuds du dump nettoyé : 14 articles dont 12 ex-actualités, 11 projets, 7 créations et 2 pages). Chaque objet créé porte la méta _cri_import_batch (défaut drupal7) et une ligne de la table wp_cri_import_map (nid → post_id, fid → attachment_id, terme → term_id). Relancer met à jour au lieu de dupliquer. Le HTML d'origine est conservé dans _cri_original_html.
 
 Annulation : wp cri-import rollback --batch=drupal7 ou le bouton « Annuler l'import » supprime posts, médias et termes créés par le lot. Faire une sauvegarde de la base avant tout import.
 
@@ -89,8 +91,8 @@ Limites connues du dump : 23 logos et 26 documents référencés par des fid abs
 ## Structure
 
 - style.css, theme.json, functions.php, header.php, footer.php
-- front-page.php, page.php, single.php, single-projet.php, single-creation.php, single-actualite.php, single-article.php, single-partenaire.php
-- archive.php, archive-projet.php, archive-creation.php, archive-actualite.php, archive-article.php, archive-partenaire.php, search.php, 404.php
+- front-page.php, page.php, single.php, single-projet.php, single-creation.php, single-article.php, single-partenaire.php
+- archive.php, archive-projet.php, archive-creation.php, archive-article.php, archive-partenaire.php, search.php, 404.php
 - template-parts/card.php, template-parts/content-single.php
 - inc/post-types.php, inc/acf-fields.php, inc/media-library.php, inc/seo.php, inc/rest.php, inc/flags.php, inc/flags-pack.php, inc/importer.php
 - import/cri-content.json, import/cri-media-map.json, import/redirections-301.csv, import/plan-redirections-301.csv
@@ -126,8 +128,8 @@ Après l’import, dans SEOPress : terminer l’assistant, vérifier que titres/
 
 Le dossier import/ contient deux fichiers versionnés avec le thème :
 
-- redirections-301.csv — 855 règles prêtes à importer dans le plugin Redirection (format source,target,regex,code,type,hits,title,status) : 228 règles de contenus et taxonomies, plus 627 règles de médias Drupal.
-- plan-redirections-301.csv — audit complet de 887 lignes (ancienne URL, nouvelle URL, code, type de contenu, statut de la source, identifiant, motif).
+- redirections-301.csv — 868 règles prêtes à importer dans le plugin Redirection (format source,target,regex,code,type,hits,title,status) : 241 règles de contenus et taxonomies, plus 627 règles de médias Drupal. Les 12 anciennes URL d’actualités importées et l’ancienne archive `/actus` sont redirigées vers `/articles/`.
+- plan-redirections-301.csv — audit complet de 888 lignes (ancienne URL, nouvelle URL, code, type de contenu, statut de la source, identifiant, motif).
 
 Depuis WordPress, ouvrir Apparence > Guide & import CRI puis cliquer « Télécharger les redirections 301 (CSV) » (ou « Télécharger l’audit complet (CSV) »). Les téléchargements passent par admin-post.php, exigent la capacité manage_options et un nonce. Le même CSV reste accessible dans le dépôt GitHub.
 

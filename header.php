@@ -31,7 +31,7 @@
 					wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'site-nav__list', 'depth' => 2 ) );
 			} else {
 					echo '<ul class="site-nav__list"><li><a href="' . esc_url( home_url( '/' ) ) . '">Accueil</a></li>';
-					foreach ( array( 'actualite' => 'Actualités', 'projet' => 'Projets', 'creation' => 'Outils', 'partenaire' => 'Partenaires', 'article' => 'Articles' ) as $cri_type => $cri_label ) {
+					foreach ( array( 'article' => 'Articles', 'projet' => 'Projets', 'creation' => 'Outils', 'partenaire' => 'Partenaires' ) as $cri_type => $cri_label ) {
 							$cri_link = get_post_type_archive_link( $cri_type );
 							if ( $cri_link ) {
 									echo '<li><a href="' . esc_url( $cri_link ) . '">' . esc_html( $cri_label ) . '</a></li>';

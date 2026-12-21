@@ -14,7 +14,6 @@ function cri_register_content_model() {
 		$types = array(
 				'article'    => array( 'Article', 'Articles', 'articles', 'dashicons-edit-page' ),
 				'projet'     => array( 'Projet', 'Projets', 'projets', 'dashicons-portfolio' ),
-				'actualite'  => array( 'Actualité', 'Actualités', 'actus', 'dashicons-megaphone' ),
 				'creation'   => array( 'Création', 'Outils et créations', 'outils', 'dashicons-lightbulb' ),
 				'partenaire' => array( 'Partenaire', 'Partenaires', 'partenaires', 'dashicons-groups' ),
 		);
@@ -40,7 +39,7 @@ function cri_register_content_model() {
 				);
 		}
 		$taxonomies = array(
-				'theme'         => array( 'Thème', 'Thèmes', 'theme', array( 'article', 'projet', 'actualite', 'creation' ), true ),
+				'theme'         => array( 'Thème', 'Thèmes', 'theme', array( 'article', 'projet', 'creation' ), true ),
 				'cofinancement' => array( 'Co-financement', 'Co-financements', 'cofinancement', array( 'projet' ), true ),
 				'type_creation' => array( 'Type de création', 'Types de création', 'type-de-creation', array( 'creation' ), true ),
 				'pays'          => array( 'Pays', 'Pays', 'pays', array( 'partenaire' ), false ),
@@ -78,3 +77,25 @@ add_action(
 				flush_rewrite_rules();
 		}
 );
+
+/**
+ * Fusionne les contenus de l'ancien type actualite dans article.
+ *
+ * Exécuté une seule fois lors de la mise à jour vers la version 1.4.0.
+ */
+function cri_migrate_actualites_to_articles() {
+		if ( get_option( 'cri_actualites_merged' ) ) {
+				return;
+		}
+		global $wpdb;
+		$ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'actualite'" );
+		foreach ( $ids as $id ) {
+				$wpdb->update( $wpdb->posts, array( 'post_type' => 'article' ), array( 'ID' => (int) $id ), array( '%s' ), array( '%d' ) );
+				clean_post_cache( (int) $id );
+		}
+		if ( $ids ) {
+				flush_rewrite_rules( false );
+		}
+		update_option( 'cri_actualites_merged', $ids ? count( $ids ) : 1 );
+}
+add_action( 'init', 'cri_migrate_actualites_to_articles', 20 );
