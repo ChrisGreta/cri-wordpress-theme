@@ -53,7 +53,7 @@ if ( $cri_filters ) {
 	$cri_args = array(
 		'post_type'      => $cri_type,
 		'post_status'    => 'publish',
-		'posts_per_page' => (int) get_option( 'posts_per_page', 10 ),
+		'posts_per_page' => 12,
 		'paged'          => $cri_paged,
 		'orderby'        => 'date',
 		'order'          => 'DESC',
@@ -166,7 +166,7 @@ if ( $cri_filters ) {
 		<p class="lead" role="status" aria-atomic="true"><?php echo esc_html( number_format_i18n( $cri_query->found_posts ) . ' ' . $cri_unit_label ); ?></p>
 	<?php endif; ?>
 	<?php if ( $cri_filters ? $cri_query->have_posts() : have_posts() ) : ?>
-		<div class="card-grid">
+		<div class="card-grid card-grid--3">
 			<?php if ( $cri_filters ) : ?>
 				<?php while ( $cri_query->have_posts() ) : $cri_query->the_post(); ?>
 					<?php get_template_part( 'template-parts/card', null, array( 'heading' => 'h2' ) ); ?>
