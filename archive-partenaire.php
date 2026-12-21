@@ -33,11 +33,18 @@ if ( $cri_tax ) {
 }
 if ( $cri_annee ) {
 		$cri_args['meta_query'] = array(
+			'relation' => 'AND',
+			array(
+				'key'     => '_cri_partner_start_year',
+				'value'   => $cri_annee,
+				'type'    => 'NUMERIC',
+				'compare' => '<=',
+			),
 			array(
 				'key'     => '_cri_partner_end_year',
 				'value'   => $cri_annee,
 				'type'    => 'NUMERIC',
-				'compare' => '=',
+				'compare' => '>=',
 			),
 		);
 }
@@ -48,7 +55,7 @@ $cri_has_pays = ! is_wp_error( $cri_pays_t ) && ! empty( $cri_pays_t );
 $cri_has_nature = ! is_wp_error( $cri_nature_t ) && ! empty( $cri_nature_t );
 $cri_years      = function_exists( 'cri_partner_year_options' ) ? cri_partner_year_options() : array();
 $cri_base       = get_post_type_archive_link( 'partenaire' );
-$cri_intro    = 'Les organisations partenaires des projets du Conseil Recherche Innovation. Classement par année de participation la plus récente, puis par ordre alphabétique.';
+$cri_intro    = 'Les organisations partenaires des projets du Conseil Recherche Innovation. Classement par année de participation la plus récente, puis par ordre alphabétique. Chaque carte indique la période de participation, de la première à la dernière année.';
 if ( $cri_has_pays || $cri_has_nature || $cri_years ) {
 		$cri_intro .= ' Filtrez par pays, par nature ou par année de participation.';
 }

@@ -1,5 +1,10 @@
 # Journal des versions — thème CRI
 
+## 1.7.41 — 21 décembre 2026
+
+- Partenaires : chaque carte et chaque fiche affichent désormais la période de participation complète, de l’année de début la plus ancienne à l’année de fin la plus récente (par exemple `2019-2028` pour Ikasia Technologies SL), au lieu de la seule année de fin. Les bornes sont stockées dans `_cri_partner_start_year` et `_cri_partner_end_year`, recalculées à l’import, à l’enregistrement d’un projet et à la mise à jour du thème. Le filtre « Année de participation » retient les partenaires dont la période englobe l’année choisie et propose toutes les années couvertes.
+- Annuaire des partenaires : le nom du pays n’est plus affiché en pastille sur les cartes ; le drapeau en haut à droite suffit, avec le nom conservé dans la description accessible de l’image.
+
 ## 1.7.40 — 21 décembre 2026
 
 - En-tête mobile : sous 860 px, le logo est centré et agrandi (112 px de haut au maximum), le menu principal est disposé verticalement en pleine largeur avec des cibles tactiles d’au moins 44 px et le bouton d’action éventuel est centré. Le logo ne peut plus être glissé, sélectionné ni ouvert par appui long, ce qui fait disparaître l’affichage parasite de son chemin (URL de l’image).

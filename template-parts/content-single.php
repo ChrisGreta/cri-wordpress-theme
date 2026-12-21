@@ -48,9 +48,12 @@ if ( 'partenaire' === $cri_type ) {
 		$cri_fonction = get_post_meta( $cri_id, 'function', true );
 		$cri_mail     = get_post_meta( $cri_id, 'contact_mail', true );
 		$cri_fb       = get_post_meta( $cri_id, 'facebook_page', true );
-		$cri_partner_year = function_exists( 'cri_partner_latest_year' ) ? cri_partner_latest_year( $cri_id ) : 0;
-		if ( $cri_partner_year ) {
-				$cri_meta['Année de participation'] = (string) $cri_partner_year;
+		$cri_partner_start = function_exists( 'cri_partner_earliest_year' ) ? cri_partner_earliest_year( $cri_id ) : 0;
+		$cri_partner_end   = function_exists( 'cri_partner_latest_year' ) ? cri_partner_latest_year( $cri_id ) : 0;
+		if ( $cri_partner_start && $cri_partner_end && $cri_partner_start !== $cri_partner_end ) {
+				$cri_meta['Période de participation'] = $cri_partner_start . '-' . $cri_partner_end;
+		} elseif ( $cri_partner_end || $cri_partner_start ) {
+				$cri_meta['Année de participation'] = (string) ( $cri_partner_end ? $cri_partner_end : $cri_partner_start );
 		}
 		$cri_fb_obsolete = function_exists( 'cri_link_checker_meta_is_obsolete' ) && cri_link_checker_meta_is_obsolete( $cri_id, 'facebook_page' );
 		if ( $cri_fb_obsolete ) {
