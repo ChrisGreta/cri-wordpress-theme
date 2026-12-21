@@ -53,18 +53,21 @@ p{margin:0 0 var(--cri-space-m)}
 .site-nav__list li:hover>.sub-menu,.site-nav__list li:focus-within>.sub-menu{display:flex;flex-direction:column;gap:.15rem}
 .site-nav__list .sub-menu a{padding:.45rem .6rem;border-bottom:0}
 /* Accueil */
-.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 88% 16%,rgba(224,244,252,.16),transparent 24rem),linear-gradient(112deg,#9A3A00 0%,#C14D00 24%,#E76400 50%,#067BA8 78%,#056286 100%);color:#fff;padding:clamp(3rem,8vw,6.5rem) 0}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 88% 16%,rgba(224,244,252,.16),transparent 24rem),linear-gradient(112deg,#9A3A00 0%,#C14D00 24%,#E76400 50%,#067BA8 78%,#056286 100%);color:#fff;padding:clamp(1.65rem,4.2vw,3.2rem) 0}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(33,22,27,.38) 0%,rgba(33,22,27,.30) 35%,rgba(33,22,27,.28) 55%,rgba(33,22,27,0) 74%);pointer-events:none}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:linear-gradient(90deg,var(--cri-orange),var(--cri-sky) 58%,var(--cri-primary))}
 .hero__inner{position:relative;z-index:1}
-.hero__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.75rem,5vw,4rem);align-items:center}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.88fr);gap:clamp(1.25rem,4vw,3rem);align-items:center;margin-top:clamp(1rem,2.2vw,1.65rem)}
 .hero__content{min-width:0}
+.hero__pillars{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;margin:1rem 0 0;padding:0}
+.hero__pillars li{display:flex;align-items:center;gap:.45rem;color:#fff;font-size:.86rem;font-weight:800;letter-spacing:.01em}
+.hero__pillar-icon{width:1.85rem;height:1.85rem;flex:0 0 auto;filter:brightness(0) invert(1)}
 .hero__media{position:relative;margin:0;transform:translate3d(0,var(--cri-parallax-y,0),0);transition:transform .08s linear;will-change:transform}
 .hero__media-frame{display:block;margin:0;overflow:hidden;border-radius:1.25rem;border:1px solid rgba(255,255,255,.4);box-shadow:0 24px 60px rgba(33,22,27,.30);background:rgba(255,255,255,.12);aspect-ratio:1600/1066}
 .hero__media img{display:block;width:100%;height:100%;object-fit:cover}
 .hero .eyebrow{color:var(--cri-sky);display:inline-block;border-left:3px solid var(--cri-orange);padding-left:.65rem}
-.hero__title{color:#fff;font-size:var(--cri-step-3);max-width:18ch}
-.hero__lead{color:var(--cri-sky-soft);font-size:var(--cri-step-1);max-width:62ch}
+.hero__title{color:#fff;font-size:clamp(1.12rem,2.35vw,2.15rem);line-height:1.08;letter-spacing:-.015em;max-width:none;white-space:nowrap;margin:.12rem 0 0}
+.hero__lead{color:var(--cri-sky-soft);font-size:clamp(.98rem,1.1vw,1.08rem);max-width:52ch;margin:.45rem 0 0}
 .hero__actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:var(--cri-space-l)}
 .section{padding:var(--cri-space-2xl) 0 0}
 .section__head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:var(--cri-space-l)}
@@ -208,7 +211,7 @@ input[type=search]:focus,select:focus{border-color:var(--cri-primary);outline:2p
 .sitemap__list{list-style:disc;padding-left:1.25rem}
 .sitemap__xml{margin-top:var(--cri-space-l)}
 .not-found{padding-block:var(--cri-space-2xl)}
-@media (max-width:900px){.hero__grid{grid-template-columns:1fr}.hero__media{max-width:34rem;margin-inline:auto}}
+@media (max-width:900px){.hero__grid{grid-template-columns:1fr}.hero__media{max-width:24rem;margin-inline:auto}}
 @media (max-width:860px){
   .single-head--split{grid-template-columns:1fr}
   .single-head__media{max-width:22rem}
@@ -312,7 +315,7 @@ input[type=search]:focus-visible,select:focus-visible{outline:3px solid var(--cr
 .partners-overview__country-count{font-weight:800;color:var(--cri-red)}
 .partners-overview__note{margin:.5rem 0 0;font-size:.82rem;color:var(--cri-muted)}
 @media (max-width:860px){.partners-overview__panel{grid-template-columns:1fr}.partners-overview__lead{max-width:none}}
-@media (max-width:640px){.custom-logo{max-height:72px}}
+@media (max-width:640px){.custom-logo{max-height:72px}.hero__title{white-space:normal;font-size:clamp(1.45rem,6.5vw,2rem);max-width:18ch}.hero__pillars{gap:.5rem .95rem}}
 
 /* Page Contact et formulaire sécurisé */
 .contact-page .page-head{max-width:72ch}

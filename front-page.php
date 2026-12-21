@@ -5,24 +5,35 @@
  * @package cri-wordpress-theme
  */
 get_header();
-$cri_partners_url = get_post_type_archive_link( 'partenaire' );
 ?>
-<?php $cri_illu = get_template_directory_uri() . '/assets/images/accueil-illustration'; ?>
+<?php
+$cri_illu    = get_template_directory_uri() . '/assets/images/accueil-illustration';
+$cri_pillars = array(
+	'reflexion'  => 'Réflexion',
+	'creation'   => 'Création',
+	'innovation' => 'Innovation',
+	'education'  => 'Éducation',
+);
+?>
 <section class="hero" aria-labelledby="cri-hero-title">
 	<div class="wrap hero__inner">
+		<p class="eyebrow">Conseil Recherche Innovation</p>
+		<h1 id="cri-hero-title" class="hero__title"><?php bloginfo( 'name' ); ?></h1>
 		<div class="hero__grid">
 			<div class="hero__content">
-				<p class="eyebrow">Conseil Recherche Innovation</p>
-				<h1 id="cri-hero-title" class="hero__title"><?php bloginfo( 'name' ); ?></h1>
 				<p class="hero__lead"><?php bloginfo( 'description' ); ?></p>
-				<div class="hero__actions">
-					<?php if ( $cri_partners_url ) : ?><a class="btn btn--accent" href="<?php echo esc_url( $cri_partners_url ); ?>">Annuaire des partenaires</a><?php endif; ?>
-					<a class="btn btn--ghost" href="#articles">Derniers articles</a>
-				</div>
+				<ul class="hero__pillars" aria-label="Réflexion, création, innovation et éducation">
+					<?php foreach ( $cri_pillars as $cri_pillar_slug => $cri_pillar_label ) : ?>
+						<li>
+							<img class="hero__pillar-icon" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/icone-' . $cri_pillar_slug . '.svg' ); ?>" width="32" height="32" alt="" loading="lazy" decoding="async">
+							<span><?php echo esc_html( $cri_pillar_label ); ?></span>
+						</li>
+					<?php endforeach; ?>
+				</ul>
 			</div>
 			<figure class="hero__media" data-cri-parallax="0.16">
 				<picture class="hero__media-frame">
-					<source type="image/webp" srcset="<?php echo esc_attr( esc_url( $cri_illu . '-800.webp' ) . ' 800w, ' . esc_url( $cri_illu . '-1200.webp' ) . ' 1200w, ' . esc_url( $cri_illu . '-1600.webp' ) . ' 1600w' ); ?>" sizes="(max-width: 900px) 92vw, 46vw">
+					<source type="image/webp" srcset="<?php echo esc_attr( esc_url( $cri_illu . '-800.webp' ) . ' 800w, ' . esc_url( $cri_illu . '-1200.webp' ) . ' 1200w, ' . esc_url( $cri_illu . '-1600.webp' ) . ' 1600w' ); ?>" sizes="(max-width: 900px) 90vw, 42vw">
 					<img src="<?php echo esc_url( $cri_illu . '.jpg' ); ?>" width="1600" height="1066" alt="Trois personnes échangent autour d’une interface web dans un environnement de travail collaboratif." loading="eager" fetchpriority="high" decoding="async">
 				</picture>
 			</figure>

@@ -2,7 +2,7 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI × Greta Auvergne.
 
-Version courante : **1.7.16** — voir CHANGELOG.md.
+Version courante : **1.7.17** — voir CHANGELOG.md.
 
 Le pied de page comporte deux zones de widgets dans Apparence > Widgets : « Pied de page — Accès rapide » et « Pied de page — Par thèmes ». Elles sont préremplies avec les widgets CRI correspondants ; les liens suivent automatiquement les archives, les pages importées et le flux RSS.
 
@@ -12,7 +12,7 @@ Le logo complet est livré dans `assets/images/cri-logo.png` (fond transparent) 
 
 ## Bannière et parallaxe
 
-La bannière d’accueil associe le texte de présentation à l’illustration `assets/images/accueil-illustration.jpg` (déclinée en WebP 800, 1200 et 1600 px). Un script local, chargé uniquement sur la page d’accueil, applique un léger parallaxe au visuel ; il est désactivé automatiquement si le visiteur demande de réduire les animations.
+La bannière d’accueil associe le texte de présentation à l’illustration `assets/images/accueil-illustration.jpg` (déclinée en WebP 800, 1200 et 1600 px). Le titre s’affiche sur une seule ligne sur écran large et quatre icônes SVG illustrent les axes réflexion (cerveau), création (crayon), innovation (ampoule) et éducation (cahier). Un script local, chargé uniquement sur la page d’accueil, applique un léger parallaxe au visuel ; il est désactivé automatiquement si le visiteur demande de réduire les animations.
 
 ## Carte des partenaires
 

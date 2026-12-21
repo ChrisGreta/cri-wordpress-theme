@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.17 — 21 décembre 2026
+
+- Accueil : bannière compactée (titre sur une ligne sur écran large, espacements réduits, suppression des boutons « Annuaire des partenaires » et « Derniers articles ») et ajout d’une ligne d’axes illustrés : réflexion (cerveau), création (crayon), innovation (ampoule) et éducation (cahier).
+
 ## 1.7.16 — 21 décembre 2026
 
 - Page Partenaires : la carte de l’Europe et la répartition détaillée par pays y sont désormais intégrées, avant l’annuaire ; la section est retirée de la page d’accueil.
