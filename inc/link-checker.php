@@ -90,6 +90,7 @@ function cri_link_checker_admin_css() {
 .cri-lc-badge--redirect{background:#fef6e7;color:#7a4b00;border:1px solid #dba617}
 .cri-lc-badge--fixed{background:#e7f5ff;color:#0a4b78;border:1px solid #2271b1}
 .cri-lc-badge--ok{background:#edfaef;color:#1e6b2e;border:1px solid #00a32a}
+.cri-lc-badge--manual_ok{background:#e7f5ff;color:#0a4b78;border:1px solid #2271b1}
 .cri-lc-badge--none{background:#f0f0f1;color:#50575e;border:1px solid #c3c4c7}
 .cri-lc-badge--unchecked{background:#f0f6fc;color:#0a4b78;border:1px solid #72aee6}
 .cri-lc-count{font-variant-numeric:tabular-nums}
@@ -111,6 +112,14 @@ function cri_link_checker_admin_css() {
 .cri-lc-link__actions .button{font-size:11px;line-height:1.5;min-height:24px;padding:0 .45rem}
 .cri-lc-manual--validate{border-color:#00a32a !important;color:#1e6b2e !important}
 .cri-lc-manual--invalidate{border-color:#d63638 !important;color:#8a2424 !important}
+.cri-lc-manual-dialog{width:min(36rem,calc(100vw - 2rem));max-width:36rem;padding:1.25rem;border:1px solid #c3c4c7;border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.cri-lc-manual-dialog::backdrop{background:rgba(29,35,39,.55)}
+.cri-lc-manual-dialog h2{margin:0 0 .6rem;font-size:1.15rem}
+.cri-lc-manual-dialog p{margin:.4rem 0 .75rem}
+.cri-lc-manual-dialog label{display:block;font-weight:600;margin:.75rem 0 .3rem}
+.cri-lc-manual-dialog input[type=url]{width:100%}
+.cri-lc-manual-dialog__current{word-break:break-all;font-size:12px;color:#50575e;background:#f6f7f7;border:1px solid #dcdcde;border-radius:4px;padding:.45rem .6rem;margin:.3rem 0 .8rem}
+.cri-lc-manual-dialog__actions{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end;margin-top:1rem}
 .cri-lc-url{word-break:break-all;background:transparent;padding:0;font-size:12px}
 .cri-lc-code,.cri-lc-source,.cri-lc-error,.cri-lc-target{display:inline-block;margin-left:.35rem;color:#50575e}
 .cri-lc-error{color:#8a2424}
@@ -594,7 +603,10 @@ function cri_link_checker_status_from_summary( $summary ) {
 		return 'redirect';
 	}
 	if ( ! empty( $summary['total'] ) ) {
-		return ! empty( $summary['replaced'] ) ? 'fixed' : 'ok';
+		if ( ! empty( $summary['replaced'] ) ) {
+			return 'fixed';
+		}
+		return ! empty( $summary['manual_ok'] ) ? 'manual_ok' : 'ok';
 	}
 	return 'none';
 }
@@ -628,6 +640,15 @@ function cri_link_checker_store_result( $post_id, $result ) {
 	update_post_meta( $post_id, '_cri_link_timeouts', (int) ( $summary['timeout'] ?? 0 ) );
 	update_post_meta( $post_id, '_cri_link_redirects', (int) ( $summary['redirect'] ?? 0 ) );
 	update_post_meta( $post_id, '_cri_link_replaced', (int) ( $summary['replaced'] ?? 0 ) );
+	$manual_count = 0;
+	if ( ! empty( $result['links'] ) && is_array( $result['links'] ) ) {
+		foreach ( $result['links'] as $stored_link ) {
+			if ( is_array( $stored_link ) && isset( $stored_link['status'] ) && 'manual_ok' === $stored_link['status'] ) {
+				$manual_count++;
+			}
+		}
+	}
+	update_post_meta( $post_id, '_cri_link_manual_count', (int) $manual_count );
 	return $status;
 }
 
@@ -637,9 +658,10 @@ function cri_link_checker_store_result( $post_id, $result ) {
  * @param int    $post_id  Identifiant du contenu.
  * @param string $url      URL concernée.
  * @param string $decision « validate » ou « invalidate ».
+ * @param string $replacement_url URL de remplacement facultative pour une validation.
  * @return array|WP_Error Résultat mis à jour.
  */
-function cri_link_checker_manual_url( $post_id, $url, $decision ) {
+function cri_link_checker_manual_url( $post_id, $url, $decision, $replacement_url = '' ) {
 	$post = get_post( (int) $post_id );
 	if ( ! $post ) {
 		return new WP_Error( 'cri_lc_missing', 'Contenu introuvable.' );
@@ -682,6 +704,83 @@ function cri_link_checker_manual_url( $post_id, $url, $decision ) {
 	$manual = is_array( $manual ) ? $manual : array();
 	$old_status = isset( $result['links'][ $index ]['status'] ) ? (string) $result['links'][ $index ]['status'] : 'broken';
 	if ( 'validate' === $decision ) {
+		$replacement_url = trim( html_entity_decode( (string) $replacement_url, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+		if ( '' !== $replacement_url ) {
+			$is_absolute = (bool) preg_match( '#^https?://#i', $replacement_url );
+			$is_relative = isset( $replacement_url[0] ) && '/' === $replacement_url[0] && 0 !== strpos( $replacement_url, '//' );
+			if ( $is_absolute ) {
+				$parts = wp_parse_url( $replacement_url );
+				if ( ! is_array( $parts ) || empty( $parts['host'] ) || empty( $parts['scheme'] ) || ! in_array( strtolower( (string) $parts['scheme'] ), array( 'http', 'https' ), true ) ) {
+					return new WP_Error( 'cri_lc_replacement', 'URL de remplacement invalide. Indiquez une adresse http:// ou https:// complète, ou un chemin commençant par /.' );
+				}
+			} elseif ( ! $is_relative ) {
+				return new WP_Error( 'cri_lc_replacement', 'URL de remplacement invalide. Indiquez une adresse http:// ou https:// complète, ou un chemin commençant par /.' );
+			}
+			$replacement_url = esc_url_raw( $replacement_url, array( 'http', 'https' ) );
+			if ( '' === $replacement_url ) {
+				return new WP_Error( 'cri_lc_replacement', 'URL de remplacement invalide. Indiquez une adresse http:// ou https:// complète, ou un chemin commençant par /.' );
+			}
+		}
+		$old_url = isset( $result['links'][ $index ]['url'] ) ? html_entity_decode( trim( (string) $result['links'][ $index ]['url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '';
+		$new_key = '' !== $replacement_url ? cri_link_checker_url_key( $replacement_url ) : $key;
+		if ( '' !== $replacement_url && $new_key !== $key ) {
+			$applied = cri_link_checker_apply_redirect_replacements( $post, array( $old_url => $replacement_url ) );
+			if ( empty( $applied['changed'] ) ) {
+				return new WP_Error( 'cri_lc_replacement_missing', 'URL d’origine introuvable dans le contenu ou les champs modifiables.' );
+			}
+			unset( $manual[ $key ] );
+			$manual[ $new_key ] = time();
+			update_post_meta( $post->ID, '_cri_link_manual_ok', wp_slash( $manual ) );
+			if ( isset( $summary[ $old_status ] ) ) {
+				$summary[ $old_status ] = max( 0, (int) $summary[ $old_status ] - 1 );
+			}
+			$other_index = -1;
+			foreach ( $result['links'] as $i => $other_link ) {
+				if ( (int) $i !== $index && is_array( $other_link ) && isset( $other_link['url'] ) && cri_link_checker_url_key( $other_link['url'] ) === $new_key ) {
+					$other_index = (int) $i;
+					break;
+				}
+			}
+			if ( $other_index >= 0 ) {
+				$other_status = isset( $result['links'][ $other_index ]['status'] ) ? (string) $result['links'][ $other_index ]['status'] : 'broken';
+				if ( isset( $summary[ $other_status ] ) ) {
+					$summary[ $other_status ] = max( 0, (int) $summary[ $other_status ] - 1 );
+				}
+				$summary['manual_ok'] = (int) $summary['manual_ok'] + 1;
+				$summary['total']     = max( 0, (int) $summary['total'] - 1 );
+				$sources = isset( $result['links'][ $other_index ]['sources'] ) && is_array( $result['links'][ $other_index ]['sources'] ) ? $result['links'][ $other_index ]['sources'] : array();
+				if ( ! empty( $result['links'][ $index ]['sources'] ) && is_array( $result['links'][ $index ]['sources'] ) ) {
+					foreach ( $result['links'][ $index ]['sources'] as $source ) {
+						if ( ! in_array( $source, $sources, true ) ) {
+							$sources[] = $source;
+						}
+					}
+				}
+				$result['links'][ $other_index ]['sources']              = $sources;
+				$result['links'][ $other_index ]['status']               = 'manual_ok';
+				$result['links'][ $other_index ]['code']                 = 0;
+				$result['links'][ $other_index ]['error']                = '';
+				$result['links'][ $other_index ]['final_url']            = '';
+				$result['links'][ $other_index ]['manual_checked_at']     = time();
+				$result['links'][ $other_index ]['manual_replaced_from'] = $old_url;
+				array_splice( $result['links'], $index, 1 );
+			} else {
+				$summary['manual_ok'] = (int) $summary['manual_ok'] + 1;
+				$result['links'][ $index ]['url']                     = $replacement_url;
+				$result['links'][ $index ]['manual_previous_status'] = $old_status;
+				$result['links'][ $index ]['manual_previous_code']   = isset( $result['links'][ $index ]['code'] ) ? (int) $result['links'][ $index ]['code'] : 0;
+				$result['links'][ $index ]['manual_previous_error']  = isset( $result['links'][ $index ]['error'] ) ? (string) $result['links'][ $index ]['error'] : '';
+				$result['links'][ $index ]['status']                 = 'manual_ok';
+				$result['links'][ $index ]['code']                   = 0;
+				$result['links'][ $index ]['error']                  = '';
+				$result['links'][ $index ]['final_url']              = '';
+				$result['links'][ $index ]['manual_checked_at']       = time();
+				$result['links'][ $index ]['manual_replaced_from']    = $old_url;
+			}
+			$result['summary'] = $summary;
+			cri_link_checker_store_result( $post->ID, $result );
+			return $result;
+		}
 		$manual[ $key ] = time();
 		update_post_meta( $post->ID, '_cri_link_manual_ok', wp_slash( $manual ) );
 		if ( isset( $summary[ $old_status ] ) ) {
@@ -712,7 +811,11 @@ function cri_link_checker_manual_url( $post_id, $url, $decision ) {
 	}
 	if ( isset( $manual[ $key ] ) ) {
 		unset( $manual[ $key ] );
-		update_post_meta( $post->ID, '_cri_link_manual_ok', wp_slash( $manual ) );
+		if ( empty( $manual ) ) {
+			delete_post_meta( $post->ID, '_cri_link_manual_ok' );
+		} else {
+			update_post_meta( $post->ID, '_cri_link_manual_ok', wp_slash( $manual ) );
+		}
 	}
 	if ( isset( $summary[ $old_status ] ) ) {
 		$summary[ $old_status ] = max( 0, (int) $summary[ $old_status ] - 1 );
@@ -746,7 +849,7 @@ function cri_link_checker_manual_buttons_html( $post_id, $url, $status ) {
 	}
 	$html = '<span class="cri-lc-manual-actions">';
 	if ( 'manual_ok' !== $status ) {
-		$html .= '<button type="button" class="button button-small cri-lc-manual--validate" data-cri-lc-manual="validate" data-cri-lc-id="' . esc_attr( $post_id ) . '" data-cri-lc-url="' . esc_attr( $url ) . '" title="Marquer cette URL comme valide manuellement">Valider</button>';
+		$html .= '<button type="button" class="button button-small cri-lc-manual--validate" data-cri-lc-manual="validate" data-cri-lc-id="' . esc_attr( $post_id ) . '" data-cri-lc-url="' . esc_attr( $url ) . '" title="Valider cette URL ou saisir une URL de remplacement">Valider</button>';
 	}
 	$html .= '<button type="button" class="button button-small cri-lc-manual--invalidate" data-cri-lc-manual="invalidate" data-cri-lc-id="' . esc_attr( $post_id ) . '" data-cri-lc-url="' . esc_attr( $url ) . '" title="Marquer cette URL comme obsolète">Invalider</button>';
 	$html .= '</span>';
@@ -1472,7 +1575,7 @@ function cri_link_checker_invalidate_on_save( $post_id, $post ) {
 	if ( ! $post || ! isset( $types[ $post->post_type ] ) ) {
 		return;
 	}
-	foreach ( array( '_cri_link_check', '_cri_link_status', '_cri_link_total', '_cri_link_issues', '_cri_link_timeouts', '_cri_link_redirects', '_cri_link_replaced', '_cri_link_obsolete_meta' ) as $key ) {
+	foreach ( array( '_cri_link_check', '_cri_link_status', '_cri_link_total', '_cri_link_issues', '_cri_link_timeouts', '_cri_link_redirects', '_cri_link_replaced', '_cri_link_manual_count', '_cri_link_obsolete_meta' ) as $key ) {
 		delete_post_meta( $post_id, $key );
 	}
 }
@@ -1618,6 +1721,7 @@ function cri_link_checker_ajax_manual_url() {
 	$post_id  = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 	$decision = isset( $_POST['decision'] ) ? sanitize_key( wp_unslash( $_POST['decision'] ) ) : '';
 	$url      = isset( $_POST['url'] ) && is_string( $_POST['url'] ) ? trim( wp_unslash( $_POST['url'] ) ) : '';
+	$replacement_url = isset( $_POST['replacement_url'] ) && is_string( $_POST['replacement_url'] ) ? trim( wp_unslash( $_POST['replacement_url'] ) ) : '';
 	$post     = $post_id ? get_post( $post_id ) : null;
 	$types    = cri_link_checker_post_types();
 	if ( ! $post || ! isset( $types[ $post->post_type ] ) ) {
@@ -1629,7 +1733,7 @@ function cri_link_checker_ajax_manual_url() {
 	if ( '' === $url || ! in_array( $decision, array( 'validate', 'invalidate' ), true ) ) {
 		wp_send_json_error( array( 'message' => 'Demande invalide.' ), 400 );
 	}
-	$result = cri_link_checker_manual_url( $post_id, $url, $decision );
+	$result = cri_link_checker_manual_url( $post_id, $url, $decision, $replacement_url );
 	if ( is_wp_error( $result ) ) {
 		wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );
 	}
@@ -2407,6 +2511,7 @@ function cri_link_checker_status_labels() {
 		'redirect'  => 'Redirections',
 		'fixed'     => 'Corrigé',
 		'ok'        => 'Valides',
+		'manual_ok' => '✋ Validés manuellement',
 		'none'      => 'Sans lien',
 		'unchecked' => 'Non vérifié',
 	);
@@ -2433,6 +2538,8 @@ function cri_link_checker_badge_html( $status, $post_id = 0 ) {
 			$count = (int) get_post_meta( $post_id, '_cri_link_redirects', true );
 		} elseif ( 'fixed' === $status ) {
 			$count = (int) get_post_meta( $post_id, '_cri_link_replaced', true );
+		} elseif ( 'manual_ok' === $status ) {
+			$count = (int) get_post_meta( $post_id, '_cri_link_manual_count', true );
 		}
 	}
 	if ( $count > 0 ) {
@@ -2461,8 +2568,8 @@ function cri_link_checker_counts( $post_type ) {
 		'suppress_filters' => true,
 	);
 	$all        = new WP_Query( $base );
-	$counts     = array( 'all' => (int) $all->found_posts, 'broken' => 0, 'timeout' => 0, 'redirect' => 0, 'fixed' => 0, 'ok' => 0, 'none' => 0, 'unchecked' => 0 );
-	foreach ( array( 'broken', 'timeout', 'redirect', 'fixed', 'ok', 'none' ) as $status ) {
+	$counts     = array( 'all' => (int) $all->found_posts, 'broken' => 0, 'timeout' => 0, 'redirect' => 0, 'fixed' => 0, 'ok' => 0, 'manual_ok' => 0, 'none' => 0, 'unchecked' => 0 );
+	foreach ( array( 'broken', 'timeout', 'redirect', 'fixed', 'ok', 'manual_ok', 'none' ) as $status ) {
 		$args = array_merge(
 			$base,
 			array(
@@ -2541,7 +2648,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		wp_die( esc_html__( 'Accès refusé.', 'cri' ), '', array( 'response' => 403 ) );
 	}
 
-	$allowed_filters = array( 'all', 'broken', 'timeout', 'redirect', 'fixed', 'ok', 'unchecked', 'none' );
+	$allowed_filters = array( 'all', 'broken', 'timeout', 'redirect', 'fixed', 'ok', 'manual_ok', 'unchecked', 'none' );
 	$current_filter  = isset( $_GET['link_status'] ) ? sanitize_key( wp_unslash( $_GET['link_status'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ( ! in_array( $current_filter, $allowed_filters, true ) ) {
 		$current_filter = 'all';
@@ -2569,7 +2676,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 				'compare' => 'NOT EXISTS',
 			),
 		);
-	} elseif ( in_array( $current_filter, array( 'broken', 'timeout', 'redirect', 'fixed', 'ok', 'none' ), true ) ) {
+	} elseif ( in_array( $current_filter, array( 'broken', 'timeout', 'redirect', 'fixed', 'ok', 'manual_ok', 'none' ), true ) ) {
 		$args['meta_key']   = '_cri_link_status';
 		$args['meta_value'] = $current_filter;
 	}
@@ -2585,6 +2692,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		'fixed'     => 'Corrigés',
 		'unchecked' => 'Non vérifiés',
 		'ok'        => 'Valides',
+		'manual_ok' => '✋ Validés manuellement',
 		'none'      => 'Sans lien',
 	);
 	$pending_ids  = get_posts(
@@ -2746,6 +2854,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 													<?php if ( ! empty( $link['code'] ) ) : ?><span class="cri-lc-code">HTTP <?php echo (int) $link['code']; ?></span><?php endif; ?>
 													<?php if ( ! empty( $link['sources'] ) ) : ?><span class="cri-lc-source">Source : <?php echo esc_html( implode( ', ', (array) $link['sources'] ) ); ?></span><?php endif; ?>
 													<?php if ( ! empty( $link['final_url'] ) ) : ?><span class="cri-lc-target">→ <?php echo esc_html( (string) $link['final_url'] ); ?></span><?php endif; ?>
+													<?php if ( ! empty( $link['manual_replaced_from'] ) ) : ?><span class="cri-lc-target">Ancienne URL : <?php echo esc_html( (string) $link['manual_replaced_from'] ); ?></span><?php endif; ?>
 													<?php if ( ! empty( $link['error'] ) ) : ?><span class="cri-lc-error"><?php echo esc_html( (string) $link['error'] ); ?></span><?php endif; ?>
 													<?php if ( ! $lreplaced && function_exists( 'cri_link_checker_manual_buttons_html' ) ) : ?>
 														<div class="cri-lc-link__actions"><?php echo cri_link_checker_manual_buttons_html( $post_id, $lurl, $lstatus ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Boutons échappés dans la fonction. ?></div>
@@ -2904,13 +3013,52 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 				run(ids, 'cri_link_fix_post', 'Correction des liens');
 			});
 		});
-		function manualAsk(id, url, decision) {
+		function openManualDialog(url) {
+			if (typeof window.HTMLDialogElement === 'undefined') {
+				var answer = window.prompt('URL de remplacement (facultatif) — laissez vide pour valider l’URL actuelle :', '');
+				return Promise.resolve(answer === null ? null : answer.trim());
+			}
+			return new Promise(function (resolve) {
+				var dialog = document.createElement('dialog');
+				dialog.className = 'cri-lc-manual-dialog';
+				dialog.setAttribute('aria-labelledby', 'cri-lc-manual-dialog-title');
+				dialog.innerHTML = '<h2 id="cri-lc-manual-dialog-title">Valider le lien</h2>' +
+					'<p>Vous pouvez conserver l’URL actuelle ou saisir une URL de remplacement. La nouvelle adresse sera traitée comme validée manuellement et remplacera l’ancienne dans le contenu et les champs.</p>' +
+					'<p class="cri-lc-manual-dialog__current"></p>' +
+					'<label for="cri-lc-manual-replacement">URL de remplacement (facultatif)</label>' +
+					'<input type="url" id="cri-lc-manual-replacement" class="regular-text" placeholder="https://…" autocomplete="url">' +
+					'<div class="cri-lc-manual-dialog__actions">' +
+					'<button type="button" class="button" data-cri-lc-dialog-cancel>Annuler</button>' +
+					'<button type="button" class="button button-primary" data-cri-lc-dialog-submit>Valider le lien</button>' +
+					'</div>';
+				document.body.appendChild(dialog);
+				dialog.querySelector('.cri-lc-manual-dialog__current').textContent = url;
+				var input = dialog.querySelector('#cri-lc-manual-replacement');
+				var closed = false;
+				function finish(value) {
+					if (closed) { return; }
+					closed = true;
+					if (dialog.open) { dialog.close(); }
+					dialog.remove();
+					resolve(value);
+				}
+				dialog.querySelector('[data-cri-lc-dialog-cancel]').addEventListener('click', function () { finish(null); });
+				dialog.querySelector('[data-cri-lc-dialog-submit]').addEventListener('click', function () { finish((input.value || '').trim()); });
+				input.addEventListener('keydown', function (event) { if (event.key === 'Enter') { event.preventDefault(); finish((input.value || '').trim()); } });
+				dialog.addEventListener('cancel', function (event) { event.preventDefault(); finish(null); });
+				dialog.showModal();
+				input.focus();
+			});
+		}
+		function manualAsk(id, url, decision, replacement) {
 			if (busy || !id || !url || !decision) { return; }
 			busy = true;
 			refreshButtons();
 			var label = decision === 'validate' ? 'Validation manuelle' : 'Invalidation manuelle';
 			update(0, 1, label);
-			ask(id, 'cri_link_manual_url', { url: url, decision: decision })
+			var extra = { url: url, decision: decision };
+			if (decision === 'validate' && replacement) { extra.replacement_url = replacement; }
+			ask(id, 'cri_link_manual_url', extra)
 				.then(function () { update(1, 1, label); window.setTimeout(function () { window.location.reload(); }, 500); })
 				.catch(function (error) {
 					busy = false;
@@ -2928,7 +3076,14 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 				var url = button.getAttribute('data-cri-lc-url') || '';
 				if (!id || !url || !decision || busy) { return; }
 				if (decision === 'invalidate' && !window.confirm('Marquer cette URL comme obsolète ? Le lien sera remplacé par un encart gris sans hyperlien.')) { return; }
-				manualAsk(id, url, decision);
+				if (decision === 'validate') {
+					openManualDialog(url).then(function (replacement) {
+						if (replacement === null) { return; }
+						manualAsk(id, url, decision, replacement);
+					});
+					return;
+				}
+				manualAsk(id, url, decision, '');
 			});
 		});
 		if (recheck) { recheck.addEventListener('change', refreshButtons); }
@@ -2937,6 +3092,57 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 	</script>
 	<?php
 }
+
+/**
+ * Reclasse les contenus ayant des liens validés manuellement et initialise leur compteur.
+ */
+function cri_link_checker_reclassify_manual_results() {
+	if ( '1' === (string) get_option( 'cri_link_checker_manual_seeded' ) ) {
+		return;
+	}
+	$ids = get_posts(
+		array(
+			'post_type'           => array_keys( cri_link_checker_post_types() ),
+			'post_status'         => cri_link_checker_post_statuses(),
+			'posts_per_page'      => -1,
+			'fields'              => 'ids',
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+			'suppress_filters'    => true,
+			'meta_query'          => array(
+				array(
+					'key'     => '_cri_link_status',
+					'compare' => 'EXISTS',
+				),
+			),
+		)
+	);
+	foreach ( array_map( 'intval', (array) $ids ) as $post_id ) {
+		$result = get_post_meta( $post_id, '_cri_link_check', true );
+		if ( ! is_array( $result ) ) {
+			continue;
+		}
+		$manual_count = 0;
+		if ( ! empty( $result['links'] ) && is_array( $result['links'] ) ) {
+			foreach ( $result['links'] as $link ) {
+				if ( is_array( $link ) && isset( $link['status'] ) && 'manual_ok' === $link['status'] ) {
+					$manual_count++;
+				}
+			}
+		}
+		update_post_meta( $post_id, '_cri_link_manual_count', (int) $manual_count );
+		if ( empty( $result['summary'] ) || ! is_array( $result['summary'] ) ) {
+			continue;
+		}
+		$summary = array_merge(
+			array( 'total' => 0, 'ok' => 0, 'manual_ok' => 0, 'redirect' => 0, 'broken' => 0, 'expired' => 0, 'invalid' => 0, 'timeout' => 0, 'skipped' => 0, 'replaced' => 0 ),
+			$result['summary']
+		);
+		update_post_meta( $post_id, '_cri_link_status', cri_link_checker_status_from_summary( $summary ) );
+	}
+	update_option( 'cri_link_checker_manual_seeded', '1', false );
+}
+add_action( 'init', 'cri_link_checker_reclassify_manual_results', 28 );
 
 /**
  * Reclasse les anciens délais dépassés enregistrés comme liens cassés.

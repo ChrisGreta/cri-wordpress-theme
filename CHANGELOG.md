@@ -1,5 +1,10 @@
 # Journal des versions — thème CRI
 
+## 1.7.53 — 22 décembre 2026
+
+- Vérificateur de liens : lors de la validation manuelle, une boîte permet de saisir une URL de remplacement facultative. L’ancienne URL est remplacée dans le contenu et les champs, la nouvelle est enregistrée comme validée manuellement et le détail conserve l’ancienne adresse pour l’audit.
+- Vérificateur de liens : nouveau statut et filtre « ✋ Validés manuellement », avec compteur dédié, badge dans les listes et migration automatique des résultats existants ; ces contenus sont séparés des liens valides automatiquement.
+
 ## 1.7.52 — 22 décembre 2026
 
 - Collaborateurs : ajout d’un bouton « Mettre en avant sur l’accueil » dans la boîte « Page d’accueil » de la fiche et d’une colonne éponyme dans la liste, avec confirmation ou retrait. La page d’accueil affiche jusqu’à trois collaborateurs mis en avant ; les trois portraits précédents (Christophe Leydier, Pierre L. Carrolaggi et Céline Gibert) sont initialisés automatiquement.
