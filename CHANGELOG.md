@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.38 — 21 décembre 2026
+
+- Vérificateur de liens : lors de la correction, un lien pointant vers un domaine introuvable ou expiré est remplacé par un encart grisé « Lien obsolète », sans `href`, avec l’explication affichée au survol. Les champs de site web ou de page Facebook concernés sont vidés, mémorisés dans `_cri_link_obsolete_meta` et affichés aussi sous forme d’encart grisé ; les révisions sont conservées.
+
 ## 1.7.37 — 21 décembre 2026
 
 - Vérificateur de liens : la correction ne repasse plus sur les contenus déjà marqués « Corrigé ». `cri_link_checker_fix_all()` les ignore et les compte dans `skipped` ; un appel explicite avec `$force = true` permet de forcer une reprise.

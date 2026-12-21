@@ -100,6 +100,7 @@ function cri_link_checker_admin_css() {
 .cri-lc-link__state{display:inline-block;margin-right:.35rem;padding:.08rem .38rem;border-radius:3px;font-weight:700}
 .cri-lc-link--ok .cri-lc-link__state{background:#edfaef;color:#1e6b2e}
 .cri-lc-link--redirect .cri-lc-link__state{background:#fef6e7;color:#7a4b00}
+.cri-lc-link--expired .cri-lc-link__state{background:#f0f0f1;color:#50575e}
 .cri-lc-link--broken .cri-lc-link__state,.cri-lc-link--invalid .cri-lc-link__state{background:#fcf0f1;color:#8a2424}
 .cri-lc-link--replaced .cri-lc-link__state{background:#edfaef;color:#1e6b2e}
 .cri-lc-url{word-break:break-all;background:transparent;padding:0;font-size:12px}
@@ -304,6 +305,37 @@ function cri_link_checker_is_https_upgrade( $from, $to ) {
 }
 
 /**
+ * Indique si une erreur réseau correspond à un domaine introuvable ou expiré.
+ *
+ * @param string $error Message d'erreur WP_Error.
+ * @return bool
+ */
+function cri_link_checker_is_expired_domain_error( $error ) {
+	$error = strtolower( trim( (string) $error ) );
+	if ( '' === $error ) {
+		return false;
+	}
+	$needles = array(
+		'could not resolve host',
+		"couldn't resolve host",
+		'name or service not known',
+		'nodename nor servname provided',
+		'no address associated',
+		'no such host',
+		'getaddrinfo',
+		'curl error 6',
+	);
+	$matched = false;
+	foreach ( $needles as $needle ) {
+		if ( false !== strpos( $error, $needle ) ) {
+			$matched = true;
+			break;
+		}
+	}
+	return (bool) apply_filters( 'cri_link_checker_expired_domain_error', $matched, $error );
+}
+
+/**
  * Vérifie une URL, suit les redirections et renvoie l'URL finale si elle répond.
  *
  * @param string $raw     URL d'origine.
@@ -339,7 +371,11 @@ function cri_link_checker_check_url( $raw, $post_id = 0 ) {
 	while ( true ) {
 		$response = wp_remote_get( $current, $args );
 		if ( is_wp_error( $response ) ) {
-			return array( 'status' => 'broken', 'code' => 0, 'error' => $response->get_error_message(), 'final_url' => '' );
+			$error = $response->get_error_message();
+			if ( cri_link_checker_is_expired_domain_error( $error ) ) {
+				return array( 'status' => 'expired', 'code' => 0, 'error' => 'Domaine introuvable ou expiré.', 'final_url' => '' );
+			}
+			return array( 'status' => 'broken', 'code' => 0, 'error' => $error, 'final_url' => '' );
 		}
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		if ( $code >= 300 && $code < 400 ) {
@@ -429,6 +465,106 @@ function cri_link_checker_replace_hrefs( $content, $map ) {
 }
 
 /**
+ * Message affiché au survol d’un lien devenu obsolète.
+ *
+ * @return string
+ */
+function cri_link_checker_obsolete_message() {
+	return 'Lien obsolète : le domaine n’est plus accessible.';
+}
+
+/**
+ * Encart grisé, sans lien, signalant un lien obsolète au survol.
+ *
+ * @param string $label       Texte ou HTML intérieur conservé.
+ * @param string $extra_class Classe supplémentaire facultative.
+ * @return string HTML.
+ */
+function cri_link_checker_obsolete_html( $label, $extra_class = '' ) {
+	$message = cri_link_checker_obsolete_message();
+	$plain   = trim( wp_strip_all_tags( (string) $label ) );
+	$class   = trim( 'cri-link-obsolete ' . (string) $extra_class );
+	$aria    = ( '' !== $plain ? $plain . ' — ' : '' ) . $message;
+	return '<span class="' . esc_attr( $class ) . '" title="' . esc_attr( $message ) . '" aria-label="' . esc_attr( $aria ) . '">' . wp_kses_post( (string) $label ) . '</span>';
+}
+
+/**
+ * Remplace les balises a pointant vers un domaine expiré par un encart grisé sans href.
+ *
+ * @param string              $content  Contenu HTML.
+ * @param array<string,bool>  $obsolete URL obsolètes.
+ * @return string
+ */
+function cri_link_checker_replace_obsolete_links( $content, $obsolete ) {
+	if ( '' === $content || empty( $obsolete ) || ! is_array( $obsolete ) ) {
+		return $content;
+	}
+	$result = preg_replace_callback(
+		'/<a\b([^>]*)>(.*?)<\/a>/is',
+		function ( $matches ) use ( $obsolete ) {
+			if ( ! preg_match( '/\bhref\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))/i', $matches[1], $href ) ) {
+				return $matches[0];
+			}
+			$value = '';
+			if ( isset( $href[1] ) && '' !== $href[1] ) {
+				$value = $href[1];
+			} elseif ( isset( $href[2] ) && '' !== $href[2] ) {
+				$value = $href[2];
+			} elseif ( isset( $href[3] ) ) {
+				$value = $href[3];
+			}
+			$decoded = html_entity_decode( trim( $value ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			if ( ! isset( $obsolete[ $decoded ] ) && ! isset( $obsolete[ strtolower( $decoded ) ] ) ) {
+				return $matches[0];
+			}
+			return cri_link_checker_obsolete_html( $matches[2] );
+		},
+		$content
+	);
+	return is_string( $result ) ? $result : $content;
+}
+
+/**
+ * Indique si une valeur de méta correspond à une URL obsolète.
+ *
+ * @param mixed               $value    Valeur.
+ * @param array<string,bool>  $obsolete URL obsolètes.
+ * @param string              $matched  URL reconnue.
+ * @return bool
+ */
+function cri_link_checker_find_obsolete_url_in_value( $value, $obsolete, &$matched ) {
+	if ( is_array( $value ) ) {
+		foreach ( $value as $part ) {
+			if ( cri_link_checker_find_obsolete_url_in_value( $part, $obsolete, $matched ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+	if ( ! is_scalar( $value ) ) {
+		return false;
+	}
+	$decoded = html_entity_decode( trim( (string) $value ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	if ( isset( $obsolete[ $decoded ] ) || isset( $obsolete[ strtolower( $decoded ) ] ) ) {
+		$matched = $decoded;
+		return true;
+	}
+	return false;
+}
+
+/**
+ * Indique si un champ de site web est signalé comme obsolète pour un contenu.
+ *
+ * @param int    $post_id Identifiant du contenu.
+ * @param string $key     Clé du champ.
+ * @return bool
+ */
+function cri_link_checker_meta_is_obsolete( $post_id, $key ) {
+	$records = get_post_meta( (int) $post_id, '_cri_link_obsolete_meta', true );
+	return is_array( $records ) && isset( $records[ $key ] );
+}
+
+/**
  * Remplace les URL redirigées dans une valeur de méta (chaîne ou tableau).
  *
  * @param mixed                $value   Valeur.
@@ -456,24 +592,47 @@ function cri_link_checker_replace_urls_in_value( $value, $map, &$changed ) {
 }
 
 /**
- * Applique les remplacements de redirections à un contenu et à ses champs d'URL.
+ * Applique les remplacements de redirections et les encarts de liens obsolètes.
  *
- * @param WP_Post              $post Contenu.
- * @param array<string,string> $map  Ancienne URL => nouvelle URL.
- * @return array{changed:bool,content:bool,meta:string[]}
+ * @param WP_Post              $post     Contenu.
+ * @param array<string,string> $map      Ancienne URL => nouvelle URL.
+ * @param array<string,bool>   $obsolete URL de domaines expirés.
+ * @return array{changed:bool,content:bool,meta:string[],obsolete_meta:string[]}
  */
-function cri_link_checker_apply_redirect_replacements( $post, $map ) {
-	$out = array( 'changed' => false, 'content' => false, 'meta' => array() );
-	if ( ! $post || empty( $map ) ) {
+function cri_link_checker_apply_redirect_replacements( $post, $map, $obsolete = array() ) {
+	$out = array( 'changed' => false, 'content' => false, 'meta' => array(), 'obsolete_meta' => array() );
+	if ( ! $post ) {
+		return $out;
+	}
+	$map      = is_array( $map ) ? $map : array();
+	$obsolete = is_array( $obsolete ) ? $obsolete : array();
+	if ( empty( $map ) && empty( $obsolete ) ) {
 		return $out;
 	}
 	$old_content  = (string) $post->post_content;
 	$new_content  = cri_link_checker_replace_hrefs( $old_content, $map );
-	$content_diff = ( $new_content !== $old_content );
-	$meta_updates = array();
-	foreach ( array_keys( cri_link_checker_meta_fields( $post->post_type ) ) as $key ) {
+	if ( ! empty( $obsolete ) ) {
+		$new_content = cri_link_checker_replace_obsolete_links( $new_content, $obsolete );
+	}
+	$content_diff     = ( $new_content !== $old_content );
+	$meta_updates     = array();
+	$obsolete_meta    = array();
+	$existing_obsolete = get_post_meta( $post->ID, '_cri_link_obsolete_meta', true );
+	if ( ! is_array( $existing_obsolete ) ) {
+		$existing_obsolete = array();
+	}
+	foreach ( cri_link_checker_meta_fields( $post->post_type ) as $key => $label ) {
 		$value = get_post_meta( $post->ID, $key, true );
 		if ( '' === $value || null === $value || array() === $value ) {
+			continue;
+		}
+		$matched = '';
+		if ( ! empty( $obsolete ) && cri_link_checker_find_obsolete_url_in_value( $value, $obsolete, $matched ) ) {
+			$meta_updates[ $key ]  = '';
+			$obsolete_meta[ $key ] = array( 'url' => $matched, 'label' => $label, 'since' => time() );
+			continue;
+		}
+		if ( empty( $map ) ) {
 			continue;
 		}
 		$changed   = false;
@@ -507,6 +666,11 @@ function cri_link_checker_apply_redirect_replacements( $post, $map ) {
 			$out['changed'] = true;
 			$out['content'] = true;
 		}
+	}
+	if ( ! empty( $obsolete_meta ) ) {
+		update_post_meta( $post->ID, '_cri_link_obsolete_meta', wp_slash( array_merge( $existing_obsolete, $obsolete_meta ) ) );
+		$out['changed']       = true;
+		$out['obsolete_meta'] = array_keys( $obsolete_meta );
 	}
 	if ( $out['changed'] && function_exists( 'wp_save_post_revision' ) ) {
 		wp_save_post_revision( $post->ID );
@@ -858,7 +1022,7 @@ function cri_link_checker_check_post( $post_id, $args = array() ) {
 	$args            = wp_parse_args( (array) $args, array( 'recover_all' => false ) );
 	$collected       = cri_link_checker_collect_links( $post );
 	$links           = array();
-	$summary         = array( 'total' => 0, 'ok' => 0, 'redirect' => 0, 'broken' => 0, 'invalid' => 0, 'skipped' => 0, 'replaced' => 0 );
+	$summary         = array( 'total' => 0, 'ok' => 0, 'redirect' => 0, 'broken' => 0, 'expired' => 0, 'invalid' => 0, 'skipped' => 0, 'replaced' => 0 );
 	$can_replace     = apply_filters( 'cri_link_checker_auto_replace_redirects', true, $post ) && current_user_can( 'edit_post', $post->ID );
 	$recover_limit   = (int) apply_filters( 'cri_link_checker_recover_media_limit', 20, $post );
 	$recovered_count = 0;
@@ -896,7 +1060,16 @@ function cri_link_checker_check_post( $post_id, $args = array() ) {
 		);
 	}
 	$replacement_map = array();
+	$obsolete_map    = array();
 	foreach ( $links as $link_item ) {
+		$old_url = html_entity_decode( trim( (string) $link_item['url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		if ( 'expired' === $link_item['status'] && ! empty( $args['recover_all'] ) ) {
+			if ( '' !== $old_url ) {
+				$obsolete_map[ $old_url ]              = true;
+				$obsolete_map[ strtolower( $old_url ) ] = true;
+			}
+			continue;
+		}
 		$target = '';
 		if ( '' !== $link_item['recovered_url'] ) {
 			$target = $link_item['recovered_url'];
@@ -912,8 +1085,8 @@ function cri_link_checker_check_post( $post_id, $args = array() ) {
 			$replacement_map[ $old_url ] = $new_url;
 		}
 	}
-	if ( ! empty( $replacement_map ) && $can_replace ) {
-		$applied  = cri_link_checker_apply_redirect_replacements( $post, $replacement_map );
+	if ( ( ! empty( $replacement_map ) || ! empty( $obsolete_map ) ) && $can_replace ) {
+		$applied  = cri_link_checker_apply_redirect_replacements( $post, $replacement_map, $obsolete_map );
 		$fresh    = get_post( $post->ID );
 		$remaining = array();
 		if ( $fresh ) {
@@ -922,16 +1095,19 @@ function cri_link_checker_check_post( $post_id, $args = array() ) {
 			}
 		}
 		foreach ( $links as &$link_item ) {
+			$old_url      = html_entity_decode( trim( (string) $link_item['url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 			$is_recovered = '' !== $link_item['recovered_url'];
 			$is_redirect  = 'redirect' === $link_item['status'] && '' !== $link_item['final_url'];
-			if ( ! $is_recovered && ! $is_redirect ) {
+			$is_expired   = 'expired' === $link_item['status'] && ( isset( $obsolete_map[ $old_url ] ) || isset( $obsolete_map[ strtolower( $old_url ) ] ) );
+			if ( ! $is_recovered && ! $is_redirect && ! $is_expired ) {
 				continue;
 			}
-			$old_url = html_entity_decode( trim( (string) $link_item['url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 			if ( ! isset( $remaining[ strtolower( $old_url ) ] ) ) {
 				$link_item['replaced'] = true;
 				if ( $is_redirect ) {
 					$summary['redirect']--;
+				} elseif ( $is_expired ) {
+					$summary['expired']--;
 				}
 				$summary['replaced']++;
 			} elseif ( $is_recovered ) {
@@ -944,7 +1120,7 @@ function cri_link_checker_check_post( $post_id, $args = array() ) {
 		}
 		unset( $link_item );
 	}
-	$issues   = $summary['broken'] + $summary['invalid'];
+	$issues   = $summary['broken'] + $summary['expired'] + $summary['invalid'];
 	$status   = $issues > 0 ? 'broken' : ( $summary['redirect'] > 0 ? 'redirect' : ( $summary['total'] > 0 ? ( $summary['replaced'] > 0 ? 'fixed' : 'ok' ) : 'none' ) );
 	$result   = array(
 		'checked_at' => time(),
@@ -974,7 +1150,7 @@ function cri_link_checker_invalidate_on_save( $post_id, $post ) {
 	if ( ! $post || ! isset( $types[ $post->post_type ] ) ) {
 		return;
 	}
-	foreach ( array( '_cri_link_check', '_cri_link_status', '_cri_link_total', '_cri_link_issues', '_cri_link_redirects', '_cri_link_replaced' ) as $key ) {
+	foreach ( array( '_cri_link_check', '_cri_link_status', '_cri_link_total', '_cri_link_issues', '_cri_link_redirects', '_cri_link_replaced', '_cri_link_obsolete_meta' ) as $key ) {
 		delete_post_meta( $post_id, $key );
 	}
 }
@@ -1370,7 +1546,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 	?>
 	<div class="wrap cri-lc-wrap">
 		<h1>Vérifier Liens 🖇️ <span class="title-count">— <?php echo esc_html( $label ); ?></span></h1>
-		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à vérifier sont signalés en rouge, les redirections en orange, les contenus corrigés en bleu. Le bouton « Corriger les liens » enchaîne le remplacement des liens redirigés vers une page valide et la récupération des anciens fichiers Drupal (/sites/default/files/…) présents dans le dossier copié par FTP ; le fichier est ajouté à la médiathèque puis le lien est remplacé. Après traitement, le contenu passe en « Corrigé » ; s’il reste des erreurs, il reste « À vérifier ». </p>
+		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à vérifier sont signalés en rouge, les redirections en orange, les contenus corrigés en bleu. Le bouton « Corriger les liens » enchaîne le remplacement des liens redirigés vers une page valide et la récupération des anciens fichiers Drupal (/sites/default/files/…) présents dans le dossier copié par FTP ; le fichier est ajouté à la médiathèque puis le lien est remplacé. Après traitement, le contenu passe en « Corrigé » ; s’il reste des erreurs, il reste « À vérifier ». Les liens vers un domaine introuvable ou expiré sont convertis en encart grisé « Lien obsolète », sans href, avec explication au survol. </p>
 
 		<nav class="cri-lc-tabs" aria-label="Filtrer par état des liens">
 			<?php foreach ( $filters as $key => $filter_label ) : ?>
@@ -1435,7 +1611,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 						$checked = isset( $result['checked_at'] ) ? (int) $result['checked_at'] : 0;
 						$state   = get_post_status_object( get_post_status( $post_id ) );
 						$state_label = $state ? $state->label : (string) get_post_status( $post_id );
-						$link_labels = array( 'ok' => 'OK', 'redirect' => 'Redirection', 'broken' => 'Cassé', 'invalid' => 'Invalide' );
+						$link_labels = array( 'ok' => 'OK', 'redirect' => 'Redirection', 'broken' => 'Cassé', 'invalid' => 'Invalide', 'expired' => 'Lien obsolète' );
 						$edit_link   = get_edit_post_link( $post_id );
 						?>
 						<tr>

@@ -438,3 +438,9 @@ html.cri-reduce-motion .hero__media{transform:none !important}
 .pedago-notice strong{color:var(--cri-red-dark)}
 .pedago-notice--home{margin:0 0 var(--cri-space-l)}
 html.cri-contrast .pedago-notice{background:#fff;border:2px solid #000;border-left-width:6px}
+
+
+/* Liens obsolètes : encart grisé sans href, explication au survol */
+.cri-link-obsolete{display:inline;padding:.05em .38em;border:1px dashed #8a8f98;border-radius:4px;background:#eceef1;color:#5b616b;text-decoration:line-through;text-decoration-thickness:1px;cursor:help;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cri-link-obsolete:hover,.cri-link-obsolete:focus{background:#e2e5e9;color:#3f444c}
+.cri-link-obsolete--button{display:inline-flex;align-items:center;padding:.55rem .9rem;border-radius:6px;font-weight:600;text-decoration:none}

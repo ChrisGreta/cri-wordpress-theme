@@ -7,9 +7,22 @@
 $cri_id    = get_the_ID();
 $cri_type  = get_post_type();
 $cri_desc  = get_post_meta( $cri_id, 'description_courte', true );
-$cri_site  = get_post_meta( $cri_id, 'website', true );
+$cri_site       = get_post_meta( $cri_id, 'website', true );
+$cri_site_key   = 'website';
 if ( ! $cri_site ) {
-		$cri_site = get_post_meta( $cri_id, 'site_web', true );
+		$cri_site     = get_post_meta( $cri_id, 'site_web', true );
+		$cri_site_key = 'site_web';
+}
+$cri_site_obsolete = false;
+if ( function_exists( 'cri_link_checker_meta_is_obsolete' ) ) {
+		if ( $cri_site ) {
+				$cri_site_obsolete = cri_link_checker_meta_is_obsolete( $cri_id, $cri_site_key );
+		} else {
+				$cri_site_obsolete = cri_link_checker_meta_is_obsolete( $cri_id, 'website' ) || cri_link_checker_meta_is_obsolete( $cri_id, 'site_web' );
+		}
+}
+if ( $cri_site_obsolete ) {
+		$cri_site = '';
 }
 $cri_meta  = array();
 if ( 'projet' === $cri_type ) {
@@ -28,12 +41,17 @@ if ( $cri_date_actu || $cri_date_fin ) {
 		$cri_meta['Date']        = $cri_date_actu;
 		$cri_meta['Date de fin'] = $cri_date_fin;
 }
-$cri_fb    = '';
+$cri_fb           = '';
+$cri_fb_obsolete = false;
 if ( 'partenaire' === $cri_type ) {
 		$cri_contact  = get_post_meta( $cri_id, 'contact-name', true );
 		$cri_fonction = get_post_meta( $cri_id, 'function', true );
 		$cri_mail     = get_post_meta( $cri_id, 'contact_mail', true );
 		$cri_fb       = get_post_meta( $cri_id, 'facebook_page', true );
+		$cri_fb_obsolete = function_exists( 'cri_link_checker_meta_is_obsolete' ) && cri_link_checker_meta_is_obsolete( $cri_id, 'facebook_page' );
+		if ( $cri_fb_obsolete ) {
+				$cri_fb = '';
+		}
 		if ( $cri_contact ) {
 				$cri_meta['Contact'] = $cri_contact . ( $cri_fonction ? ' — ' . $cri_fonction : '' );
 		} elseif ( $cri_fonction ) {
@@ -201,10 +219,14 @@ if ( 'article' === $cri_type ) {
 					<?php endif; ?>
 				<?php } ?>
 			<?php } ?>
-			<?php if ( $cri_site ) : ?>
+			<?php if ( $cri_site_obsolete && function_exists( 'cri_link_checker_obsolete_html' ) ) : ?>
+				<p><?php echo cri_link_checker_obsolete_html( 'Site web', 'cri-link-obsolete--button' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Encart échappé par le vérificateur. ?></p>
+			<?php elseif ( $cri_site ) : ?>
 				<p><a class="btn btn--accent" href="<?php echo esc_url( $cri_site ); ?>" target="_blank" rel="noopener">Site web <span class="screen-reader-text">(nouvelle fenêtre)</span></a></p>
 			<?php endif; ?>
-			<?php if ( $cri_fb ) : ?>
+			<?php if ( $cri_fb_obsolete && function_exists( 'cri_link_checker_obsolete_html' ) ) : ?>
+				<p><?php echo cri_link_checker_obsolete_html( 'Page Facebook', 'cri-link-obsolete--button' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Encart échappé par le vérificateur. ?></p>
+			<?php elseif ( $cri_fb ) : ?>
 				<p><a class="link-more" href="<?php echo esc_url( $cri_fb ); ?>" target="_blank" rel="noopener">Page Facebook <span class="screen-reader-text">(nouvelle fenêtre)</span></a></p>
 			<?php endif; ?>
 			<?php
