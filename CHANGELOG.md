@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.44 — 21 décembre 2026
+
+- Vérificateur de liens : la revérification de lot exclut désormais les contenus sans lien, valides et déjà corrigés. La case « Revérifier aussi les contenus déjà analysés » ne sélectionne plus que les contenus non vérifiés ou encore à contrôler (à vérifier, délais dépassés, redirections) ; les contenus corrigés restent « Corrigé » et ne rebasculent pas en « À vérifier ».
+
 ## 1.7.43 — 21 décembre 2026
 
 - Vérificateur de liens : lorsqu’un lien aboutit à une erreur HTTP 404, la racine du site d’origine est testée (schéma, hôte et port, avec « / »). Si elle répond correctement, le lien est traité comme une redirection vers cette racine et remplacé automatiquement lors de la correction. Exemple : `http://www.fo-aarhus.dk/fo-aarhus/om-fo-aarhus/in-english/` est remplacé par `http://www.fo-aarhus.dk/`.

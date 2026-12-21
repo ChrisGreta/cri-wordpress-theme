@@ -1609,20 +1609,6 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		'ok'        => 'Valides',
 		'none'      => 'Sans lien',
 	);
-	$all_ids = get_posts(
-		array(
-			'post_type'           => $post_type,
-			'post_status'         => cri_link_checker_post_statuses(),
-			'posts_per_page'      => -1,
-			'fields'              => 'ids',
-			'orderby'             => 'ID',
-			'order'               => 'ASC',
-			'no_found_rows'       => true,
-			'ignore_sticky_posts' => true,
-			'suppress_filters'    => true,
-		)
-	);
-	$all_ids      = array_map( 'intval', (array) $all_ids );
 	$pending_ids  = get_posts(
 		array(
 			'post_type'           => $post_type,
@@ -1672,14 +1658,13 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 	$script_data  = array(
 		'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
 		'nonce'      => wp_create_nonce( 'cri_link_checker' ),
-		'ids'        => $all_ids,
 		'pendingIds' => $pending_ids,
 		'fixableIds' => $fixable_ids,
 	);
 	?>
 	<div class="wrap cri-lc-wrap">
 		<h1>Vérifier Liens 🖇️ <span class="title-count">— <?php echo esc_html( $label ); ?></span></h1>
-		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à vérifier sont signalés en rouge, les redirections en orange, les contenus corrigés en bleu. Le bouton « Corriger les liens » enchaîne le remplacement des liens redirigés vers une page valide et la récupération des anciens fichiers Drupal (/sites/default/files/…) présents dans le dossier copié par FTP ; le fichier est ajouté à la médiathèque puis le lien est remplacé. Après traitement, le contenu passe en « Corrigé » ; s’il reste des erreurs, il reste « À vérifier ». Les liens vers un domaine introuvable ou expiré sont convertis en encart grisé « Lien obsolète », sans href, avec explication au survol. </p>
+		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à vérifier sont signalés en rouge, les redirections en orange, les contenus corrigés en bleu. Le bouton « Corriger les liens » enchaîne le remplacement des liens redirigés vers une page valide et la récupération des anciens fichiers Drupal (/sites/default/files/…) présents dans le dossier copié par FTP ; le fichier est ajouté à la médiathèque puis le lien est remplacé. Après traitement, le contenu passe en « Corrigé » ; s’il reste des erreurs, il reste « À vérifier ». Les liens vers un domaine introuvable ou expiré sont convertis en encart grisé « Lien obsolète », sans href, avec explication au survol. La revérification de lot exclut les contenus sans lien, valides et déjà corrigés ; elle ne porte que sur les contenus non vérifiés, à vérifier, en délai dépassé ou en redirection. </p>
 
 		<nav class="cri-lc-tabs" aria-label="Filtrer par état des liens">
 			<?php foreach ( $filters as $key => $filter_label ) : ?>
@@ -1700,7 +1685,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 		<div class="cri-lc-toolbar">
 			<button type="button" class="button button-primary" data-cri-lc-fix="all"<?php echo empty( $fixable_ids ) ? ' disabled' : ''; ?>><?php echo esc_html( sprintf( 'Corriger les liens (%s)', number_format_i18n( count( $fixable_ids ) ) ) ); ?></button>
 			<button type="button" class="button" data-cri-lc-scan="all"<?php echo empty( $pending_ids ) ? ' disabled' : ''; ?>><?php echo esc_html( sprintf( 'Analyser les contenus non vérifiés (%s)', number_format_i18n( count( $pending_ids ) ) ) ); ?></button>
-			<label class="cri-lc-recheck" for="cri-lc-recheck-all"><input type="checkbox" id="cri-lc-recheck-all" data-cri-lc-recheck> Revérifier aussi les contenus déjà vérifiés</label>
+			<label class="cri-lc-recheck" for="cri-lc-recheck-all"><input type="checkbox" id="cri-lc-recheck-all" data-cri-lc-recheck> Revérifier aussi les contenus déjà analysés (hors valides, corrigés et sans lien)</label>
 			<form method="get" action="<?php echo esc_url( admin_url( 'edit.php' ) ); ?>">
 				<input type="hidden" name="post_type" value="<?php echo esc_attr( $post_type ); ?>">
 				<input type="hidden" name="page" value="<?php echo esc_attr( 'cri-link-checker-' . $post_type ); ?>">
@@ -1862,7 +1847,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 				});
 		}
 		function selectedIds() {
-			if (recheck && recheck.checked) { return cfg.ids || []; }
+			if (recheck && recheck.checked) { return cfg.fixableIds || []; }
 			return cfg.pendingIds || [];
 		}
 		function refreshButtons() {
@@ -1870,7 +1855,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 				var ids = selectedIds();
 				var count = ids.length;
 				if (recheck && recheck.checked) {
-					scanAll.textContent = 'Revérifier tous les contenus (' + count + ')';
+					scanAll.textContent = count === 0 ? 'Aucun contenu à revérifier' : 'Revérifier les contenus à contrôler (' + count + ')';
 				} else if (count === 0) {
 					scanAll.textContent = 'Tous les contenus sont vérifiés';
 				} else {
