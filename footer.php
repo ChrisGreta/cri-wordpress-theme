@@ -1,1 +1,106 @@
-PD9waHAKLyoqCiAqIFBpZWQgZGUgcGFnZSBkdSB0aMOobWUuCiAqCiAqIEBwYWNrYWdlIGNyaS13b3JkcHJlc3MtdGhlbWUKICovCj8+CjwvbWFpbj4KPGZvb3RlciBjbGFzcz0ic2l0ZS1mb290ZXIiIHJvbGU9ImNvbnRlbnRpbmZvIj4KCTxkaXYgY2xhc3M9IndyYXAgc2l0ZS1mb290ZXJfX2lubmVyIj4KCQk8ZGl2IGNsYXNzPSJzaXRlLWZvb3Rlcl9fYnJhbmQiPgoJCQk8cCBjbGFzcz0ic2l0ZS1mb290ZXJfX3RpdGxlIj48P3BocCBlY2hvIGVzY19odG1sKCBjcmlfc2l0ZV9vcHRpb24oICdjcmlfZm9vdGVyX3RpdGxlJywgZ2V0X2Jsb2dpbmZvKCAnbmFtZScgKSApICk7ID8+PC9wPgoJCQk8P3BocCAkY3JpX2Zvb3Rlcl90ZXh0ID0gY3JpX3NpdGVfb3B0aW9uKCAnY3JpX2Zvb3Rlcl90ZXh0JywgZ2V0X2Jsb2dpbmZvKCAnZGVzY3JpcHRpb24nLCAnZGlzcGxheScgKSApOyA/PgoJCQk8P3BocCBpZiAoICRjcmlfZm9vdGVyX3RleHQgKSA6ID8+PHAgY2xhc3M9InNpdGUtZm9vdGVyX190ZXh0Ij48P3BocCBlY2hvIGVzY19odG1sKCAkY3JpX2Zvb3Rlcl90ZXh0ICk7ID8+PC9wPjw/cGhwIGVuZGlmOyA/PgoJCTwvZGl2PgoJCTxkaXYgY2xhc3M9InNpdGUtZm9vdGVyX19jb250YWN0Ij4KCQkJPD9waHAgJGNyaV9mb290ZXJfYWRkcmVzcyA9IGNyaV9zaXRlX29wdGlvbiggJ2NyaV9mb290ZXJfYWRkcmVzcycgKTsgPz4KCQkJPD9waHAgaWYgKCAkY3JpX2Zvb3Rlcl9hZGRyZXNzICkgOiA/PjxwIGNsYXNzPSJzaXRlLWZvb3Rlcl9fYWRkcmVzcyI+PD9waHAgZWNobyBubDJiciggZXNjX2h0bWwoICRjcmlfZm9vdGVyX2FkZHJlc3MgKSApOyAvLyBwaHBjczppZ25vcmUgV29yZFByZXNzLlNlY3VyaXR5LkVzY2FwZU91dHB1dC5PdXRwdXROb3RFc2NhcGVkID8+PC9wPjw/cGhwIGVuZGlmOyA/PgoJCQk8P3BocCAkY3JpX2Zvb3Rlcl9lbWFpbCA9IGNyaV9zaXRlX29wdGlvbiggJ2NyaV9mb290ZXJfZW1haWwnICk7ID8+CgkJCTw/cGhwIGlmICggJGNyaV9mb290ZXJfZW1haWwgKSA6ID8+PHA+PGEgaHJlZj0iPD9waHAgZWNobyBlc2NfdXJsKCAnbWFpbHRvOicgLiAkY3JpX2Zvb3Rlcl9lbWFpbCApOyA/PiI+PD9waHAgZWNobyBlc2NfaHRtbCggJGNyaV9mb290ZXJfZW1haWwgKTsgPz48L2E+PC9wPjw/cGhwIGVuZGlmOyA/PgoJCQk8P3BocCAkY3JpX2Zvb3Rlcl9waG9uZSA9IGNyaV9zaXRlX29wdGlvbiggJ2NyaV9mb290ZXJfcGhvbmUnICk7ID8+CgkJCTw/cGhwIGlmICggJGNyaV9mb290ZXJfcGhvbmUgKSA6ID8+PHA+PGEgaHJlZj0iPD9waHAgZWNobyBlc2NfdXJsKCAndGVsOicgLiBwcmVnX3JlcGxhY2UoICcvW14wLTkrXS8nLCAnJywgJGNyaV9mb290ZXJfcGhvbmUgKSApOyA/PiI+PD9waHAgZWNobyBlc2NfaHRtbCggJGNyaV9mb290ZXJfcGhvbmUgKTsgPz48L2E+PC9wPjw/cGhwIGVuZGlmOyA/PgoJCTwvZGl2PgoJCTxkaXYgY2xhc3M9InNpdGUtZm9vdGVyX19uYXZpZ2F0aW9uIj4KCQkJPD9waHAKCQkJZWNobyAnPG5hdiBjbGFzcz0ic2l0ZS1mb290ZXJfX21lbnUiIGFyaWEtbGFiZWw9Ik1lbnUgcGllZCBkZSBwYWdlIj4nOwoJCQlpZiAoIGhhc19uYXZfbWVudSggJ2Zvb3RlcicgKSApIHsKCQkJCXdwX25hdl9tZW51KCBhcnJheSggJ3RoZW1lX2xvY2F0aW9uJyA9PiAnZm9vdGVyJywgJ2NvbnRhaW5lcicgPT4gZmFsc2UsICdtZW51X2NsYXNzJyA9PiAnc2l0ZS1mb290ZXJfX2xpc3QnLCAnZGVwdGgnID0+IDEgKSApOwoJCQl9IGVsc2UgewoJCQkJJGNyaV9mb290ZXJfbGlua3MgPSBjcmlfZm9vdGVyX2N1c3RvbV9saW5rcygpOwoJCQkJaWYgKCAhICRjcmlfZm9vdGVyX2xpbmtzICkgewoJCQkJCSRjcmlfZm9vdGVyX2xpbmtzID0gY3JpX2Zvb3Rlcl9kZWZhdWx0X2xpbmtzKCk7CgkJCQl9CgkJCQlpZiAoICRjcmlfZm9vdGVyX2xpbmtzICkgewoJCQkJCWVjaG8gJzx1bCBjbGFzcz0ic2l0ZS1mb290ZXJfX2xpc3QiPic7CgkJCQkJZm9yZWFjaCAoICRjcmlfZm9vdGVyX2xpbmtzIGFzICRjcmlfbGluayApIHsKCQkJCQkJZWNobyAnPGxpPjxhIGhyZWY9IicgLiBlc2NfdXJsKCAkY3JpX2xpbmtbJ3VybCddICkgLiAnIj4nIC4gZXNjX2h0bWwoICRjcmlfbGlua1snbGFiZWwnXSApIC4gJzwvYT48L2xpPic7CgkJCQkJfQoJCQkJCWVjaG8gJzwvdWw+JzsKCQkJCX0KCQkJfQoJCQllY2hvICc8L25hdj4nOwoJCQkkY3JpX2Vsc2V3aGVyZV9tZW51ID0gJyc7CgkJCWlmICggaGFzX25hdl9tZW51KCAnYWlsbGV1cnMnICkgKSB7CgkJCQkkY3JpX2Vsc2V3aGVyZV9tZW51ID0gd3BfbmF2X21lbnUoCgkJCQkJYXJyYXkoCgkJCQkJCSd0aGVtZV9sb2NhdGlvbicgPT4gJ2FpbGxldXJzJywKCQkJCQkJJ2NvbnRhaW5lcicgICAgICA9PiBmYWxzZSwKCQkJCQkJJ21lbnVfY2xhc3MnICAgICA9PiAnc2l0ZS1mb290ZXJfX2xpc3QnLAoJCQkJCQknZGVwdGgnICAgICAgICAgID0+IDEsCgkJCQkJCSdlY2hvJyAgICAgICAgICAgPT4gZmFsc2UsCgkJCQkJCSdmYWxsYmFja19jYicgICAgPT4gZmFsc2UsCgkJCQkJKQoJCQkJKTsKCQkJfQoJCQlpZiAoICRjcmlfZWxzZXdoZXJlX21lbnUgKSB7CgkJCQllY2hvICc8bmF2IGNsYXNzPSJzaXRlLWZvb3Rlcl9fZWxzZXdoZXJlIiBhcmlhLWxhYmVsbGVkYnk9ImNyaS1mb290ZXItZWxzZXdoZXJlLXRpdGxlIj48cCBpZD0iY3JpLWZvb3Rlci1lbHNld2hlcmUtdGl0bGUiIGNsYXNzPSJzaXRlLWZvb3Rlcl9faGVhZGluZyI+QWlsbGV1cnMgc3VyIGxlIG5ldC4uLjwvcD4nIC4gJGNyaV9lbHNld2hlcmVfbWVudSAuICc8L25hdj4nOyAvLyBwaHBjczppZ25vcmUgV29yZFByZXNzLlNlY3VyaXR5LkVzY2FwZU91dHB1dC5PdXRwdXROb3RFc2NhcGVkCgkJCX0KCQkJJGNyaV9zb2NpYWxfbGlua3MgPSBjcmlfZm9vdGVyX3NvY2lhbF9saW5rcygpOwoJCQlpZiAoICRjcmlfc29jaWFsX2xpbmtzICkgewoJCQkJZWNobyAnPG5hdiBjbGFzcz0ic2l0ZS1mb290ZXJfX3NvY2lhbC1uYXYiIGFyaWEtbGFiZWw9IlLDqXNlYXV4IGV0IGxpZW5zIGV4dGVybmVzIj48dWwgY2xhc3M9InNpdGUtZm9vdGVyX19zb2NpYWwiPic7CgkJCQlmb3JlYWNoICggJGNyaV9zb2NpYWxfbGlua3MgYXMgJGNyaV9saW5rICkgewoJCQkJCWVjaG8gJzxsaT48YSBocmVmPSInIC4gZXNjX3VybCggJGNyaV9saW5rWyd1cmwnXSApIC4gJyIgcmVsPSJub29wZW5lciI+JyAuIGVzY19odG1sKCAkY3JpX2xpbmtbJ2xhYmVsJ10gKSAuICc8L2E+PC9saT4nOwoJCQkJfQoJCQkJZWNobyAnPC91bD48L25hdj4nOwoJCQl9CgkJCT8+CgkJPC9kaXY+CgkJPGRpdiBjbGFzcz0ic2l0ZS1mb290ZXJfX3dpZGdldHMiPgoJCQk8P3BocCBpZiAoIGlzX2FjdGl2ZV9zaWRlYmFyKCAnY3JpLWZvb3Rlci1hY2Nlc3MnICkgKSA6ID8+CgkJCQk8P3BocCBkeW5hbWljX3NpZGViYXIoICdjcmktZm9vdGVyLWFjY2VzcycgKTsgPz4KCQkJPD9waHAgZWxzZSA6ID8+CgkJCQk8c2VjdGlvbiBjbGFzcz0id2lkZ2V0IHNpdGUtZm9vdGVyX193aWRnZXQiPgoJCQkJCTxoMiBjbGFzcz0id2lkZ2V0LXRpdGxlIHNpdGUtZm9vdGVyX193aWRnZXQtdGl0bGUiPkFjY8OocyByYXBpZGU8L2gyPgoJCQkJCTw/cGhwIGVjaG8gY3JpX2Zvb3Rlcl93aWRnZXRfbGlzdF9odG1sKCBjcmlfZm9vdGVyX2FjY2Vzc19saW5rcygpICk7IC8vIHBocGNzOmlnbm9yZSBXb3JkUHJlc3MuU2VjdXJpdHkuRXNjYXBlT3V0cHV0Lk91dHB1dE5vdEVzY2FwZWQgPz4KCQkJCTwvc2VjdGlvbj4KCQkJPD9waHAgZW5kaWY7ID8+CgkJCTw/cGhwIGlmICggaXNfYWN0aXZlX3NpZGViYXIoICdjcmktZm9vdGVyLXRoZW1lcycgKSApIDogPz4KCQkJCTw/cGhwIGR5bmFtaWNfc2lkZWJhciggJ2NyaS1mb290ZXItdGhlbWVzJyApOyA/PgoJCQk8P3BocCBlbHNlIDogPz4KCQkJCTxzZWN0aW9uIGNsYXNzPSJ3aWRnZXQgc2l0ZS1mb290ZXJfX3dpZGdldCI+CgkJCQkJPGgyIGNsYXNzPSJ3aWRnZXQtdGl0bGUgc2l0ZS1mb290ZXJfX3dpZGdldC10aXRsZSI+UGFyIHRow6htZXM8L2gyPgoJCQkJCTw/cGhwIGVjaG8gY3JpX2Zvb3Rlcl90aGVtZXNfbGlzdF9odG1sKCk7IC8vIHBocGNzOmlnbm9yZSBXb3JkUHJlc3MuU2VjdXJpdHkuRXNjYXBlT3V0cHV0Lk91dHB1dE5vdEVzY2FwZWQgPz4KCQkJCTwvc2VjdGlvbj4KCQkJPD9waHAgZW5kaWY7ID8+CgkJPC9kaXY+CgkJPD9waHAKCQkkY3JpX3llYXIgICAgICA9IGNyaV9zaXRlX29wdGlvbiggJ2NyaV9mb290ZXJfeWVhcicsICcyMDI3JyApOwoJCSRjcmlfY29weXJpZ2h0ID0gY3JpX3NpdGVfb3B0aW9uKCAnY3JpX2Zvb3Rlcl9jb3B5cmlnaHQnICk7CgkJaWYgKCAhICRjcmlfY29weXJpZ2h0ICkgewoJCQkkY3JpX2NvcHlyaWdodCA9ICfCqSAnIC4gJGNyaV95ZWFyIC4gJyAnIC4gZ2V0X2Jsb2dpbmZvKCAnbmFtZScgKTsKCQl9CgkJJGNyaV9jcmVkaXRzID0gY3JpX3NpdGVfb3B0aW9uKCAnY3JpX2Zvb3Rlcl9jcmVkaXRzJyApOwoJCWlmICggISAkY3JpX2NyZWRpdHMgKSB7CgkJCSRjcmlfY3JlZGl0cyA9ICdDb25jZXB0aW9uICcgLiAkY3JpX3llYXIgLiAnIOKAlCAnIC4gZ2V0X2Jsb2dpbmZvKCAnbmFtZScgKTsKCQl9CgkJPz4KCQk8ZGl2IGNsYXNzPSJzaXRlLWZvb3Rlcl9fbGVnYWwiPgoJCQk8cCBjbGFzcz0ic2l0ZS1mb290ZXJfX2NvcHkiPjw/cGhwIGVjaG8gZXNjX2h0bWwoICRjcmlfY29weXJpZ2h0ICk7ID8+PC9wPgoJCQk8cCBjbGFzcz0ic2l0ZS1mb290ZXJfX2NyZWRpdHMiPjw/cGhwIGVjaG8gZXNjX2h0bWwoICRjcmlfY3JlZGl0cyApOyA/PjwvcD4KCQk8L2Rpdj4KCTwvZGl2Pgo8L2Zvb3Rlcj4KPD9waHAgd3BfZm9vdGVyKCk7ID8+CjwvYm9keT4KPC9odG1sPgo=
+<?php
+/**
+ * Pied de page du thème.
+ *
+ * @package cri-wordpress-theme
+ */
+?>
+</main>
+<footer class="site-footer" role="contentinfo">
+	<div class="wrap site-footer__inner">
+		<div class="site-footer__brand">
+			<p class="site-footer__title"><?php echo esc_html( cri_site_option( 'cri_footer_title', get_bloginfo( 'name' ) ) ); ?></p>
+			<?php $cri_footer_text = cri_site_option( 'cri_footer_text', get_bloginfo( 'description', 'display' ) ); ?>
+			<?php if ( $cri_footer_text ) : ?><p class="site-footer__text"><?php echo esc_html( $cri_footer_text ); ?></p><?php endif; ?>
+		</div>
+		<div class="site-footer__contact">
+			<?php $cri_footer_address = cri_site_option( 'cri_footer_address' ); ?>
+			<?php if ( $cri_footer_address ) : ?><p class="site-footer__address"><?php echo nl2br( esc_html( $cri_footer_address ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p><?php endif; ?>
+			<?php $cri_footer_email = cri_site_option( 'cri_footer_email' ); ?>
+			<?php if ( $cri_footer_email ) : ?><p><a href="<?php echo esc_url( 'mailto:' . $cri_footer_email ); ?>"><?php echo esc_html( $cri_footer_email ); ?></a></p><?php endif; ?>
+			<?php $cri_footer_phone = cri_site_option( 'cri_footer_phone' ); ?>
+			<?php if ( $cri_footer_phone ) : ?><p><a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $cri_footer_phone ) ); ?>"><?php echo esc_html( $cri_footer_phone ); ?></a></p><?php endif; ?>
+		</div>
+		<div class="site-footer__navigation">
+			<?php
+			echo '<nav class="site-footer__menu" aria-label="Menu pied de page">';
+			if ( has_nav_menu( 'footer' ) ) {
+				wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'menu_class' => 'site-footer__list', 'depth' => 1 ) );
+			} else {
+				$cri_footer_links = cri_footer_custom_links();
+				if ( ! $cri_footer_links ) {
+					$cri_footer_links = cri_footer_default_links();
+				}
+				if ( $cri_footer_links ) {
+					echo '<ul class="site-footer__list">';
+					foreach ( $cri_footer_links as $cri_link ) {
+						echo '<li><a href="' . esc_url( $cri_link['url'] ) . '">' . esc_html( $cri_link['label'] ) . '</a></li>';
+					}
+					echo '</ul>';
+				}
+			}
+			echo '</nav>';
+			$cri_elsewhere_menu = '';
+			if ( has_nav_menu( 'ailleurs' ) ) {
+				$cri_elsewhere_menu = wp_nav_menu(
+					array(
+						'theme_location' => 'ailleurs',
+						'container'      => false,
+						'menu_class'     => 'site-footer__list',
+						'depth'          => 1,
+						'echo'           => false,
+						'fallback_cb'    => false,
+					)
+				);
+			}
+			if ( $cri_elsewhere_menu ) {
+				echo '<nav class="site-footer__elsewhere" aria-labelledby="cri-footer-elsewhere-title"><p id="cri-footer-elsewhere-title" class="site-footer__heading">Ailleurs sur le net...</p>' . $cri_elsewhere_menu . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			$cri_social_links = cri_footer_social_links();
+			if ( $cri_social_links ) {
+				echo '<nav class="site-footer__social-nav" aria-label="Réseaux et liens externes"><ul class="site-footer__social">';
+				foreach ( $cri_social_links as $cri_link ) {
+					echo '<li><a href="' . esc_url( $cri_link['url'] ) . '" rel="noopener">' . esc_html( $cri_link['label'] ) . '</a></li>';
+				}
+				echo '</ul></nav>';
+			}
+			?>
+		</div>
+		<div class="site-footer__widgets">
+			<?php if ( is_active_sidebar( 'cri-footer-access' ) ) : ?>
+				<?php dynamic_sidebar( 'cri-footer-access' ); ?>
+			<?php else : ?>
+				<section class="widget site-footer__widget">
+					<h2 class="widget-title site-footer__widget-title">Accès rapide</h2>
+					<?php echo cri_footer_widget_list_html( cri_footer_access_links() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</section>
+			<?php endif; ?>
+			<?php if ( is_active_sidebar( 'cri-footer-themes' ) ) : ?>
+				<?php dynamic_sidebar( 'cri-footer-themes' ); ?>
+			<?php else : ?>
+				<section class="widget site-footer__widget">
+					<h2 class="widget-title site-footer__widget-title">Par thèmes</h2>
+					<?php echo cri_footer_themes_list_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</section>
+			<?php endif; ?>
+		</div>
+		<?php
+		$cri_year      = cri_site_option( 'cri_footer_year', '2027' );
+		$cri_copyright = cri_site_option( 'cri_footer_copyright' );
+		if ( ! $cri_copyright ) {
+			$cri_copyright = '© ' . $cri_year . ' ' . get_bloginfo( 'name' );
+		}
+		$cri_credits = cri_site_option( 'cri_footer_credits' );
+		if ( ! $cri_credits ) {
+			$cri_credits = 'Conception ' . $cri_year . ' — ' . get_bloginfo( 'name' );
+		}
+		?>
+		<div class="site-footer__legal">
+			<p class="site-footer__copy"><?php echo esc_html( $cri_copyright ); ?></p>
+			<p class="site-footer__credits"><?php echo esc_html( $cri_credits ); ?></p>
+		</div>
+	</div>
+</footer>
+<?php wp_footer(); ?>
+</body>
+</html>
