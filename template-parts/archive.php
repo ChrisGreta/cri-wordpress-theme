@@ -6,6 +6,7 @@
  */
 $cri_type  = isset( $args['type'] ) ? $args['type'] : get_post_type();
 $cri_title = isset( $args['title'] ) ? $args['title'] : get_the_archive_title();
+$cri_title = wp_strip_all_tags( (string) $cri_title );
 $cri_intro = isset( $args['intro'] ) ? $args['intro'] : '';
 
 $cri_filter_defs = array(

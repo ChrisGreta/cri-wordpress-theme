@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.4 — 21 décembre 2026
+
+- Archives : nettoyage des balises HTML dans le titre d’archive (les balises `<span>` de WordPress s’affichaient en clair sur les archives de taxonomie).
+
 ## 1.7.3 — 21 décembre 2026
 
 - Partenaires : le champ ACF « Drapeau (SVG) » (flag-svg) est désormais prioritaire pour le petit drapeau des cartes et les drapeaux de la fiche partenaire. S'il est vide, le drapeau local du pays issu de flag-icons reste utilisé en repli.
