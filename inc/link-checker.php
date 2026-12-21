@@ -4,7 +4,7 @@
  *
  * Analyse les liens hypertextes du contenu éditorial et les champs d'URL
  * (site web, page Facebook) des types de contenus, signale les liens cassés,
- * invalides ou redirigés, puis permet de filtrer et de revérifier les contenus.
+ * invalides ou redirigés, récupère les anciens médias Drupal manquants, puis permet de filtrer et de revérifier les contenus.
  *
  * @package cri-wordpress-theme
  */
@@ -565,6 +565,212 @@ foreach ( array_keys( cri_link_checker_meta_fields() ) as $cri_lc_field_key ) {
 }
 
 /**
+ * Extrait le chemin relatif d'un ancien média Drupal.
+ *
+ * @param string $raw URL ou chemin.
+ * @return string Chemin relatif, ou chaîne vide si non concerné.
+ */
+function cri_link_checker_legacy_media_rel( $raw ) {
+	$raw  = trim( html_entity_decode( (string) $raw, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	$path = (string) wp_parse_url( $raw, PHP_URL_PATH );
+	if ( '' === $path ) {
+		$path = $raw;
+	}
+	if ( ! preg_match( '#/sites/default/files/(.+)$#i', $path, $matches ) ) {
+		return '';
+	}
+	$rel = rawurldecode( $matches[1] );
+	if ( function_exists( 'cri_import_fix_mojibake' ) ) {
+		$rel = cri_import_fix_mojibake( $rel );
+	}
+	$rel = ltrim( str_replace( '\\', '/', $rel ), '/' );
+	if ( '' === $rel || false !== strpos( $rel, '..' ) || false !== strpos( $rel, "\0" ) ) {
+		return '';
+	}
+	$ext     = strtolower( (string) pathinfo( $rel, PATHINFO_EXTENSION ) );
+	$allowed = (array) apply_filters(
+		'cri_link_checker_recover_media_extensions',
+		array( 'pdf', 'doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'odt', 'ods', 'odp', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'zip', 'mp3', 'mp4', 'txt' )
+	);
+	if ( '' === $ext || ! in_array( $ext, $allowed, true ) ) {
+		return '';
+	}
+	return $rel;
+}
+
+/**
+ * Retrouve un média déjà importé pour un ancien chemin Drupal.
+ *
+ * @param string $rel Chemin relatif Drupal.
+ * @return int Identifiant d'attachement, ou 0.
+ */
+function cri_link_checker_find_imported_attachment( $rel ) {
+	if ( function_exists( 'cri_import_map_get' ) ) {
+		$att = (int) cri_import_map_get( 'drupal7', 'attachment', $rel );
+		if ( $att && wp_get_attachment_url( $att ) ) {
+			return $att;
+		}
+	}
+	$found = get_posts(
+		array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'meta_query'     => array(
+				'relation' => 'OR',
+				array(
+					'key'   => '_cri_import_source',
+					'value' => $rel,
+				),
+				array(
+					'key'   => '_cri_import_original_name',
+					'value' => basename( $rel ),
+				),
+			),
+		)
+	);
+	if ( $found ) {
+		return (int) $found[0];
+	}
+	return 0;
+}
+
+/**
+ * Récupère un média Drupal manquant et l'ajoute à la médiathèque.
+ *
+ * @param string $raw     Ancienne URL.
+ * @param int    $post_id Contenu d'origine.
+ * @return string Nouvelle URL WordPress, ou chaîne vide.
+ */
+function cri_link_checker_recover_legacy_media( $raw, $post_id = 0 ) {
+	$rel = cri_link_checker_legacy_media_rel( $raw );
+	if ( '' === $rel || ! current_user_can( 'upload_files' ) ) {
+		return '';
+	}
+	$existing = cri_link_checker_find_imported_attachment( $rel );
+	if ( $existing ) {
+		$url = wp_get_attachment_url( $existing );
+		return $url ? (string) $url : '';
+	}
+	$body         = '';
+	$local_source = '';
+	if ( function_exists( 'cri_import_media_dir' ) && function_exists( 'cri_import_resolve_source_file' ) ) {
+		$source_dir = cri_import_media_dir();
+		if ( is_dir( $source_dir ) ) {
+			$local_source = cri_import_resolve_source_file( $source_dir, $rel );
+		}
+	}
+	if ( '' !== $local_source && is_readable( $local_source ) ) {
+		$local_body = file_get_contents( $local_source ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$body       = false === $local_body ? '' : (string) $local_body;
+	}
+	if ( '' === $body ) {
+		$host = untrailingslashit( (string) apply_filters( 'cri_link_checker_legacy_media_host', 'https://conseil-recherche-innovation.net' ) );
+		if ( '' === $host || ! preg_match( '#^https?://#i', $host ) ) {
+			return '';
+		}
+		$encoded    = implode( '/', array_map( 'rawurlencode', explode( '/', $rel ) ) );
+		$source_url = $host . '/sites/default/files/' . $encoded;
+		$response   = wp_remote_get(
+			$source_url,
+			array(
+				'timeout'             => 15,
+				'redirection'         => 5,
+				'sslverify'           => true,
+				'limit_response_size' => 25 * 1024 * 1024,
+				'user-agent'          => 'Mozilla/5.0 (compatible; CRI-LinkChecker/1.0; +' . home_url( '/' ) . ')',
+			)
+		);
+		if ( is_wp_error( $response ) ) {
+			return '';
+		}
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		if ( $code < 200 || $code >= 300 ) {
+			return '';
+		}
+		$ctype = strtolower( (string) wp_remote_retrieve_header( $response, 'content-type' ) );
+		if ( false !== strpos( $ctype, 'text/html' ) ) {
+			return '';
+		}
+		$body = wp_remote_retrieve_body( $response );
+	}
+	if ( '' === $body || strlen( $body ) > 25 * 1024 * 1024 ) {
+		return '';
+	}
+	$filename = basename( $rel );
+	$ext      = strtolower( (string) pathinfo( $filename, PATHINFO_EXTENSION ) );
+	$ftype    = wp_check_filetype( $filename );
+	$fallback = array(
+		'docx'  => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+		'xlsx'  => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+		'pptx'  => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+	);
+	if ( in_array( $ext, array( 'docx', 'xlsx', 'pptx', 'zip' ), true ) && 'PK' !== substr( $body, 0, 2 ) ) {
+		return '';
+	}
+	if ( 'pdf' === $ext && '%PDF' !== substr( $body, 0, 4 ) ) {
+		return '';
+	}
+	$mime = ! empty( $ftype['type'] ) ? $ftype['type'] : ( isset( $fallback[ $ext ] ) ? $fallback[ $ext ] : 'application/octet-stream' );
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	$uploads = wp_upload_dir();
+	if ( ! empty( $uploads['error'] ) ) {
+		return '';
+	}
+	$clean_rel = function_exists( 'cri_import_clean_rel' ) ? cri_import_clean_rel( $rel ) : $rel;
+	$subdir    = dirname( $clean_rel );
+	$dest_dir  = trailingslashit( $uploads['basedir'] ) . 'cri-import' . ( '.' !== $subdir && '' !== $subdir ? '/' . $subdir : '' );
+	if ( ! wp_mkdir_p( $dest_dir ) ) {
+		return '';
+	}
+	$final_name = wp_unique_filename( $dest_dir, basename( $clean_rel ) );
+	$dest       = trailingslashit( $dest_dir ) . $final_name;
+	if ( false === file_put_contents( $dest, $body ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+		return '';
+	}
+	$final_rel = 'cri-import/' . ( '.' !== $subdir && '' !== $subdir ? $subdir . '/' : '' ) . $final_name;
+	$att       = wp_insert_attachment(
+		array(
+			'post_mime_type' => $mime,
+			'post_title'     => pathinfo( $filename, PATHINFO_FILENAME ),
+			'post_name'      => sanitize_title( pathinfo( $filename, PATHINFO_FILENAME ) ),
+			'post_content'   => '',
+			'post_status'    => 'inherit',
+			'guid'           => trailingslashit( $uploads['baseurl'] ) . $final_rel,
+		),
+		$dest
+	);
+	if ( is_wp_error( $att ) || ! $att ) {
+		@unlink( $dest ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		return '';
+	}
+	$meta_wp = wp_generate_attachment_metadata( $att, $dest );
+	if ( $meta_wp ) {
+		wp_update_attachment_metadata( $att, $meta_wp );
+	}
+	update_post_meta( $att, '_cri_import_source', $rel );
+	update_post_meta( $att, '_cri_import_original_name', $filename );
+	update_post_meta( $att, '_cri_import_batch', 'link-checker' );
+	update_post_meta( $att, '_cri_import_sha256', hash_file( 'sha256', $dest ) );
+	$entry = array(
+		'filename' => $filename,
+		'old_rel'  => $rel,
+		'new_rel'  => $clean_rel,
+		'mime'     => $mime,
+	);
+	if ( function_exists( 'cri_media_assign_attachment_terms' ) ) {
+		cri_media_assign_attachment_terms( (int) $att, $entry );
+	}
+	if ( function_exists( 'cri_import_map_set' ) ) {
+		cri_import_map_set( 'drupal7', 'attachment', $rel, (int) $att, 'link-checker' );
+	}
+	$url = wp_get_attachment_url( $att );
+	return $url ? (string) $url : '';
+}
+
+/**
  * Analyse tous les liens d'un contenu et enregistre le résultat.
  *
  * @param int $post_id Identifiant du contenu.
@@ -575,62 +781,92 @@ function cri_link_checker_check_post( $post_id ) {
 	if ( ! $post ) {
 		return new WP_Error( 'cri_lc_missing', 'Contenu introuvable.' );
 	}
-	$collected = cri_link_checker_collect_links( $post );
-	$links     = array();
-	$summary   = array( 'total' => 0, 'ok' => 0, 'redirect' => 0, 'broken' => 0, 'invalid' => 0, 'skipped' => 0, 'replaced' => 0 );
+	$collected       = cri_link_checker_collect_links( $post );
+	$links           = array();
+	$summary         = array( 'total' => 0, 'ok' => 0, 'redirect' => 0, 'broken' => 0, 'invalid' => 0, 'skipped' => 0, 'replaced' => 0 );
+	$can_replace     = apply_filters( 'cri_link_checker_auto_replace_redirects', true, $post ) && current_user_can( 'edit_post', $post->ID );
+	$recover_limit   = (int) apply_filters( 'cri_link_checker_recover_media_limit', 20, $post );
+	$recovered_count = 0;
 	foreach ( $collected as $item ) {
-		$check = cri_link_checker_check_url( $item['url'], $post->ID );
+		$check         = cri_link_checker_check_url( $item['url'], $post->ID );
+		$recovered_url = '';
 		if ( 'skipped' === $check['status'] ) {
 			continue;
+		}
+		if ( 'broken' === $check['status'] && $can_replace && $recovered_count < $recover_limit && apply_filters( 'cri_link_checker_recover_legacy_media', true, $item['url'], $post ) ) {
+			$maybe = cri_link_checker_recover_legacy_media( $item['url'], $post->ID );
+			if ( '' !== $maybe ) {
+				$recovered_url   = $maybe;
+				$recovered_count++;
+				$check['status'] = 'ok';
+				$check['code']   = 200;
+				$check['error']  = '';
+				$check['final_url'] = $maybe;
+			}
 		}
 		$summary['total']++;
 		if ( isset( $summary[ $check['status'] ] ) ) {
 			$summary[ $check['status'] ]++;
 		}
 		$links[] = array(
-			'url'        => $item['url'],
-			'sources'    => $item['sources'],
-			'status'     => $check['status'],
-			'code'       => (int) $check['code'],
-			'error'      => (string) $check['error'],
-			'final_url'  => (string) $check['final_url'],
-			'checked_at' => time(),
+			'url'           => $item['url'],
+			'sources'       => $item['sources'],
+			'status'        => $check['status'],
+			'code'          => (int) $check['code'],
+			'error'         => (string) $check['error'],
+			'final_url'     => (string) $check['final_url'],
+			'recovered_url' => $recovered_url,
+			'checked_at'    => time(),
 		);
 	}
-	$redirect_map = array();
+	$replacement_map = array();
 	foreach ( $links as $link_item ) {
-		if ( 'redirect' !== $link_item['status'] || '' === $link_item['final_url'] ) {
+		$target = '';
+		if ( '' !== $link_item['recovered_url'] ) {
+			$target = $link_item['recovered_url'];
+		} elseif ( 'redirect' === $link_item['status'] && '' !== $link_item['final_url'] ) {
+			$target = $link_item['final_url'];
+		}
+		if ( '' === $target ) {
 			continue;
 		}
 		$old_url = html_entity_decode( trim( (string) $link_item['url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-		$new_url = html_entity_decode( trim( (string) $link_item['final_url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$new_url = html_entity_decode( trim( (string) $target ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 		if ( '' !== $old_url && '' !== $new_url && $old_url !== $new_url && preg_match( '#^https?://#i', $new_url ) ) {
-			$redirect_map[ $old_url ] = $new_url;
+			$replacement_map[ $old_url ] = $new_url;
 		}
 	}
-	if ( ! empty( $redirect_map ) && apply_filters( 'cri_link_checker_auto_replace_redirects', true, $post ) && current_user_can( 'edit_post', $post->ID ) ) {
-		$applied = cri_link_checker_apply_redirect_replacements( $post, $redirect_map );
-		if ( ! empty( $applied['changed'] ) ) {
-			$fresh     = get_post( $post->ID );
-			$remaining = array();
-			if ( $fresh ) {
-				foreach ( array_keys( cri_link_checker_collect_links( $fresh ) ) as $remaining_key ) {
-					$remaining[ $remaining_key ] = true;
-				}
+	if ( ! empty( $replacement_map ) && $can_replace ) {
+		$applied  = cri_link_checker_apply_redirect_replacements( $post, $replacement_map );
+		$fresh    = get_post( $post->ID );
+		$remaining = array();
+		if ( $fresh ) {
+			foreach ( array_keys( cri_link_checker_collect_links( $fresh ) ) as $remaining_key ) {
+				$remaining[ $remaining_key ] = true;
 			}
-			foreach ( $links as &$link_item ) {
-				if ( 'redirect' !== $link_item['status'] || '' === $link_item['final_url'] ) {
-					continue;
-				}
-				$old_url = html_entity_decode( trim( (string) $link_item['url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-				if ( ! isset( $remaining[ strtolower( $old_url ) ] ) ) {
-					$link_item['replaced'] = true;
-					$summary['redirect']--;
-					$summary['replaced']++;
-				}
-			}
-			unset( $link_item );
 		}
+		foreach ( $links as &$link_item ) {
+			$is_recovered = '' !== $link_item['recovered_url'];
+			$is_redirect  = 'redirect' === $link_item['status'] && '' !== $link_item['final_url'];
+			if ( ! $is_recovered && ! $is_redirect ) {
+				continue;
+			}
+			$old_url = html_entity_decode( trim( (string) $link_item['url'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			if ( ! isset( $remaining[ strtolower( $old_url ) ] ) ) {
+				$link_item['replaced'] = true;
+				if ( $is_redirect ) {
+					$summary['redirect']--;
+				}
+				$summary['replaced']++;
+			} elseif ( $is_recovered ) {
+				$link_item['status'] = 'broken';
+				$link_item['code']   = 0;
+				$link_item['error']  = 'Média récupéré, mais lien non remplacé automatiquement.';
+				$summary['ok']--;
+				$summary['broken']++;
+			}
+		}
+		unset( $link_item );
 	}
 	$issues   = $summary['broken'] + $summary['invalid'];
 	$status   = $issues > 0 ? 'broken' : ( $summary['redirect'] > 0 ? 'redirect' : ( $summary['total'] > 0 ? 'ok' : 'none' ) );
@@ -923,7 +1159,7 @@ function cri_link_checker_render_page( $post_type = 'page', $label = 'Pages' ) {
 	?>
 	<div class="wrap cri-lc-wrap">
 		<h1>Vérifier Liens 🖇️ <span class="title-count">— <?php echo esc_html( $label ); ?></span></h1>
-		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à corriger sont signalés en rouge, les redirections en orange. Les redirections sont suivies jusqu’à leur destination ; un lien redirigé vers une page valide est remplacé automatiquement. </p>
+		<p class="description">Analyse les liens hypertextes du contenu et les champs de site web (site web, site web du projet, page Facebook). Les contenus à corriger sont signalés en rouge, les redirections en orange. Les redirections sont suivies jusqu’à leur destination ; un lien redirigé vers une page valide est remplacé automatiquement. Un ancien fichier Drupal manquant (/sites/default/files/…) est recherché dans le dossier d’import local, puis récupéré dans la médiathèque avant de remplacer le lien. </p>
 
 		<nav class="cri-lc-tabs" aria-label="Filtrer par état des liens">
 			<?php foreach ( $filters as $key => $filter_label ) : ?>

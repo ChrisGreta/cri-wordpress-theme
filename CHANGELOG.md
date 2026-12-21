@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.32 — 21 décembre 2026
+
+- Vérificateur de liens : récupération automatique des anciens médias Drupal manquants. Le fichier est d’abord cherché dans le dossier d’import local à la racine (`cri-import-media`), puis en secours sur l’ancien site ; il est ajouté à la médiathèque (PDF, Word, ODT, tableurs, images, archives, audio, etc.) et le lien cassé `/sites/default/files/…` est remplacé dans le contenu et ses champs, avec révision.
+
 ## 1.7.31 — 21 décembre 2026
 
 - Vérificateur de liens : les champs d’URL (dont « Site web » des partenaires) sont désormais inclus dans les révisions WordPress et leur comparaison ; un remplacement automatique crée une révision avant et après modification.
