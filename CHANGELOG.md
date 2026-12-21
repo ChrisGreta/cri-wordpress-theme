@@ -1,5 +1,10 @@
 # Journal des versions — thème CRI
 
+## 1.6.5 — 21 décembre 2026
+
+- Archive Collaborateurs : nouveau trombi en grille. Chaque fiche affiche l’image à la une comme vignette carrée (repli sur les initiales en l’absence de médias), le nom et une description courte, avec un lien vers la fiche.
+- Redirections 301 : ajout des anciennes URL racine WordPress des six collaborateurs, par exemple `/christophe-leydier/` → `/collaborateurs/christophe-leydier/`. Le plan passe à 915 règles et 935 lignes d’audit.
+
 ## 1.6.4 — 21 décembre 2026
 
 - Collaborateur : rafraîchissement systématique des règles de réécriture à la première migration, y compris lorsque la purge des contenus a été faite avant le chargement de la nouvelle version.

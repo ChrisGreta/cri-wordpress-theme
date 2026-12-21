@@ -28,7 +28,7 @@ Apparence > Thèmes > « CRI — Conseil Recherche Innovation » > Activer. À l
 
 ## Modèle de contenu
 
-Le type **Collaborateur** regroupe les six portraits de l’équipe sous l’archive `/collaborateurs/`. Les pages Drupal correspondantes sont classées automatiquement à l’import et leurs anciennes URL sont redirigées en 301.
+Le type **Collaborateur** regroupe les six portraits de l’équipe sous l’archive `/collaborateurs/`, présentée en trombi : chaque vignette reprend l’image à la une (repli sur les initiales si absente), le nom et une description courte. Les pages Drupal correspondantes sont classées automatiquement à l’import et leurs anciennes URL, y compris les anciennes URL racine WordPress, sont redirigées en 301.
 
 | Type | Slug WordPress | Préfixe URL | Taxonomies |
 |---|---|---|---|
@@ -136,8 +136,8 @@ Après l’import, dans SEOPress : terminer l’assistant, vérifier que titres/
 
 Le dossier import/ contient deux fichiers versionnés avec le thème :
 
-- redirections-301.csv — 909 règles prêtes à importer dans le plugin Redirection (format source,target,regex,code,type,hits,title,status) : 282 règles de contenus, pages et taxonomies, plus 627 règles de médias Drupal. Les 12 anciennes URL d’actualités importées et l’ancienne archive `/actus` sont redirigées vers `/articles/` ; les pages Drupal importées redirigent vers leur nouvelle URL WordPress.
-- plan-redirections-301.csv — audit complet de 929 lignes (ancienne URL, nouvelle URL, code, type de contenu, statut de la source, identifiant, motif).
+- redirections-301.csv — 915 règles prêtes à importer dans le plugin Redirection (format source,target,regex,code,type,hits,title,status) : 288 règles de contenus, pages et taxonomies, plus 627 règles de médias Drupal. Les 12 anciennes URL d’actualités importées et l’ancienne archive `/actus` sont redirigées vers `/articles/` ; les pages Drupal importées redirigent vers leur nouvelle URL WordPress et les anciennes URL racine des six collaborateurs redirigent vers `/collaborateurs/<slug>/`.
+- plan-redirections-301.csv — audit complet de 935 lignes (ancienne URL, nouvelle URL, code, type de contenu, statut de la source, identifiant, motif).
 
 Depuis WordPress, ouvrir Apparence > Guide & import CRI puis cliquer « Télécharger les redirections 301 (CSV) » (ou « Télécharger l’audit complet (CSV) »). Les téléchargements passent par admin-post.php, exigent la capacité manage_options et un nonce. Le même CSV reste accessible dans le dépôt GitHub.
 
