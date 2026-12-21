@@ -1,1 +1,363 @@
-PD9waHAKLyoqCiAqIFdpZGdldHMgZGUgcGllZCBkZSBwYWdlIDogQWNjw6hzIHJhcGlkZSBldCBQYXIgdGjDqG1lcy4KICoKICogQHBhY2thZ2UgY3JpLXdvcmRwcmVzcy10aGVtZQogKi8KCmRlZmluZWQoICdBQlNQQVRIJyApIHx8IGV4aXQ7CgovKioKICogUmV0cm91dmUgdW5lIHBhZ2UgaW1wb3J0w6llIHBhciBzb24gYW5jaWVuIGlkZW50aWZpYW50IERydXBhbCBvdSBzb24gc2x1Zy4KICoKICogQHBhcmFtIGludFtdICAgICRuaWRzICBJZGVudGlmaWFudHMgRHJ1cGFsLgogKiBAcGFyYW0gc3RyaW5nW10gJHNsdWdzIFNsdWdzIFdvcmRQcmVzcyBkZSByZXBsaS4KICogQHJldHVybiBzdHJpbmcgVVJMIGRlIGxhIHBhZ2Ugb3UgY2hhw65uZSB2aWRlLgogKi8KZnVuY3Rpb24gY3JpX2Zvb3Rlcl93aWRnZXRfcGFnZV91cmwoICRuaWRzID0gYXJyYXkoKSwgJHNsdWdzID0gYXJyYXkoKSApIHsKCWZvcmVhY2ggKCAkbmlkcyBhcyAkbmlkICkgewoJCSRxdWVyeSA9IG5ldyBXUF9RdWVyeSgKCQkJYXJyYXkoCgkJCQkncG9zdF90eXBlJyAgICAgICAgPT4gJ3BhZ2UnLAoJCQkJJ3Bvc3Rfc3RhdHVzJyAgICAgID0+ICdwdWJsaXNoJywKCQkJCSdwb3N0c19wZXJfcGFnZScgICA9PiAxLAoJCQkJJ2ZpZWxkcycgICAgICAgICAgID0+ICdpZHMnLAoJCQkJJ21ldGFfa2V5JyAgICAgICAgID0+ICdfY3JpX3NvdXJjZV9uaWQnLAoJCQkJJ21ldGFfdmFsdWUnICAgICAgID0+IChzdHJpbmcpICRuaWQsCgkJCQknbm9fZm91bmRfcm93cycgICAgPT4gdHJ1ZSwKCQkJCSdzdXBwcmVzc19maWx0ZXJzJyA9PiB0cnVlLAoJCQkpCgkJKTsKCQlpZiAoICEgZW1wdHkoICRxdWVyeS0+cG9zdHMgKSApIHsKCQkJcmV0dXJuIChzdHJpbmcpIGdldF9wZXJtYWxpbmsoIChpbnQpICRxdWVyeS0+cG9zdHNbMF0gKTsKCQl9Cgl9Cglmb3JlYWNoICggJHNsdWdzIGFzICRzbHVnICkgewoJCSRwYWdlID0gZ2V0X3BhZ2VfYnlfcGF0aCggJHNsdWcgKTsKCQlpZiAoICRwYWdlICYmICdwdWJsaXNoJyA9PT0gJHBhZ2UtPnBvc3Rfc3RhdHVzICkgewoJCQlyZXR1cm4gKHN0cmluZykgZ2V0X3Blcm1hbGluayggJHBhZ2UgKTsKCQl9Cgl9CglyZXR1cm4gJyc7Cn0KCi8qKgogKiBMaWVucyBkdSB3aWRnZXQgwqsgQWNjw6hzIHJhcGlkZSDCuy4KICoKICogQHJldHVybiBhcnJheTxpbnQsYXJyYXl7bGFiZWw6c3RyaW5nLHVybDpzdHJpbmd9PgogKi8KZnVuY3Rpb24gY3JpX2Zvb3Rlcl9hY2Nlc3NfbGlua3MoKSB7CgkkbGlua3MgPSBhcnJheSgpOwoJJGxpbmtzW10gPSBhcnJheSggJ2xhYmVsJyA9PiAnQmxvZycsICd1cmwnID0+IGdldF9wb3N0X3R5cGVfYXJjaGl2ZV9saW5rKCAnYXJ0aWNsZScgKSA/IGdldF9wb3N0X3R5cGVfYXJjaGl2ZV9saW5rKCAnYXJ0aWNsZScgKSA6IGhvbWVfdXJsKCAnL2FydGljbGVzLycgKSApOwoJJGxpbmtzW10gPSBhcnJheSggJ2xhYmVsJyA9PiAnT3V0aWxzJywgJ3VybCcgPT4gZ2V0X3Bvc3RfdHlwZV9hcmNoaXZlX2xpbmsoICdjcmVhdGlvbicgKSA/IGdldF9wb3N0X3R5cGVfYXJjaGl2ZV9saW5rKCAnY3JlYXRpb24nICkgOiBob21lX3VybCggJy9vdXRpbHMvJyApICk7CgkkbGlua3NbXSA9IGFycmF5KCAnbGFiZWwnID0+ICdOb3MgcHJvamV0cycsICd1cmwnID0+IGdldF9wb3N0X3R5cGVfYXJjaGl2ZV9saW5rKCAncHJvamV0JyApID8gZ2V0X3Bvc3RfdHlwZV9hcmNoaXZlX2xpbmsoICdwcm9qZXQnICkgOiBob21lX3VybCggJy9wcm9qZXRzLycgKSApOwoJJGxpbmtzW10gPSBhcnJheSggJ2xhYmVsJyA9PiAnUGFydGVuYWlyZXMnLCAndXJsJyA9PiBnZXRfcG9zdF90eXBlX2FyY2hpdmVfbGluayggJ3BhcnRlbmFpcmUnICkgPyBnZXRfcG9zdF90eXBlX2FyY2hpdmVfbGluayggJ3BhcnRlbmFpcmUnICkgOiBob21lX3VybCggJy9wYXJ0ZW5haXJlcy8nICkgKTsKCgkkdmVuaXIgPSBjcmlfZm9vdGVyX3dpZGdldF9wYWdlX3VybCggYXJyYXkoIDc3ICksIGFycmF5KCAndmVuaXItYXUtY3JpJyApICk7CglpZiAoICR2ZW5pciApIHsKCQkkbGlua3NbXSA9IGFycmF5KCAnbGFiZWwnID0+ICdWZW5pciBhdSBDUkknLCAndXJsJyA9PiAkdmVuaXIgKTsKCX0KCglpZiAoIGlzX3VzZXJfbG9nZ2VkX2luKCkgKSB7CgkJJGxpbmtzW10gPSBhcnJheSggJ2xhYmVsJyA9PiAnRMOpY29ubmV4aW9uJywgJ3VybCcgPT4gd3BfbG9nb3V0X3VybCggaG9tZV91cmwoICcvJyApICkgKTsKCX0gZWxzZSB7CgkJaWYgKCBnZXRfb3B0aW9uKCAndXNlcnNfY2FuX3JlZ2lzdGVyJyApICkgewoJCQkkbGlua3NbXSA9IGFycmF5KCAnbGFiZWwnID0+ICdJbnNjcmlwdGlvbicsICd1cmwnID0+IHdwX3JlZ2lzdHJhdGlvbl91cmwoKSApOwoJCX0KCQkkbGlua3NbXSA9IGFycmF5KCAnbGFiZWwnID0+ICdDb25uZXhpb24nLCAndXJsJyA9PiB3cF9sb2dpbl91cmwoKSApOwoJfQoKCSRsaW5rc1tdID0gYXJyYXkoICdsYWJlbCcgPT4gJ0ZpbHMgUlNTJywgJ3VybCcgPT4gZ2V0X2ZlZWRfbGluaygpICk7CgoJJHByb3BvcyA9IGNyaV9mb290ZXJfd2lkZ2V0X3BhZ2VfdXJsKCBhcnJheSggNzQgKSwgYXJyYXkoICdsZS1sYWJvcmF0b2lyZS1wZWRhZ29naXF1ZS1kdS1ncmV0YS1kdS12ZWxheS1jcmknLCAnYS1wcm9wb3MnICkgKTsKCWlmICggJHByb3BvcyApIHsKCQkkbGlua3NbXSA9IGFycmF5KCAnbGFiZWwnID0+ICfDgCBwcm9wb3MnLCAndXJsJyA9PiAkcHJvcG9zICk7Cgl9CgoJJG5ld3NsZXR0ZXIgPSBjcmlfZm9vdGVyX3dpZGdldF9wYWdlX3VybCggYXJyYXkoIDc4ICksIGFycmF5KCAncmVjZXZvaXItbGVzLW5vdXZlbGxlcy1wYXItY291cnJpZWwnLCAnYWJvbm5lcy1uZXdzbGV0dGVyJyApICk7CglpZiAoICRuZXdzbGV0dGVyICkgewoJCSRsaW5rc1tdID0gYXJyYXkoICdsYWJlbCcgPT4gJ0Fib25uw6lzLU5ld3NsZXR0ZXInLCAndXJsJyA9PiAkbmV3c2xldHRlciApOwoJfQoKCSRjb250YWN0ID0gY3JpX2Zvb3Rlcl93aWRnZXRfcGFnZV91cmwoIGFycmF5KCA3NiApLCBhcnJheSggJ2NvbnRhY3QnICkgKTsKCWlmICggJGNvbnRhY3QgKSB7CgkJJGxpbmtzW10gPSBhcnJheSggJ2xhYmVsJyA9PiAnQ29udGFjdCcsICd1cmwnID0+ICRjb250YWN0ICk7Cgl9CgoJJGluc2NyaXRzID0gY3JpX2Zvb3Rlcl93aWRnZXRfcGFnZV91cmwoIGFycmF5KCksIGFycmF5KCAnaW5zY3JpdC1lLXMnLCAnaW5zY3JpdHMnICkgKTsKCWlmICggISAkaW5zY3JpdHMgJiYgZ2V0X29wdGlvbiggJ3VzZXJzX2Nhbl9yZWdpc3RlcicgKSApIHsKCQkkaW5zY3JpdHMgPSB3cF9yZWdpc3RyYXRpb25fdXJsKCk7Cgl9CglpZiAoICRpbnNjcml0cyApIHsKCQkkbGlua3NbXSA9IGFycmF5KCAnbGFiZWwnID0+ICdJbnNjcml0KGUpcycsICd1cmwnID0+ICRpbnNjcml0cyApOwoJfQoKCSRtZW50aW9ucyA9IGNyaV9mb290ZXJfd2lkZ2V0X3BhZ2VfdXJsKCBhcnJheSggNTA4ICksIGFycmF5KCAnbWVudGlvbnMtbGVnYWxlcy1ldC1wb2xpdGlxdWUtZGUtY29uZmlkZW50aWFsaXRlJywgJ21lbnRpb25zLWxlZ2FsZXMnICkgKTsKCWlmICggJG1lbnRpb25zICkgewoJCSRsaW5rc1tdID0gYXJyYXkoICdsYWJlbCcgPT4gJ01lbnRpb25zIGzDqWdhbGVzJywgJ3VybCcgPT4gJG1lbnRpb25zICk7Cgl9CgoJcmV0dXJuIGFwcGx5X2ZpbHRlcnMoICdjcmlfZm9vdGVyX2FjY2Vzc19saW5rcycsICRsaW5rcyApOwp9CgovKioKICogUmVuZHUgSFRNTCBkJ3VuZSBsaXN0ZSBkZSBsaWVucyBkZSBwaWVkIGRlIHBhZ2UuCiAqCiAqIEBwYXJhbSBhcnJheSAkbGlua3MgTGllbnMgbGFiZWwvdXJsLgogKiBAcmV0dXJuIHN0cmluZwogKi8KZnVuY3Rpb24gY3JpX2Zvb3Rlcl93aWRnZXRfbGlzdF9odG1sKCAkbGlua3MgKSB7Cgkkb3V0ID0gJyc7Cglmb3JlYWNoICggKGFycmF5KSAkbGlua3MgYXMgJGxpbmsgKSB7CgkJaWYgKCBlbXB0eSggJGxpbmtbJ2xhYmVsJ10gKSB8fCBlbXB0eSggJGxpbmtbJ3VybCddICkgKSB7CgkJCWNvbnRpbnVlOwoJCX0KCQkkb3V0IC49ICc8bGk+PGEgaHJlZj0iJyAuIGVzY191cmwoICRsaW5rWyd1cmwnXSApIC4gJyI+JyAuIGVzY19odG1sKCAkbGlua1snbGFiZWwnXSApIC4gJzwvYT48L2xpPic7Cgl9CglyZXR1cm4gJG91dCA/ICc8dWwgY2xhc3M9InNpdGUtZm9vdGVyX193aWRnZXQtbGlzdCI+JyAuICRvdXQgLiAnPC91bD4nIDogJyc7Cn0KCi8qKgogKiBSZW5kdSBIVE1MIGR1IHdpZGdldCDCqyBQYXIgdGjDqG1lcyDCuy4KICoKICogQHJldHVybiBzdHJpbmcKICovCmZ1bmN0aW9uIGNyaV9mb290ZXJfdGhlbWVzX2xpc3RfaHRtbCgpIHsKCSR0ZXJtcyA9IGdldF90ZXJtcygKCQlhcnJheSgKCQkJJ3RheG9ub215JyAgID0+ICd0aGVtZScsCgkJCSdoaWRlX2VtcHR5JyA9PiB0cnVlLAoJCQknb3JkZXJieScgICAgPT4gJ25hbWUnLAoJCQknb3JkZXInICAgICAgPT4gJ0FTQycsCgkJKQoJKTsKCWlmICggaXNfd3BfZXJyb3IoICR0ZXJtcyApIHx8IGVtcHR5KCAkdGVybXMgKSApIHsKCQlyZXR1cm4gJyc7Cgl9Cgkkb3V0ID0gJyc7Cglmb3JlYWNoICggJHRlcm1zIGFzICR0ZXJtICkgewoJCSRsaW5rID0gZ2V0X3Rlcm1fbGluayggJHRlcm0gKTsKCQlpZiAoIGlzX3dwX2Vycm9yKCAkbGluayApICkgewoJCQljb250aW51ZTsKCQl9CgkJJG91dCAuPSAnPGxpPjxhIGhyZWY9IicgLiBlc2NfdXJsKCAkbGluayApIC4gJyI+JyAuIGVzY19odG1sKCAkdGVybS0+bmFtZSApIC4gJzwvYT48L2xpPic7Cgl9CglyZXR1cm4gJG91dCA/ICc8dWwgY2xhc3M9InNpdGUtZm9vdGVyX193aWRnZXQtbGlzdCBzaXRlLWZvb3Rlcl9fd2lkZ2V0LWxpc3QtLXRoZW1lcyI+JyAuICRvdXQgLiAnPC91bD4nIDogJyc7Cn0KCi8qKgogKiBXaWRnZXQgwqsgQWNjw6hzIHJhcGlkZSDCuy4KICovCmNsYXNzIENSSV9Gb290ZXJfQWNjZXNzX1dpZGdldCBleHRlbmRzIFdQX1dpZGdldCB7CgkvKioKCSAqIENvbnN0cnVjdGV1ci4KCSAqLwoJcHVibGljIGZ1bmN0aW9uIF9fY29uc3RydWN0KCkgewoJCXBhcmVudDo6X19jb25zdHJ1Y3QoCgkJCSdjcmlfZm9vdGVyX2FjY2VzcycsCgkJCSdDUkkg4oCUIEFjY8OocyByYXBpZGUgKHBpZWQgZGUgcGFnZSknLAoJCQlhcnJheSggJ2Rlc2NyaXB0aW9uJyA9PiAnTGllbnMgcmFwaWRlcyBkdSBwaWVkIGRlIHBhZ2UsIGFkYXB0w6lzIGF1IHNpdGUgZXQgw6AgbGEgc2Vzc2lvbi4nICkKCQkpOwoJfQoKCS8qKgoJICogQWZmaWNoYWdlLgoJICoKCSAqIEBwYXJhbSBhcnJheSAkYXJncyAgICAgSGFiaWxsYWdlIGR1IHdpZGdldC4KCSAqIEBwYXJhbSBhcnJheSAkaW5zdGFuY2UgUsOpZ2xhZ2VzIGR1IHdpZGdldC4KCSAqLwoJcHVibGljIGZ1bmN0aW9uIHdpZGdldCggJGFyZ3MsICRpbnN0YW5jZSApIHsKCQkkdGl0bGUgPSBpc3NldCggJGluc3RhbmNlWyd0aXRsZSddICkgPyBhcHBseV9maWx0ZXJzKCAnd2lkZ2V0X3RpdGxlJywgJGluc3RhbmNlWyd0aXRsZSddLCAkaW5zdGFuY2UsICR0aGlzLT5pZF9iYXNlICkgOiAnJzsKCQkkbGlzdCAgPSBjcmlfZm9vdGVyX3dpZGdldF9saXN0X2h0bWwoIGNyaV9mb290ZXJfYWNjZXNzX2xpbmtzKCkgKTsKCQlpZiAoICEgJGxpc3QgKSB7CgkJCXJldHVybjsKCQl9CgkJZWNobyAkYXJnc1snYmVmb3JlX3dpZGdldCddOyAvLyBwaHBjczppZ25vcmUgV29yZFByZXNzLlNlY3VyaXR5LkVzY2FwZU91dHB1dC5PdXRwdXROb3RFc2NhcGVkCgkJaWYgKCAkdGl0bGUgKSB7CgkJCWVjaG8gJGFyZ3NbJ2JlZm9yZV90aXRsZSddIC4gZXNjX2h0bWwoICR0aXRsZSApIC4gJGFyZ3NbJ2FmdGVyX3RpdGxlJ107IC8vIHBocGNzOmlnbm9yZSBXb3JkUHJlc3MuU2VjdXJpdHkuRXNjYXBlT3V0cHV0Lk91dHB1dE5vdEVzY2FwZWQKCQl9CgkJZWNobyAkbGlzdDsgLy8gcGhwY3M6aWdub3JlIFdvcmRQcmVzcy5TZWN1cml0eS5Fc2NhcGVPdXRwdXQuT3V0cHV0Tm90RXNjYXBlZAoJCWVjaG8gJGFyZ3NbJ2FmdGVyX3dpZGdldCddOyAvLyBwaHBjczppZ25vcmUgV29yZFByZXNzLlNlY3VyaXR5LkVzY2FwZU91dHB1dC5PdXRwdXROb3RFc2NhcGVkCgl9CgoJLyoqCgkgKiBGb3JtdWxhaXJlIGQnYWRtaW5pc3RyYXRpb24uCgkgKgoJICogQHBhcmFtIGFycmF5ICRpbnN0YW5jZSBSw6lnbGFnZXMgZHUgd2lkZ2V0LgoJICovCglwdWJsaWMgZnVuY3Rpb24gZm9ybSggJGluc3RhbmNlICkgewoJCSR0aXRsZSA9IGlzc2V0KCAkaW5zdGFuY2VbJ3RpdGxlJ10gKSA/IChzdHJpbmcpICRpbnN0YW5jZVsndGl0bGUnXSA6ICdBY2PDqHMgcmFwaWRlJzsKCQk/PgoJCTxwPgoJCQk8bGFiZWwgZm9yPSI8P3BocCBlY2hvIGVzY19hdHRyKCAkdGhpcy0+Z2V0X2ZpZWxkX2lkKCAndGl0bGUnICkgKTsgPz4iPlRpdHJlPC9sYWJlbD4KCQkJPGlucHV0IGNsYXNzPSJ3aWRlZmF0IiBpZD0iPD9waHAgZWNobyBlc2NfYXR0ciggJHRoaXMtPmdldF9maWVsZF9pZCggJ3RpdGxlJyApICk7ID8+IiBuYW1lPSI8P3BocCBlY2hvIGVzY19hdHRyKCAkdGhpcy0+Z2V0X2ZpZWxkX25hbWUoICd0aXRsZScgKSApOyA/PiIgdHlwZT0idGV4dCIgdmFsdWU9Ijw/cGhwIGVjaG8gZXNjX2F0dHIoICR0aXRsZSApOyA/PiI+CgkJPC9wPgoJCTxwIGNsYXNzPSJkZXNjcmlwdGlvbiI+TGVzIGxpZW5zIHN1aXZlbnQgYXV0b21hdGlxdWVtZW50IGxlcyBhcmNoaXZlcywgcGFnZXMgaW1wb3J0w6llcyBldCBsYSBzZXNzaW9uIGVuIGNvdXJzLjwvcD4KCQk8P3BocAoJfQoKCS8qKgoJICogRW5yZWdpc3RyZW1lbnQuCgkgKgoJICogQHBhcmFtIGFycmF5ICRuZXdfaW5zdGFuY2UgTm91dmVhdXggcsOpZ2xhZ2VzLgoJICogQHBhcmFtIGFycmF5ICRvbGRfaW5zdGFuY2UgQW5jaWVucyByw6lnbGFnZXMuCgkgKiBAcmV0dXJuIGFycmF5CgkgKi8KCXB1YmxpYyBmdW5jdGlvbiB1cGRhdGUoICRuZXdfaW5zdGFuY2UsICRvbGRfaW5zdGFuY2UgKSB7CgkJJGluc3RhbmNlICAgICAgICAgID0gJG9sZF9pbnN0YW5jZTsKCQkkaW5zdGFuY2VbJ3RpdGxlJ10gPSBpc3NldCggJG5ld19pbnN0YW5jZVsndGl0bGUnXSApID8gc2FuaXRpemVfdGV4dF9maWVsZCggJG5ld19pbnN0YW5jZVsndGl0bGUnXSApIDogJyc7CgkJcmV0dXJuICRpbnN0YW5jZTsKCX0KfQoKLyoqCiAqIFdpZGdldCDCqyBQYXIgdGjDqG1lcyDCuy4KICovCmNsYXNzIENSSV9Gb290ZXJfVGhlbWVzX1dpZGdldCBleHRlbmRzIFdQX1dpZGdldCB7CgkvKioKCSAqIENvbnN0cnVjdGV1ci4KCSAqLwoJcHVibGljIGZ1bmN0aW9uIF9fY29uc3RydWN0KCkgewoJCXBhcmVudDo6X19jb25zdHJ1Y3QoCgkJCSdjcmlfZm9vdGVyX3RoZW1lcycsCgkJCSdDUkkg4oCUIFBhciB0aMOobWVzIChwaWVkIGRlIHBhZ2UpJywKCQkJYXJyYXkoICdkZXNjcmlwdGlvbicgPT4gJ0xpc3RlIGRlcyB0aMOobWVzIHB1Ymxpw6lzLCBlbiBsaWVucyBkaXJlY3RzLicgKQoJCSk7Cgl9CgoJLyoqCgkgKiBBZmZpY2hhZ2UuCgkgKgoJICogQHBhcmFtIGFycmF5ICRhcmdzICAgICBIYWJpbGxhZ2UgZHUgd2lkZ2V0LgoJICogQHBhcmFtIGFycmF5ICRpbnN0YW5jZSBSw6lnbGFnZXMgZHUgd2lkZ2V0LgoJICovCglwdWJsaWMgZnVuY3Rpb24gd2lkZ2V0KCAkYXJncywgJGluc3RhbmNlICkgewoJCSR0aXRsZSA9IGlzc2V0KCAkaW5zdGFuY2VbJ3RpdGxlJ10gKSA/IGFwcGx5X2ZpbHRlcnMoICd3aWRnZXRfdGl0bGUnLCAkaW5zdGFuY2VbJ3RpdGxlJ10sICRpbnN0YW5jZSwgJHRoaXMtPmlkX2Jhc2UgKSA6ICcnOwoJCSRsaXN0ICA9IGNyaV9mb290ZXJfdGhlbWVzX2xpc3RfaHRtbCgpOwoJCWlmICggISAkbGlzdCApIHsKCQkJcmV0dXJuOwoJCX0KCQllY2hvICRhcmdzWydiZWZvcmVfd2lkZ2V0J107IC8vIHBocGNzOmlnbm9yZSBXb3JkUHJlc3MuU2VjdXJpdHkuRXNjYXBlT3V0cHV0Lk91dHB1dE5vdEVzY2FwZWQKCQlpZiAoICR0aXRsZSApIHsKCQkJZWNobyAkYXJnc1snYmVmb3JlX3RpdGxlJ10gLiBlc2NfaHRtbCggJHRpdGxlICkgLiAkYXJnc1snYWZ0ZXJfdGl0bGUnXTsgLy8gcGhwY3M6aWdub3JlIFdvcmRQcmVzcy5TZWN1cml0eS5Fc2NhcGVPdXRwdXQuT3V0cHV0Tm90RXNjYXBlZAoJCX0KCQllY2hvICRsaXN0OyAvLyBwaHBjczppZ25vcmUgV29yZFByZXNzLlNlY3VyaXR5LkVzY2FwZU91dHB1dC5PdXRwdXROb3RFc2NhcGVkCgkJZWNobyAkYXJnc1snYWZ0ZXJfd2lkZ2V0J107IC8vIHBocGNzOmlnbm9yZSBXb3JkUHJlc3MuU2VjdXJpdHkuRXNjYXBlT3V0cHV0Lk91dHB1dE5vdEVzY2FwZWQKCX0KCgkvKioKCSAqIEZvcm11bGFpcmUgZCdhZG1pbmlzdHJhdGlvbi4KCSAqCgkgKiBAcGFyYW0gYXJyYXkgJGluc3RhbmNlIFLDqWdsYWdlcyBkdSB3aWRnZXQuCgkgKi8KCXB1YmxpYyBmdW5jdGlvbiBmb3JtKCAkaW5zdGFuY2UgKSB7CgkJJHRpdGxlID0gaXNzZXQoICRpbnN0YW5jZVsndGl0bGUnXSApID8gKHN0cmluZykgJGluc3RhbmNlWyd0aXRsZSddIDogJ1BhciB0aMOobWVzJzsKCQk/PgoJCTxwPgoJCQk8bGFiZWwgZm9yPSI8P3BocCBlY2hvIGVzY19hdHRyKCAkdGhpcy0+Z2V0X2ZpZWxkX2lkKCAndGl0bGUnICkgKTsgPz4iPlRpdHJlPC9sYWJlbD4KCQkJPGlucHV0IGNsYXNzPSJ3aWRlZmF0IiBpZD0iPD9waHAgZWNobyBlc2NfYXR0ciggJHRoaXMtPmdldF9maWVsZF9pZCggJ3RpdGxlJyApICk7ID8+IiBuYW1lPSI8P3BocCBlY2hvIGVzY19hdHRyKCAkdGhpcy0+Z2V0X2ZpZWxkX25hbWUoICd0aXRsZScgKSApOyA/PiIgdHlwZT0idGV4dCIgdmFsdWU9Ijw/cGhwIGVjaG8gZXNjX2F0dHIoICR0aXRsZSApOyA/PiI+CgkJPC9wPgoJCTxwIGNsYXNzPSJkZXNjcmlwdGlvbiI+TGVzIHRow6htZXMgZXQgbGV1cnMgbGllbnMgc29udCBtaXMgw6Agam91ciBhdXRvbWF0aXF1ZW1lbnQuPC9wPgoJCTw/cGhwCgl9CgoJLyoqCgkgKiBFbnJlZ2lzdHJlbWVudC4KCSAqCgkgKiBAcGFyYW0gYXJyYXkgJG5ld19pbnN0YW5jZSBOb3V2ZWF1eCByw6lnbGFnZXMuCgkgKiBAcGFyYW0gYXJyYXkgJG9sZF9pbnN0YW5jZSBBbmNpZW5zIHLDqWdsYWdlcy4KCSAqIEByZXR1cm4gYXJyYXkKCSAqLwoJcHVibGljIGZ1bmN0aW9uIHVwZGF0ZSggJG5ld19pbnN0YW5jZSwgJG9sZF9pbnN0YW5jZSApIHsKCQkkaW5zdGFuY2UgICAgICAgICAgPSAkb2xkX2luc3RhbmNlOwoJCSRpbnN0YW5jZVsndGl0bGUnXSA9IGlzc2V0KCAkbmV3X2luc3RhbmNlWyd0aXRsZSddICkgPyBzYW5pdGl6ZV90ZXh0X2ZpZWxkKCAkbmV3X2luc3RhbmNlWyd0aXRsZSddICkgOiAnJzsKCQlyZXR1cm4gJGluc3RhbmNlOwoJfQp9CgovKioKICogRMOpY2xhcmUgbGVzIGRldXggem9uZXMgZGUgd2lkZ2V0cyBkdSBwaWVkIGRlIHBhZ2UuCiAqLwpmdW5jdGlvbiBjcmlfcmVnaXN0ZXJfZm9vdGVyX3dpZGdldF9hcmVhcygpIHsKCXJlZ2lzdGVyX3NpZGViYXIoCgkJYXJyYXkoCgkJCSduYW1lJyAgICAgICAgICA9PiAnUGllZCBkZSBwYWdlIOKAlCBBY2PDqHMgcmFwaWRlJywKCQkJJ2lkJyAgICAgICAgICAgID0+ICdjcmktZm9vdGVyLWFjY2VzcycsCgkJCSdkZXNjcmlwdGlvbicgICA9PiAnTGllbnMgZGUgbmF2aWdhdGlvbiByYXBpZGUgYWZmaWNow6lzIGF1LWRlc3N1cyBkZXMgbWVudGlvbnMgZHUgcGllZCBkZSBwYWdlLicsCgkJCSdiZWZvcmVfd2lkZ2V0JyA9PiAnPHNlY3Rpb24gaWQ9IiUxJHMiIGNsYXNzPSJ3aWRnZXQgc2l0ZS1mb290ZXJfX3dpZGdldCAlMiRzIj4nLAoJCQknYWZ0ZXJfd2lkZ2V0JyAgPT4gJzwvc2VjdGlvbj4nLAoJCQknYmVmb3JlX3RpdGxlJyAgPT4gJzxoMiBjbGFzcz0id2lkZ2V0LXRpdGxlIHNpdGUtZm9vdGVyX193aWRnZXQtdGl0bGUiPicsCgkJCSdhZnRlcl90aXRsZScgICA9PiAnPC9oMj4nLAoJCSkKCSk7CglyZWdpc3Rlcl9zaWRlYmFyKAoJCWFycmF5KAoJCQknbmFtZScgICAgICAgICAgPT4gJ1BpZWQgZGUgcGFnZSDigJQgUGFyIHRow6htZXMnLAoJCQknaWQnICAgICAgICAgICAgPT4gJ2NyaS1mb290ZXItdGhlbWVzJywKCQkJJ2Rlc2NyaXB0aW9uJyAgID0+ICdMaXN0ZSBkZXMgdGjDqG1lcyBhZmZpY2jDqWUgZGFucyBsZSBwaWVkIGRlIHBhZ2UuJywKCQkJJ2JlZm9yZV93aWRnZXQnID0+ICc8c2VjdGlvbiBpZD0iJTEkcyIgY2xhc3M9IndpZGdldCBzaXRlLWZvb3Rlcl9fd2lkZ2V0ICUyJHMiPicsCgkJCSdhZnRlcl93aWRnZXQnICA9PiAnPC9zZWN0aW9uPicsCgkJCSdiZWZvcmVfdGl0bGUnICA9PiAnPGgyIGNsYXNzPSJ3aWRnZXQtdGl0bGUgc2l0ZS1mb290ZXJfX3dpZGdldC10aXRsZSI+JywKCQkJJ2FmdGVyX3RpdGxlJyAgID0+ICc8L2gyPicsCgkJKQoJKTsKfQphZGRfYWN0aW9uKCAnd2lkZ2V0c19pbml0JywgJ2NyaV9yZWdpc3Rlcl9mb290ZXJfd2lkZ2V0X2FyZWFzJywgMTAgKTsKCi8qKgogKiBFbnJlZ2lzdHJlIGxlcyB3aWRnZXRzIHBlcnNvbm5hbGlzw6lzLgogKi8KZnVuY3Rpb24gY3JpX3JlZ2lzdGVyX2Zvb3Rlcl93aWRnZXRzKCkgewoJcmVnaXN0ZXJfd2lkZ2V0KCAnQ1JJX0Zvb3Rlcl9BY2Nlc3NfV2lkZ2V0JyApOwoJcmVnaXN0ZXJfd2lkZ2V0KCAnQ1JJX0Zvb3Rlcl9UaGVtZXNfV2lkZ2V0JyApOwp9CmFkZF9hY3Rpb24oICd3aWRnZXRzX2luaXQnLCAnY3JpX3JlZ2lzdGVyX2Zvb3Rlcl93aWRnZXRzJywgMTEgKTsKCi8qKgogKiBJbnN0YWxsZSB1bmUgc2V1bGUgZm9pcyBsZXMgd2lkZ2V0cyBwYXIgZMOpZmF1dCBkYW5zIGxlcyB6b25lcyBkdSBwaWVkIGRlIHBhZ2UuCiAqLwpmdW5jdGlvbiBjcmlfc2VlZF9mb290ZXJfd2lkZ2V0cygpIHsKCWlmICggZ2V0X29wdGlvbiggJ2NyaV9mb290ZXJfd2lkZ2V0c19zZWVkZWQnICkgKSB7CgkJcmV0dXJuOwoJfQoJJHNpZGViYXJzID0gd3BfZ2V0X3NpZGViYXJzX3dpZGdldHMoKTsKCSRjaGFuZ2VkICA9IGZhbHNlOwoKCWlmICggZW1wdHkoICRzaWRlYmFyc1snY3JpLWZvb3Rlci1hY2Nlc3MnXSApICkgewoJCSRvcHRpb25zID0gZ2V0X29wdGlvbiggJ3dpZGdldF9jcmlfZm9vdGVyX2FjY2VzcycsIGFycmF5KCkgKTsKCQkkb3B0aW9ucyA9IGlzX2FycmF5KCAkb3B0aW9ucyApID8gJG9wdGlvbnMgOiBhcnJheSgpOwoJCSRuZXh0ICAgID0gMTsKCQlmb3JlYWNoICggYXJyYXlfa2V5cyggJG9wdGlvbnMgKSBhcyAka2V5ICkgewoJCQlpZiAoIGlzX251bWVyaWMoICRrZXkgKSAmJiAoaW50KSAka2V5ID49ICRuZXh0ICkgewoJCQkJJG5leHQgPSAoaW50KSAka2V5ICsgMTsKCQkJfQoJCX0KCQkkb3B0aW9uc1sgJG5leHQgXSA9IGFycmF5KCAndGl0bGUnID0+ICdBY2PDqHMgcmFwaWRlJyApOwoJCSRvcHRpb25zWydfbXVsdGl3aWRnZXQnXSA9IDE7CgkJdXBkYXRlX29wdGlvbiggJ3dpZGdldF9jcmlfZm9vdGVyX2FjY2VzcycsICRvcHRpb25zICk7CgkJJHNpZGViYXJzWydjcmktZm9vdGVyLWFjY2VzcyddID0gYXJyYXkoICdjcmlfZm9vdGVyX2FjY2Vzcy0nIC4gJG5leHQgKTsKCQkkY2hhbmdlZCA9IHRydWU7Cgl9CgoJaWYgKCBlbXB0eSggJHNpZGViYXJzWydjcmktZm9vdGVyLXRoZW1lcyddICkgKSB7CgkJJG9wdGlvbnMgPSBnZXRfb3B0aW9uKCAnd2lkZ2V0X2NyaV9mb290ZXJfdGhlbWVzJywgYXJyYXkoKSApOwoJCSRvcHRpb25zID0gaXNfYXJyYXkoICRvcHRpb25zICkgPyAkb3B0aW9ucyA6IGFycmF5KCk7CgkJJG5leHQgICAgPSAxOwoJCWZvcmVhY2ggKCBhcnJheV9rZXlzKCAkb3B0aW9ucyApIGFzICRrZXkgKSB7CgkJCWlmICggaXNfbnVtZXJpYyggJGtleSApICYmIChpbnQpICRrZXkgPj0gJG5leHQgKSB7CgkJCQkkbmV4dCA9IChpbnQpICRrZXkgKyAxOwoJCQl9CgkJfQoJCSRvcHRpb25zWyAkbmV4dCBdID0gYXJyYXkoICd0aXRsZScgPT4gJ1BhciB0aMOobWVzJyApOwoJCSRvcHRpb25zWydfbXVsdGl3aWRnZXQnXSA9IDE7CgkJdXBkYXRlX29wdGlvbiggJ3dpZGdldF9jcmlfZm9vdGVyX3RoZW1lcycsICRvcHRpb25zICk7CgkJJHNpZGViYXJzWydjcmktZm9vdGVyLXRoZW1lcyddID0gYXJyYXkoICdjcmlfZm9vdGVyX3RoZW1lcy0nIC4gJG5leHQgKTsKCQkkY2hhbmdlZCA9IHRydWU7Cgl9CgoJaWYgKCAkY2hhbmdlZCApIHsKCQl1cGRhdGVfb3B0aW9uKCAnc2lkZWJhcnNfd2lkZ2V0cycsICRzaWRlYmFycyApOwoJfQoJdXBkYXRlX29wdGlvbiggJ2NyaV9mb290ZXJfd2lkZ2V0c19zZWVkZWQnLCAxICk7Cn0KYWRkX2FjdGlvbiggJ3dpZGdldHNfaW5pdCcsICdjcmlfc2VlZF9mb290ZXJfd2lkZ2V0cycsIDIwICk7Cg==
+<?php
+/**
+ * Widgets de pied de page : Accès rapide et Par thèmes.
+ *
+ * @package cri-wordpress-theme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Retrouve une page importée par son ancien identifiant Drupal ou son slug.
+ *
+ * @param int[]    $nids  Identifiants Drupal.
+ * @param string[] $slugs Slugs WordPress de repli.
+ * @return string URL de la page ou chaîne vide.
+ */
+function cri_footer_widget_page_url( $nids = array(), $slugs = array() ) {
+	foreach ( $nids as $nid ) {
+		$query = new WP_Query(
+			array(
+				'post_type'        => 'page',
+				'post_status'      => 'publish',
+				'posts_per_page'   => 1,
+				'fields'           => 'ids',
+				'meta_key'         => '_cri_source_nid',
+				'meta_value'       => (string) $nid,
+				'no_found_rows'    => true,
+				'suppress_filters' => true,
+			)
+		);
+		if ( ! empty( $query->posts ) ) {
+			return (string) get_permalink( (int) $query->posts[0] );
+		}
+	}
+	foreach ( $slugs as $slug ) {
+		$page = get_page_by_path( $slug );
+		if ( $page && 'publish' === $page->post_status ) {
+			return (string) get_permalink( $page );
+		}
+	}
+	return '';
+}
+
+/**
+ * Liens du widget « Accès rapide ».
+ *
+ * @return array<int,array{label:string,url:string}>
+ */
+function cri_footer_access_links() {
+	$links = array();
+	$links[] = array( 'label' => 'Blog', 'url' => get_post_type_archive_link( 'article' ) ? get_post_type_archive_link( 'article' ) : home_url( '/articles/' ) );
+	$links[] = array( 'label' => 'Outils', 'url' => get_post_type_archive_link( 'creation' ) ? get_post_type_archive_link( 'creation' ) : home_url( '/outils/' ) );
+	$links[] = array( 'label' => 'Nos projets', 'url' => get_post_type_archive_link( 'projet' ) ? get_post_type_archive_link( 'projet' ) : home_url( '/projets/' ) );
+	$links[] = array( 'label' => 'Partenaires', 'url' => get_post_type_archive_link( 'partenaire' ) ? get_post_type_archive_link( 'partenaire' ) : home_url( '/partenaires/' ) );
+
+	$venir = cri_footer_widget_page_url( array( 77 ), array( 'venir-au-cri' ) );
+	if ( $venir ) {
+		$links[] = array( 'label' => 'Venir au CRI', 'url' => $venir );
+	}
+
+	if ( is_user_logged_in() ) {
+		$links[] = array( 'label' => 'Déconnexion', 'url' => wp_logout_url( home_url( '/' ) ) );
+	} else {
+		if ( get_option( 'users_can_register' ) ) {
+			$links[] = array( 'label' => 'Inscription', 'url' => wp_registration_url() );
+		}
+		$links[] = array( 'label' => 'Connexion', 'url' => wp_login_url() );
+	}
+
+	$links[] = array( 'label' => 'Fils RSS', 'url' => get_feed_link() );
+
+	$propos = cri_footer_widget_page_url( array( 74 ), array( 'le-laboratoire-pedagogique-du-greta-du-velay-cri', 'a-propos' ) );
+	if ( $propos ) {
+		$links[] = array( 'label' => 'À propos', 'url' => $propos );
+	}
+
+	$newsletter = cri_footer_widget_page_url( array( 78 ), array( 'recevoir-les-nouvelles-par-courriel', 'abonnes-newsletter' ) );
+	if ( $newsletter ) {
+		$links[] = array( 'label' => 'Abonnés-Newsletter', 'url' => $newsletter );
+	}
+
+	$contact = cri_footer_widget_page_url( array( 76 ), array( 'contact' ) );
+	if ( $contact ) {
+		$links[] = array( 'label' => 'Contact', 'url' => $contact );
+	}
+
+	$inscrits = cri_footer_widget_page_url( array(), array( 'inscrit-e-s', 'inscrits' ) );
+	if ( ! $inscrits && get_option( 'users_can_register' ) ) {
+		$inscrits = wp_registration_url();
+	}
+	if ( $inscrits ) {
+		$links[] = array( 'label' => 'Inscrit(e)s', 'url' => $inscrits );
+	}
+
+	$mentions = cri_footer_widget_page_url( array( 508 ), array( 'mentions-legales-et-politique-de-confidentialite', 'mentions-legales' ) );
+	if ( $mentions ) {
+		$links[] = array( 'label' => 'Mentions légales', 'url' => $mentions );
+	}
+
+	return apply_filters( 'cri_footer_access_links', $links );
+}
+
+/**
+ * Rendu HTML d'une liste de liens de pied de page.
+ *
+ * @param array $links Liens label/url.
+ * @return string
+ */
+function cri_footer_widget_list_html( $links ) {
+	$out = '';
+	foreach ( (array) $links as $link ) {
+		if ( empty( $link['label'] ) || empty( $link['url'] ) ) {
+			continue;
+		}
+		$out .= '<li><a href="' . esc_url( $link['url'] ) . '">' . esc_html( $link['label'] ) . '</a></li>';
+	}
+	return $out ? '<ul class="site-footer__widget-list">' . $out . '</ul>' : '';
+}
+
+/**
+ * Rendu HTML du widget « Par thèmes ».
+ *
+ * @return string
+ */
+function cri_footer_themes_list_html() {
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'theme',
+			'hide_empty' => true,
+			'orderby'    => 'name',
+			'order'      => 'ASC',
+		)
+	);
+	if ( is_wp_error( $terms ) || empty( $terms ) ) {
+		return '';
+	}
+	$out = '';
+	foreach ( $terms as $term ) {
+		$link = get_term_link( $term );
+		if ( is_wp_error( $link ) ) {
+			continue;
+		}
+		$out .= '<li><a href="' . esc_url( $link ) . '">' . esc_html( $term->name ) . '</a></li>';
+	}
+	return $out ? '<ul class="site-footer__widget-list site-footer__widget-list--themes">' . $out . '</ul>' : '';
+}
+
+/**
+ * Widget « Accès rapide ».
+ */
+class CRI_Footer_Access_Widget extends WP_Widget {
+	/**
+	 * Constructeur.
+	 */
+	public function __construct() {
+		parent::__construct(
+			'cri_footer_access',
+			'CRI — Accès rapide (pied de page)',
+			array( 'description' => 'Liens rapides du pied de page, adaptés au site et à la session.' )
+		);
+	}
+
+	/**
+	 * Affichage.
+	 *
+	 * @param array $args     Habillage du widget.
+	 * @param array $instance Réglages du widget.
+	 */
+	public function widget( $args, $instance ) {
+		$title = isset( $instance['title'] ) ? apply_filters( 'widget_title', $instance['title'], $instance, $this->id_base ) : '';
+		$list  = cri_footer_widget_list_html( cri_footer_access_links() );
+		if ( ! $list ) {
+			return;
+		}
+		echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( $title ) {
+			echo $args['before_title'] . esc_html( $title ) . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		echo $list; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	/**
+	 * Formulaire d'administration.
+	 *
+	 * @param array $instance Réglages du widget.
+	 */
+	public function form( $instance ) {
+		$title = isset( $instance['title'] ) ? (string) $instance['title'] : 'Accès rapide';
+		?>
+		<p>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>">Titre</label>
+			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>">
+		</p>
+		<p class="description">Les liens suivent automatiquement les archives, pages importées et la session en cours.</p>
+		<?php
+	}
+
+	/**
+	 * Enregistrement.
+	 *
+	 * @param array $new_instance Nouveaux réglages.
+	 * @param array $old_instance Anciens réglages.
+	 * @return array
+	 */
+	public function update( $new_instance, $old_instance ) {
+		$instance          = $old_instance;
+		$instance['title'] = isset( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '';
+		return $instance;
+	}
+}
+
+/**
+ * Widget « Par thèmes ».
+ */
+class CRI_Footer_Themes_Widget extends WP_Widget {
+	/**
+	 * Constructeur.
+	 */
+	public function __construct() {
+		parent::__construct(
+			'cri_footer_themes',
+			'CRI — Par thèmes (pied de page)',
+			array( 'description' => 'Liste des thèmes publiés, en liens directs.' )
+		);
+	}
+
+	/**
+	 * Affichage.
+	 *
+	 * @param array $args     Habillage du widget.
+	 * @param array $instance Réglages du widget.
+	 */
+	public function widget( $args, $instance ) {
+		$title = isset( $instance['title'] ) ? apply_filters( 'widget_title', $instance['title'], $instance, $this->id_base ) : '';
+		$list  = cri_footer_themes_list_html();
+		if ( ! $list ) {
+			return;
+		}
+		echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( $title ) {
+			echo $args['before_title'] . esc_html( $title ) . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		echo $list; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	/**
+	 * Formulaire d'administration.
+	 *
+	 * @param array $instance Réglages du widget.
+	 */
+	public function form( $instance ) {
+		$title = isset( $instance['title'] ) ? (string) $instance['title'] : 'Par thèmes';
+		?>
+		<p>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>">Titre</label>
+			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>">
+		</p>
+		<p class="description">Les thèmes et leurs liens sont mis à jour automatiquement.</p>
+		<?php
+	}
+
+	/**
+	 * Enregistrement.
+	 *
+	 * @param array $new_instance Nouveaux réglages.
+	 * @param array $old_instance Anciens réglages.
+	 * @return array
+	 */
+	public function update( $new_instance, $old_instance ) {
+		$instance          = $old_instance;
+		$instance['title'] = isset( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '';
+		return $instance;
+	}
+}
+
+/**
+ * Déclare les deux zones de widgets du pied de page.
+ */
+function cri_register_footer_widget_areas() {
+	register_sidebar(
+		array(
+			'name'          => 'Pied de page — Accès rapide',
+			'id'            => 'cri-footer-access',
+			'description'   => 'Liens de navigation rapide affichés au-dessus des mentions du pied de page.',
+			'before_widget' => '<section id="%1$s" class="widget site-footer__widget %2$s">',
+			'after_widget'  => '</section>',
+			'before_title'  => '<h2 class="widget-title site-footer__widget-title">',
+			'after_title'   => '</h2>',
+		)
+	);
+	register_sidebar(
+		array(
+			'name'          => 'Pied de page — Par thèmes',
+			'id'            => 'cri-footer-themes',
+			'description'   => 'Liste des thèmes affichée dans le pied de page.',
+			'before_widget' => '<section id="%1$s" class="widget site-footer__widget %2$s">',
+			'after_widget'  => '</section>',
+			'before_title'  => '<h2 class="widget-title site-footer__widget-title">',
+			'after_title'   => '</h2>',
+		)
+	);
+}
+add_action( 'widgets_init', 'cri_register_footer_widget_areas', 10 );
+
+/**
+ * Enregistre les widgets personnalisés.
+ */
+function cri_register_footer_widgets() {
+	register_widget( 'CRI_Footer_Access_Widget' );
+	register_widget( 'CRI_Footer_Themes_Widget' );
+}
+add_action( 'widgets_init', 'cri_register_footer_widgets', 11 );
+
+/**
+ * Installe une seule fois les widgets par défaut dans les zones du pied de page.
+ */
+function cri_seed_footer_widgets() {
+	if ( get_option( 'cri_footer_widgets_seeded' ) ) {
+		return;
+	}
+	$sidebars = wp_get_sidebars_widgets();
+	$changed  = false;
+
+	if ( empty( $sidebars['cri-footer-access'] ) ) {
+		$options = get_option( 'widget_cri_footer_access', array() );
+		$options = is_array( $options ) ? $options : array();
+		$next    = 1;
+		foreach ( array_keys( $options ) as $key ) {
+			if ( is_numeric( $key ) && (int) $key >= $next ) {
+				$next = (int) $key + 1;
+			}
+		}
+		$options[ $next ] = array( 'title' => 'Accès rapide' );
+		$options['_multiwidget'] = 1;
+		update_option( 'widget_cri_footer_access', $options );
+		$sidebars['cri-footer-access'] = array( 'cri_footer_access-' . $next );
+		$changed = true;
+	}
+
+	if ( empty( $sidebars['cri-footer-themes'] ) ) {
+		$options = get_option( 'widget_cri_footer_themes', array() );
+		$options = is_array( $options ) ? $options : array();
+		$next    = 1;
+		foreach ( array_keys( $options ) as $key ) {
+			if ( is_numeric( $key ) && (int) $key >= $next ) {
+				$next = (int) $key + 1;
+			}
+		}
+		$options[ $next ] = array( 'title' => 'Par thèmes' );
+		$options['_multiwidget'] = 1;
+		update_option( 'widget_cri_footer_themes', $options );
+		$sidebars['cri-footer-themes'] = array( 'cri_footer_themes-' . $next );
+		$changed = true;
+	}
+
+	if ( $changed ) {
+		update_option( 'sidebars_widgets', $sidebars );
+	}
+	update_option( 'cri_footer_widgets_seeded', 1 );
+}
+add_action( 'widgets_init', 'cri_seed_footer_widgets', 20 );
