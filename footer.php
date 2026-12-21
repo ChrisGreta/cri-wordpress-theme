@@ -23,17 +23,13 @@
 		</div>
 		<div class="site-footer__navigation">
 			<?php
-			$cri_footer_links = cri_footer_custom_links();
-			if ( $cri_footer_links ) {
-				echo '<ul class="site-footer__list">';
-				foreach ( $cri_footer_links as $cri_link ) {
-					echo '<li><a href="' . esc_url( $cri_link['url'] ) . '">' . esc_html( $cri_link['label'] ) . '</a></li>';
-				}
-				echo '</ul>';
-			} elseif ( has_nav_menu( 'footer' ) ) {
+			if ( has_nav_menu( 'footer' ) ) {
 				wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'menu_class' => 'site-footer__list', 'depth' => 1 ) );
 			} else {
-				$cri_footer_links = cri_footer_default_links();
+				$cri_footer_links = cri_footer_custom_links();
+				if ( ! $cri_footer_links ) {
+					$cri_footer_links = cri_footer_default_links();
+				}
 				if ( $cri_footer_links ) {
 					echo '<ul class="site-footer__list">';
 					foreach ( $cri_footer_links as $cri_link ) {
@@ -41,6 +37,22 @@
 					}
 					echo '</ul>';
 				}
+			}
+			$cri_elsewhere_menu = '';
+			if ( has_nav_menu( 'ailleurs' ) ) {
+				$cri_elsewhere_menu = wp_nav_menu(
+					array(
+						'theme_location' => 'ailleurs',
+						'container'      => false,
+						'menu_class'     => 'site-footer__list',
+						'depth'          => 1,
+						'echo'           => false,
+						'fallback_cb'    => false,
+					)
+				);
+			}
+			if ( $cri_elsewhere_menu ) {
+				echo '<div class="site-footer__elsewhere"><p class="site-footer__heading">Ailleurs sur le net...</p>' . $cri_elsewhere_menu . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			$cri_social_links = cri_footer_social_links();
 			if ( $cri_social_links ) {
@@ -53,12 +65,20 @@
 			?>
 		</div>
 		<?php
+		$cri_year      = cri_site_option( 'cri_footer_year', '2027' );
 		$cri_copyright = cri_site_option( 'cri_footer_copyright' );
 		if ( ! $cri_copyright ) {
-			$cri_copyright = '© ' . wp_date( 'Y' ) . ' ' . get_bloginfo( 'name' );
+			$cri_copyright = '© ' . $cri_year . ' ' . get_bloginfo( 'name' );
+		}
+		$cri_credits = cri_site_option( 'cri_footer_credits' );
+		if ( ! $cri_credits ) {
+			$cri_credits = 'Conception ' . $cri_year . ' — ' . get_bloginfo( 'name' );
 		}
 		?>
-		<p class="site-footer__copy"><?php echo esc_html( $cri_copyright ); ?></p>
+		<div class="site-footer__legal">
+			<p class="site-footer__copy"><?php echo esc_html( $cri_copyright ); ?></p>
+			<p class="site-footer__credits"><?php echo esc_html( $cri_credits ); ?></p>
+		</div>
 	</div>
 </footer>
 <?php wp_footer(); ?>

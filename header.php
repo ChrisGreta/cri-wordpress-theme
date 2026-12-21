@@ -34,6 +34,21 @@
 				<?php if ( $cri_tagline ) : ?><p class="site-tagline"><?php echo esc_html( $cri_tagline ); ?></p><?php endif; ?>
 			</div>
 		</div>
+		<?php if ( has_nav_menu( 'primary' ) ) : ?>
+			<nav class="site-nav" aria-label="Menu principal">
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location' => 'primary',
+						'container'      => false,
+						'menu_class'     => 'site-nav__list',
+						'depth'          => 2,
+						'fallback_cb'    => false,
+					)
+				);
+				?>
+			</nav>
+		<?php endif; ?>
 		<?php
 		$cri_header_button_label = cri_site_option( 'cri_header_button_label' );
 		$cri_header_button_url   = cri_site_option( 'cri_header_button_url' );

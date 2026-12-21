@@ -1,5 +1,12 @@
 # Journal des versions — thème CRI
 
+## 1.6.0 — 21 décembre 2026
+
+- Menus dynamiques : emplacements `primary` (menu principal dans l’en-tête), `footer` (menu du pied de page) et `ailleurs` (menu « Ailleurs sur le net... » affiché dans le pied de page). Création unique de deux menus par défaut « Menu principal » et « Ailleurs sur le net... », sans écraser les menus personnalisés ; ils restent modifiables dans Apparence > Menus.
+- Pied de page : année de conception et de copyright réglable (2027 par défaut), ligne de crédits « Conception 2027 — Nom du site » modifiable dans le customizer, et affichage du menu « Ailleurs sur le net... ».
+- Fiche projet : menu latéral « Projets » listant jusqu’à 10 autres projets partageant au moins une thématique.
+- Styles : menu principal et sous-menus, bloc Ailleurs sur le net, crédits et liste de projets liés, avec adaptation mobile.
+
 ## 1.5.1 — 21 décembre 2026
 
 - Local JSON : ajout de l’horodatage `modified` aux 14 fichiers pour qu’ACF propose bien la synchronisation lorsqu’un JSON est plus récent que la copie en base.

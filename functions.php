@@ -33,9 +33,81 @@ add_action(
 		);
 		add_image_size( 'cri-card', 720, 480, true );
 		add_image_size( 'cri-hero', 1600, 900, true );
-		register_nav_menus( array( 'footer' => 'Menu pied de page' ) );
+		register_nav_menus(
+			array(
+				'primary'  => 'Menu principal (en-tête)',
+				'footer'   => 'Menu pied de page',
+				'ailleurs' => 'Ailleurs sur le net... (pied de page)',
+			)
+		);
 	}
 );
+
+/**
+ * Crée une seule fois les menus par défaut, sans écraser ceux de l’utilisateur.
+ */
+function cri_seed_default_menus() {
+	if ( get_option( 'cri_default_menus_seeded' ) || ! function_exists( 'wp_create_nav_menu' ) ) {
+		return;
+	}
+	$locations = get_nav_menu_locations();
+	$assign    = false;
+	$menus     = array(
+		'Menu principal' => array(
+			'location' => 'primary',
+			'items'    => array(
+				array( 'Accueil', home_url( '/' ) ),
+				array( 'Articles', get_post_type_archive_link( 'article' ) ? get_post_type_archive_link( 'article' ) : home_url( '/articles/' ) ),
+				array( 'Projets', get_post_type_archive_link( 'projet' ) ? get_post_type_archive_link( 'projet' ) : home_url( '/projets/' ) ),
+				array( 'Outils et créations', get_post_type_archive_link( 'creation' ) ? get_post_type_archive_link( 'creation' ) : home_url( '/outils/' ) ),
+				array( 'Partenaires', get_post_type_archive_link( 'partenaire' ) ? get_post_type_archive_link( 'partenaire' ) : home_url( '/partenaires/' ) ),
+			),
+		),
+		'Ailleurs sur le net...' => array(
+			'location' => 'ailleurs',
+			'items'    => array(
+				array( 'Parlemploi', 'http://parlemploi.velay.greta.fr/' ),
+				array( 'FormaLab', 'http://formalab.fr' ),
+				array( 'PortfolioMix', 'http://portfoliomix.me/' ),
+				array( 'Tuteur en entreprise', 'http://tuteur-en-entreprise.velay.greta.fr' ),
+				array( 'Compétences clés', 'http://competencescles.eu/' ),
+				array( "Terr'Em Vie", 'http://www.terremvie.net/' ),
+			),
+		),
+	);
+	foreach ( $menus as $name => $config ) {
+		$menu = wp_get_nav_menu_object( $name );
+		if ( $menu ) {
+			$menu_id = (int) $menu->term_id;
+		} else {
+			$menu_id = wp_create_nav_menu( $name );
+			if ( is_wp_error( $menu_id ) ) {
+				continue;
+			}
+			foreach ( $config['items'] as $item ) {
+				wp_update_nav_menu_item(
+					$menu_id,
+					0,
+					array(
+						'menu-item-title'  => $item[0],
+						'menu-item-url'    => $item[1],
+						'menu-item-status' => 'publish',
+						'menu-item-type'   => 'custom',
+					)
+				);
+			}
+		}
+		if ( empty( $locations[ $config['location'] ] ) ) {
+			$locations[ $config['location'] ] = $menu_id;
+			$assign                           = true;
+		}
+	}
+	if ( $assign ) {
+		set_theme_mod( 'nav_menu_locations', $locations );
+	}
+	update_option( 'cri_default_menus_seeded', 1 );
+}
+add_action( 'init', 'cri_seed_default_menus', 30 );
 
 add_action(
 	'wp_enqueue_scripts',

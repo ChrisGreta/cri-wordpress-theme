@@ -245,7 +245,7 @@ function cri_customize_register( $wp_customize ) {
 		'cri_header_footer',
 		array(
 			'title'       => 'En-tête et pied de page',
-			'description' => 'Contenus affichés dans l’en-tête et le pied de page. L’en-tête ne comporte pas de menu de navigation.',
+			'description' => 'Contenus affichés dans l’en-tête et le pied de page. Les menus principal, pied de page et Ailleurs sur le net se gèrent dans Apparence > Menus.',
 			'priority'    => 35,
 		)
 	);
@@ -274,9 +274,11 @@ function cri_customize_register( $wp_customize ) {
 		'cri_footer_address' => array( 'label' => 'Adresse postale', 'description' => 'Une ligne par ligne d’adresse. Facultatif.', 'sanitize' => 'sanitize_textarea_field', 'type' => 'textarea' ),
 		'cri_footer_email' => array( 'label' => 'Courriel de contact', 'description' => 'Facultatif.', 'sanitize' => 'sanitize_email', 'type' => 'email' ),
 		'cri_footer_phone' => array( 'label' => 'Téléphone', 'description' => 'Facultatif.', 'sanitize' => 'sanitize_text_field', 'type' => 'tel' ),
-		'cri_footer_links_text' => array( 'label' => 'Liens du pied de page', 'description' => 'Un lien par ligne au format Libellé | URL. Laisser vide pour utiliser automatiquement Contact, Mentions légales et Plan du site lorsqu’ils existent.', 'sanitize' => 'sanitize_textarea_field', 'type' => 'textarea' ),
-		'cri_footer_social_text' => array( 'label' => 'Réseaux ou liens sociaux', 'description' => 'Un lien par ligne au format Libellé | URL. Facultatif.', 'sanitize' => 'sanitize_textarea_field', 'type' => 'textarea' ),
-		'cri_footer_copyright' => array( 'label' => 'Mention de copyright', 'description' => 'Laisser vide pour utiliser « © année Nom du site ».', 'sanitize' => 'sanitize_text_field' ),
+		'cri_footer_links_text' => array( 'label' => 'Liens du pied de page (secours)', 'description' => 'Utilisé si aucun menu WordPress n’est affecté à Menu pied de page. Un lien par ligne au format Libellé | URL.', 'sanitize' => 'sanitize_textarea_field', 'type' => 'textarea' ),
+		'cri_footer_social_text' => array( 'label' => 'Réseaux ou liens sociaux (secours)', 'description' => 'Un lien par ligne au format Libellé | URL. Affiché en complément du menu Ailleurs sur le net… ou à la place s’il est vide.', 'sanitize' => 'sanitize_textarea_field', 'type' => 'textarea' ),
+		'cri_footer_year' => array( 'label' => 'Année de conception et de copyright', 'description' => '2027 par défaut.', 'sanitize' => 'sanitize_text_field' ),
+		'cri_footer_credits' => array( 'label' => 'Crédits de conception', 'description' => 'Laisser vide pour afficher « Conception 2027 — Nom du site ».', 'sanitize' => 'sanitize_textarea_field', 'type' => 'textarea' ),
+		'cri_footer_copyright' => array( 'label' => 'Mention de copyright', 'description' => 'Laisser vide pour utiliser « © 2027 Nom du site ».', 'sanitize' => 'sanitize_text_field' ),
 	);
 	foreach ( $text_fields as $setting => $config ) {
 		$wp_customize->add_setting(

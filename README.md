@@ -2,13 +2,13 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI × Greta Auvergne.
 
-Version courante : **1.5.1** — voir CHANGELOG.md.
+Version courante : **1.6.0** — voir CHANGELOG.md.
 
 ## Palette et design
 
 La palette CRI × Greta Auvergne est déclarée dans `theme.json` et reprise dans `assets/css/main.css` : bleu CRI `#0A5A96`, bleu ciel `#A8D8F8`, orange CRI `#F28C1B`, rouge Greta `#A61E35`, bleu marine Greta `#1B2559` et fond sable clair `#F7F4EE`, avec leurs déclinaisons profondes et voilées. Le bandeau supérieur, le hero, les cartes par type, les boutons d’action et le pied de page combinent ces couleurs.
 
-Dans Apparence > Personnaliser > « Palette CRI × Greta Auvergne (6 couleurs) », les six couleurs de base sont modifiables ; les nuances profondes, voilées, le sable et la bordure sont recalculés automatiquement en CSS. Le même panneau comporte une section « En-tête et pied de page » pour le logo, le titre, l’accroche, le bouton facultatif, le texte, l’adresse, le courriel, le téléphone, les liens, les réseaux et le copyright. L’en-tête ne comporte pas de menu de navigation ; le menu de pied de page reste disponible si un menu y est assigné.
+Dans Apparence > Personnaliser > « Palette CRI × Greta Auvergne (6 couleurs) », les six couleurs de base sont modifiables ; les nuances profondes, voilées, le sable et la bordure sont recalculés automatiquement en CSS. Le même panneau comporte une section « En-tête et pied de page » pour le logo, le titre, l’accroche, le bouton facultatif, le texte, l’adresse, le courriel, le téléphone, les liens, les réseaux et le copyright. Les menus sont dynamiques dans Apparence > Menus : **Menu principal** dans l’en-tête, **Menu pied de page** et **Ailleurs sur le net...** dans le pied de page. Deux menus par défaut sont créés une seule fois si ils n’existent pas. Le pied de page affiche aussi une année 2027 par défaut et une ligne de crédits modifiable.
 
 ## Prérequis
 

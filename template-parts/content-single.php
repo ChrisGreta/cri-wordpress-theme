@@ -147,6 +147,39 @@ $cri_meta = array_filter( $cri_meta );
 					<?php endforeach; ?>
 				</dl>
 			<?php endif; ?>
+			<?php
+			if ( 'projet' === $cri_type ) {
+				$cri_themes = wp_get_post_terms( $cri_id, 'theme', array( 'fields' => 'ids' ) );
+				if ( ! is_wp_error( $cri_themes ) && $cri_themes ) {
+					$cri_related = new WP_Query(
+						array(
+							'post_type'      => 'projet',
+							'post_status'    => 'publish',
+							'posts_per_page' => 10,
+							'post__not_in'   => array( $cri_id ),
+							'no_found_rows'  => true,
+							'tax_query'      => array(
+								array(
+									'taxonomy' => 'theme',
+									'field'    => 'term_id',
+									'terms'    => $cri_themes,
+								),
+							),
+						)
+					);
+					if ( $cri_related->have_posts() ) :
+						?>
+						<nav class="single-related" aria-label="Projets sur les mêmes thématiques">
+							<p class="chip-group__label">Projets</p>
+							<ul class="single-related__list">
+								<?php while ( $cri_related->have_posts() ) : $cri_related->the_post(); ?>
+									<li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></li>
+								<?php endwhile; wp_reset_postdata(); ?>
+							</ul>
+						</nav>
+					<?php endif; ?>
+				<?php } ?>
+			<?php } ?>
 			<?php if ( $cri_site ) : ?>
 				<p><a class="btn btn--accent" href="<?php echo esc_url( $cri_site ); ?>" target="_blank" rel="noopener">Site web</a></p>
 			<?php endif; ?>
