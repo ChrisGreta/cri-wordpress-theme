@@ -14,19 +14,7 @@ if ( ! $cri_desc ) {
 if ( ! $cri_desc ) {
 		$cri_desc = wp_trim_words( wp_strip_all_tags( get_the_content() ), 26 );
 }
-$cri_project_statut       = '';
-$cri_project_statut_label = '';
-$cri_project_period       = '';
-if ( 'projet' === $cri_type ) {
-		$cri_project_statut = (string) get_post_meta( get_the_ID(), 'statut', true );
-		if ( $cri_project_statut ) {
-				$cri_project_statut_label = function_exists( 'cri_project_statut_label' ) ? cri_project_statut_label( $cri_project_statut ) : $cri_project_statut;
-		}
-		$cri_project_period_raw = (string) get_post_meta( get_the_ID(), 'periode', true );
-		if ( $cri_project_period_raw ) {
-				$cri_project_period = function_exists( 'cri_project_period_label' ) ? cri_project_period_label( $cri_project_period_raw ) : $cri_project_period_raw;
-		}
-}
+$cri_badges = function_exists( 'cri_card_badges' ) ? cri_card_badges( get_the_ID() ) : array();
 $cri_flag       = '';
 $cri_flag_label = '';
 $cri_flag_html  = '';
@@ -61,10 +49,11 @@ $cri_card_classes = 'card card--' . $cri_type . ( $cri_flag_html ? ' card--has-f
 		<?php endif; ?>
 		<div class="card__body">
 			<p class="card__type"><?php echo esc_html( cri_type_label( $cri_type ) ); ?></p>
-			<?php if ( 'projet' === $cri_type && ( $cri_project_statut_label || $cri_project_period ) ) : ?>
+			<?php if ( $cri_badges ) : ?>
 				<p class="card__meta">
-					<?php if ( $cri_project_statut_label ) : ?><span class="badge badge--statut badge--statut-<?php echo esc_attr( $cri_project_statut ); ?>"><?php echo esc_html( $cri_project_statut_label ); ?></span><?php endif; ?>
-					<?php if ( $cri_project_period ) : ?><span class="badge badge--periode"><span class="screen-reader-text">Période : </span><?php echo esc_html( $cri_project_period ); ?></span><?php endif; ?>
+					<?php foreach ( $cri_badges as $cri_badge ) : ?>
+						<span class="badge <?php echo esc_attr( $cri_badge['class'] ); ?>"><?php if ( ! empty( $cri_badge['sr'] ) ) : ?><span class="screen-reader-text"><?php echo esc_html( $cri_badge['sr'] ); ?></span><?php endif; ?><?php echo esc_html( $cri_badge['label'] ); ?></span>
+					<?php endforeach; ?>
 				</p>
 			<?php endif; ?>
 			<<?php echo esc_html( $cri_heading ); ?> class="card__title"><?php the_title(); ?></<?php echo esc_html( $cri_heading ); ?>>

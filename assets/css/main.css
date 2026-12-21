@@ -100,6 +100,13 @@ p{margin:0 0 var(--cri-space-m)}
 .badge--statut-en_cours{background:var(--cri-primary);color:#fff}
 .badge--statut-termine{background:var(--cri-sand);color:var(--cri-navy);border-color:var(--cri-border)}
 .badge--periode{background:var(--cri-sky-soft);color:var(--cri-primary-dark);border-color:#B9DDF5}
+.badge--theme{background:var(--cri-orange-soft);color:var(--cri-navy);border-color:#F5C98F}
+.badge--cofinancement{background:var(--cri-paper);color:var(--cri-muted);border-color:var(--cri-border)}
+.badge--type{background:var(--cri-red-soft);color:var(--cri-red-dark);border-color:#EBC3CB}
+.badge--date{background:var(--cri-surface);color:var(--cri-navy);border-color:var(--cri-border)}
+.badge--pays{background:var(--cri-paper);color:var(--cri-navy);border-color:var(--cri-border)}
+.badge--nature{background:var(--cri-surface);color:var(--cri-muted);border-color:var(--cri-border)}
+.badge--more{background:var(--cri-paper);color:var(--cri-muted);border-color:var(--cri-border)}
 .card__title{margin:0;font-size:1.18rem;line-height:1.25}
 .card__desc{margin:0;color:var(--cri-muted);font-size:.94rem}
 /* Contenu détaillé */

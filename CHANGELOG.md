@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.8 — 21 décembre 2026
+
+- Cartes : étiquettes systématiques selon le type (statut et période du projet, thèmes, co-financement, type de création, année d’article, pays et nature du partenaire).
+
 ## 1.7.7 — 21 décembre 2026
 
 - Fiche article : même en-tête 2/3 texte et 1/3 image que les projets, avec les vignettes des thèmes sous le slogan.

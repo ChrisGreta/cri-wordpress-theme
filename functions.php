@@ -205,6 +205,125 @@ function cri_project_years() {
 }
 
 /**
+ * Étiquettes affichées sur les cartes de contenu, quel que soit le contexte.
+ *
+ * @param int|null $post_id Identifiant du contenu.
+ * @return array Liste de badges : label, class, sr.
+ */
+function cri_card_badges( $post_id = null ) {
+	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+	$type    = get_post_type( $post_id );
+	$badges  = array();
+
+	if ( 'projet' === $type ) {
+		$statut = (string) get_post_meta( $post_id, 'statut', true );
+		if ( $statut ) {
+			$badges[] = array(
+				'label' => function_exists( 'cri_project_statut_label' ) ? cri_project_statut_label( $statut ) : $statut,
+				'class' => 'badge--statut badge--statut-' . sanitize_html_class( $statut ),
+				'sr'    => 'Statut : ',
+			);
+		}
+		$periode = (string) get_post_meta( $post_id, 'periode', true );
+		if ( $periode ) {
+			$badges[] = array(
+				'label' => function_exists( 'cri_project_period_label' ) ? cri_project_period_label( $periode ) : $periode,
+				'class' => 'badge--periode',
+				'sr'    => 'Période : ',
+			);
+		}
+	} elseif ( 'article' === $type ) {
+		$annee = get_the_date( 'Y', $post_id );
+		if ( $annee ) {
+			$badges[] = array(
+				'label' => $annee,
+				'class' => 'badge--date',
+				'sr'    => 'Année : ',
+			);
+		}
+	} elseif ( 'creation' === $type ) {
+		$types = get_the_terms( $post_id, 'type_creation' );
+		if ( $types && ! is_wp_error( $types ) ) {
+			$type_term = reset( $types );
+			if ( $type_term ) {
+				$badges[] = array(
+					'label' => $type_term->name,
+					'class' => 'badge--type',
+					'sr'    => 'Type : ',
+				);
+			}
+		}
+	} elseif ( 'partenaire' === $type ) {
+		$code = function_exists( 'cri_partner_country_code' ) ? cri_partner_country_code( $post_id ) : '';
+		if ( $code ) {
+			$pays = function_exists( 'cri_partner_country_name' ) ? cri_partner_country_name( $code ) : strtoupper( $code );
+			if ( $pays ) {
+				$badges[] = array(
+					'label' => $pays,
+					'class' => 'badge--pays',
+					'sr'    => 'Pays : ',
+				);
+			}
+		}
+		$natures = get_the_terms( $post_id, 'nature' );
+		if ( $natures && ! is_wp_error( $natures ) ) {
+			$nature_term = reset( $natures );
+			if ( $nature_term ) {
+				$badges[] = array(
+					'label' => $nature_term->name,
+					'class' => 'badge--nature',
+					'sr'    => 'Nature : ',
+				);
+			}
+		}
+	}
+
+	if ( in_array( $type, array( 'article', 'projet', 'creation' ), true ) ) {
+		$themes = get_the_terms( $post_id, 'theme' );
+		if ( $themes && ! is_wp_error( $themes ) ) {
+			$limit = 'projet' === $type ? 2 : 3;
+			$shown = 0;
+			$extra = 0;
+			foreach ( $themes as $theme_term ) {
+				if ( $shown < $limit ) {
+					$badges[] = array(
+						'label' => $theme_term->name,
+						'class' => 'badge--theme',
+						'sr'    => 'Thème : ',
+					);
+					$shown++;
+				} else {
+					$extra++;
+				}
+			}
+			if ( $extra > 0 ) {
+				$badges[] = array(
+					'label' => '+' . $extra,
+					'class' => 'badge--more',
+					'sr'    => 'Autres thèmes : ',
+				);
+			}
+		}
+	}
+
+	if ( 'projet' === $type ) {
+		$cofinancements = get_the_terms( $post_id, 'cofinancement' );
+		if ( $cofinancements && ! is_wp_error( $cofinancements ) ) {
+			$cof_term = reset( $cofinancements );
+			if ( $cof_term ) {
+				$badges[] = array(
+					'label' => $cof_term->name,
+					'class' => 'badge--cofinancement',
+					'sr'    => 'Co-financement : ',
+				);
+			}
+		}
+	}
+
+	return apply_filters( 'cri_card_badges', $badges, $post_id, $type );
+}
+
+/**
  * Archives des types de contenu : tri par date décroissante.
  */
 add_action(
