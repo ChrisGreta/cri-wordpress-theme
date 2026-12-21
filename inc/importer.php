@@ -505,6 +505,8 @@ function cri_import_clean_html( $html ) {
 		libxml_clear_errors();
 		libxml_use_internal_errors( $previous );
 		$xpath = new DOMXPath( $dom );
+		$roots = $xpath->query( '//*[@id="cri-clean-root"]' );
+		$root  = $roots ? $roots->item( 0 ) : null;
 		foreach ( $xpath->query( '//script|//style|//noscript' ) as $bad ) {
 				$bad->parentNode->removeChild( $bad );
 		}
@@ -535,8 +537,6 @@ function cri_import_clean_html( $html ) {
 						$el->removeAttribute( 'height' );
 				}
 		}
-		$roots = $xpath->query( '//*[@id="cri-clean-root"]' );
-		$root  = $roots ? $roots->item( 0 ) : null;
 		$clean = '';
 		if ( $root ) {
 				foreach ( $root->childNodes as $child ) {

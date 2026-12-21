@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.6.8 — 21 décembre 2026
+
+- Import : correction définitive du nettoyage HTML. Le conteneur racine est désormais capturé avant la suppression des attributs, sinon son `id` disparaissait et `post_content` restait vide. Un simple réimport remplit les contenus existants sans toucher aux médias.
+
 ## 1.6.7 — 21 décembre 2026
 
 - Éditeur : panneau latéral « Site actuel » avec lien vers la fiche correspondante sur l’ancien site Drupal (ou vers l’accueil si aucun ancien chemin n’est connu).
