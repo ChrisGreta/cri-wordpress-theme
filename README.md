@@ -2,7 +2,7 @@
 
 Thème WordPress **classique PHP** (non bloc) pour le site https://new.conseil-recherche-innovation.net/, migré depuis Drupal 7. Le design system est hérité du thème Ipsum : typographie fluide, échelle d'espacement, tons neutres, complété par une palette CRI × Greta Auvergne.
 
-Version courante : **1.7.51** — voir CHANGELOG.md.
+Version courante : **1.7.52** — voir CHANGELOG.md.
 
 Le pied de page comporte une section « Navigation utile » en trois colonnes verticales : le menu ou les liens du site et « Accès rapide » à gauche, « Ailleurs sur le net... » au centre, et « Par thèmes » à droite (10 thèmes tirés aléatoirement à chaque affichage). Deux zones de widgets dans Apparence > Widgets — « Pied de page — Accès rapide » et « Pied de page — Par thèmes » — permettent de les personnaliser ; les liens suivent automatiquement les archives, les pages importées et le flux RSS. Le logo République française / Greta Auvergne, Agence 43 est affiché sur fond blanc dans le pied de page. Les articles sans image à la une reprennent automatiquement l’image à la une de leur projet lié. Les outils d’accessibilité s’ouvrent depuis un bouton flottant à l’icône fauteuil roulant, avec fermeture par Échap, bouton dédié ou clic extérieur. Un bandeau met en avant les productions pédagogiques du Greta Auvergne — Agence 43 sous « Outils et créations » sur l’accueil et en tête des résultats de recherche.
 
@@ -46,7 +46,7 @@ Apparence > Thèmes > « CRI — Conseil Recherche Innovation » > Activer. À l
 
 ## Modèle de contenu
 
-Le type **Collaborateur** dispose de ses fichiers ACF synchronisables (`post_type_collaborateur.json` et `group_cri_collaborateur.json`) et regroupe les six portraits de l’équipe, accessibles individuellement sous `/collaborateurs/<slug>/`. Chaque vignette du trombinoscope reprend l’image à la une (repli sur les initiales si absente), le nom et une description courte. Les pages Drupal correspondantes sont classées automatiquement à l’import et leurs anciennes URL, y compris les anciennes URL racine WordPress, sont redirigées en 301. Le trombinoscope n’a plus d’archive publique : il s’affiche dans une page avec le shortcode `[cri_trombi]` (attributs facultatifs `nombre`, `slugs`, `niveau`, `classe`), utilisé sur la page du laboratoire. La page d’accueil met en avant trois collaborateurs.
+Le type **Collaborateur** dispose de ses fichiers ACF synchronisables (`post_type_collaborateur.json` et `group_cri_collaborateur.json`) et regroupe les six portraits de l’équipe, accessibles individuellement sous `/collaborateurs/<slug>/`. Chaque vignette du trombinoscope reprend l’image à la une (repli sur les initiales si absente), le nom et une description courte. Les pages Drupal correspondantes sont classées automatiquement à l’import et leurs anciennes URL, y compris les anciennes URL racine WordPress, sont redirigées en 301. Le trombinoscope n’a plus d’archive publique : il s’affiche dans une page avec le shortcode `[cri_trombi]` (attributs facultatifs `nombre`, `slugs`, `niveau`, `classe`), utilisé sur la page du laboratoire. Trois collaborateurs peuvent être choisis avec le bouton « Mettre en avant » dans la liste ou la fiche collaborateur ; la page d’accueil affiche jusqu’à trois portraits. La fiche collaborateur présente le contenu sur deux tiers à gauche et la photo sur un tiers à droite.
 
 | Type | Slug WordPress | Préfixe URL | Taxonomies |
 |---|---|---|---|

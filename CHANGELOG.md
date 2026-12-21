@@ -1,5 +1,10 @@
 # Journal des versions — thème CRI
 
+## 1.7.52 — 22 décembre 2026
+
+- Collaborateurs : ajout d’un bouton « Mettre en avant sur l’accueil » dans la boîte « Page d’accueil » de la fiche et d’une colonne éponyme dans la liste, avec confirmation ou retrait. La page d’accueil affiche jusqu’à trois collaborateurs mis en avant ; les trois portraits précédents (Christophe Leydier, Pierre L. Carrolaggi et Céline Gibert) sont initialisés automatiquement.
+- Fiche collaborateur : mise en page en deux colonnes, le contenu WordPress occupant les deux tiers à gauche et la photo à la une le tiers à droite ; passage sur une colonne sous 860 px et pleine largeur si aucune photo.
+
 ## 1.7.51 — 22 décembre 2026
 
 - Page d’accueil : le CTA « Le laboratoire pédagogique du Greta du Velay » et la section des trois collaborateurs sont déplacés juste après la section Actus, avant Projets et Outils. Le lien « Voir le trombi » est retiré de la section Collaborateurs.

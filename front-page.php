@@ -73,15 +73,16 @@ foreach ( $cri_sections as $cri_type => $cri_section ) :
 <?php
 $cri_lab_page    = get_page_by_path( 'le-laboratoire-pedagogique-du-greta-du-velay-cri' );
 $cri_lab_url     = $cri_lab_page instanceof WP_Post ? get_permalink( $cri_lab_page ) : home_url( '/le-laboratoire-pedagogique-du-greta-du-velay-cri/' );
-$cri_team_slugs  = apply_filters( 'cri_home_collaborator_slugs', array( 'christophe-leydier', 'pierre-l-carrolaggi', 'celine-gibert' ) );
-$cri_team_html   = function_exists( 'cri_trombi_html' ) ? cri_trombi_html(
+$cri_team_args   = apply_filters(
+	'cri_home_collaborators_args',
 	array(
-		'number'  => 3,
-		'class'   => 'trombi--home',
-		'heading' => 'h3',
-		'slugs'   => $cri_team_slugs,
+		'number'   => 3,
+		'class'    => 'trombi--home',
+		'heading'  => 'h3',
+		'featured' => true,
 	)
-) : '';
+);
+$cri_team_html   = function_exists( 'cri_trombi_html' ) ? cri_trombi_html( $cri_team_args ) : '';
 $cri_team_html   = apply_filters( 'cri_home_collaborators_html', $cri_team_html );
 ?>
 <section class="home-cta home-cta--lab" aria-labelledby="cri-home-lab-title">

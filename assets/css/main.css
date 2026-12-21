@@ -84,6 +84,14 @@ p{margin:0 0 var(--cri-space-m)}
 .btn--ghost:hover{background:rgba(127,211,242,.18);border-color:var(--cri-sky)}
 /* Listes et archives */
 .page-layout{padding-block:var(--cri-space-xl) var(--cri-space-2xl)}
+/* Fiche collaborateur : contenu à gauche, photo à droite */
+.collab-profile{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(1.5rem,3vw,3rem);align-items:start}
+.collab-profile--text-only{grid-template-columns:minmax(0,1fr)}
+.collab-profile__content{min-width:0}
+.collab-profile__media{margin:0;overflow:hidden;background:var(--cri-paper);border:1px solid var(--cri-border);border-radius:var(--cri-radius-lg);box-shadow:var(--cri-shadow)}
+.collab-profile__media img{display:block;width:100%;height:auto;margin:0;border-radius:0}
+@media (max-width:860px){.collab-profile{grid-template-columns:1fr}.collab-profile__media{max-width:24rem}}
+html.cri-contrast .collab-profile__media{border:2px solid #000;box-shadow:none}
 .page-head{margin-bottom:var(--cri-space-l);max-width:65ch}
 .page-title{font-size:var(--cri-step-2)}
 .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:1.5rem}
