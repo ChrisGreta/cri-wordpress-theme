@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.14 — 21 décembre 2026
+
+- Accueil : dégradé de la bannière remplacé par un passage de l’orange CRI au bleu CRI du logo, avec voile sombre à gauche pour conserver les contrastes AA.
+
 ## 1.7.13 — 21 décembre 2026
 
 - En-tête : logo agrandi à 96 px de haut sur ordinateur (72 px sur mobile), avec un en-tête légèrement plus haut pour que le nom « conseil · recherche · innovation » reste lisible.
