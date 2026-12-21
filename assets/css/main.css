@@ -412,3 +412,11 @@ html.cri-reduce-motion .hero__media{transform:none !important}
 .home-cta__title{margin:0 0 .45rem;font-size:var(--cri-step-2)}
 .home-cta__lead{margin:0;color:var(--cri-muted);max-width:56ch}
 .home-cta__button{flex:0 0 auto}
+
+/* Message productions pédagogiques / Greta Auvergne Agence 43 */
+.pedago-notice{margin:0 0 var(--cri-space-l);padding:1.1rem 1.35rem 1.1rem 1.5rem;background:linear-gradient(135deg,var(--cri-sky-soft) 0%,var(--cri-paper) 58%,var(--cri-orange-soft) 100%);border:1px solid var(--cri-border);border-left:5px solid var(--cri-orange);border-radius:var(--cri-radius-lg);box-shadow:var(--cri-shadow);color:var(--cri-navy);font-size:1rem;line-height:1.55}
+.pedago-notice p{margin:0;max-width:86ch}
+.pedago-notice strong{color:var(--cri-red-dark)}
+.pedago-notice--home{margin:var(--cri-space-l) 0 0}
+.pedago-notice-wrap + .home-cta{padding-top:var(--cri-space-l)}
+html.cri-contrast .pedago-notice{background:#fff;border:2px solid #000;border-left-width:6px}

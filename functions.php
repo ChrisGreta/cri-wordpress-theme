@@ -427,3 +427,16 @@ function cri_post_thumbnail_html( $post_id = null, $size = 'cri-card', $attr = a
 	}
 	return wp_get_attachment_image( $thumb_id, $size, false, $attr );
 }
+
+/**
+ * Message mis en avant sur les productions pédagogiques du Greta Auvergne — Agence 43.
+ *
+ * @param string $context Contexte d'affichage (home ou search).
+ * @return string
+ */
+function cri_pedagogical_resources_notice_html( $context = '' ) {
+	$classes = 'pedago-notice' . ( $context ? ' pedago-notice--' . sanitize_html_class( $context ) : '' );
+	return '<aside class="' . esc_attr( $classes ) . '" aria-label="Productions pédagogiques du Greta Auvergne — Agence 43">'
+		. '<p><strong>Le Greta Auvergne « Agence 43 » partage l’ensemble de ses productions pédagogiques.</strong> Guides pratiques, méthodes et outils pour l’éducation et la formation des adultes sont disponibles en téléchargement ou utilisables gratuitement en ligne.</p>'
+		. '</aside>';
+}

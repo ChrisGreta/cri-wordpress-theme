@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.21 — 21 décembre 2026
+
+- Accueil et page de recherche : ajout d’un bandeau mis en avant présentant les productions pédagogiques du Greta Auvergne — Agence 43, placé sous « Outils et créations » sur l’accueil et en tête des résultats de recherche.
+
 ## 1.7.20 — 21 décembre 2026
 
 - Articles : lorsqu’un article n’a pas d’image à la une, les cartes, la page article et l’image de partage SEO reprennent automatiquement l’image à la une du projet lié (premier projet lié disposant d’un visuel).

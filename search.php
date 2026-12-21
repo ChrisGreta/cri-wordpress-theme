@@ -13,6 +13,9 @@ $cri_total = isset( $GLOBALS['wp_query'] ) ? (int) $GLOBALS['wp_query']->found_p
 		<?php get_search_form(); ?>
 		<p class="lead" role="status"><?php echo esc_html( sprintf( '%d résultat%s', $cri_total, 1 === $cri_total ? '' : 's' ) ); ?></p>
 	</header>
+	<?php if ( function_exists( 'cri_pedagogical_resources_notice_html' ) ) : ?>
+		<?php echo cri_pedagogical_resources_notice_html( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Message éditorial du thème. ?>
+	<?php endif; ?>
 	<?php if ( have_posts() ) : ?>
 		<div class="card-grid">
 			<?php while ( have_posts() ) : the_post(); ?>

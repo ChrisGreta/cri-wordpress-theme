@@ -67,6 +67,9 @@ foreach ( $cri_sections as $cri_type => $cri_section ) :
 			</div>
 		</section>
 <?php endforeach; ?>
+<?php if ( function_exists( 'cri_pedagogical_resources_notice_html' ) ) : ?>
+	<div class="wrap pedago-notice-wrap"><?php echo cri_pedagogical_resources_notice_html( 'home' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Message éditorial du thème. ?></div>
+<?php endif; ?>
 <?php $cri_contact_url = function_exists( 'cri_contact_page_url' ) ? cri_contact_page_url() : home_url( '/contact/' ); ?>
 <section class="home-cta" aria-labelledby="cri-home-cta-title">
 	<div class="wrap">
