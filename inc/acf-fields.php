@@ -50,6 +50,7 @@ add_action(
 								array( 'key' => 'field_cri_projet_facebook_page', 'label' => 'Page Facebook', 'name' => 'facebook_page', 'type' => 'url' ),
 								array( 'key' => 'field_cri_projet_linkedin_page', 'label' => 'Page LinkedIn', 'name' => 'linkedin_page', 'type' => 'url' ),
 								array( 'key' => 'field_cri_projet_youtube_url', 'label' => 'Chaîne YouTube', 'name' => 'youtube_url', 'type' => 'url' ),
+								array( 'key' => 'field_cri_projet_lien_livrable', 'label' => 'Lien du livrable', 'name' => 'lien_livrable', 'type' => 'url' ),
 						),
 						'article' => array(
 								array( 'key' => 'field_cri_actu_date', 'label' => 'Date (article ou événement)', 'name' => 'date_actu', 'type' => 'text' ),

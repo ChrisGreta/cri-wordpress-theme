@@ -1,277 +1,293 @@
 {
-    "key": "group_cri_projet",
-    "title": "Champs CRI — Projet",
-    "fields": [
+  "key": "group_cri_projet",
+  "title": "Champs CRI — Projet",
+  "fields": [
+    {
+      "key": "field_cri_projet_logo_explicite",
+      "label": "Logo explicite",
+      "name": "logo_explicite",
+      "aria-label": "",
+      "type": "select",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "choices": {
+        "logo_explicite": "Logo explicite",
+        "logo_nonexplicite": "Logo non explicite",
+        "logo_absent": "Sans logo"
+      }
+    },
+    {
+      "key": "field_cri_projet_statut",
+      "label": "Statut",
+      "name": "statut",
+      "aria-label": "",
+      "type": "select",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "choices": {
+        "en_cours": "En cours",
+        "termine": "Terminé"
+      }
+    },
+    {
+      "key": "field_cri_projet_periode",
+      "label": "Période",
+      "name": "periode",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": ""
+    },
+    {
+      "key": "field_cri_projet_partenaires",
+      "label": "Partenaires",
+      "name": "partenaires",
+      "aria-label": "",
+      "type": "relationship",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "post_type": [
+        "partenaire"
+      ],
+      "return_format": "id"
+    },
+    {
+      "key": "field_cri_description_courte",
+      "label": "Description courte",
+      "name": "description_courte",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "rows": 2,
+      "new_lines": ""
+    },
+    {
+      "key": "field_cri_credit",
+      "label": "Crédit",
+      "name": "credit",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": ""
+    },
+    {
+      "key": "field_cri_site_web",
+      "label": "Site web",
+      "name": "site_web",
+      "aria-label": "",
+      "type": "url",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": ""
+    },
+    {
+      "key": "field_cri_projet_facebook_page",
+      "label": "Page Facebook",
+      "name": "facebook_page",
+      "aria-label": "",
+      "type": "url",
+      "instructions": "URL de la page Facebook du projet (facultatif).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": ""
+    },
+    {
+      "key": "field_cri_projet_youtube_url",
+      "label": "Chaîne YouTube",
+      "name": "youtube_url",
+      "aria-label": "",
+      "type": "url",
+      "instructions": "URL de la chaîne ou de la vidéo YouTube du projet (facultatif).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": ""
+    },
+    {
+      "key": "field_cri_projet_linkedin_page",
+      "label": "Page LinkedIn",
+      "name": "linkedin_page",
+      "aria-label": "",
+      "type": "url",
+      "instructions": "URL de la page LinkedIn du projet (facultatif).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": ""
+    },
+    {
+      "key": "field_cri_projet_lien_livrable",
+      "label": "Lien du livrable",
+      "name": "lien_livrable",
+      "aria-label": "",
+      "type": "url",
+      "instructions": "URL d’un livrable ou d’une ressource du projet, distincte du site officiel (facultatif).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": ""
+    },
+    {
+      "key": "field_cri_fichiers",
+      "label": "Fichiers",
+      "name": "fichiers",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "button_label": "Ajouter un fichier",
+      "layout": "block",
+      "sub_fields": [
         {
-            "key": "field_cri_projet_logo_explicite",
-            "label": "Logo explicite",
-            "name": "logo_explicite",
-            "aria-label": "",
-            "type": "select",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "choices": {
-                "logo_explicite": "Logo explicite",
-                "logo_nonexplicite": "Logo non explicite",
-                "logo_absent": "Sans logo"
-            }
+          "key": "field_cri_fichier_file",
+          "label": "Fichier",
+          "name": "fichier",
+          "aria-label": "",
+          "type": "file",
+          "instructions": "",
+          "required": 1,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "return_format": "id"
         },
         {
-            "key": "field_cri_projet_statut",
-            "label": "Statut",
-            "name": "statut",
-            "aria-label": "",
-            "type": "select",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "choices": {
-                "en_cours": "En cours",
-                "termine": "Terminé"
-            }
-        },
-        {
-            "key": "field_cri_projet_periode",
-            "label": "Période",
-            "name": "periode",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": ""
-        },
-        {
-            "key": "field_cri_projet_partenaires",
-            "label": "Partenaires",
-            "name": "partenaires",
-            "aria-label": "",
-            "type": "relationship",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "post_type": [
-                "partenaire"
-            ],
-            "return_format": "id"
-        },
-        {
-            "key": "field_cri_description_courte",
-            "label": "Description courte",
-            "name": "description_courte",
-            "aria-label": "",
-            "type": "textarea",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "rows": 2,
-            "new_lines": ""
-        },
-        {
-            "key": "field_cri_credit",
-            "label": "Crédit",
-            "name": "credit",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": ""
-        },
-        {
-            "key": "field_cri_site_web",
-            "label": "Site web",
-            "name": "site_web",
-            "aria-label": "",
-            "type": "url",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": ""
-        },
-        {
-            "key": "field_cri_projet_facebook_page",
-            "label": "Page Facebook",
-            "name": "facebook_page",
-            "aria-label": "",
-            "type": "url",
-            "instructions": "URL de la page Facebook du projet (facultatif).",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": ""
-        },
-        {
-            "key": "field_cri_projet_youtube_url",
-            "label": "Chaîne YouTube",
-            "name": "youtube_url",
-            "aria-label": "",
-            "type": "url",
-            "instructions": "URL de la chaîne ou de la vidéo YouTube du projet (facultatif).",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": ""
-        },
-        {
-            "key": "field_cri_projet_linkedin_page",
-            "label": "Page LinkedIn",
-            "name": "linkedin_page",
-            "aria-label": "",
-            "type": "url",
-            "instructions": "URL de la page LinkedIn du projet (facultatif).",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": ""
-        },
-        {
-            "key": "field_cri_fichiers",
-            "label": "Fichiers",
-            "name": "fichiers",
-            "aria-label": "",
-            "type": "repeater",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "button_label": "Ajouter un fichier",
-            "layout": "block",
-            "sub_fields": [
-                {
-                    "key": "field_cri_fichier_file",
-                    "label": "Fichier",
-                    "name": "fichier",
-                    "aria-label": "",
-                    "type": "file",
-                    "instructions": "",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "return_format": "id"
-                },
-                {
-                    "key": "field_cri_fichier_desc",
-                    "label": "Description",
-                    "name": "description",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": ""
-                }
-            ]
-        },
-        {
-            "key": "field_cri_projet_heberge_cri",
-            "label": "Site hébergé par le CRI",
-            "name": "heberge_cri",
-            "aria-label": "",
-            "type": "checkbox",
-            "instructions": "Cochez si le site web de ce projet est hébergé par le CRI (o2switch).",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "layout": "vertical",
-            "toggle_all": 0,
-            "default_value": "",
-            "choices": {
-                "1": "Oui — le CRI héberge ce site"
-            },
-            "return_format": "value",
-            "allow_custom": 0,
-            "save_custom": 0
+          "key": "field_cri_fichier_desc",
+          "label": "Description",
+          "name": "description",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": ""
         }
-    ],
-    "location": [
-        [
-            {
-                "param": "post_type",
-                "operator": "==",
-                "value": "projet"
-            }
-        ]
-    ],
-    "menu_order": 0,
-    "position": "normal",
-    "style": "default",
-    "label_placement": "top",
-    "instruction_placement": "label",
-    "hide_on_screen": "",
-    "active": true,
-    "description": "Champs personnalisés des contenus projet.",
-    "show_in_rest": 1,
-    "modified": 1797945336
+      ]
+    },
+    {
+      "key": "field_cri_projet_heberge_cri",
+      "label": "Site hébergé par le CRI",
+      "name": "heberge_cri",
+      "aria-label": "",
+      "type": "checkbox",
+      "instructions": "Cochez si le site web de ce projet est hébergé par le CRI (o2switch).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "vertical",
+      "toggle_all": 0,
+      "default_value": "",
+      "choices": {
+        "1": "Oui — le CRI héberge ce site"
+      },
+      "return_format": "value",
+      "allow_custom": 0,
+      "save_custom": 0
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "projet"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "Champs personnalisés des contenus projet.",
+  "show_in_rest": 1,
+  "modified": 1797953040
 }

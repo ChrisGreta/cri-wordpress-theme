@@ -1,5 +1,11 @@
 # Journal des versions — thème CRI
 
+## 1.7.63 — 22 décembre 2026
+
+- Projets : lorsqu’une URL `site_web_projet` existe, elle est désormais toujours retenue comme site officiel, même si `site_web` contient un autre lien non social (Oculus, Play Store, formulaire ou ressource). Ce lien secondaire est conservé dans le nouveau champ « Lien du livrable » (`lien_livrable`).
+- ViRTI : le bouton « Site web » pointe vers `https://virtual.reality.for.inmates.training/` et le lien Oculus est conservé comme lien du livrable.
+- API projets : exposition de `lien_livrable`.
+
 ## 1.7.62 — 22 décembre 2026
 
 - Projets : ajout des champs ACF « Page LinkedIn » et « Chaîne YouTube », détectés aussi à l’import lorsqu’une URL sociale figure dans `site_web`.

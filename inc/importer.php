@@ -718,6 +718,12 @@ function cri_import_run( $args = array() ) {
 								update_field( 'site_web', $site, $pid );
 						}
 				}
+				if ( ! empty( $links['lien_livrable'] ) ) {
+						update_post_meta( $pid, 'lien_livrable', $links['lien_livrable'] );
+						if ( function_exists( 'update_field' ) ) {
+								update_field( 'lien_livrable', $links['lien_livrable'], $pid );
+						}
+				}
 				foreach ( array( 'facebook_page' => 'facebook', 'linkedin_page' => 'linkedin', 'youtube_url' => 'youtube' ) as $cri_social_key => $cri_social_link ) {
 						if ( ! empty( $links[ $cri_social_link ] ) ) {
 								update_post_meta( $pid, $cri_social_key, $links[ $cri_social_link ] );
@@ -1475,7 +1481,7 @@ add_action(
  * Distingue le site officiel et les réseaux sociaux d'un projet source.
  *
  * @param array $node Nœud source.
- * @return array{site:string,facebook:string,linkedin:string,youtube:string}
+ * @return array{site:string,facebook:string,linkedin:string,youtube:string,lien_livrable:string}
  */
 function cri_project_source_links( $node ) {
 	$raw_site     = ! empty( $node['site_web']['url'] ) ? esc_url_raw( (string) $node['site_web']['url'] ) : '';
@@ -1493,16 +1499,22 @@ function cri_project_source_links( $node ) {
 			$youtube = $raw_site;
 		}
 	}
-	$is_social = ( $facebook || $linkedin || $youtube );
-	$site      = '';
-	if ( $project_site && ( '' === $raw_site || $is_social ) ) {
+	$is_social   = ( $facebook || $linkedin || $youtube );
+	$site        = '';
+	$deliverable = '';
+	if ( $project_site ) {
 		$site = $project_site;
+		if ( $raw_site && ! $is_social && $raw_site !== $project_site ) {
+			$raw_path = strtolower( (string) wp_parse_url( $raw_site, PHP_URL_PATH ) );
+			$is_resource_host = $host && ( false !== strpos( $host, 'oculus.com' ) || false !== strpos( $host, 'play.google.com' ) || false !== strpos( $host, 'mailchi.mp' ) || false !== strpos( $host, 'bit.ly' ) );
+			if ( $is_resource_host || '.pdf' === substr( $raw_path, -4 ) ) {
+				$deliverable = $raw_site;
+			}
+		}
 	} elseif ( $raw_site && ! $is_social ) {
 		$site = $raw_site;
-	} elseif ( $project_site ) {
-		$site = $project_site;
 	}
-	return array( 'site' => $site, 'facebook' => $facebook, 'linkedin' => $linkedin, 'youtube' => $youtube );
+	return array( 'site' => $site, 'facebook' => $facebook, 'linkedin' => $linkedin, 'youtube' => $youtube, 'lien_livrable' => $deliverable );
 }
 
 /**
@@ -1511,7 +1523,7 @@ function cri_project_source_links( $node ) {
  * @return void
  */
 function cri_migrate_project_links_from_source() {
-	if ( get_option( 'cri_project_links_migrated_2' ) ) {
+	if ( get_option( 'cri_project_links_migrated_3' ) ) {
 		return;
 	}
 	$file = get_template_directory() . '/import/cri-content.json';
@@ -1560,7 +1572,13 @@ function cri_migrate_project_links_from_source() {
 				}
 			}
 		}
+		if ( ! empty( $links['lien_livrable'] ) ) {
+			update_post_meta( $pid, 'lien_livrable', $links['lien_livrable'] );
+			if ( function_exists( 'update_field' ) ) {
+				update_field( 'lien_livrable', $links['lien_livrable'], $pid );
+			}
+		}
 	}
-	update_option( 'cri_project_links_migrated_2', 1 );
+	update_option( 'cri_project_links_migrated_3', 1 );
 }
 add_action( 'init', 'cri_migrate_project_links_from_source', 40 );
