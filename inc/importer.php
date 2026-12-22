@@ -708,19 +708,20 @@ function cri_import_run( $args = array() ) {
 								}
 						}
 				}
-				$site = '';
-				if ( ! empty( $node['site_web']['url'] ) ) {
-						$site = $node['site_web']['url'];
-				} elseif ( ! empty( $node['site_web_projet']['url'] ) ) {
-						$site = $node['site_web_projet']['url'];
-				}
+				$links = cri_project_source_links( $node );
+				$site  = $links['site'];
 				if ( $site ) {
-						$site = esc_url_raw( $site );
 						update_post_meta( $pid, 'website', $site );
 						update_post_meta( $pid, 'site_web', $site );
 						delete_post_meta( $pid, 'site_web_projet' );
 						if ( function_exists( 'update_field' ) ) {
 								update_field( 'site_web', $site, $pid );
+						}
+				}
+				if ( $links['facebook'] ) {
+						update_post_meta( $pid, 'facebook_page', $links['facebook'] );
+						if ( function_exists( 'update_field' ) ) {
+								update_field( 'facebook_page', $links['facebook'], $pid );
 						}
 				}
 				$tax_map = array( 'theme' => 'themes', 'cofinancement' => 'cofinancements', 'type_creation' => 'types_produit' );
@@ -1464,3 +1465,87 @@ add_action(
 				cri_import_download_csv( 'plan-redirections-301.csv', 'plan-redirections-301.csv', 'cri_download_redirect_audit' );
 		}
 );
+
+
+/**
+ * Distingue l'URL du site officiel et la page Facebook d'un projet source.
+ *
+ * @param array $node Nœud source.
+ * @return array{site:string,facebook:string}
+ */
+function cri_project_source_links( $node ) {
+	$raw_site     = ! empty( $node['site_web']['url'] ) ? esc_url_raw( (string) $node['site_web']['url'] ) : '';
+	$project_site = ! empty( $node['site_web_projet']['url'] ) ? esc_url_raw( (string) $node['site_web_projet']['url'] ) : '';
+	$host         = $raw_site ? strtolower( (string) wp_parse_url( $raw_site, PHP_URL_HOST ) ) : '';
+	$facebook     = '';
+	if ( $host && ( false !== strpos( $host, 'facebook.com' ) || false !== strpos( $host, 'fb.com' ) || false !== strpos( $host, 'fb.me' ) ) ) {
+		$facebook = $raw_site;
+	}
+	$site = '';
+	if ( $project_site && ( '' === $raw_site || $facebook ) ) {
+		$site = $project_site;
+	} elseif ( $raw_site && ! $facebook ) {
+		$site = $raw_site;
+	} elseif ( $project_site ) {
+		$site = $project_site;
+	}
+	return array( 'site' => $site, 'facebook' => $facebook );
+}
+
+/**
+ * Reporte une fois les URLs des projets importés (site officiel et Facebook).
+ *
+ * @return void
+ */
+function cri_migrate_project_links_from_source() {
+	if ( get_option( 'cri_project_links_migrated_1' ) ) {
+		return;
+	}
+	$file = get_template_directory() . '/import/cri-content.json';
+	if ( ! is_readable( $file ) ) {
+		return;
+	}
+	$data = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	if ( ! is_array( $data ) || empty( $data['nodes'] ) || ! is_array( $data['nodes'] ) ) {
+		return;
+	}
+	$post_ids = get_posts(
+		array(
+			'post_type'      => 'projet',
+			'post_status'    => 'any',
+			'numberposts'    => -1,
+			'fields'         => 'ids',
+			'meta_key'       => '_cri_source_nid',
+		)
+	);
+	$map = array();
+	foreach ( $post_ids as $post_id ) {
+		$map[ (string) get_post_meta( $post_id, '_cri_source_nid', true ) ] = (int) $post_id;
+	}
+	foreach ( $data['nodes'] as $node ) {
+		if ( ! isset( $node['type'] ) || 'projet' !== $node['type'] || empty( $node['nid'] ) ) {
+			continue;
+		}
+		$nid = (string) $node['nid'];
+		if ( empty( $map[ $nid ] ) ) {
+			continue;
+		}
+		$pid   = $map[ $nid ];
+		$links = cri_project_source_links( $node );
+		if ( $links['site'] ) {
+			update_post_meta( $pid, 'site_web', $links['site'] );
+			update_post_meta( $pid, 'website', $links['site'] );
+			if ( function_exists( 'update_field' ) ) {
+				update_field( 'site_web', $links['site'], $pid );
+			}
+		}
+		if ( $links['facebook'] ) {
+			update_post_meta( $pid, 'facebook_page', $links['facebook'] );
+			if ( function_exists( 'update_field' ) ) {
+				update_field( 'facebook_page', $links['facebook'], $pid );
+			}
+		}
+	}
+	update_option( 'cri_project_links_migrated_1', 1 );
+}
+add_action( 'init', 'cri_migrate_project_links_from_source', 40 );

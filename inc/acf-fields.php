@@ -47,6 +47,7 @@ add_action(
 								array( 'key' => 'field_cri_projet_heberge_cri', 'label' => 'Site hébergé par le CRI', 'name' => 'heberge_cri', 'type' => 'checkbox', 'choices' => array( '1' => 'Oui — le CRI héberge ce site' ), 'layout' => 'vertical', 'return_format' => 'value' ),
 								array( 'key' => 'field_cri_projet_periode', 'label' => 'Période', 'name' => 'periode', 'type' => 'text' ),
 								array( 'key' => 'field_cri_projet_partenaires', 'label' => 'Partenaires', 'name' => 'partenaires', 'type' => 'relationship', 'post_type' => array( 'partenaire' ), 'return_format' => 'id' ),
+								array( 'key' => 'field_cri_projet_facebook_page', 'label' => 'Page Facebook', 'name' => 'facebook_page', 'type' => 'url' ),
 						),
 						'article' => array(
 								array( 'key' => 'field_cri_actu_date', 'label' => 'Date (article ou événement)', 'name' => 'date_actu', 'type' => 'text' ),

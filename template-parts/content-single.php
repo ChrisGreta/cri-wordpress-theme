@@ -44,6 +44,13 @@ if ( $cri_date_actu || $cri_date_fin ) {
 }
 $cri_fb           = '';
 $cri_fb_obsolete = false;
+if ( 'projet' === $cri_type ) {
+	$cri_fb           = get_post_meta( $cri_id, 'facebook_page', true );
+	$cri_fb_obsolete = function_exists( 'cri_link_checker_meta_is_obsolete' ) && cri_link_checker_meta_is_obsolete( $cri_id, 'facebook_page' );
+	if ( $cri_fb_obsolete ) {
+		$cri_fb = '';
+	}
+}
 if ( 'partenaire' === $cri_type ) {
 		$cri_contact  = get_post_meta( $cri_id, 'contact-name', true );
 		$cri_fonction = get_post_meta( $cri_id, 'function', true );
@@ -244,7 +251,7 @@ if ( 'article' === $cri_type ) {
 			<?php if ( $cri_fb_obsolete && function_exists( 'cri_link_checker_obsolete_html' ) ) : ?>
 				<p><?php echo cri_link_checker_obsolete_html( 'Page Facebook', 'cri-link-obsolete--button' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Encart échappé par le vérificateur. ?></p>
 			<?php elseif ( $cri_fb ) : ?>
-				<p><a class="link-more" href="<?php echo esc_url( $cri_fb ); ?>" target="_blank" rel="noopener">Page Facebook <span class="screen-reader-text">(nouvelle fenêtre)</span></a></p>
+				<p><a class="btn btn--site btn--facebook" href="<?php echo esc_url( $cri_fb ); ?>" target="_blank" rel="noopener"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h-3a4 4 0 0 0-4 4v3H6v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3z" fill="currentColor"/></svg><span>Page Facebook</span><span class="screen-reader-text"> (nouvelle fenêtre)</span></a></p>
 			<?php endif; ?>
 			<?php
 			foreach ( array( 'theme' => 'Thèmes', 'cofinancement' => 'Co-financement', 'type_creation' => 'Type', 'nature' => 'Nature', 'pays' => 'Pays', 'langue' => 'Langues' ) as $cri_tax => $cri_tax_label ) {

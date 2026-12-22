@@ -200,6 +200,7 @@ function cri_get_projet_data( $post ) {
 	if ( ! $website ) {
 		$website = get_post_meta( $post->ID, 'site_web_projet', true );
 	}
+	$facebook = get_post_meta( $post->ID, 'facebook_page', true );
 	if ( function_exists( 'get_field' ) ) {
 		foreach ( array( 'website', 'site_web', 'site_web_projet' ) as $key ) {
 			if ( ! $website ) {
@@ -230,6 +231,7 @@ function cri_get_projet_data( $post ) {
 		'excerpt'     => wp_specialchars_decode( wp_strip_all_tags( (string) get_the_excerpt( $post ) ), ENT_QUOTES ),
 		'siteweb'     => $website ? esc_url_raw( $website ) : null,
 		'site_web'    => $website ? esc_url_raw( $website ) : null,
+		'facebook_page' => $facebook ? esc_url_raw( $facebook ) : null,
 		'heberge_cri' => cri_projet_est_heberge_cri( $post ),
 		'logo'        => $image ? $image : null,
 		'post_status' => $post->post_status,

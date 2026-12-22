@@ -1,5 +1,11 @@
 # Journal des versions — thème CRI
 
+## 1.7.61 — 22 décembre 2026
+
+- Projets : ajout du champ ACF « Page Facebook » à côté du « Site web ». L’import distingue désormais le site officiel de la page Facebook lorsque les données Drupal contiennent les deux, et reporte une fois les URLs des projets déjà importés.
+- Fiche projet : la page Facebook, lorsqu’elle existe, s’affiche avec un bouton et un logo Facebook accessibles.
+- API projets : exposition du champ `facebook_page`.
+
 ## 1.7.60 — 22 décembre 2026
 
 - Projets : le champ ACF « Site web » reprend désormais l’URL stockée dans la méta historique `website` lorsqu’il est vide, afin que les sites importés de Drupal réapparaissent dans l’édition. Lors de l’enregistrement, la méta `website` est mise à jour pour garder l’affichage public et l’API cohérents.
