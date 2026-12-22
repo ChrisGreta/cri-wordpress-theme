@@ -144,3 +144,182 @@ add_action(
 				);
 		}
 );
+
+
+/**
+ * Indique si un projet est marqué comme hébergé par le CRI.
+ *
+ * @param int|WP_Post $post Projet.
+ * @return bool
+ */
+function cri_projet_est_heberge_cri( $post ) {
+	$post_id = $post instanceof WP_Post ? (int) $post->ID : (int) $post;
+	if ( $post_id <= 0 ) {
+		return false;
+	}
+	$raw = get_post_meta( $post_id, 'heberge_cri', true );
+	if ( function_exists( 'get_field' ) ) {
+		$acf = get_field( 'heberge_cri', $post_id, false );
+		if ( null !== $acf && '' !== $acf && array() !== $acf ) {
+			$raw = $acf;
+		}
+	}
+	if ( is_bool( $raw ) ) {
+		return $raw;
+	}
+	$values = is_array( $raw ) ? $raw : array( $raw );
+	foreach ( $values as $value ) {
+		if ( is_bool( $value ) ) {
+			if ( $value ) {
+				return true;
+			}
+			continue;
+		}
+		if ( in_array( strtolower( trim( (string) $value ) ), array( '1', 'oui', 'yes', 'true', 'on' ), true ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Données structurées d'un projet.
+ *
+ * @param int|WP_Post $post Projet.
+ * @return array
+ */
+function cri_get_projet_data( $post ) {
+	$post = get_post( $post );
+	if ( ! $post || 'projet' !== $post->post_type ) {
+		return array();
+	}
+	$website = get_post_meta( $post->ID, 'website', true );
+	if ( ! $website ) {
+		$website = get_post_meta( $post->ID, 'site_web', true );
+	}
+	if ( ! $website ) {
+		$website = get_post_meta( $post->ID, 'site_web_projet', true );
+	}
+	if ( function_exists( 'get_field' ) ) {
+		foreach ( array( 'website', 'site_web', 'site_web_projet' ) as $key ) {
+			if ( ! $website ) {
+				$value = get_field( $key, $post->ID, false );
+				if ( is_string( $value ) && '' !== $value ) {
+					$website = $value;
+				}
+			}
+		}
+	}
+	$description = get_post_meta( $post->ID, 'description_courte', true );
+	if ( ! $description && function_exists( 'get_field' ) ) {
+		$value = get_field( 'description_courte', $post->ID, false );
+		if ( is_string( $value ) ) {
+			$description = $value;
+		}
+	}
+	if ( ! $description ) {
+		$description = wp_strip_all_tags( get_the_excerpt( $post ) );
+	}
+	$image = get_the_post_thumbnail_url( $post, 'cri-card' );
+	return array(
+		'id'          => (int) $post->ID,
+		'title'       => wp_strip_all_tags( get_the_title( $post ) ),
+		'slug'        => $post->post_name,
+		'url'         => get_permalink( $post ),
+		'description' => wp_strip_all_tags( (string) $description ),
+		'excerpt'     => wp_strip_all_tags( (string) get_the_excerpt( $post ) ),
+		'siteweb'     => $website ? esc_url_raw( $website ) : null,
+		'site_web'    => $website ? esc_url_raw( $website ) : null,
+		'heberge_cri' => cri_projet_est_heberge_cri( $post ),
+		'logo'        => $image ? $image : null,
+	);
+}
+
+add_action(
+	'rest_api_init',
+	function () {
+		register_rest_route(
+			'cri/v1',
+			'/projets',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'permission_callback' => '__return_true',
+				'callback'            => function ( $request ) {
+					$per_page = min( 100, max( 1, (int) $request->get_param( 'per_page' ) ? (int) $request->get_param( 'per_page' ) : 50 ) );
+					$page     = max( 1, (int) $request->get_param( 'page' ) );
+					$args     = array(
+						'post_type'      => 'projet',
+						'post_status'    => 'publish',
+						'posts_per_page' => -1,
+						'orderby'        => 'title',
+						'order'          => 'ASC',
+					);
+					$search   = sanitize_text_field( (string) $request->get_param( 'search' ) );
+					if ( $search ) {
+						$args['s'] = $search;
+					}
+					$items = array();
+					foreach ( get_posts( $args ) as $post ) {
+						$items[] = cri_get_projet_data( $post );
+					}
+					$heberge = $request->get_param( 'heberge_cri' );
+					if ( null !== $heberge && '' !== $heberge ) {
+						$want  = rest_sanitize_boolean( $heberge );
+						$items = array_values(
+							array_filter(
+								$items,
+								function ( $item ) use ( $want ) {
+									return (bool) $item['heberge_cri'] === (bool) $want;
+								}
+							)
+						);
+					}
+					$total = count( $items );
+					$items = array_slice( $items, ( $page - 1 ) * $per_page, $per_page );
+					return rest_ensure_response(
+						array(
+							'total'    => $total,
+							'pages'    => (int) ceil( $total / $per_page ),
+							'page'     => $page,
+							'per_page' => $per_page,
+							'items'    => $items,
+						)
+					);
+				},
+			)
+		);
+
+		register_rest_field(
+			'projet',
+			'siteweb',
+			array(
+				'get_callback' => function ( $object ) {
+					$data = cri_get_projet_data( (int) $object['id'] );
+					return isset( $data['siteweb'] ) ? $data['siteweb'] : null;
+				},
+				'schema'       => array( 'description' => 'Site web du projet.', 'type' => 'string', 'context' => array( 'view', 'edit' ) ),
+			)
+		);
+		register_rest_field(
+			'projet',
+			'site_web',
+			array(
+				'get_callback' => function ( $object ) {
+					$data = cri_get_projet_data( (int) $object['id'] );
+					return isset( $data['site_web'] ) ? $data['site_web'] : null;
+				},
+				'schema'       => array( 'description' => 'Alias ACF du site web du projet.', 'type' => 'string', 'context' => array( 'view', 'edit' ) ),
+			)
+		);
+		register_rest_field(
+			'projet',
+			'heberge_cri',
+			array(
+				'get_callback' => function ( $object ) {
+					return cri_projet_est_heberge_cri( (int) $object['id'] );
+				},
+				'schema'       => array( 'description' => 'Site hébergé par le CRI.', 'type' => 'boolean', 'context' => array( 'view', 'edit' ) ),
+			)
+		);
+	}
+);

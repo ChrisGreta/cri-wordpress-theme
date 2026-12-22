@@ -181,6 +181,30 @@
                     "default_value": ""
                 }
             ]
+        },
+        {
+            "key": "field_cri_projet_heberge_cri",
+            "label": "Site hébergé par le CRI",
+            "name": "heberge_cri",
+            "aria-label": "",
+            "type": "checkbox",
+            "instructions": "Cochez si le site web de ce projet est hébergé par le CRI (o2switch).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "vertical",
+            "toggle_all": 0,
+            "default_value": "",
+            "choices": {
+                "1": "Oui — le CRI héberge ce site"
+            },
+            "return_format": "value",
+            "allow_custom": 0,
+            "save_custom": 0
         }
     ],
     "location": [
@@ -200,6 +224,6 @@
     "hide_on_screen": "",
     "active": true,
     "description": "Champs personnalisés des contenus projet.",
-    "show_in_rest": 0,
-    "modified": 1797859503
+    "show_in_rest": 1,
+    "modified": 1797937987
 }

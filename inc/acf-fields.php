@@ -44,6 +44,7 @@ add_action(
 						'projet' => array(
 								array( 'key' => 'field_cri_projet_logo_explicite', 'label' => 'Logo explicite', 'name' => 'logo_explicite', 'type' => 'select', 'choices' => array( 'logo_explicite' => 'Logo explicite', 'logo_nonexplicite' => 'Logo non explicite', 'logo_absent' => 'Sans logo' ) ),
 								array( 'key' => 'field_cri_projet_statut', 'label' => 'Statut', 'name' => 'statut', 'type' => 'select', 'choices' => array( 'en_cours' => 'En cours', 'termine' => 'Terminé' ) ),
+								array( 'key' => 'field_cri_projet_heberge_cri', 'label' => 'Site hébergé par le CRI', 'name' => 'heberge_cri', 'type' => 'checkbox', 'choices' => array( '1' => 'Oui — le CRI héberge ce site' ), 'layout' => 'vertical', 'return_format' => 'value' ),
 								array( 'key' => 'field_cri_projet_periode', 'label' => 'Période', 'name' => 'periode', 'type' => 'text' ),
 								array( 'key' => 'field_cri_projet_partenaires', 'label' => 'Partenaires', 'name' => 'partenaires', 'type' => 'relationship', 'post_type' => array( 'partenaire' ), 'return_format' => 'id' ),
 						),

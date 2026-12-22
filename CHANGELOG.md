@@ -1,5 +1,10 @@
 # Journal des versions — thème CRI
 
+## 1.7.56 — 22 décembre 2026
+
+- Projets : nouvelle case à cocher « Site hébergé par le CRI » dans le groupe de champs ACF du projet (JSON Local et repli PHP), pour identifier les sites gérés en interne.
+- API REST : nouveaux champs `siteweb`, `site_web` et `heberge_cri` sur `/wp/v2/projet`, et nouvelle route publique `/wp-json/cri/v1/projets` (liste structurée, filtres `search` et `heberge_cri`).
+
 ## 1.7.55 — 22 décembre 2026
 
 - Cartes de partenaires : le titre passe sur la ligne du drapeau, à la même hauteur que celui-ci, et l’étiquette d’année ou de période de participation est placée juste en dessous. Le changement s’applique aux partenaires affichés sur les fiches projet comme dans l’annuaire.
