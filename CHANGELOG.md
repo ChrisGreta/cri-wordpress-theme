@@ -1,5 +1,11 @@
 # Journal des versions — thème CRI
 
+## 1.7.62 — 22 décembre 2026
+
+- Projets : ajout des champs ACF « Page LinkedIn » et « Chaîne YouTube », détectés aussi à l’import lorsqu’une URL sociale figure dans `site_web`.
+- Fiche projet : les réseaux sociaux sont affichés en icônes seules (Facebook, LinkedIn, YouTube), accessibles au clavier et au lecteur d’écran ; aucune icône si le lien est signalé obsolète.
+- Site web obsolète : le bouton reste grisé sans lien et son infobulle indique l’URL d’origine conservée par le vérificateur.
+
 ## 1.7.61 — 22 décembre 2026
 
 - Projets : ajout du champ ACF « Page Facebook » à côté du « Site web ». L’import distingue désormais le site officiel de la page Facebook lorsque les données Drupal contiennent les deux, et reporte une fois les URLs des projets déjà importés.

@@ -48,6 +48,8 @@ add_action(
 								array( 'key' => 'field_cri_projet_periode', 'label' => 'Période', 'name' => 'periode', 'type' => 'text' ),
 								array( 'key' => 'field_cri_projet_partenaires', 'label' => 'Partenaires', 'name' => 'partenaires', 'type' => 'relationship', 'post_type' => array( 'partenaire' ), 'return_format' => 'id' ),
 								array( 'key' => 'field_cri_projet_facebook_page', 'label' => 'Page Facebook', 'name' => 'facebook_page', 'type' => 'url' ),
+								array( 'key' => 'field_cri_projet_linkedin_page', 'label' => 'Page LinkedIn', 'name' => 'linkedin_page', 'type' => 'url' ),
+								array( 'key' => 'field_cri_projet_youtube_url', 'label' => 'Chaîne YouTube', 'name' => 'youtube_url', 'type' => 'url' ),
 						),
 						'article' => array(
 								array( 'key' => 'field_cri_actu_date', 'label' => 'Date (article ou événement)', 'name' => 'date_actu', 'type' => 'text' ),

@@ -51,6 +51,8 @@ function cri_link_checker_meta_fields( $post_type = '' ) {
 		'site_web'        => 'Site web (champ ACF)',
 		'site_web_projet' => 'Site web du projet',
 		'facebook_page'   => 'Page Facebook',
+		'linkedin_page'   => 'Page LinkedIn',
+		'youtube_url'     => 'Chaîne YouTube',
 	);
 	return apply_filters( 'cri_link_checker_meta_fields', $fields, $post_type );
 }
@@ -905,8 +907,11 @@ function cri_link_checker_obsolete_message() {
  * @param string $extra_class Classe supplémentaire facultative.
  * @return string HTML.
  */
-function cri_link_checker_obsolete_html( $label, $extra_class = '' ) {
+function cri_link_checker_obsolete_html( $label, $extra_class = '', $original_url = '' ) {
 	$message = cri_link_checker_obsolete_message();
+	if ( '' !== $original_url ) {
+		$message .= ' URL d’origine : ' . $original_url;
+	}
 	$plain   = trim( wp_strip_all_tags( (string) $label ) );
 	$class   = trim( 'cri-link-obsolete ' . (string) $extra_class );
 	$aria    = ( '' !== $plain ? $plain . ' — ' : '' ) . $message;

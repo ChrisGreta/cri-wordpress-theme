@@ -14,6 +14,7 @@ if ( ! $cri_site ) {
 		$cri_site_key = 'site_web';
 }
 $cri_site_obsolete = false;
+$cri_site_obsolete_url = '';
 if ( function_exists( 'cri_link_checker_meta_is_obsolete' ) ) {
 		if ( $cri_site ) {
 				$cri_site_obsolete = cri_link_checker_meta_is_obsolete( $cri_id, $cri_site_key );
@@ -22,6 +23,15 @@ if ( function_exists( 'cri_link_checker_meta_is_obsolete' ) ) {
 		}
 }
 if ( $cri_site_obsolete ) {
+		$records = get_post_meta( $cri_id, '_cri_link_obsolete_meta', true );
+		if ( is_array( $records ) ) {
+				foreach ( array( $cri_site_key, 'website', 'site_web' ) as $cri_obsolete_key ) {
+						if ( ! empty( $records[ $cri_obsolete_key ]['url'] ) ) {
+								$cri_site_obsolete_url = (string) $records[ $cri_obsolete_key ]['url'];
+								break;
+						}
+				}
+		}
 		$cri_site = '';
 }
 $cri_hosted = ( 'projet' === $cri_type && function_exists( 'cri_projet_est_heberge_cri' ) && cri_projet_est_heberge_cri( $cri_id ) );
@@ -44,11 +54,25 @@ if ( $cri_date_actu || $cri_date_fin ) {
 }
 $cri_fb           = '';
 $cri_fb_obsolete = false;
+$cri_li           = '';
+$cri_li_obsolete = false;
+$cri_yt           = '';
+$cri_yt_obsolete = false;
 if ( 'projet' === $cri_type ) {
 	$cri_fb           = get_post_meta( $cri_id, 'facebook_page', true );
 	$cri_fb_obsolete = function_exists( 'cri_link_checker_meta_is_obsolete' ) && cri_link_checker_meta_is_obsolete( $cri_id, 'facebook_page' );
 	if ( $cri_fb_obsolete ) {
 		$cri_fb = '';
+	}
+	$cri_li           = get_post_meta( $cri_id, 'linkedin_page', true );
+	$cri_li_obsolete = function_exists( 'cri_link_checker_meta_is_obsolete' ) && cri_link_checker_meta_is_obsolete( $cri_id, 'linkedin_page' );
+	if ( $cri_li_obsolete ) {
+		$cri_li = '';
+	}
+	$cri_yt           = get_post_meta( $cri_id, 'youtube_url', true );
+	$cri_yt_obsolete = function_exists( 'cri_link_checker_meta_is_obsolete' ) && cri_link_checker_meta_is_obsolete( $cri_id, 'youtube_url' );
+	if ( $cri_yt_obsolete ) {
+		$cri_yt = '';
 	}
 }
 if ( 'partenaire' === $cri_type ) {
@@ -242,16 +266,24 @@ if ( 'article' === $cri_type ) {
 				</dl>
 			<?php endif; ?>
 			<?php if ( $cri_site_obsolete && function_exists( 'cri_link_checker_obsolete_html' ) ) : ?>
-				<p><?php echo cri_link_checker_obsolete_html( 'Site web', 'cri-link-obsolete--button' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Encart échappé par le vérificateur. ?></p>
+				<p><?php echo cri_link_checker_obsolete_html( 'Site web', 'cri-link-obsolete--button', $cri_site_obsolete_url ); // phpcs:ignore WordPress.Security.EscapeOutput -- Encart échappé par le vérificateur. ?></p>
 			<?php elseif ( $cri_site ) : ?>
 				<p class="single-site-actions"><a class="btn btn--accent btn--site" href="<?php echo esc_url( $cri_site ); ?>" target="_blank" rel="noopener"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Site web</span><span class="screen-reader-text">(nouvelle fenêtre)</span></a><?php if ( $cri_hosted && function_exists( 'cri_hosted_badge_html' ) ) : ?><?php echo cri_hosted_badge_html( array( 'class' => 'hosted-mark--aside', 'tabindex' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- Badge CRI échappé. ?><?php endif; ?></p>
 			<?php elseif ( $cri_hosted && function_exists( 'cri_hosted_badge_html' ) ) : ?>
 				<p class="single-site-actions"><?php echo cri_hosted_badge_html( array( 'class' => 'hosted-mark--aside', 'tabindex' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- Badge CRI échappé. ?></p>
 			<?php endif; ?>
-			<?php if ( $cri_fb_obsolete && function_exists( 'cri_link_checker_obsolete_html' ) ) : ?>
-				<p><?php echo cri_link_checker_obsolete_html( 'Page Facebook', 'cri-link-obsolete--button' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Encart échappé par le vérificateur. ?></p>
-			<?php elseif ( $cri_fb ) : ?>
-				<p><a class="btn btn--site btn--facebook" href="<?php echo esc_url( $cri_fb ); ?>" target="_blank" rel="noopener"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h-3a4 4 0 0 0-4 4v3H6v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3z" fill="currentColor"/></svg><span>Page Facebook</span><span class="screen-reader-text"> (nouvelle fenêtre)</span></a></p>
+			<?php if ( ( $cri_fb && ! $cri_fb_obsolete ) || ( $cri_li && ! $cri_li_obsolete ) || ( $cri_yt && ! $cri_yt_obsolete ) ) : ?>
+				<div class="project-socials">
+					<?php if ( $cri_fb && ! $cri_fb_obsolete ) : ?>
+						<a class="btn btn--social btn--facebook" href="<?php echo esc_url( $cri_fb ); ?>" target="_blank" rel="noopener" aria-label="Page Facebook (nouvelle fenêtre)" title="Page Facebook"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h-3a4 4 0 0 0-4 4v3H6v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3z" fill="currentColor"/></svg><span class="screen-reader-text">Page Facebook (nouvelle fenêtre)</span></a>
+					<?php endif; ?>
+					<?php if ( $cri_li && ! $cri_li_obsolete ) : ?>
+						<a class="btn btn--social btn--linkedin" href="<?php echo esc_url( $cri_li ); ?>" target="_blank" rel="noopener" aria-label="Page LinkedIn (nouvelle fenêtre)" title="LinkedIn"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" fill="currentColor"/></svg><span class="screen-reader-text">Page LinkedIn (nouvelle fenêtre)</span></a>
+					<?php endif; ?>
+					<?php if ( $cri_yt && ! $cri_yt_obsolete ) : ?>
+						<a class="btn btn--social btn--youtube" href="<?php echo esc_url( $cri_yt ); ?>" target="_blank" rel="noopener" aria-label="Chaîne YouTube (nouvelle fenêtre)" title="YouTube"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z" fill="currentColor"/></svg><span class="screen-reader-text">Chaîne YouTube (nouvelle fenêtre)</span></a>
+					<?php endif; ?>
+				</div>
 			<?php endif; ?>
 			<?php
 			foreach ( array( 'theme' => 'Thèmes', 'cofinancement' => 'Co-financement', 'type_creation' => 'Type', 'nature' => 'Nature', 'pays' => 'Pays', 'langue' => 'Langues' ) as $cri_tax => $cri_tax_label ) {

@@ -201,6 +201,8 @@ function cri_get_projet_data( $post ) {
 		$website = get_post_meta( $post->ID, 'site_web_projet', true );
 	}
 	$facebook = get_post_meta( $post->ID, 'facebook_page', true );
+	$linkedin = get_post_meta( $post->ID, 'linkedin_page', true );
+	$youtube  = get_post_meta( $post->ID, 'youtube_url', true );
 	if ( function_exists( 'get_field' ) ) {
 		foreach ( array( 'website', 'site_web', 'site_web_projet' ) as $key ) {
 			if ( ! $website ) {
@@ -232,6 +234,8 @@ function cri_get_projet_data( $post ) {
 		'siteweb'     => $website ? esc_url_raw( $website ) : null,
 		'site_web'    => $website ? esc_url_raw( $website ) : null,
 		'facebook_page' => $facebook ? esc_url_raw( $facebook ) : null,
+		'linkedin_page' => $linkedin ? esc_url_raw( $linkedin ) : null,
+		'youtube_url'   => $youtube ? esc_url_raw( $youtube ) : null,
 		'heberge_cri' => cri_projet_est_heberge_cri( $post ),
 		'logo'        => $image ? $image : null,
 		'post_status' => $post->post_status,

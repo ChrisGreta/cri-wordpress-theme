@@ -83,8 +83,15 @@ p{margin:0 0 var(--cri-space-m)}
 .btn--ghost{background:transparent;color:#fff !important;border-color:rgba(255,255,255,.65)}
 .btn--site{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.4rem;font-size:1.1rem;font-weight:800;line-height:1.25}
 .btn--site .btn__icon{width:1.35rem;height:1.35rem;flex:0 0 auto}
+.project-socials{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.75rem}
+.btn--social{display:inline-flex;align-items:center;justify-content:center;width:3rem;height:3rem;padding:.72rem;border-radius:999px;color:#fff !important}
+.btn--social .btn__icon{width:1.45rem;height:1.45rem;flex:0 0 auto}
 .btn--facebook{background:#0b5fce;border-color:#0b5fce}
 .btn--facebook:hover{background:#08489c;border-color:#08489c}
+.btn--linkedin{background:#0a66c2;border-color:#0a66c2}
+.btn--linkedin:hover{background:#074f96;border-color:#074f96}
+.btn--youtube{background:#b00000;border-color:#b00000}
+.btn--youtube:hover{background:#870000;border-color:#870000}
 .btn--ghost:hover{background:rgba(127,211,242,.18);border-color:var(--cri-sky)}
 /* Listes et archives */
 .page-layout{padding-block:var(--cri-space-xl) var(--cri-space-2xl)}
