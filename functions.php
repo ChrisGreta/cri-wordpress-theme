@@ -605,3 +605,20 @@ function cri_pedagogical_resources_notice_html( $context = '' ) {
 		. '<p><strong>Le Greta Auvergne « Agence 43 » partage l’ensemble de ses productions pédagogiques.</strong> Guides pratiques, méthodes et outils pour l’éducation et la formation des adultes sont disponibles en téléchargement ou utilisables gratuitement en ligne.</p>'
 		. '</aside>';
 }
+
+
+/**
+ * Petit badge « Hébergé par le CRI » avec infobulle accessible.
+ *
+ * @param array $args Options : class, tabindex.
+ * @return string
+ */
+function cri_hosted_badge_html( $args = array() ) {
+	$args     = wp_parse_args( $args, array( 'class' => '', 'tabindex' => false ) );
+	$classes  = 'hosted-mark' . ( $args['class'] ? ' ' . $args['class'] : '' );
+	$tabindex = $args['tabindex'] ? ' tabindex="0"' : '';
+	return '<span class="' . esc_attr( $classes ) . '" role="img" aria-label="Hébergé par le CRI"' . $tabindex . '>'
+		. '<img class="hosted-mark__icon" src="' . esc_url( get_template_directory_uri() . '/assets/images/cri-icon-64.png' ) . '" alt="" width="24" height="24" loading="lazy" decoding="async">'
+		. '<span class="hosted-mark__tip" aria-hidden="true">Hébergé par le CRI</span>'
+		. '</span>';
+}

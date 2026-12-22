@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.57 — 22 décembre 2026
+
+- Projets hébergés par le CRI : ajout d’un petit badge avec le symbole CRI sur les cartes des projets cochés « Site hébergé par le CRI » et dans le panneau latéral de leur fiche. Une infobulle « Hébergé par le CRI » apparaît au survol et au focus clavier.
+
 ## 1.7.56 — 22 décembre 2026
 
 - Projets : nouvelle case à cocher « Site hébergé par le CRI » dans le groupe de champs ACF du projet (JSON Local et repli PHP), pour identifier les sites gérés en interne.

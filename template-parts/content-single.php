@@ -24,6 +24,7 @@ if ( function_exists( 'cri_link_checker_meta_is_obsolete' ) ) {
 if ( $cri_site_obsolete ) {
 		$cri_site = '';
 }
+$cri_hosted = ( 'projet' === $cri_type && function_exists( 'cri_projet_est_heberge_cri' ) && cri_projet_est_heberge_cri( $cri_id ) );
 $cri_meta  = array();
 if ( 'projet' === $cri_type ) {
 		$cri_statut = get_post_meta( $cri_id, 'statut', true );
@@ -236,7 +237,9 @@ if ( 'article' === $cri_type ) {
 			<?php if ( $cri_site_obsolete && function_exists( 'cri_link_checker_obsolete_html' ) ) : ?>
 				<p><?php echo cri_link_checker_obsolete_html( 'Site web', 'cri-link-obsolete--button' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Encart échappé par le vérificateur. ?></p>
 			<?php elseif ( $cri_site ) : ?>
-				<p><a class="btn btn--accent btn--site" href="<?php echo esc_url( $cri_site ); ?>" target="_blank" rel="noopener"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Site web</span><span class="screen-reader-text">(nouvelle fenêtre)</span></a></p>
+				<p class="single-site-actions"><a class="btn btn--accent btn--site" href="<?php echo esc_url( $cri_site ); ?>" target="_blank" rel="noopener"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Site web</span><span class="screen-reader-text">(nouvelle fenêtre)</span></a><?php if ( $cri_hosted && function_exists( 'cri_hosted_badge_html' ) ) : ?><?php echo cri_hosted_badge_html( array( 'class' => 'hosted-mark--aside', 'tabindex' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- Badge CRI échappé. ?><?php endif; ?></p>
+			<?php elseif ( $cri_hosted && function_exists( 'cri_hosted_badge_html' ) ) : ?>
+				<p class="single-site-actions"><?php echo cri_hosted_badge_html( array( 'class' => 'hosted-mark--aside', 'tabindex' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- Badge CRI échappé. ?></p>
 			<?php endif; ?>
 			<?php if ( $cri_fb_obsolete && function_exists( 'cri_link_checker_obsolete_html' ) ) : ?>
 				<p><?php echo cri_link_checker_obsolete_html( 'Page Facebook', 'cri-link-obsolete--button' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Encart échappé par le vérificateur. ?></p>

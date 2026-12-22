@@ -41,7 +41,8 @@ $cri_logo_html = '';
 if ( 'partenaire' === $cri_type && function_exists( 'cri_partner_logo_html' ) ) {
 		$cri_logo_html = cri_partner_logo_html( get_the_ID(), array( 'class' => 'card__logo' ) );
 }
-$cri_card_classes = 'card card--' . $cri_type . ( $cri_flag_html ? ' card--has-flag' : '' ) . ( $cri_logo_html ? ' card--has-logo' : '' );
+$cri_hosted = ( 'projet' === $cri_type && function_exists( 'cri_projet_est_heberge_cri' ) && cri_projet_est_heberge_cri( get_the_ID() ) );
+$cri_card_classes = 'card card--' . $cri_type . ( $cri_flag_html ? ' card--has-flag' : '' ) . ( $cri_logo_html ? ' card--has-logo' : '' ) . ( $cri_hosted ? ' card--hosted' : '' );
 ?>
 <article <?php post_class( $cri_card_classes ); ?>>
 	<a class="card__link" href="<?php the_permalink(); ?>">
@@ -52,6 +53,9 @@ $cri_card_classes = 'card card--' . $cri_type . ( $cri_flag_html ? ' card--has-f
 		<?php endif; ?>
 		<?php if ( $cri_flag_html ) : ?>
 			<span class="card__flag" title="<?php echo esc_attr( $cri_flag_label ? $cri_flag_label : 'Drapeau du partenaire' ); ?>"><?php echo $cri_flag_html; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG local ou image du champ ACF. ?></span>
+		<?php endif; ?>
+		<?php if ( $cri_hosted && function_exists( 'cri_hosted_badge_html' ) ) : ?>
+			<?php echo cri_hosted_badge_html( array( 'class' => 'card__hosted' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- Badge CRI échappé. ?>
 		<?php endif; ?>
 		<div class="card__body">
 			<?php if ( 'partenaire' !== $cri_type ) : ?>

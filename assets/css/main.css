@@ -478,3 +478,17 @@ html.cri-contrast .pedago-notice{background:#fff;border:2px solid #000;border-le
 .cri-link-obsolete{display:inline;padding:.05em .38em;border:1px dashed #8a8f98;border-radius:4px;background:#eceef1;color:#5b616b;text-decoration:line-through;text-decoration-thickness:1px;cursor:help;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .cri-link-obsolete:hover,.cri-link-obsolete:focus{background:#e2e5e9;color:#3f444c}
 .cri-link-obsolete--button{display:inline-flex;align-items:center;padding:.55rem .9rem;border-radius:6px;font-weight:600;text-decoration:none}
+
+/* Badge « Hébergé par le CRI » et infobulle au survol / focus */
+.hosted-mark{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:2.15rem;height:2.15rem;padding:.3rem;background:var(--cri-paper);border:1px solid var(--cri-border);border-radius:999px;box-shadow:0 2px 8px rgba(60,12,24,.18);line-height:0;cursor:help}
+.hosted-mark__icon{width:100%;height:100%;object-fit:contain}
+.hosted-mark__tip{position:absolute;right:0;bottom:calc(100% + .45rem);z-index:10;padding:.38rem .62rem;border-radius:6px;background:var(--cri-navy-deep);color:#fff;font-family:var(--cri-font-sans);font-size:.76rem;font-weight:700;line-height:1.25;white-space:nowrap;box-shadow:0 4px 12px rgba(60,12,24,.24);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease,visibility .15s;pointer-events:none}
+.hosted-mark__tip::after{content:"";position:absolute;top:100%;right:.72rem;border:5px solid transparent;border-top-color:var(--cri-navy-deep)}
+.card__hosted{position:absolute;top:.65rem;right:.65rem;z-index:3}
+.card--hosted .card__body{padding-right:3.25rem}
+.card__link:hover .hosted-mark__tip,.card__link:focus-visible .hosted-mark__tip,.hosted-mark:hover .hosted-mark__tip,.hosted-mark:focus-visible .hosted-mark__tip{opacity:1;visibility:visible;transform:translateY(0)}
+.single-site-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.single-site-actions .hosted-mark--aside .hosted-mark__tip{left:0;right:auto}
+.hosted-mark--aside .hosted-mark__tip::after{left:.72rem;right:auto}
+@media (prefers-reduced-motion:reduce){.hosted-mark__tip{transition:none}}
+@media (forced-colors:active){.hosted-mark{border:1px solid CanvasText}.hosted-mark__tip{border:1px solid CanvasText}}
