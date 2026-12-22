@@ -1,5 +1,10 @@
 # Journal des versions — thème CRI
 
+## 1.7.58 — 22 décembre 2026
+
+- API projets : ajout du paramètre `include_private=1`, réservé aux utilisateurs WordPress authentifiés disposant de la capacité `edit_posts`, pour renvoyer aussi les projets privés, brouillons, en attente ou planifiés. Le statut WordPress est exposé dans le champ `post_status`.
+- Décodage des entités HTML dans les titres, descriptions et extraits renvoyés par l’API.
+
 ## 1.7.57 — 22 décembre 2026
 
 - Projets hébergés par le CRI : ajout d’un petit badge avec le symbole CRI sur les cartes des projets cochés « Site hébergé par le CRI » et dans le panneau latéral de leur fiche. Une infobulle « Hébergé par le CRI » apparaît au survol et au focus clavier.

@@ -223,15 +223,16 @@ function cri_get_projet_data( $post ) {
 	$image = get_the_post_thumbnail_url( $post, 'cri-card' );
 	return array(
 		'id'          => (int) $post->ID,
-		'title'       => wp_strip_all_tags( get_the_title( $post ) ),
+		'title'       => wp_specialchars_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES ),
 		'slug'        => $post->post_name,
 		'url'         => get_permalink( $post ),
-		'description' => wp_strip_all_tags( (string) $description ),
-		'excerpt'     => wp_strip_all_tags( (string) get_the_excerpt( $post ) ),
+		'description' => wp_specialchars_decode( wp_strip_all_tags( (string) $description ), ENT_QUOTES ),
+		'excerpt'     => wp_specialchars_decode( wp_strip_all_tags( (string) get_the_excerpt( $post ) ), ENT_QUOTES ),
 		'siteweb'     => $website ? esc_url_raw( $website ) : null,
 		'site_web'    => $website ? esc_url_raw( $website ) : null,
 		'heberge_cri' => cri_projet_est_heberge_cri( $post ),
 		'logo'        => $image ? $image : null,
+		'post_status' => $post->post_status,
 	);
 }
 
@@ -243,13 +244,19 @@ add_action(
 			'/projets',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
-				'permission_callback' => '__return_true',
+				'permission_callback' => function ( $request ) {
+					if ( rest_sanitize_boolean( $request->get_param( 'include_private' ) ) ) {
+						return is_user_logged_in() && current_user_can( 'edit_posts' );
+					}
+					return true;
+				},
 				'callback'            => function ( $request ) {
-					$per_page = min( 100, max( 1, (int) $request->get_param( 'per_page' ) ? (int) $request->get_param( 'per_page' ) : 50 ) );
-					$page     = max( 1, (int) $request->get_param( 'page' ) );
-					$args     = array(
+					$per_page        = min( 100, max( 1, (int) $request->get_param( 'per_page' ) ? (int) $request->get_param( 'per_page' ) : 50 ) );
+					$page            = max( 1, (int) $request->get_param( 'page' ) );
+					$include_private = rest_sanitize_boolean( $request->get_param( 'include_private' ) );
+					$args            = array(
 						'post_type'      => 'projet',
-						'post_status'    => 'publish',
+						'post_status'    => $include_private ? array( 'publish', 'private', 'draft', 'pending', 'future' ) : 'publish',
 						'posts_per_page' => -1,
 						'orderby'        => 'title',
 						'order'          => 'ASC',
