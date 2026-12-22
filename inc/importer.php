@@ -717,8 +717,10 @@ function cri_import_run( $args = array() ) {
 				if ( $site ) {
 						$site = esc_url_raw( $site );
 						update_post_meta( $pid, 'website', $site );
+						update_post_meta( $pid, 'site_web', $site );
+						delete_post_meta( $pid, 'site_web_projet' );
 						if ( function_exists( 'update_field' ) ) {
-								update_field( 'website', $site, $pid );
+								update_field( 'site_web', $site, $pid );
 						}
 				}
 				$tax_map = array( 'theme' => 'themes', 'cofinancement' => 'cofinancements', 'type_creation' => 'types_produit' );

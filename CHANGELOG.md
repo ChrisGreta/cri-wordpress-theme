@@ -1,5 +1,10 @@
 # Journal des versions — thème CRI
 
+## 1.7.60 — 22 décembre 2026
+
+- Projets : le champ ACF « Site web » reprend désormais l’URL stockée dans la méta historique `website` lorsqu’il est vide, afin que les sites importés de Drupal réapparaissent dans l’édition. Lors de l’enregistrement, la méta `website` est mise à jour pour garder l’affichage public et l’API cohérents.
+- Import : les URL des projets sont enregistrées dans `site_web` et `website`.
+
 ## 1.7.59 — 22 décembre 2026
 
 - Administration des projets : ajout d’un filtre « Hébergés par le CRI / Non hébergés par le CRI » dans la liste des projets du backoffice, fondé sur le champ ACF `heberge_cri`. Aucun changement sur les archives publiques.

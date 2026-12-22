@@ -91,3 +91,57 @@ add_action(
 				}
 		}
 );
+
+
+/**
+ * Affiche dans le champ ACF « Site web » l’URL historique des contenus importés.
+ *
+ * @param mixed  $value   Valeur du champ.
+ * @param int    $post_id Identifiant du contenu.
+ * @param array  $field   Définition du champ.
+ * @return mixed
+ */
+function cri_acf_load_site_web_legacy( $value, $post_id, $field ) {
+	if ( null !== $value && false !== $value && '' !== trim( (string) $value ) ) {
+		return $value;
+	}
+	$post_type = get_post_type( $post_id );
+	if ( ! in_array( $post_type, array( 'projet', 'article', 'creation', 'collaborateur' ), true ) ) {
+		return $value;
+	}
+	$legacy = get_post_meta( $post_id, 'website', true );
+	if ( ! $legacy && 'projet' === $post_type ) {
+		$legacy = get_post_meta( $post_id, 'site_web_projet', true );
+	}
+	return $legacy ? $legacy : $value;
+}
+add_filter( 'acf/load_value/name=site_web', 'cri_acf_load_site_web_legacy', 10, 3 );
+
+/**
+ * Synchronise la méta historique « website » quand le champ Site web est enregistré.
+ *
+ * @param int $post_id Identifiant du contenu.
+ * @return void
+ */
+function cri_acf_sync_site_web_legacy( $post_id ) {
+	if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
+		return;
+	}
+	$post_type = get_post_type( $post_id );
+	if ( ! in_array( $post_type, array( 'projet', 'article', 'creation', 'collaborateur' ), true ) ) {
+		return;
+	}
+	$site = get_post_meta( $post_id, 'site_web', true );
+	if ( $site ) {
+		update_post_meta( $post_id, 'website', $site );
+		if ( 'projet' === $post_type ) {
+			delete_post_meta( $post_id, 'site_web_projet' );
+		}
+	} else {
+		delete_post_meta( $post_id, 'website' );
+		if ( 'projet' === $post_type ) {
+			delete_post_meta( $post_id, 'site_web_projet' );
+		}
+	}
+}
+add_action( 'acf/save_post', 'cri_acf_sync_site_web_legacy', 20 );
