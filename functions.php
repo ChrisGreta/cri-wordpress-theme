@@ -532,6 +532,104 @@ add_action(
 );
 
 /**
+ * Filtre d'administration des projets : hébergement par le CRI.
+ *
+ * @return void
+ */
+function cri_admin_filter_projets_heberges_select() {
+	global $typenow;
+	if ( 'projet' !== $typenow ) {
+		return;
+	}
+	$value = '';
+	if ( isset( $_GET['cri_heberge_cri'] ) && is_scalar( $_GET['cri_heberge_cri'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$value = sanitize_key( wp_unslash( (string) $_GET['cri_heberge_cri'] ) );
+	}
+	if ( ! in_array( $value, array( 'oui', 'non' ), true ) ) {
+		$value = '';
+	}
+	?>
+	<label class="screen-reader-text" for="cri_heberge_cri"><?php esc_html_e( 'Filtrer les projets par hébergement CRI', 'cri' ); ?></label>
+	<select name="cri_heberge_cri" id="cri_heberge_cri">
+		<option value="" <?php selected( $value, '' ); ?>><?php esc_html_e( 'Tous les projets', 'cri' ); ?></option>
+		<option value="oui" <?php selected( $value, 'oui' ); ?>><?php esc_html_e( 'Hébergés par le CRI', 'cri' ); ?></option>
+		<option value="non" <?php selected( $value, 'non' ); ?>><?php esc_html_e( 'Non hébergés par le CRI', 'cri' ); ?></option>
+	</select>
+	<?php
+}
+add_action( 'restrict_manage_posts', 'cri_admin_filter_projets_heberges_select' );
+
+/**
+ * Applique le filtre d'hébergement CRI à la requête d'administration des projets.
+ *
+ * @param WP_Query $query Requête.
+ * @return void
+ */
+function cri_admin_filter_projets_heberges_query( $query ) {
+	if ( ! is_admin() || ! $query->is_main_query() ) {
+		return;
+	}
+	if ( 'projet' !== $query->get( 'post_type' ) ) {
+		return;
+	}
+	$value = '';
+	if ( isset( $_GET['cri_heberge_cri'] ) && is_scalar( $_GET['cri_heberge_cri'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$value = sanitize_key( wp_unslash( (string) $_GET['cri_heberge_cri'] ) );
+	}
+	if ( ! in_array( $value, array( 'oui', 'non' ), true ) ) {
+		return;
+	}
+
+	$hosted = array(
+		'relation' => 'OR',
+		array(
+			'key'     => 'heberge_cri',
+			'value'   => '"1"',
+			'compare' => 'LIKE',
+		),
+		array(
+			'key'     => 'heberge_cri',
+			'value'   => '1',
+			'compare' => '=',
+		),
+	);
+
+	if ( 'oui' === $value ) {
+		$clause = $hosted;
+	} else {
+		$clause = array(
+			'relation' => 'OR',
+			array(
+				'key'     => 'heberge_cri',
+				'compare' => 'NOT EXISTS',
+			),
+			array(
+				'relation' => 'AND',
+				array(
+					'key'     => 'heberge_cri',
+					'value'   => '1',
+					'compare' => '!=',
+				),
+				array(
+					'key'     => 'heberge_cri',
+					'value'   => '"1"',
+					'compare' => 'NOT LIKE',
+				),
+			),
+		);
+	}
+
+	$meta_query = $query->get( 'meta_query' );
+	if ( ! is_array( $meta_query ) || empty( $meta_query ) ) {
+		$meta_query = array();
+	}
+	$meta_query[] = $clause;
+	$query->set( 'meta_query', $meta_query );
+}
+add_action( 'pre_get_posts', 'cri_admin_filter_projets_heberges_query' );
+
+
+/**
  * Image à la une d'un projet lié, utilisée en repli pour un article sans visuel.
  *
  * @param int|null $post_id Identifiant de l'article.

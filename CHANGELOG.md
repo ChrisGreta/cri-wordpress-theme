@@ -1,5 +1,9 @@
 # Journal des versions — thème CRI
 
+## 1.7.59 — 22 décembre 2026
+
+- Administration des projets : ajout d’un filtre « Hébergés par le CRI / Non hébergés par le CRI » dans la liste des projets du backoffice, fondé sur le champ ACF `heberge_cri`. Aucun changement sur les archives publiques.
+
 ## 1.7.58 — 22 décembre 2026
 
 - API projets : ajout du paramètre `include_private=1`, réservé aux utilisateurs WordPress authentifiés disposant de la capacité `edit_posts`, pour renvoyer aussi les projets privés, brouillons, en attente ou planifiés. Le statut WordPress est exposé dans le champ `post_status`.
