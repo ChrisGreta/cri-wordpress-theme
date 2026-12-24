@@ -225,6 +225,29 @@ function cri_get_projet_data( $post ) {
 		$description = wp_strip_all_tags( get_the_excerpt( $post ) );
 	}
 	$image = get_the_post_thumbnail_url( $post, 'cri-card' );
+	$partenaires = array();
+	$linked      = get_post_meta( $post->ID, 'partenaires', true );
+	if ( function_exists( 'get_field' ) ) {
+		$acf_linked = get_field( 'partenaires', $post->ID, false );
+		if ( is_array( $acf_linked ) && ! empty( $acf_linked ) ) {
+			$linked = $acf_linked;
+		}
+	}
+	if ( ! is_array( $linked ) ) {
+		$linked = array_filter( array_map( 'absint', explode( ',', (string) $linked ) ) );
+	}
+	foreach ( $linked as $partner_id ) {
+		$partner_id = absint( $partner_id );
+		if ( $partner_id && 'partenaire' === get_post_type( $partner_id ) ) {
+			$partner_data = cri_get_partenaire_data( $partner_id );
+			if ( ! empty( $partner_data ) ) {
+				$partenaires[] = $partner_data;
+			}
+		}
+	}
+	$periode = get_post_meta( $post->ID, 'periode', true );
+	$statut  = get_post_meta( $post->ID, 'statut', true );
+	$credit  = get_post_meta( $post->ID, 'credit', true );
 	return array(
 		'id'          => (int) $post->ID,
 		'title'       => wp_specialchars_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES ),
@@ -239,8 +262,12 @@ function cri_get_projet_data( $post ) {
 		'youtube_url'   => $youtube ? esc_url_raw( $youtube ) : null,
 		'lien_livrable' => $lien_livrable ? esc_url_raw( $lien_livrable ) : null,
 		'heberge_cri' => cri_projet_est_heberge_cri( $post ),
-		'logo'        => $image ? $image : null,
-		'post_status' => $post->post_status,
+		'logo'          => $image ? $image : null,
+		'post_status'   => $post->post_status,
+		'periode'       => $periode ? (string) $periode : null,
+		'statut'        => $statut ? (string) $statut : null,
+		'credit'        => $credit ? (string) $credit : null,
+		'partenaires'   => $partenaires,
 	);
 }
 
