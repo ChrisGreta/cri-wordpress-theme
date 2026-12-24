@@ -273,7 +273,7 @@ function cri_get_projet_data( $post ) {
 	}
 	return array(
 		'id'          => (int) $post->ID,
-		'title'       => wp_specialchars_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES ),
+		'title'       => wp_specialchars_decode( wp_strip_all_tags( (string) $post->post_title ), ENT_QUOTES ),
 		'slug'        => $post->post_name,
 		'url'         => get_permalink( $post ),
 		'description' => wp_specialchars_decode( wp_strip_all_tags( (string) $description ), ENT_QUOTES ),
