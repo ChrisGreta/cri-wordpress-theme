@@ -248,6 +248,29 @@ function cri_get_projet_data( $post ) {
 	$periode = get_post_meta( $post->ID, 'periode', true );
 	$statut  = get_post_meta( $post->ID, 'statut', true );
 	$credit  = get_post_meta( $post->ID, 'credit', true );
+	$optional = array();
+	foreach ( array(
+		'acronym'          => array( 'acronym', 'acronyme', 'sigle' ),
+		'coordinator'      => array( 'coordinator', 'coordonnateur', 'coordinateur', 'porteur' ),
+		'programme'        => array( 'programme', 'program' ),
+		'agreement_number' => array( 'agreement_number', 'numero_accord', 'code_projet' ),
+		'funding'          => array( 'funding', 'financement' ),
+		'start_date'       => array( 'start_date', 'date_debut', 'date_debut_projet' ),
+		'end_date'         => array( 'end_date', 'date_fin', 'date_fin_projet' ),
+	) as $api_key => $meta_keys ) {
+		$found = '';
+		foreach ( $meta_keys as $meta_key ) {
+			$value = get_post_meta( $post->ID, $meta_key, true );
+			if ( ! $value && function_exists( 'get_field' ) ) {
+				$value = get_field( $meta_key, $post->ID, false );
+			}
+			if ( is_scalar( $value ) && '' !== trim( (string) $value ) ) {
+				$found = sanitize_text_field( (string) $value );
+				break;
+			}
+		}
+		$optional[ $api_key ] = '' !== $found ? $found : null;
+	}
 	return array(
 		'id'          => (int) $post->ID,
 		'title'       => wp_specialchars_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES ),
@@ -267,6 +290,13 @@ function cri_get_projet_data( $post ) {
 		'periode'       => $periode ? (string) $periode : null,
 		'statut'        => $statut ? (string) $statut : null,
 		'credit'        => $credit ? (string) $credit : null,
+		'acronym'       => $optional['acronym'],
+		'coordinator'   => $optional['coordinator'],
+		'programme'     => $optional['programme'],
+		'agreement_number' => $optional['agreement_number'],
+		'funding'       => $optional['funding'],
+		'start_date'    => $optional['start_date'],
+		'end_date'      => $optional['end_date'],
 		'partenaires'   => $partenaires,
 	);
 }
